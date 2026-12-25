@@ -28,12 +28,28 @@
 <div class="wrap">
   <div class="panel" style="text-align:center">
     <img class="logo" src="./1798239665144.png" alt="Bid-a-List">
-    <select id="themeSelect" onchange="resetDeck()"><option value="ALL">All Themes</option><option value="Movies">Movies</option><option value="Music">Music</option></select>
+    <select id="themeSelect" onchange="resetDeck()">
+      <option value="ALL">All Themes Shuffled (600)</option>
+      <option value="General">General (100)</option>
+      <option value="Pop Culture">Pop Culture (50)</option>
+      <option value="Movies">Movies (50)</option>
+      <option value="The 90s">The 90s (50)</option>
+      <option value="The 2010s">The 2010s (50)</option>
+      <option value="Geography">Pub Quiz: Geography (50)</option>
+      <option value="History">Pub Quiz: History (50)</option>
+      <option value="Sport">Pub Quiz: Sport (50)</option>
+      <option value="Science & Nature">Pub Quiz: Science & Nature (50)</option>
+      <option value="Music">Pub Quiz: Music (50)</option>
+      <option value="Arts & Literature">Pub Quiz: Arts & Literature (50)</option>
+    </select>
   </div>
   <div class="card">
     <div class="badge" id="cardTheme">Ready</div>
     <div class="cat" id="cardText">Tap Next Category</div>
-    <button onclick="nextCard()">Next Category</button>
+    <div class="row" style="width:100%;justify-content:space-between;font-size:.82rem;color:#c4b5fd">
+      <span id="deckCount">Loading deck...</span>
+      <button onclick="nextCard()">Next Category</button>
+    </div>
   </div>
   <div class="panel row" style="justify-content:space-around;text-align:center">
     <div><img class="wheel" id="wheelImg" src="./1798239677653.png" alt="Wheel"><div><button class="warn" onclick="spinWheel()">Spin</button></div></div>
@@ -48,5 +64,24 @@
   <div class="panel sheets"><img src="./1798239668542.png" alt="Cards"><img src="./1798239673073.png" alt="Sprites"></div>
 </div>
 <script>
-const CATS={Movies:["Pixar movies","Horror villains","Bond films"],Music:["80s pop","Queen songs","UK #1s"]};
-let deck=[],wager=5,named=0
+let CATS={Movies:["Pixar movies","Horror villains","Bond films"],Music:["80s pop","Queen songs","UK #1s"]};
+let deck=[],wager=5,named=0,t=30,iv=null,ang=0,players=[{name:"Player 1",score:0},{name:"Player 2",score:0}];
+function resetDeck(){
+  const s=themeSelect.value;deck=[];
+  const src=s==="ALL"?Object.entries(CATS):[[s,CATS[s]||[]]];
+  for(const[k,v]of src)(v||[]).forEach(x=>deck.push([k,x]));
+  deck.sort(()=>Math.random()-.5);
+  deckCount.textContent=`${deck.length} left`;
+}
+function nextCard(){if(!deck.length)resetDeck();const[k,v]=deck.pop()||["Deck","Empty"];cardTheme.textContent=k;cardText.textContent=v;named=0;namedVal.textContent=0;deckCount.textContent=`${deck.length} left`;resetTimer()}
+function spinWheel(){ang+=720+Math.random()*360;wheelImg.style.transform=`rotate(${ang}deg)`;wager=3+Math.floor(Math.random()*6);wagerVal.textContent=wager}
+function chgWager(d){wager=Math.max(1,wager+d);wagerVal.textContent=wager}
+function chgNamed(d){named=Math.max(0,named+d);namedVal.textContent=named}
+function resetTimer(){clearInterval(iv);iv=null;t=30;timerVal.textContent=t;tBtn.textContent="Start"}
+function toggleTimer(){if(iv){clearInterval(iv);iv=null;tBtn.textContent="Resume";return}tBtn.textContent="Pause";iv=setInterval(()=>{t--;timerVal.textContent=t;if(t<=0){clearInterval(iv);iv=null;tBtn.textContent="Start"}},1e3)}
+function addPlayer(){const n=pName.value.trim();if(!n)return;players.push({name:n,score:0});pName.value="";drawPlayers()}
+function drawPlayers(){const playersEl=document.getElementById("players");playersEl.innerHTML=players.map((p,i)=>`<div class="player"><strong>${p.name}</strong><div><button class="sec" onclick="players[${i}].score--;drawPlayers()">−</button> <strong style="margin:0 6px">${p.score}</strong> <button class="ok" onclick="players[${i}].score++;drawPlayers()">+</button></div></div>`).join("")}
+resetDeck();drawPlayers();
+fetch("./categories.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{CATS=d;resetDeck();}).catch(()=>{});
+</script>
+</body></html>
