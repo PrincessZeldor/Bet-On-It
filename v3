@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#170b32">
+<title>Bid-a-List — Neon Arcade V4</title>
+<style>
+  :root {
+    --bg: #0d0621;
+    --panel: rgba(27, 13, 58, 0.9);
+    --border: rgba(255, 79, 225, 0.45);
+    --text: #f8fafc;
+    --muted: #c4b5fd;
+    --pink: #ff4fe1;
+    --cyan: #5cebff;
+    --gold: #ffe66d;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --bad: #ef4444;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body {
+    min-height: 100dvh;
+    color: var(--text);
+    background:
+      radial-gradient(circle at 50% 0%, rgba(255, 79, 225, 0.22), transparent 55%),
+      linear-gradient(180deg, #0d0621 0%, #190938 60%, #090417 100%);
+    padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom));
+  }
+  .app { max-width: 680px; margin: 0 auto; display: grid; gap: 14px; }
+  header { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .brand svg { height: 42px; width: auto; display: block; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 0 24px rgba(168, 85, 247, 0.16);
+  }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  select, input {
+    background: #100626; color: var(--text);
+    border: 1px solid rgba(92, 235, 255, 0.35);
+    border-radius: 10px; padding: 10px 12px; font-size: 0.95rem;
+  }
+  select { flex: 1; min-width: 170px; }
+  button {
+    border: 0; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer;
+    color: #fff; background: linear-gradient(135deg, var(--pink), #9333ea);
+    box-shadow: 0 0 14px rgba(255, 79, 225, 0.35);
+  }
+  button.secondary { background: #2a1852; box-shadow: none; border: 1px solid rgba(255,255,255,0.14); }
+  button.success { background: var(--ok); color: #052e16; box-shadow: none; }
+  button.warning { background: var(--warn); color: #1c1917; box-shadow: none; }
+  button.danger { background: var(--bad); box-shadow: none; }
+  button.small { padding: 6px 10px; font-size: 0.85rem; }
+
+  /* 3-Card Swipe Stack */
+  .stack-wrap { position: relative; height: 240px; touch-action: pan-y; user-select: none; }
+  .card {
+    position: absolute; inset: 0;
+    border-radius: 22px;
+    border: 2px solid var(--cyan);
+    background: linear-gradient(145deg, #3b0d63, #170833 65%, #0c1b3a);
+    box-shadow: 0 0 28px rgba(92, 235, 255, 0.25), 0 14px 30px rgba(0, 0, 0, 0.45);
+    padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+    transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+  }
+  .card.dragging { transition: none; }
+  .badge {
+    font-size: 0.75rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gold); background: rgba(255, 230, 109, 0.14); border: 1px solid rgba(255, 230, 109, 0.4);
+    padding: 4px 12px; border-radius: 999px;
+  }
+  .card-title { font-size: clamp(1.35rem, 4vw, 1.9rem); font-weight: 900; line-height: 1.2; }
+  .card-hints { width: 100%; display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+  .meta { text-align: center; font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+
+  .hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; text-align: center; }
+  .label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+  .big-num { font-size: 2.5rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--cyan); }
+  .big-num.low { color: var(--pink); animation: pulse 0.8s infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.07); } }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .big-num.low { transition: none !important; animation: none !important; }
+  }
+
+  .players { display: grid; gap: 8px; margin-top: 10px; }
+  .player {
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    background: #100626; border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 10px 12px;
+  }
+  .score { font-size: 1.2rem; font-weight: 900; color: var(--gold); min-width: 32px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand" aria-label="Bid-a-List">
+      <svg viewBox="0 0 260 48" role="img">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff4fe1"/><stop offset="100%" stop-color="#5cebff"/></linearGradient></defs>
+        <rect x="2" y="3" width="256" height="42" rx="10" fill="#14072e" stroke="url(#g)" stroke-width="2.5"/>
+        <text x="130" y="32" text-anchor="middle" font-size="22" font-weight="900" letter-spacing="2.5" fill="url(#g)">BID-A-LIST</text>
+      </svg>
+    </div>
+    <button class="secondary small" id="soundBtn" onclick="toggleSound()">Sound: ON</button>
+  </header>
+
+  <section class="panel row">
+    <select id="themeSelect" onchange="resetDeck()">
+      <option value="ALL">All Themes Shuffled (600 Categories)</option>
+      <option value="General">General (100)</option>
+      <option value="Pop Culture">Pop Culture (50)</option>
+      <option value="Movies">Movies (50)</option>
+      <option value="The 90s">The 90s (50)</option>
+      <option value="The 2010s">The 2010s (50)</option>
+      <option value="Geography">Pub Quiz: Geography (50)</option>
+      <option value="History">Pub Quiz: History (50)</option>
+      <option value="Sport">Pub Quiz: Sport (50)</option>
+      <option value="Science & Nature">Pub Quiz: Science & Nature (50)</option>
+      <option value="Music">Pub Quiz: Music (50)</option>
+      <option value="Arts & Literature">Pub Quiz: Arts & Literature (50)</option>
+    </select>
+    <select id="durationSelect" style="max-width:120px" onchange="setDuration()">
+      <option value="30" selected>30s</option>
+      <option value="45">45s</option>
+      <option value="60">60s</option>
+    </select>
+  </section>
+
+  <section>
+    <div class="stack-wrap" id="stackWrap"></div>
+    <div class="row" style="justify-content:center; margin-top:10px;">
+      <button class="secondary small" onclick="dealCard('discard')">← Discard</button>
+      <button class="small" onclick="dealCard('accept')">Accept & Deal →</button>
+    </div>
+    <div class="meta" id="deckMeta">600 categories remaining</div>
+  </section>
+
+  <section class="panel hud">
+    <div>
+      <div class="label">Target Wager</div>
+      <div class="row" style="justify-content:center; margin-top:6px;">
+        <button class="secondary small" onclick="changeWager(-1)">−</button>
+        <span class="big-num" id="wagerVal">5</span>
+        <button class="secondary small" onclick="changeWager(1)">+</button>
+      </div>
+    </div>
+    <div>
+      <div class="label">Timer</div>
+      <div class="big-num" id="timerVal">30</div>
+      <div class="row" style="justify-content:center; margin-top:4px;">
+        <button class="success small" id="startBtn" onclick="toggleTimer()">Start</button>
+        <button class="secondary small" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+    <div>
+      <div class="label">Named So Far</div>
+      <div class="row" style="justify-content:center; margin-top:6px;">
+        <button class="secondary small" onclick="changeNamed(-1)">−</button>
+        <span class="big-num" id="namedVal">0</span>
+        <button class="warning small" onclick="changeNamed(1)">+1</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row">
+      <input id="playerInput" placeholder="Add player or team..." onkeydown="if(event.key==='Enter')addPlayer()" style="flex:1">
+      <button onclick="addPlayer()">Add</button>
+    </div>
+    <div class="players" id="playerList"></div>
+  </section>
+</div>
+
+<script>
+const ALL_CATEGORIES = __PASTE_ALL_CATEGORIES_FROM_ORIGINAL_HTML__;
+const STORAGE_KEY = "bidalist_v4_state";
+
+let deck = [], currentCard = null, wager = 5, named = 0, duration = 30, timeLeft = 30, timerId = null, soundOn = true, audioCtx = null;
+let players = [{ name: "Player 1", score: 0 }, { name: "Player 2", score: 0 }];
+
+function tone(freq, dur = 0.14, type = "triangle", gainVal = 0.18) {
+  if (!soundOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = type; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    g.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(g); g.connect(audioCtx.destination);
+    osc.start(); osc.stop(audioCtx.currentTime + dur);
+  } catch (_) {}
+}
+
+function toggleSound() {
+  soundOn = !soundOn;
+  document.getElementById("soundBtn").textContent = `Sound: ${soundOn ? "ON" : "OFF"}`;
+}
+
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ players, wager })); } catch (_) {}
+}
+
+function loadState() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+    if (raw?.players?.length) players = raw.players;
+    if (raw?.wager) wager = Math.max(1, raw.wager);
+  } catch (_) {}
+}
+
+function resetDeck() {
+  const sel = document.getElementById("themeSelect").value;
+  deck = [];
+  const entries = sel === "ALL" ? Object.entries(ALL_CATEGORIES) : [[sel, ALL_CATEGORIES[sel]]];
+  for (const [theme, items] of entries) items.forEach(text => deck.push({ theme, text }));
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
+  }
+  if (!currentCard) currentCard = deck.pop() || { theme: "Done", text: "No cards" };
+  renderStack();
+}
+
+function dealCard(action) {
+  if (!deck.length) resetDeck();
+  currentCard = deck.pop();
+  named = 0;
+  document.getElementById("namedVal").textContent = 0;
+  resetTimer();
+  tone(action === "accept" ? 660 : 320, 0.12, "sine");
+  if (navigator.vibrate) navigator.vibrate(15);
+  renderStack();
+}
+
+function renderStack() {
+  const wrap = document.getElementById("stackWrap");
+  wrap.innerHTML = "";
+  const layers = [2, 1, 0];
+  layers.forEach(depth => {
+    const item = depth === 0 ? currentCard : deck[deck.length - depth];
+    if (!item) return;
+    const el = document.createElement("div");
+    el.className = "card";
+    el.style.zIndex = 20 - depth;
+    el.style.transform = `translateY(${depth * 10}px) scale(${1 - depth * 0.045}) rotate(${depth * -2}deg)`;
+    el.style.opacity = depth === 0 ? "1" : String(0.75 - depth * 0.2);
+    el.innerHTML = `<span class="badge">${item.theme}</span><div class="card-title">${item.text}</div><div class="card-hints"><span>← Discard</span><span>Accept →</span></div>`;
+    if (depth === 0) attachSwipe(el);
+    wrap.appendChild(el);
+  });
+  document.getElementById("deckMeta").textContent = `${deck.length} categories remaining in deck`;
+}
+
+function attachSwipe(el) {
+  let startX = 0, dx = 0, active = false;
+  el.addEventListener("pointerdown", e => { active = true; startX = e.clientX; el.classList.add("dragging"); el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => {
+    if (!active) return;
+    dx = e.clientX - startX;
+    el.style.transform = `translateX(${dx}px) rotate(${dx * 0.06}deg)`;
+  });
+  const end = () => {
+    if (!active) return;
+    active = false; el.classList.remove("dragging");
+    if (Math.abs(dx) > 95) {
+      el.style.transform = `translateX(${dx > 0 ? 500 : -500}px) rotate(${dx > 0 ? 22 : -22}deg)`;
+      el.style.opacity = "0";
+      setTimeout(() => dealCard(dx > 0 ? "accept" : "discard"), 140);
+    } else {
+      el.style.transform = "";
+    }
+    dx = 0;
+  };
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+}
+
+function changeWager(d) { wager = Math.max(1, wager + d); document.getElementById("wagerVal").textContent = wager; saveState(); }
+function changeNamed(d) { named = Math.max(0, named + d); document.getElementById("namedVal").textContent = named; tone(520, 0.08, "triangle", 0.12); }
+function setDuration() { duration = parseInt(document.getElementById("durationSelect").value, 10); resetTimer(); }
+
+function updateTimerUI() {
+  const el = document.getElementById("timerVal");
+  el.textContent = timeLeft;
+  el.classList.toggle("low", timeLeft > 0 && timeLeft <= 10);
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("startBtn");
+  if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = "Resume"; btn.className = "success small"; return; }
+  if (timeLeft <= 0) timeLeft = duration;
+  btn.textContent = "Pause"; btn.className = "warning small";
+  timerId = setInterval(() => {
+    timeLeft--; updateTimerUI();
+    if (timeLeft > 0 && timeLeft <= 10) tone(880, 0.05, "square", 0.08);
+    if (timeLeft <= 0) {
+      clearInterval(timerId); timerId = null;
+      btn.textContent = "Start"; btn.className = "success small";
+      tone(140, 0.75, "sawtooth", 0.25);
+    }
+  }, 1000);
+}
+
+function resetTimer() {
+  clearInterval(timerId); timerId = null; timeLeft = duration; updateTimerUI();
+  const btn = document.getElementById("startBtn"); btn.textContent = "Start"; btn.className = "success small";
+}
+
+function renderPlayers() {
+  const list = document.getElementById("playerList");
+  list.innerHTML = players.map((p, i) => `
+    <div class="player">
+      <strong>${p.name}</strong>
+      <div class="row">
+        <button class="secondary small" onclick="score(${i},-1)">−1</button>
+        <span class="score">${p.score}</span>
+        <button class="success small" onclick="score(${i},1)">+1</button>
+        <button class="danger small" onclick="removePlayer(${i})">✕</button>
+      </div>
+    </div>`).join("");
+  saveState();
+}
+
+function addPlayer() { const inp = document.getElementById("playerInput"); const name = inp.value.trim(); if (!name) return; players.push({ name, score: 0 }); inp.value = ""; renderPlayers(); }
+function score(i, d) { players[i].score += d; tone(d > 0 ? 740 : 240, 0.1, "sine", 0.14); renderPlayers(); }
+function removePlayer(i) { players.splice(i, 1); renderPlayers(); }
+
+loadState();
+document.getElementById("wagerVal").textContent = wager;
+resetDeck();
+updateTimerUI();
+renderPlayers();
+</script>
+</body>
+</html>
