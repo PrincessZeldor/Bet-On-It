@@ -3,340 +3,488 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#110d24">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>Bid-a-List Party Game (600 Categories)</title>
+<meta name="theme-color" content="#14072e">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>Bid-a-List — Neon Arcade V5</title>
 <style>
   :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --card-border: #334155;
+    --bg: #0b041c;
+    --panel: rgba(25, 11, 56, 0.92);
+    --line: rgba(255, 79, 225, 0.45);
+    --cyan: #5cebff;
+    --pink: #ff4fe1;
+    --gold: #ffe66d;
+    --ok: #10b981;
+    --warn: #f59e0b;
+    --bad: #ef4444;
     --text: #f8fafc;
-    --muted: #94a3b8;
-    --accent: #3b82f6;
-    --accent-hover: #2563eb;
-    --success: #10b981;
-    --danger: #ef4444;
-    --warning: #f59e0b;
+    --muted: #c4b5fd;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-  body { background: var(--bg); color: var(--text); padding: 16px; max-width: 720px; margin: 0 auto; line-height: 1.5; }
-  header { text-align: center; margin-bottom: 20px; }
-  h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
-  .subtitle { color: var(--muted); font-size: 0.9rem; }
-  .panel { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
-  select, input[type="text"], input[type="number"] {
-    background: #0f172a; color: var(--text); border: 1px solid var(--card-border);
-    border-radius: 8px; padding: 10px 12px; font-size: 0.95rem;
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  body {
+    min-height: 100dvh; color: var(--text);
+    background:
+      radial-gradient(circle at 50% -10%, rgba(255, 79, 225, 0.28), transparent 55%),
+      repeating-linear-gradient(90deg, rgba(92,235,255,0.04) 0 1px, transparent 1px 48px),
+      linear-gradient(180deg, #0b041c 0%, #1b093d 58%, #070312 100%);
+    padding: max(12px, env(safe-area-inset-top)) 12px max(24px, env(safe-area-inset-bottom));
   }
-  select { flex: 1; min-width: 180px; }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 14px; box-shadow: 0 0 28px rgba(168,85,247,.18); }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .screen { display: none; gap: 12px; }
+  .screen.active { display: grid; }
   button {
-    background: var(--accent); color: white; border: none; border-radius: 8px;
-    padding: 10px 16px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
-    transition: background 0.15s, transform 0.05s;
+    border: 0; border-radius: 12px; padding: 10px 14px; font-weight: 800; cursor: pointer; color: #fff;
+    background: linear-gradient(135deg, var(--pink), #7c3aed); box-shadow: 0 0 14px rgba(255,79,225,.35);
   }
-  button:hover { background: var(--accent-hover); }
-  button:active { transform: scale(0.98); }
-  button.secondary { background: #334155; }
-  button.secondary:hover { background: #475569; }
-  button.success { background: var(--success); }
-  button.success:hover { background: #059669; }
-  button.danger { background: var(--danger); }
-  button.danger:hover { background: #dc2626; }
-  button.warning { background: var(--warning); color: #0f172a; }
-  .category-box {
-    text-align: center; padding: 28px 16px; background: linear-gradient(145deg, #1e293b, #0f172a);
-    border: 2px solid var(--accent); border-radius: 16px; margin-bottom: 16px;
-  }
-  .badge {
-    display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa;
-    padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
-    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
-  }
-  .category-text { font-size: 1.65rem; font-weight: 800; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
-  .meta-info { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
-  .timer-display { font-size: 3.5rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0; }
-  .timer-display.low { color: var(--danger); }
-  .wager-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 14px 0; }
-  .wager-num { font-size: 2rem; font-weight: 800; min-width: 48px; text-align: center; }
-  .round-count { text-align: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--card-border); }
-  .player-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
-  .player-row {
-    display: flex; align-items: center; justify-content: space-between;
-    background: #0f172a; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
-  }
-  .player-name { font-weight: 700; font-size: 1rem; }
-  .player-score { font-size: 1.2rem; font-weight: 800; color: #60a5fa; margin: 0 12px; }
-  .player-actions { display: flex; gap: 6px; align-items: center; }
-  .small-btn { padding: 6px 10px; font-size: 0.85rem; }
-  .section-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+  button.sec { background: #26144d; border: 1px solid rgba(92,235,255,.28); box-shadow: none; }
+  button.ok { background: var(--ok); color: #052e16; box-shadow: none; }
+  button.warn { background: var(--warn); color: #1c1917; box-shadow: none; }
+  button.bad { background: var(--bad); box-shadow: none; }
+  button.sm { padding: 7px 10px; font-size: .84rem; }
+  select, input { background: #0e0524; color: var(--text); border: 1px solid rgba(92,235,255,.35); border-radius: 10px; padding: 10px 12px; }
+  select { flex: 1; min-width: 165px; }
 
-:root {--bg:#110d24;--card:#211b39;--card-border:#40345d;--accent:#8856f7;--accent-hover:#7141df;--muted:#b8accd;--success:#087e70;--warning:#ffc857;--danger:#ef476f}
-html {background:#110d24; min-height:100%}
-body {background:radial-gradient(ellipse at 50% 0%,#36205d 0%,#110d24 48%,#0d1025 100%); min-height:100vh; padding: max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom)); max-width:680px; -webkit-tap-highlight-color:transparent}
-header {padding:12px 0 20px} h1 {font-size:clamp(2.5rem,10vw,4rem);letter-spacing:-.065em;line-height:1.05;color:#fff;text-shadow:0 0 24px #a16aff88} .subtitle {margin-top:8px;color:#d6c7ed}
-.panel {background:linear-gradient(135deg,#261e40,#19172f);box-shadow:0 8px 22px #08051555;border-radius:20px}
-.category-box {position:relative;overflow:hidden;background:linear-gradient(145deg,#512ca1,#24194a 60%,#161b3c);border:1px solid #a981ff;box-shadow:0 0 24px #8c55ff33,inset 0 1px 0 #ffffff40;border-radius:26px;padding:30px 16px}
-.badge {background:#ffc857;color:#281a30;letter-spacing:.1em} .category-text {font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.16;min-height:3em;overflow-wrap:anywhere}
-button {border-radius:14px;min-height:44px;box-shadow:0 3px 0 #0003;touch-action:manipulation} .category-box button {background:linear-gradient(110deg,#a34ef4,#694cf6);border:1px solid #bd9bff} select,input[type=text] {background:#141127;border:1px solid #51446d;min-height:44px;max-width:100%;border-radius:12px;font-size:16px} select {min-width:0} .row {gap:10px} .timer-display {color:#ffc857;font-size:4rem;line-height:1.1} .timer-display.low {color:#ff537c} .player-row {background:#16132a;gap:8px;flex-wrap:wrap} .player-name {overflow-wrap:anywhere} .player-score,.wager-num {color:#ffc857} .small-btn {min-height:36px} .section-title {color:#c5b4e3;letter-spacing:.12em} .meta-info {color:#d0c1e8}
-button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #ffc857;outline-offset:2px}
+  /* 3-Card Stack */
+  .stage { position: relative; height: 245px; touch-action: pan-y; user-select: none; }
+  .card {
+    position: absolute; inset: 0; border-radius: 22px; padding: 20px;
+    border: 2px solid var(--cyan);
+    background: linear-gradient(150deg, #431173, #170836 62%, #091a38);
+    box-shadow: 0 0 26px rgba(92,235,255,.25), 0 16px 32px rgba(0,0,0,.5);
+    display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+    transition: transform 200ms cubic-bezier(.22,1,.36,1), opacity 200ms ease;
+  }
+  .card.rare { border-color: var(--gold); box-shadow: 0 0 32px rgba(255,230,109,.5); }
+  .card.dragging { transition: none; }
+  .badge { font-size: .74rem; font-weight: 900; letter-spacing: .09em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; background: rgba(92,235,255,.15); color: var(--cyan); border: 1px solid rgba(92,235,255,.45); }
+  .card.rare .badge { background: rgba(255,230,109,.2); color: var(--gold); border-color: var(--gold); }
+  .cat-text { font-size: clamp(1.3rem, 4vw, 1.95rem); font-weight: 900; line-height: 1.18; }
+  .hints { width: 100%; display: flex; justify-content: space-between; font-size: .8rem; color: var(--muted); }
+
+  /* Wheel */
+  .wheel-box { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; }
+  .wheel {
+    width: 104px; height: 104px; border-radius: 50%; position: relative;
+    border: 3px solid var(--gold);
+    background: conic-gradient(#ff4fe1 0 60deg, #7c3aed 60deg 120deg, #5cebff 120deg 180deg, #f59e0b 180deg 240deg, #10b981 240deg 300deg, #ec4899 300deg 360deg);
+    transition: transform 1.2s cubic-bezier(.15,.85,.25,1);
+  }
+  .wheel::after { content: "▼"; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); color: var(--gold); font-size: 1rem; }
+
+  /* HUD & Roster */
+  .hud { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; text-align: center; }
+  .num { font-size: 2.4rem; font-weight: 900; font-variant-numeric: tabular-nums; color: var(--cyan); }
+  .num.low { color: var(--pink); animation: pulse .75s infinite alternate; }
+  .bar { height: 8px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin-top: 6px; }
+  .bar > i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--pink)); transition: width .25s linear; }
+  .roster { display: grid; gap: 8px; margin-top: 10px; }
+  .player { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 14px; background: #0e0524; border: 1px solid rgba(255,255,255,.12); }
+  .player.active { border-color: var(--gold); box-shadow: 0 0 14px rgba(255,230,109,.3); }
+  .p-left { display: flex; align-items: center; gap: 10px; }
+  .avatar { width: 42px; height: 42px; border-radius: 10px; border: 2px solid var(--cyan); background: #1d0c42; flex: none; }
+  .podium { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .place { text-align: center; padding: 14px; border-radius: 14px; background: #0e0524; border: 1px solid var(--line); }
+  .place.first { border-color: var(--gold); }
+  dialog { margin: auto; max-width: 480px; width: calc(100% - 24px); border-radius: 18px; border: 1px solid var(--cyan); background: #160933; color: var(--text); padding: 18px; }
+  dialog::backdrop { background: rgba(0,0,0,.7); }
+  canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 50; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  @media (prefers-reduced-motion: reduce) { .card, .wheel, .num.low, .bar > i { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <header class="panel">
+    <svg viewBox="0 0 240 42" height="36" aria-label="Bid-a-List">
+      <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#ff4fe1"/><stop offset="100%" stop-color="#5cebff"/></linearGradient></defs>
+      <rect x="2" y="2" width="236" height="38" rx="9" fill="#12062b" stroke="url(#lg)" stroke-width="2.5"/>
+      <text x="120" y="28" text-anchor="middle" font-size="20" font-weight="900" letter-spacing="2.5" fill="url(#lg)">BID-A-LIST</text>
+    </svg>
+    <div class="row">
+      <button class="sec sm" onclick="go('splash')">Title</button>
+      <button class="sec sm" onclick="go('setup')">Players</button>
+      <button class="sec sm" onclick="go('game')">Play</button>
+      <button class="sec sm" onclick="go('podium')">Podium</button>
+      <button class="sec sm" id="sfxBtn" onclick="toggleSfx()">SFX: ON</button>
+      <button class="sec sm" id="bgmBtn" onclick="toggleBgm()">Music: OFF</button>
+      <button class="sec sm" onclick="document.getElementById('helpDlg').showModal()">Help</button>
+    </div>
+  </header>
 
-<header>
-  <h1>Bid-a-List</h1>
-  <div class="subtitle">600 Categories • Wager, Beat the Clock & Score</div>
-</header>
+  <!-- 1. TITLE / SPLASH -->
+  <section class="panel screen active" id="screen-splash" style="text-align:center; padding:28px 18px;">
+    <div class="badge" style="margin:0 auto;">Neon Arcade V5 • 600 Categories</div>
+    <h1 style="font-size:2rem; font-weight:900; margin-top:6px;">Wager. Swipe. Beat the Clock.</h1>
+    <p style="color:var(--muted); max-width:480px; margin:6px auto 14px;">Preserves all 11 original decks, timers, and scoring with a 3-card swipe stack, wager wheel, SVG avatars, and offline PWA support.</p>
+    <div class="row" style="justify-content:center;">
+      <button onclick="go('game')">Quick Start</button>
+      <button class="sec" onclick="go('setup')">Player & Deck Setup</button>
+      <button class="sec" onclick="downloadIcons()">Export PNG Icons</button>
+    </div>
+  </section>
 
-<div class="panel">
-  <div class="section-title">Deck & Timer Settings</div>
-  <div class="row">
-    <select id="themeSelect" onchange="resetDeck()">
-      <option value="ALL">All Themes Shuffled (600 Categories)</option>
-      <option value="General">General (100)</option>
-      <option value="Pop Culture">Pop Culture (50)</option>
-      <option value="Movies">Movies (50)</option>
-      <option value="The 90s">The 90s (50)</option>
-      <option value="The 2010s">The 2010s (50)</option>
-      <option value="Geography">Pub Quiz: Geography (50)</option>
-      <option value="History">Pub Quiz: History (50)</option>
-      <option value="Sport">Pub Quiz: Sport (50)</option>
-      <option value="Science & Nature">Pub Quiz: Science & Nature (50)</option>
-      <option value="Music">Pub Quiz: Music (50)</option>
-      <option value="Arts & Literature">Pub Quiz: Arts & Literature (50)</option>
-    </select>
-    <select id="durationSelect" style="max-width: 130px;" onchange="setTimerDuration()">
-      <option value="30" selected>30 Secs</option>
-      <option value="45">45 Secs</option>
-      <option value="60">60 Secs</option>
-    </select>
-  </div>
-</div>
+  <!-- 2. SETUP -->
+  <section class="panel screen" id="screen-setup">
+    <div class="row">
+      <select id="themeSelect" onchange="resetDeck()">
+        <option value="ALL">All Themes Shuffled (600)</option>
+        <option value="General">General (100)</option>
+        <option value="Pop Culture">Pop Culture (50)</option>
+        <option value="Movies">Movies (50)</option>
+        <option value="The 90s">The 90s (50)</option>
+        <option value="The 2010s">The 2010s (50)</option>
+        <option value="Geography">Pub Quiz: Geography (50)</option>
+        <option value="History">Pub Quiz: History (50)</option>
+        <option value="Sport">Pub Quiz: Sport (50)</option>
+        <option value="Science & Nature">Pub Quiz: Science & Nature (50)</option>
+        <option value="Music">Pub Quiz: Music (50)</option>
+        <option value="Arts & Literature">Pub Quiz: Arts & Literature (50)</option>
+      </select>
+      <select id="durationSelect" style="max-width:120px" onchange="setDuration()">
+        <option value="30" selected>30s</option>
+        <option value="45">45s</option>
+        <option value="60">60s</option>
+      </select>
+      <label class="row" style="font-size:.85rem; color:var(--muted);">
+        <input type="checkbox" id="rareToggle" checked onchange="saveState()"> Rare bonus cards
+      </label>
+    </div>
+    <div class="row" style="margin-top:10px;">
+      <input id="playerInput" placeholder="Player or team name..." onkeydown="if(event.key==='Enter')addPlayer()" style="flex:1">
+      <select id="avatarPick" style="max-width:140px;">
+        <option value="0">Bot Pink</option><option value="1">Star Cyan</option><option value="2">Visor Gold</option>
+        <option value="3">Cat Mint</option><option value="4">Skull Violet</option><option value="5">Heart Coral</option>
+      </select>
+      <button onclick="addPlayer()">Add</button>
+    </div>
+    <div class="roster" id="setupRoster"></div>
+    <div class="row" style="margin-top:12px; justify-content:space-between;">
+      <button class="bad sm" onclick="confirmReset()">Reset Scores & Deck</button>
+      <button class="ok" onclick="go('game')">Enter Arcade →</button>
+    </div>
+  </section>
 
-<div class="category-box">
-  <div class="badge" id="categoryTheme">Ready to Play</div>
-  <div class="category-text" id="categoryDisplay">Tap "Next Category" to Start!</div>
-  <div style="margin-top: 14px;">
-    <button onclick="nextCategory()" style="font-size: 1.05rem; padding: 12px 24px;">Next Category</button>
-  </div>
-  <div class="meta-info" id="deckRemaining">600 categories remaining in deck</div>
-</div>
-
-<div class="panel">
-  <div class="row" style="justify-content: space-around;">
-    <div style="text-align: center;">
-      <div class="section-title">Target Wager</div>
-      <div class="wager-controls">
-        <button class="secondary" onclick="changeWager(-1)">−</button>
-        <div class="wager-num" id="wagerDisplay">5</div>
-        <button class="secondary" onclick="changeWager(1)">+</button>
+  <!-- 3. LIVE GAMEPLAY -->
+  <section class="screen" id="screen-game">
+    <div class="panel wheel-box">
+      <div class="wheel" id="wheel"></div>
+      <div>
+        <div class="row" style="justify-content:space-between;">
+          <span class="badge" id="turnBadge">Turn: Player 1</span>
+          <button class="warn sm" onclick="spinWheel()">Spin Wager Wheel</button>
+        </div>
+        <p style="font-size:.85rem; color:var(--muted); margin-top:6px;">Swipe right to accept, left to discard, or spin for a target wager (3–8).</p>
       </div>
     </div>
 
-    <div style="text-align: center;">
-      <div class="section-title">Countdown Timer</div>
-      <div class="timer-display" id="timerDisplay">30</div>
-      <div class="row" style="justify-content: center;">
-        <button class="success" id="startBtn" onclick="toggleTimer()">Start</button>
-        <button class="secondary" onclick="resetTimer()">Reset</button>
+    <div class="stage" id="stage"></div>
+    <div class="row" style="justify-content:center;">
+      <button class="sec sm" onclick="deal('discard')">← Discard</button>
+      <button class="sm" onclick="deal('accept')">Accept & Deal →</button>
+      <span id="deckMeta" style="font-size:.84rem; color:var(--muted);"></span>
+    </div>
+
+    <div class="panel hud">
+      <div>
+        <div style="font-size:.75rem; color:var(--muted); font-weight:800;">TARGET WAGER</div>
+        <div class="row" style="justify-content:center; margin-top:4px;">
+          <button class="sec sm" onclick="changeWager(-1)">−</button>
+          <span class="num" id="wagerVal">5</span>
+          <button class="sec sm" onclick="changeWager(1)">+</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.75rem; color:var(--muted); font-weight:800;">TIMER</div>
+        <div class="num" id="timerVal">30</div>
+        <div class="bar"><i id="timerBar" style="width:100%"></i></div>
+        <div class="row" style="justify-content:center; margin-top:6px;">
+          <button class="ok sm" id="startBtn" onclick="toggleTimer()">Start</button>
+          <button class="sec sm" onclick="resetTimer()">Reset</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.75rem; color:var(--muted); font-weight:800;">NAMED SO FAR</div>
+        <div class="row" style="justify-content:center; margin-top:4px;">
+          <button class="sec sm" onclick="changeNamed(-1)">−</button>
+          <span class="num" id="namedVal">0</span>
+          <button class="warn sm" onclick="changeNamed(1)">+1</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="round-count">
-    <span class="section-title" style="margin-right: 10px;">Named So Far:</span>
-    <button class="secondary small-btn" onclick="changeNamed(-1)">−</button>
-    <span id="namedDisplay" style="font-size: 1.4rem; font-weight: 800; margin: 0 12px;">0</span>
-    <button class="warning small-btn" onclick="changeNamed(1)">+1 Named</button>
-  </div>
+    <div class="panel">
+      <div class="row" style="justify-content:space-between;">
+        <strong style="font-size:.9rem; letter-spacing:.06em; color:var(--muted);">LIVE SCOREBOARD</strong>
+        <button class="ok sm" onclick="awardRound()">Award Wager to Active</button>
+      </div>
+      <div class="roster" id="gameRoster"></div>
+    </div>
+  </section>
+
+  <!-- 4. PODIUM -->
+  <section class="panel screen" id="screen-podium">
+    <div class="row" style="justify-content:space-between;">
+      <h2 style="font-size:1.35rem; font-weight:900;">Final Standings</h2>
+      <button class="warn sm" onclick="launchConfetti()">Celebrate</button>
+    </div>
+    <div class="podium" id="podiumGrid"></div>
+  </section>
 </div>
 
-<div class="panel">
-  <div class="section-title">Scoreboard</div>
-  <div class="row">
-    <input type="text" id="newPlayerName" placeholder="Add player or team name..." style="flex: 1;" onkeydown="if(event.key==='Enter') addPlayer()">
-    <button onclick="addPlayer()">Add</button>
-  </div>
-  <div class="player-list" id="playerList"></div>
-</div>
+<dialog id="helpDlg">
+  <h3 style="margin-bottom:8px;">How to Play Bid-a-List</h3>
+  <p style="font-size:.9rem; color:var(--muted); margin-bottom:12px;">Spin or set a target wager, swipe a category card, start the countdown, tap <strong>+1</strong> for each valid answer, and award the wager when the round clears.</p>
+  <form method="dialog"><button class="sm">Got it</button></form>
+</dialog>
 
 <script>
-  const ALL_CATEGORIES = {"General": ["US States", "Capital cities", "Sea creatures", "Chocolate bars or sweets", "Things you find in a school classroom", "Countries in South America", "Ice cream flavors", "Office supplies", "Types of soup", "Things that are round", "Things made of glass", "Herbs and spices", "Languages spoken around the world", "Things found in a hotel room", "Household chores", "Things you pack in a suitcase", "Islands", "Sports played with a ball", "Things you find at a campsite", "Cartoon dogs", "Board games", "Video game franchises", "Animated TV shows", "Famous scientists or inventors", "Animals at a zoo", "Things you see at an airport", "Elements on the Periodic Table", "Movies with a number in the title", "Planets, moons, or space terms", "Songs with a color in the title", "Fast-food chains", "Bodies of water", "Modes of transportation", "Car brands", "Colors in a crayon box", "Famous landmarks", "Historic empires or civilizations", "Things you take to the beach", "Bugs and insects", "Things you put on a burger", "Oscar Best Picture winners", "Superheroes", "Books turned into movies", "Countries in Europe", "Types of nuts", "Things with wheels", "Things in a bathroom cabinet", "Things in a kitchen drawer", "Fruits with seeds", "Video game consoles", "Phobias", "Airlines", "Types of pasta", "Famous bridges", "Foods you eat with your hands", "Musical instruments", "National parks", "Things that are sticky", "Disney or Pixar movies", "Clothing items you wear in winter", "Sitcoms from the 90s or 2000s", "Types of cheese", "Vegetables that are green", "Types of shoes", "Olympic sports", "Breakfast foods", "Things you find in a glovebox", "Countries starting with the letter B", "Types of weather", "Movies starting with the letter A", "Pizza toppings", "Flowers", "Currencies of the world", "Dinosaurs", "Mountain ranges", "Things that fly", "Bands with one-word names", "Things you find in a wallet or purse", "UK Prime Ministers or US Presidents", "Types of furniture", "Tools in a toolbox", "Pok\u00e9mon", "Famous movie villains", "Mythological gods or creatures", "Types of birds", "Cocktails or mixed drinks", "Cities in the UK", "Things that smell bad", "Types of bread", "Things you plug into an outlet", "Types of trees", "Coffee shop drinks", "Salad dressings or sauces", "Reality TV shows", "Actors named Chris", "Horror movies", "Parts of the human body", "Breakfast cereals", "Sodas or fizzy drinks", "Dog breeds"], "Pop Culture": ["Boy bands", "Girl groups", "Reality TV competition shows", "Famous YouTubers", "TikTok trends or dances", "Celebrity couples", "Superheroes", "Supervillains", "Video game characters", "Taylor Swift songs", "Disney Channel stars", "Fashion brands", "Social media platforms", "Music festivals", "Famous TV hosts", "Awards shows", "Celebrity chefs", "Sitcom catchphrases", "Famous podcasts", "Marvel characters", "DC Comics characters", "Viral memes", "Video game consoles", "Anime series", "Stand-up comedians", "Rappers", "Rock bands", "Pop divas", "TV talent show judges", "Famous fictional pets", "Makeup or beauty brands", "Late-night talk shows", "WWE wrestlers", "Toy brands", "Board games", "Card games", "Famous DJs", "Netflix original series", "HBO shows", "British TV soaps", "Star Wars characters", "Harry Potter spells or characters", "Lord of the Rings characters", "Simpsons characters", "Friends characters", "Video game weapons or items", "Pok\u00e9mon", "Celebrity perfumes", "Famous fashion designers", "Magazine titles"], "Movies": ["Movies starting with the letter S", "Movies starting with the letter M", "Movies with a color in the title", "Movies with a number in the title", "Pixar movies", "Disney animated classics", "Horror movie villains", "Romantic comedies", "Action movie stars", "Oscar Best Picture winners", "Movies set in New York City", "Movies set in space", "Time travel movies", "Zombie movies", "Musical movies", "Movies based on books", "Movies based on video games", "Movies based on true stories", "Superhero movies", "James Bond movies", "Quentin Tarantino movies", "Steven Spielberg movies", "Christopher Nolan movies", "Tim Burton movies", "Adam Sandler movies", "Tom Hanks movies", "Leonardo DiCaprio movies", "Meryl Streep movies", "Movies with a one-word title", "Animated movies from DreamWorks", "Sports movies", "War movies", "Western movies", "Heist movies", "Disaster movies", "High school movies", "Christmas movies", "Halloween movies", "Movie sequels", "Movie trilogies", "Movies featuring talking animals", "Spy movies", "Sci-fi movies", "Fantasy movies", "Mafia or gangster movies", "Courtroom dramas", "Biopics", "Movie soundtracks", "Disney villains", "Movies that won Best Animated Feature"], "The 90s": ["90s sitcoms", "90s cartoons", "90s boy bands", "90s one-hit wonders", "90s toys", "90s video games", "90s movies", "90s fashion trends", "90s snacks or sweets", "90s slang words", "90s rock bands", "90s R&B artists", "90s teen heartthrobs", "90s TV commercials", "90s kids TV shows", "90s board games", "90s sports stars", "90s pop songs", "90s action movies", "90s romantic comedies", "90s horror movies", "90s Disney movies", "90s PlayStation games", "90s Nintendo 64 games", "90s Game Boy games", "90s Nickelodeon shows", "90s Cartoon Network shows", "90s British bands (Britpop)", "90s dance tracks", "90s hairstyles", "90s magazines", "90s technology or gadgets", "90s school supplies", "90s fast-food toys", "90s supermodels", "90s TV theme songs", "90s sci-fi shows", "90s wrestling stars", "90s comedy movies", "90s book series for kids", "90s cereal brands", "90s drinks", "90s arcade games", "90s movie villains", "90s famous couples", "90s reality shows", "90s news events", "90s car models", "90s catchphrases", "90s musical instruments or DJ gear"], "The 2010s": ["2010s pop songs", "2010s movies", "2010s TV shows", "2010s viral challenges", "2010s memes", "2010s video games", "2010s apps", "2010s fashion trends", "2010s rappers", "2010s EDM DJs", "2010s indie bands", "2010s slang words", "2010s Marvel movies", "2010s animated movies", "2010s Netflix shows", "2010s reality TV shows", "2010s YouTubers", "2010s Vine stars", "2010s beauty trends", "2010s dance crazes", "2010s book-to-movie adaptations", "2010s young adult novels", "2010s mobile games", "2010s PlayStation 4 games", "2010s Xbox One games", "2010s Nintendo Switch games", "2010s boy bands or girl groups", "2010s Disney Channel shows", "2010s horror movies", "2010s comedy movies", "2010s sci-fi movies", "2010s sports moments", "2010s tech gadgets", "2010s social media trends", "2010s TV theme songs", "2010s sitcoms", "2010s crime dramas", "2010s food trends", "2010s hairstyles", "2010s sneakers or shoes", "2010s music festivals", "2010s celebrity scandals", "2010s awards show moments", "2010s British TV shows", "2010s animated TV shows", "2010s country songs", "2010s rock songs", "2010s collaborations or featuring tracks", "2010s one-hit wonders", "2010s emojis"], "Geography": ["Countries in Europe", "Capital cities in Europe", "Countries in Africa", "Countries in Asia", "Countries in South America", "US States", "Cities in the UK", "English counties", "Scottish islands", "London Underground stations", "Motorways in the UK", "Famous rivers", "Mountain ranges", "Deserts of the world", "Seas and oceans", "Islands in the Mediterranean", "Countries starting with the letter S", "Countries starting with the letter M", "Landlocked countries", "Currencies of the world", "National parks in the UK", "Famous volcanoes", "Capital cities starting with B", "US cities", "Australian cities or states", "Canadian provinces", "Famous bridges", "World wonders or landmarks", "Flags with red white and blue", "Flags with stars on them", "Languages spoken in Europe", "Countries that drive on the left", "Famous waterfalls", "Airports in the UK", "Seaside towns in the UK", "Countries bordering France", "Countries bordering Brazil", "Caribbean islands", "Ski resorts", "Famous stadiums around the world", "Microstates or tiny countries", "Peninsulas", "Straits or channels", "Lakes in the UK", "Famous palaces or castles", "Tube lines in London", "Australian animals", "Regions of France or Italy", "Countries with a coastline on the Atlantic", "World capitals south of the equator"], "History": ["UK Prime Ministers", "Kings and Queens of England", "Roman Emperors", "Ancient civilizations", "US Presidents", "Famous battles", "World War II leaders", "Tudor monarchs", "Wives of Henry VIII", "Famous inventors", "Historic ships", "Ancient Greek gods", "Egyptian pharaohs", "Famous explorers", "Medieval weapons", "Historic London landmarks", "Events of the 20th century", "Cold War leaders", "Famous revolutions", "Historic treaties or documents", "Castles in the UK", "Viking terms or figures", "Roman gods", "Historic plagues or diseases", "Famous assassins or outlaws", "Historic queens", "Empires of history", "1960s historical events", "1980s historical events", "Space race milestones", "Famous archaeologists or discoveries", "Historic currencies", "Knights of the Round Table", "Industrial Revolution inventions", "Famous speeches", "Historic royal houses (e.g. Tudor, Stuart)", "Civil Rights leaders", "World War I battles", "Famous spies", "Historic universities", "Wonders of the Ancient World", "Pirates of history", "Scottish clans or historical figures", "Famous trials", "Historic disasters", "Nobel Peace Prize winners", "Renaissance artists", "Philosophers", "Famous historical quotes", "British monarchs before 1066"], "Sport": ["Premier League football clubs", "Championship football clubs", "Football World Cup winners", "Olympic sports", "Winter Olympic sports", "Tennis Grand Slam winners", "Formula 1 teams", "Formula 1 drivers", "Golf majors or famous golfers", "Rugby Union nations", "Cricket test nations", "Boxing weight classes", "Snooker players", "Darts players", "Famous racehorses or races", "Olympic host cities", "Sports played with a racket", "Sports played on ice", "Sports played in water", "Football stadiums in the UK", "Managers of the England football team", "Ballon d'Or winners", "Tour de France winners or terms", "Athletics track events", "Athletics field events", "Gymnastics apparatus", "Martial arts", "NFL teams", "NBA teams", "Baseball teams", "Sports brands", "Famous sports commentators", "Footballers who played for Manchester United", "Footballers who played for Liverpool", "Footballers who played for Arsenal", "Footballers who played for Chelsea", "World Cup golden boot winners", "Ashes cricket venues", "Famous tennis tournaments", "Snooker terms", "Golf clubs (irons, woods, etc.)", "Swimming strokes", "Equestrian events", "Cycling events", "Extreme sports", "Sports movies", "Stadiums in London", "Famous sports trophies", "Chess pieces or terms", "Card games"], "Science & Nature": ["Elements on the Periodic Table", "Planets and dwarf planets", "Bones in the human body", "Organs in the human body", "Dog breeds", "Cat breeds", "Types of trees", "British garden birds", "Birds of prey", "Big cats", "Sharks", "Whales and dolphins", "Dinosaurs", "Poisonous plants or animals", "Types of clouds", "Rocks and minerals", "Gemstones", "Space missions or spacecraft", "Moons in our solar system", "Constellations", "Famous scientists", "Nobel Prize winners in science", "Units of measurement", "Parts of a flower", "Insects", "Spiders or arachnids", "Reptiles", "Amphibians", "Farm animals", "Nocturnal animals", "Animals native to Africa", "Animals native to Australia", "Types of weather", "Phobias", "Medical specialties", "Vitamins", "Gases in the atmosphere", "Scientific instruments", "Types of energy", "Mathematical shapes", "Computer programming languages", "Tech companies", "Chemical compounds", "Parts of a cell", "Blood types", "Infectious diseases", "Marsupials", "Primates", "Freshwater fish", "Crustaceans or shellfish"], "Music": ["UK Number 1 singles", "Bands from Manchester", "Bands from London", "British rock bands", "80s pop bands", "90s Britpop bands", "Boy bands", "Girl groups", "Solo female pop stars", "Solo male pop stars", "Beatles songs", "Queen songs", "David Bowie songs", "Elton John songs", "Taylor Swift songs", "Musical instruments", "Brass instruments", "Woodwind instruments", "String instruments", "Percussion instruments", "Classical composers", "Opera titles", "Musical theatre shows", "West End musicals", "Eurovision winners", "Glastonbury headliners", "Music genres", "Record labels", "Famous guitarists", "Famous drummers", "Rap or hip-hop artists", "Motown artists", "Reggae artists", "Country music stars", "Punk bands", "Heavy metal bands", "Bands with a color in their name", "Bands with an animal in their name", "Bands with a number in their name", "Songs with a girl's name in the title", "Songs with a city in the title", "One-hit wonders", "Christmas songs", "James Bond theme songs", "Duets", "Music festivals in the UK", "Famous music venues", "DJs or electronic artists", "Classical instruments", "Grammy Award categories"], "Arts & Literature": ["William Shakespeare plays", "Shakespeare characters", "Charles Dickens novels", "Roald Dahl books", "Harry Potter characters", "Harry Potter spells", "Agatha Christie novels", "Jane Austen novels", "Stephen King books", "Classic children's books", "Famous painters", "Art movements (e.g. Impressionism)", "Famous paintings", "Sculptors", "Famous museums or galleries", "Poets", "Fairy tales", "Greek mythology monsters", "Literary genres", "Poetry forms (e.g. sonnet, haiku)", "Famous fictional detectives", "Comic book publishers", "Graphic novels", "Books won the Booker Prize", "Fantasy book series", "Sci-fi novels", "Famous autobiographies", "Greek tragedies", "Ballet productions", "Famous architects", "Buildings in London", "Types of paint", "Photography terms", "Fashion designers", "Famous plays", "Theatre terms", "Fictional islands", "Fictional schools", "Literary villains", "Classic Russian novels", "American authors", "British authors", "Irish authors", "Graphic design or font names", "Colours on a traditional artist's palette", "Famous statues", "Musicals based on books", "Books banned in history", "Famous opening lines or quotes", "Magazines or newspapers in the UK"]};
+const ALL_CATEGORIES = __PASTE_ALL_CATEGORIES_FROM_ORIGINAL_HTML__;
+const AVATAR_COLORS = ["#ff4fe1","#5cebff","#ffe66d","#34d399","#a78bfa","#fb7185"];
+const KEY = "bidalist_v5";
 
-  let deck = [];
-  let wager = 5;
-  let namedCount = 0;
-  let duration = 30;
-  let timeLeft = 30;
-  let timerInterval = null;
-  let players = [
-    { name: "Player 1", score: 0 },
-    { name: "Player 2", score: 0 }
-  ];
+let deck = [], current = null, wager = 5, named = 0, duration = 30, timeLeft = 30;
+let timerId = null, sfxOn = true, bgmOn = false, bgmId = null, audioCtx = null, activeIdx = 0, wheelAngle = 0;
+let players = [
+  { name: "Player 1", score: 0, avatar: 0, mood: "idle" },
+  { name: "Player 2", score: 0, avatar: 1, mood: "idle" }
+];
 
-  // Simple Web Audio API beep so it works offline without external sound files
-  function playBuzzer() {
-    try {
-      const ctx = new (window.AudioContext || window.webkitAudioContext)();
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = "sawtooth";
-      osc.frequency.setValueAtTime(150, ctx.currentTime);
-      gain.gain.setValueAtTime(0.3, ctx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start();
-      osc.stop(ctx.currentTime + 0.8);
-    } catch (e) {}
+function go(id) {
+  document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+  document.getElementById("screen-" + id).classList.add("active");
+  if (id === "podium") renderPodium();
+  renderRosters();
+}
+
+function avatarSvg(idx, mood) {
+  const c = AVATAR_COLORS[idx % AVATAR_COLORS.length];
+  const mouth = mood === "win" ? "M12 27 Q21 35 30 27" : mood === "think" ? "M15 29 L27 28" : "M14 28 Q21 32 28 28";
+  return `<svg class="avatar" viewBox="0 0 42 42" role="img">
+    <rect x="4" y="5" width="34" height="32" rx="9" fill="#13072b" stroke="${c}" stroke-width="2.5"/>
+    <circle cx="15" cy="18" r="3" fill="${c}"/><circle cx="27" cy="18" r="3" fill="${c}"/>
+    <path d="${mouth}" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>`;
+}
+
+function beep(f, d = .12, type = "triangle", gVal = .16) {
+  if (!sfxOn) return;
+  try {
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = type; o.frequency.setValueAtTime(f, audioCtx.currentTime);
+    g.gain.setValueAtTime(gVal, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + d);
+    o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + d);
+  } catch (_) {}
+}
+
+function toggleSfx() { sfxOn = !sfxOn; document.getElementById("sfxBtn").textContent = `SFX: ${sfxOn ? "ON" : "OFF"}`; }
+function toggleBgm() {
+  bgmOn = !bgmOn;
+  document.getElementById("bgmBtn").textContent = `Music: ${bgmOn ? "ON" : "OFF"}`;
+  clearInterval(bgmId);
+  if (bgmOn) {
+    const notes = [110, 110, 146.8, 164.8];
+    let step = 0;
+    bgmId = setInterval(() => { if (sfxOn) beep(notes[step++ % notes.length], .16, "sawtooth", .04); }, 340);
   }
+}
 
-  function resetDeck() {
-    const selected = document.getElementById("themeSelect").value;
-    deck = [];
-    if (selected === "ALL") {
-      for (const [theme, items] of Object.entries(ALL_CATEGORIES)) {
-        items.forEach(item => deck.push({ theme, text: item }));
-      }
-    } else {
-      ALL_CATEGORIES[selected].forEach(item => deck.push({ theme: selected, text: item }));
-    }
-    // Fisher-Yates shuffle
-    for (let i = deck.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [deck[i], deck[j]] = [deck[j], deck[i]];
-    }
-    updateDeckCount();
+function saveState() {
+  try { localStorage.setItem(KEY, JSON.stringify({ players, wager, activeIdx, rare: document.getElementById("rareToggle").checked })); } catch (_) {}
+}
+function loadState() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s?.players?.length) players = s.players;
+    if (s?.wager) wager = Math.max(1, s.wager);
+    if (typeof s?.activeIdx === "number") activeIdx = s.activeIdx % players.length;
+    if (typeof s?.rare === "boolean") document.getElementById("rareToggle").checked = s.rare;
+  } catch (_) {}
+}
+
+function resetDeck() {
+  const sel = document.getElementById("themeSelect").value;
+  const rare = document.getElementById("rareToggle")?.checked ?? true;
+  deck = [];
+  const entries = sel === "ALL" ? Object.entries(ALL_CATEGORIES) : [[sel, ALL_CATEGORIES[sel]]];
+  for (const [theme, items] of entries) {
+    items.forEach((text, i) => deck.push({ theme, text, rare: rare && (i % 19 === 0) }));
   }
-
-  function updateDeckCount() {
-    document.getElementById("deckRemaining").textContent = `${deck.length} categories remaining in deck`;
+  for (let i = deck.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [deck[i], deck[j]] = [deck[j], deck[i]];
   }
+  current = deck.pop() || { theme: "Deck", text: "Empty", rare: false };
+  renderStage();
+}
 
-  function nextCategory() {
-    if (deck.length === 0) {
-      resetDeck();
-    }
-    const card = deck.pop();
-    document.getElementById("categoryTheme").textContent = card.theme;
-    document.getElementById("categoryDisplay").textContent = card.text;
-    namedCount = 0;
-    document.getElementById("namedDisplay").textContent = namedCount;
-    resetTimer();
-    updateDeckCount();
+function deal(mode) {
+  if (!deck.length) resetDeck();
+  current = deck.pop();
+  named = 0; document.getElementById("namedVal").textContent = 0;
+  resetTimer();
+  beep(mode === "accept" ? 680 : 310, .12, "sine");
+  if (navigator.vibrate) navigator.vibrate(14);
+  renderStage();
+}
+
+function renderStage() {
+  const stage = document.getElementById("stage");
+  stage.innerHTML = "";
+  [2, 1, 0].forEach(d => {
+    const item = d === 0 ? current : deck[deck.length - d];
+    if (!item) return;
+    const el = document.createElement("div");
+    el.className = "card" + (item.rare ? " rare" : "");
+    el.style.zIndex = 20 - d;
+    el.style.transform = `translateY(${d * 10}px) scale(${1 - d * .045}) rotate(${d * -2}deg)`;
+    el.style.opacity = d === 0 ? "1" : String(.75 - d * .2);
+    el.innerHTML = `<span class="badge">${item.rare ? "★ RARE BONUS • " : ""}${item.theme}</span><div class="cat-text">${item.text}</div><div class="hints"><span>← Discard</span><span>Accept →</span></div>`;
+    if (d === 0) bindSwipe(el);
+    stage.appendChild(el);
+  });
+  document.getElementById("deckMeta").textContent = `${deck.length} left`;
+}
+
+function bindSwipe(el) {
+  let sx = 0, dx = 0, on = false;
+  el.addEventListener("pointerdown", e => { on = true; sx = e.clientX; el.classList.add("dragging"); el.setPointerCapture(e.pointerId); });
+  el.addEventListener("pointermove", e => { if (!on) return; dx = e.clientX - sx; el.style.transform = `translateX(${dx}px) rotate(${dx * .06}deg)`; });
+  const end = () => {
+    if (!on) return; on = false; el.classList.remove("dragging");
+    if (Math.abs(dx) > 95) {
+      el.style.transform = `translateX(${dx > 0 ? 520 : -520}px) rotate(${dx > 0 ? 22 : -22}deg)`;
+      el.style.opacity = "0";
+      setTimeout(() => deal(dx > 0 ? "accept" : "discard"), 150);
+    } else el.style.transform = "";
+    dx = 0;
+  };
+  el.addEventListener("pointerup", end); el.addEventListener("pointercancel", end);
+}
+
+function spinWheel() {
+  const picks = [3, 4, 5, 6, 7, 8];
+  const choice = picks[Math.floor(Math.random() * picks.length)];
+  wheelAngle += 720 + Math.floor(Math.random() * 360);
+  document.getElementById("wheel").style.transform = `rotate(${wheelAngle}deg)`;
+  wager = choice; document.getElementById("wagerVal").textContent = wager;
+  beep(540, .25, "triangle"); saveState();
+}
+
+function changeWager(d) { wager = Math.max(1, wager + d); document.getElementById("wagerVal").textContent = wager; saveState(); }
+function changeNamed(d) { named = Math.max(0, named + d); document.getElementById("namedVal").textContent = named; beep(720, .07, "sine", .12); }
+function setDuration() { duration = parseInt(document.getElementById("durationSelect").value, 10); resetTimer(); }
+
+function updateTimer() {
+  const el = document.getElementById("timerVal");
+  el.textContent = timeLeft;
+  el.classList.toggle("low", timeLeft > 0 && timeLeft <= 10);
+  document.getElementById("timerBar").style.width = `${Math.max(0, (timeLeft / duration) * 100)}%`;
+}
+
+function toggleTimer() {
+  const btn = document.getElementById("startBtn");
+  if (timerId) { clearInterval(timerId); timerId = null; btn.textContent = "Resume"; btn.className = "ok sm"; return; }
+  if (timeLeft <= 0) timeLeft = duration;
+  btn.textContent = "Pause"; btn.className = "warn sm";
+  timerId = setInterval(() => {
+    timeLeft--; updateTimer();
+    if (timeLeft > 0 && timeLeft <= 10) beep(920, .05, "square", .08);
+    if (timeLeft <= 0) { clearInterval(timerId); timerId = null; btn.textContent = "Start"; btn.className = "ok sm"; beep(140, .75, "sawtooth", .26); }
+  }, 1000);
+}
+
+function resetTimer() { clearInterval(timerId); timerId = null; timeLeft = duration; updateTimer(); const btn = document.getElementById("startBtn"); btn.textContent = "Start"; btn.className = "ok sm"; }
+
+function renderRosters() {
+  if (!players.length) {
+    setupRoster.innerHTML = gameRoster.innerHTML = `<div class="player"><span style="color:var(--muted)">Empty slot — add a player above.</span></div>`;
+    return;
   }
+  activeIdx = activeIdx % players.length;
+  document.getElementById("turnBadge").textContent = `Turn: ${players[activeIdx].name}`;
+  setupRoster.innerHTML = players.map((p, i) => `
+    <div class="player ${i === activeIdx ? "active" : ""}">
+      <div class="p-left">${avatarSvg(p.avatar, p.mood)}<strong>${p.name}</strong></div>
+      <button class="bad sm" onclick="removePlayer(${i})">✕</button>
+    </div>`).join("");
+  gameRoster.innerHTML = players.map((p, i) => `
+    <div class="player ${i === activeIdx ? "active" : ""}">
+      <div class="p-left">${avatarSvg(p.avatar, p.mood)}<div><strong>${p.name}</strong><div style="font-size:.75rem;color:var(--muted)">${i === activeIdx ? "ACTIVE" : "Tap to set turn"}</div></div></div>
+      <div class="row">
+        <button class="sec sm" onclick="activeIdx=${i};renderRosters();saveState()">Turn</button>
+        <button class="sec sm" onclick="adjScore(${i},-1)">−1</button>
+        <strong style="min-width:28px;text-align:center;color:var(--gold)">${p.score}</strong>
+        <button class="ok sm" onclick="adjScore(${i},1)">+1</button>
+      </div>
+    </div>`).join("");
+  saveState();
+}
 
-  function changeWager(delta) {
-    wager = Math.max(1, wager + delta);
-    document.getElementById("wagerDisplay").textContent = wager;
-  }
+function addPlayer() {
+  const inp = document.getElementById("playerInput"); const name = inp.value.trim(); if (!name) return;
+  players.push({ name, score: 0, avatar: parseInt(document.getElementById("avatarPick").value, 10), mood: "idle" });
+  inp.value = ""; renderRosters();
+}
+function removePlayer(i) { players.splice(i, 1); activeIdx = 0; renderRosters(); }
+function adjScore(i, d) { players[i].score += d; players[i].mood = d > 0 ? "win" : "think"; beep(d > 0 ? 780 : 240, .1, "sine"); renderRosters(); }
+function awardRound() {
+  if (!players.length) return;
+  const bonus = current?.rare ? 2 : 0;
+  players[activeIdx].score += wager + bonus;
+  players[activeIdx].mood = "win";
+  activeIdx = (activeIdx + 1) % players.length;
+  launchConfetti(); beep(880, .28, "triangle"); renderRosters();
+}
+function confirmReset() { if (confirm("Reset all scores and reshuffle the deck?")) { players.forEach(p => p.score = 0); resetDeck(); renderRosters(); } }
 
-  function changeNamed(delta) {
-    namedCount = Math.max(0, namedCount + delta);
-    document.getElementById("namedDisplay").textContent = namedCount;
-  }
+function renderPodium() {
+  const ranked = [...players].sort((a, b) => b.score - a.score);
+  document.getElementById("podiumGrid").innerHTML = ranked.map((p, i) => `
+    <div class="place ${i === 0 ? "first" : ""}">
+      <div style="font-size:1.3rem;">${i === 0 ? "👑 #1" : `#${i + 1}`}</div>
+      <div style="margin:6px auto;">${avatarSvg(p.avatar, i === 0 ? "win" : "idle")}</div>
+      <strong>${p.name}</strong><div style="color:var(--gold);font-size:1.4rem;font-weight:900;">${p.score}</div>
+    </div>`).join("");
+}
 
-  function setTimerDuration() {
-    duration = parseInt(document.getElementById("durationSelect").value, 10);
-    resetTimer();
-  }
+function launchConfetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = document.getElementById("confetti"), ctx = c.getContext("2d");
+  c.width = innerWidth; c.height = innerHeight;
+  const parts = Array.from({ length: 70 }, () => ({
+    x: Math.random() * c.width, y: -20, vx: (Math.random() - .5) * 4, vy: 2 + Math.random() * 5,
+    color: AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)], s: 5 + Math.random() * 6
+  }));
+  let frames = 0;
+  (function step() {
+    ctx.clearRect(0, 0, c.width, c.height);
+    parts.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.color; ctx.fillRect(p.x, p.y, p.s, p.s); });
+    if (++frames < 75) requestAnimationFrame(step); else ctx.clearRect(0, 0, c.width, c.height);
+  })();
+}
 
-  function updateTimerDisplay() {
-    const el = document.getElementById("timerDisplay");
-    el.textContent = timeLeft;
-    if (timeLeft <= 5 && timeLeft > 0) {
-      el.classList.add("low");
-    } else {
-      el.classList.remove("low");
-    }
-  }
+function downloadIcons() {
+  [192, 512].forEach(size => {
+    const cv = document.createElement("canvas"); cv.width = cv.height = size;
+    const ctx = cv.getContext("2d");
+    ctx.fillStyle = "#14072e"; ctx.fillRect(0, 0, size, size);
+    ctx.strokeStyle = "#ff4fe1"; ctx.lineWidth = size * .05; ctx.strokeRect(size * .08, size * .08, size * .84, size * .84);
+    ctx.fillStyle = "#5cebff"; ctx.font = `900 ${Math.round(size * .22)}px system-ui`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.fillText("BID", size / 2, size / 2);
+    const a = document.createElement("a"); a.href = cv.toDataURL("image/png"); a.download = `icon-${size}.png`; a.click();
+  });
+}
 
-  function toggleTimer() {
-    const btn = document.getElementById("startBtn");
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      btn.textContent = "Resume";
-      btn.className = "success";
-    } else {
-      if (timeLeft <= 0) timeLeft = duration;
-      btn.textContent = "Pause";
-      btn.className = "warning";
-      timerInterval = setInterval(() => {
-        timeLeft--;
-        updateTimerDisplay();
-        if (timeLeft <= 0) {
-          clearInterval(timerInterval);
-          timerInterval = null;
-          btn.textContent = "Start";
-          btn.className = "success";
-          playBuzzer();
-        }
-      }, 1000);
-    }
-  }
-
-  function resetTimer() {
-    if (timerInterval) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-    }
-    timeLeft = duration;
-    updateTimerDisplay();
-    const btn = document.getElementById("startBtn");
-    btn.textContent = "Start";
-    btn.className = "success";
-  }
-
-  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
-  function renderPlayers() {
-    const list = document.getElementById("playerList");
-    list.innerHTML = "";
-    try { localStorage.setItem("bidalist-players", JSON.stringify(players)); } catch(e) {}
-    players.forEach((p, idx) => {
-      const row = document.createElement("div");
-      row.className = "player-row";
-      row.innerHTML = `
-        <span class="player-name">${escapeHtml(p.name)}</span>
-        <div class="player-actions">
-          <button class="secondary small-btn" onclick="updateScore(${idx}, -1)">−1</button>
-          <span class="player-score">${p.score}</span>
-          <button class="success small-btn" onclick="updateScore(${idx}, 1)">+1</button>
-          <button class="danger small-btn" onclick="removePlayer(${idx})" title="Remove">✕</button>
-        </div>
-      `;
-      list.appendChild(row);
-    });
-  }
-
-  function addPlayer() {
-    const input = document.getElementById("newPlayerName");
-    const name = input.value.trim();
-    if (!name) return;
-    players.push({ name, score: 0 });
-    input.value = "";
-    renderPlayers();
-  }
-
-  function updateScore(idx, delta) {
-    players[idx].score += delta;
-    renderPlayers();
-  }
-
-  function removePlayer(idx) {
-    players.splice(idx, 1);
-    renderPlayers();
-  }
-
-  try { const saved = JSON.parse(localStorage.getItem("bidalist-players")); if (Array.isArray(saved) && saved.every(p => typeof p.name === "string" && Number.isFinite(p.score))) players = saved; } catch(e) {}
-  resetDeck();
-  renderPlayers();
-  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+loadState();
+document.getElementById("wagerVal").textContent = wager;
+resetDeck(); updateTimer(); renderRosters();
 </script>
 </body>
 </html>
