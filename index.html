@@ -5,43 +5,48 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Bid-a-List</title>
 <style>
-  :root { --pink:#ff4fe1; --cyan:#5cebff; --gold:#ffe66d; --panel:rgba(18,7,44,.9); }
-  * { box-sizing:border-box; margin:0; padding:0; font-family:system-ui,-apple-system,sans-serif; }
-  body {
-    min-height:100dvh; color:#fff; padding:14px;
-    background:#0b041c url("./1798239678309.jpg") center/cover fixed;
-  }
-  .wrap { max-width:680px; margin:0 auto; display:grid; gap:12px; }
-  .panel { background:var(--panel); border:1px solid rgba(255,79,225,.5); border-radius:16px; padding:14px; }
-  .logo { display:block; max-width:300px; width:100%; height:auto; margin:0 auto 8px; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:center; }
-  select, input { background:#0d0522; color:#fff; border:1px solid rgba(92,235,255,.4); border-radius:10px; padding:10px; }
-  select { flex:1; min-width:160px; }
-  button { border:0; border-radius:10px; padding:10px 14px; font-weight:800; color:#fff; background:linear-gradient(135deg,var(--pink),#7c3aed); cursor:pointer; }
-  button.sec { background:#271452; }
-  button.ok { background:#10b981; color:#052e16; }
-  button.warn { background:#f59e0b; color:#1c1917; }
-  .card {
-    min-height:210px; border-radius:20px; border:2px solid var(--cyan); padding:20px;
-    background:linear-gradient(155deg,rgba(67,17,115,.94),rgba(13,24,54,.96));
-    display:flex; flex-direction:column; justify-content:space-between; align-items:center; text-align:center;
-    touch-action:pan-y; user-select:none;
-  }
-  .badge { font-size:.75rem; font-weight:900; color:var(--gold); text-transform:uppercase; letter-spacing:.08em; }
-  .cat { font-size:1.6rem; font-weight:900; }
-  .big { font-size:2.3rem; font-weight:900; color:var(--cyan); font-variant-numeric:tabular-nums; }
-  .big.low { color:var(--pink); }
-  .wheel { width:92px; height:92px; object-fit:contain; transition:transform 1.1s cubic-bezier(.15,.85,.25,1); }
-  .player { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#0d0522; padding:10px; border-radius:12px; margin-top:8px; }
-  .sheets { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
-  .sheets img { width:100%; border-radius:12px; border:1px solid rgba(92,235,255,.3); }
+  :root{--pink:#ff4fe1;--cyan:#5cebff;--gold:#ffe66d;--panel:rgba(18,7,44,.9)}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+  body{min-height:100dvh;color:#fff;padding:14px;background:#0b041c url("./1798239678309.jpg") center/cover fixed}
+  .wrap{max-width:680px;margin:0 auto;display:grid;gap:12px}
+  .panel{background:var(--panel);border:1px solid rgba(255,79,225,.5);border-radius:16px;padding:14px}
+  .logo{display:block;max-width:300px;width:100%;height:auto;margin:0 auto 8px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
+  select,input{background:#0d0522;color:#fff;border:1px solid rgba(92,235,255,.4);border-radius:10px;padding:10px;flex:1;min-width:140px}
+  button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),#7c3aed);cursor:pointer}
+  .sec{background:#271452}.ok{background:#10b981;color:#052e16}.warn{background:#f59e0b;color:#1c1917}
+  .card{min-height:190px;border-radius:20px;border:2px solid var(--cyan);padding:20px;background:linear-gradient(155deg,rgba(67,17,115,.94),rgba(13,24,54,.96));display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
+  .badge{font-size:.75rem;font-weight:900;color:var(--gold);text-transform:uppercase}
+  .cat{font-size:1.5rem;font-weight:900}
+  .big{font-size:2.2rem;font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}
+  .wheel{width:88px;height:88px;object-fit:contain;transition:transform 1.1s cubic-bezier(.15,.85,.25,1)}
+  .player{display:flex;justify-content:space-between;align-items:center;background:#0d0522;padding:10px;border-radius:12px;margin-top:8px}
+  .sheets{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sheets img{width:100%;border-radius:12px}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <div class="panel" style="text-align:center;">
+  <div class="panel" style="text-align:center">
     <img class="logo" src="./1798239665144.png" alt="Bid-a-List">
-    <div class="row">
-      <select id="themeSelect" onchange="resetDeck()">
-        <option value="ALL">All Themes Shuffled (600)</option>
-        <option value="General">General (100)</
+    <select id="themeSelect" onchange="resetDeck()"><option value="ALL">All Themes</option><option value="Movies">Movies</option><option value="Music">Music</option></select>
+  </div>
+  <div class="card">
+    <div class="badge" id="cardTheme">Ready</div>
+    <div class="cat" id="cardText">Tap Next Category</div>
+    <button onclick="nextCard()">Next Category</button>
+  </div>
+  <div class="panel row" style="justify-content:space-around;text-align:center">
+    <div><img class="wheel" id="wheelImg" src="./1798239677653.png" alt="Wheel"><div><button class="warn" onclick="spinWheel()">Spin</button></div></div>
+    <div><div class="big" id="wagerVal">5</div><button class="sec" onclick="chgWager(-1)">−</button><button class="sec" onclick="chgWager(1)">+</button></div>
+    <div><div class="big" id="timerVal">30</div><button class="ok" id="tBtn" onclick="toggleTimer()">Start</button><button class="sec" onclick="resetTimer()">Reset</button></div>
+    <div><div class="big" id="namedVal">0</div><button class="warn" onclick="chgNamed(1)">+1</button></div>
+  </div>
+  <div class="panel">
+    <div class="row"><input id="pName" placeholder="Add player..."><button onclick="addPlayer()">Add</button></div>
+    <div id="players"></div>
+  </div>
+  <div class="panel sheets"><img src="./1798239668542.png" alt="Cards"><img src="./1798239673073.png" alt="Sprites"></div>
+</div>
+<script>
+const CATS={Movies:["Pixar movies","Horror villains","Bond films"],Music:["80s pop","Queen songs","UK #1s"]};
+let deck=[],wager=5,named=0
