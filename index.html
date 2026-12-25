@@ -84,6 +84,25 @@ header {padding:12px 0 20px} h1 {font-size:clamp(2.5rem,10vw,4rem);letter-spacin
 .badge {background:#ffc857;color:#281a30;letter-spacing:.1em} .category-text {font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.16;min-height:3em;overflow-wrap:anywhere}
 button {border-radius:14px;min-height:44px;box-shadow:0 3px 0 #0003;touch-action:manipulation} .category-box button {background:linear-gradient(110deg,#a34ef4,#694cf6);border:1px solid #bd9bff} select,input[type=text] {background:#141127;border:1px solid #51446d;min-height:44px;max-width:100%;border-radius:12px;font-size:16px} select {min-width:0} .row {gap:10px} .timer-display {color:#ffc857;font-size:4rem;line-height:1.1} .timer-display.low {color:#ff537c} .player-row {background:#16132a;gap:8px;flex-wrap:wrap} .player-name {overflow-wrap:anywhere} .player-score,.wager-num {color:#ffc857} .small-btn {min-height:36px} .section-title {color:#c5b4e3;letter-spacing:.12em} .meta-info {color:#d0c1e8}
 button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #ffc857;outline-offset:2px}
+
+/* RETRO POP ARCADE UPDATE */
+:root{--bg:#10051f;--card:#21103a;--card-border:#ff4fc8;--text:#fff9ff;--muted:#e5b9ee;--accent:#ff3eb5;--accent-hover:#e21b96;--success:#25e6c8;--danger:#ff416c;--warning:#ffe45e}
+html{background:#10051f} body{max-width:760px;background:radial-gradient(circle at 12% 8%,#492078 0,transparent 28%),radial-gradient(circle at 90% 18%,#183c79 0,transparent 25%),linear-gradient(160deg,#10051f,#1a0730 55%,#080d2a);font-family: 'Trebuchet MS',system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.15;background-image:linear-gradient(#ff63d4 1px,transparent 1px),linear-gradient(90deg,#ff63d4 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,black,transparent 75%);z-index:-1}
+header{padding:18px 0 24px} h1{font-size:clamp(2.8rem,12vw,5rem);font-weight:1000;letter-spacing:-.075em;text-transform:uppercase;color:#fff;text-shadow:3px 3px 0 #ff3eb5,6px 6px 0 #633dff,0 0 28px #ff52d5;animation:logoPulse 3s ease-in-out infinite}
+.subtitle{font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:.72rem;color:#ffe45e}
+.panel{background:linear-gradient(145deg,#2a1249ed,#17102fee);border:1px solid #a64bcb;box-shadow:0 10px 0 #080414,0 0 22px #c52bce25;border-radius:22px}
+.section-title{color:#ffb9f0}.category-box{border:2px solid #ff62d0;border-radius:30px;background:linear-gradient(135deg,#ff3eb5 0%,#713bff 48%,#183c91 100%);box-shadow:0 8px 0 #3b1768,0 0 38px #ff3eb577,inset 0 2px 0 #ffffff88;min-height:270px;padding:28px 18px;transform:translateZ(0);touch-action:pan-y;user-select:none}
+.category-box:before{content:"✦  ✧  ✦";display:block;color:#ffe45e;letter-spacing:1.1em;font-size:1rem;margin-bottom:15px;text-shadow:0 0 12px #fff}
+.category-box:after{content:"SWIPE FOR NEXT  ✦";display:block;color:#fff;font-size:.65rem;font-weight:900;letter-spacing:.2em;margin-top:14px;opacity:.85}
+.category-box.card-enter{animation:cardPop .55s cubic-bezier(.2,1.5,.4,1)}.category-box.swipe-left{animation:swipeLeft .28s ease-in forwards}.category-box.swipe-right{animation:swipeRight .28s ease-in forwards}
+.badge{background:#ffe45e;color:#271039;border:2px solid #fff;font-size:.72rem;box-shadow:0 3px 0 #9b4a9b}.category-text{font-weight:1000;text-transform:uppercase;letter-spacing:-.035em;text-shadow:2px 3px 0 #37105d,0 0 18px #fff8;min-height:2.6em}
+button{border-radius:999px!important;font-weight:900!important;text-transform:uppercase;letter-spacing:.035em;border:1px solid #ffffff66!important;box-shadow:0 4px 0 #080414,0 0 14px #ff42c744!important;transition:transform .16s,filter .16s!important}button:active{transform:translateY(3px) scale(.97)!important;filter:brightness(1.2)}button:not(.secondary):not(.danger){background:linear-gradient(135deg,#ff43b8,#864dff)!important;color:white!important}.secondary{background:linear-gradient(135deg,#3c3260,#28204b)!important;color:#fff!important}.success{background:linear-gradient(135deg,#22d9c0,#078cba)!important;color:#061a2a!important}.warning{background:linear-gradient(135deg,#fff06a,#ffad40)!important;color:#30102e!important}.danger{background:linear-gradient(135deg,#ff416c,#ba236c)!important}
+select,input[type=text],input[type=number]{background:#130d2a!important;border:1px solid #b45cc9!important;color:#fff!important}select{font-weight:700}.timer-display{font-size:clamp(3.8rem,15vw,5.5rem);font-weight:1000;color:#ffe45e;text-shadow:0 0 20px #ffdc4e88}.timer-display.low{color:#ff416c;animation:timerFlash .5s infinite alternate}.wager-num,.player-score{color:#ffe45e;text-shadow:0 0 12px #ffe45e66}.player-row{background:linear-gradient(100deg,#17102d,#261344);border:1px solid #70428e;border-radius:16px}.player-name{font-weight:900}.meta-info{color:#ffe0fa}
+@keyframes cardPop{0%{opacity:.2;transform:translateY(28px) rotate(-4deg) scale(.88)}65%{transform:translateY(-5px) rotate(1.5deg) scale(1.025)}100%{opacity:1;transform:translateY(0) rotate(0) scale(1)}}
+@keyframes swipeLeft{to{opacity:0;transform:translateX(-120%) rotate(-18deg)}}@keyframes swipeRight{to{opacity:0;transform:translateX(120%) rotate(18deg)}}@keyframes logoPulse{50%{filter:brightness(1.25)}}@keyframes timerFlash{to{text-shadow:0 0 30px #ff416c}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
@@ -223,6 +242,10 @@ button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid
       resetDeck();
     }
     const card = deck.pop();
+    const cardEl = document.querySelector(".category-box");
+    cardEl.classList.remove("card-enter");
+    void cardEl.offsetWidth;
+    cardEl.classList.add("card-enter");
     document.getElementById("categoryTheme").textContent = card.theme;
     document.getElementById("categoryDisplay").textContent = card.text;
     namedCount = 0;
@@ -334,6 +357,25 @@ button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid
   }
 
   try { const saved = JSON.parse(localStorage.getItem("bidalist-players")); if (Array.isArray(saved) && saved.every(p => typeof p.name === "string" && Number.isFinite(p.score))) players = saved; } catch(e) {}
+  // Tinder-like swipe gesture: swipe either direction to deal the next category.
+  (() => {
+    const card = document.querySelector('.category-box');
+    let startX = 0, startY = 0, tracking = false;
+    card.addEventListener('touchstart', e => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; tracking = true;
+    }, {passive:true});
+    card.addEventListener('touchend', e => {
+      if (!tracking) return; tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 75 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        card.classList.add(dx < 0 ? 'swipe-left' : 'swipe-right');
+        setTimeout(() => { card.classList.remove('swipe-left','swipe-right'); nextCategory(); }, 220);
+      }
+    }, {passive:true});
+  })();
+
   resetDeck();
   renderPlayers();
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
