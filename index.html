@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#110d24">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Bid-a-List Party Game (600 Categories)</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --card-border: #334155;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --success: #10b981;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 16px; max-width: 720px; margin: 0 auto; line-height: 1.5; }
+  header { text-align: center; margin-bottom: 20px; }
+  h1 { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+  .subtitle { color: var(--muted); font-size: 0.9rem; }
+  .panel { background: var(--card); border: 1px solid var(--card-border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+  select, input[type="text"], input[type="number"] {
+    background: #0f172a; color: var(--text); border: 1px solid var(--card-border);
+    border-radius: 8px; padding: 10px 12px; font-size: 0.95rem;
+  }
+  select { flex: 1; min-width: 180px; }
+  button {
+    background: var(--accent); color: white; border: none; border-radius: 8px;
+    padding: 10px 16px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    transition: background 0.15s, transform 0.05s;
+  }
+  button:hover { background: var(--accent-hover); }
+  button:active { transform: scale(0.98); }
+  button.secondary { background: #334155; }
+  button.secondary:hover { background: #475569; }
+  button.success { background: var(--success); }
+  button.success:hover { background: #059669; }
+  button.danger { background: var(--danger); }
+  button.danger:hover { background: #dc2626; }
+  button.warning { background: var(--warning); color: #0f172a; }
+  .category-box {
+    text-align: center; padding: 28px 16px; background: linear-gradient(145deg, #1e293b, #0f172a);
+    border: 2px solid var(--accent); border-radius: 16px; margin-bottom: 16px;
+  }
+  .badge {
+    display: inline-block; background: rgba(59, 130, 246, 0.2); color: #60a5fa;
+    padding: 4px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 10px;
+  }
+  .category-text { font-size: 1.65rem; font-weight: 800; min-height: 2.4em; display: flex; align-items: center; justify-content: center; }
+  .meta-info { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+  .timer-display { font-size: 3.5rem; font-weight: 900; text-align: center; font-variant-numeric: tabular-nums; margin: 8px 0; }
+  .timer-display.low { color: var(--danger); }
+  .wager-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 14px 0; }
+  .wager-num { font-size: 2rem; font-weight: 800; min-width: 48px; text-align: center; }
+  .round-count { text-align: center; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--card-border); }
+  .player-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .player-row {
+    display: flex; align-items: center; justify-content: space-between;
+    background: #0f172a; padding: 10px 14px; border-radius: 10px; border: 1px solid var(--card-border);
+  }
+  .player-name { font-weight: 700; font-size: 1rem; }
+  .player-score { font-size: 1.2rem; font-weight: 800; color: #60a5fa; margin: 0 12px; }
+  .player-actions { display: flex; gap: 6px; align-items: center; }
+  .small-btn { padding: 6px 10px; font-size: 0.85rem; }
+  .section-title { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 700; margin-bottom: 10px; }
+
+:root {--bg:#110d24;--card:#211b39;--card-border:#40345d;--accent:#8856f7;--accent-hover:#7141df;--muted:#b8accd;--success:#087e70;--warning:#ffc857;--danger:#ef476f}
+html {background:#110d24; min-height:100%}
+body {background:radial-gradient(ellipse at 50% 0%,#36205d 0%,#110d24 48%,#0d1025 100%); min-height:100vh; padding: max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom)); max-width:680px; -webkit-tap-highlight-color:transparent}
+header {padding:12px 0 20px} h1 {font-size:clamp(2.5rem,10vw,4rem);letter-spacing:-.065em;line-height:1.05;color:#fff;text-shadow:0 0 24px #a16aff88} .subtitle {margin-top:8px;color:#d6c7ed}
+.panel {background:linear-gradient(135deg,#261e40,#19172f);box-shadow:0 8px 22px #08051555;border-radius:20px}
+.category-box {position:relative;overflow:hidden;background:linear-gradient(145deg,#512ca1,#24194a 60%,#161b3c);border:1px solid #a981ff;box-shadow:0 0 24px #8c55ff33,inset 0 1px 0 #ffffff40;border-radius:26px;padding:30px 16px}
+.badge {background:#ffc857;color:#281a30;letter-spacing:.1em} .category-text {font-size:clamp(1.6rem,6vw,2.4rem);line-height:1.16;min-height:3em;overflow-wrap:anywhere}
+button {border-radius:14px;min-height:44px;box-shadow:0 3px 0 #0003;touch-action:manipulation} .category-box button {background:linear-gradient(110deg,#a34ef4,#694cf6);border:1px solid #bd9bff} select,input[type=text] {background:#141127;border:1px solid #51446d;min-height:44px;max-width:100%;border-radius:12px;font-size:16px} select {min-width:0} .row {gap:10px} .timer-display {color:#ffc857;font-size:4rem;line-height:1.1} .timer-display.low {color:#ff537c} .player-row {background:#16132a;gap:8px;flex-wrap:wrap} .player-name {overflow-wrap:anywhere} .player-score,.wager-num {color:#ffc857} .small-btn {min-height:36px} .section-title {color:#c5b4e3;letter-spacing:.12em} .meta-info {color:#d0c1e8}
+button:focus-visible,select:focus-visible,input:focus-visible {outline:3px solid #ffc857;outline-offset:2px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bid-a-List</h1>
+  <div class="subtitle">600 Categories • Wager, Beat the Clock & Score</div>
+</header>
+
+<div class="panel">
+  <div class="section-title">Deck & Timer Settings</div>
+  <div class="row">
+    <select id="themeSelect" onchange="resetDeck()">
+      <option value="ALL">All Themes Shuffled (600 Categories)</option>
+      <option value="General">General (100)</option>
+      <option value="Pop Culture">Pop Culture (50)</option>
+      <option value="Movies">Movies (50)</option>
+      <option value="The 90s">The 90s (50)</option>
+      <option value="The 2010s">The 2010s (50)</option>
+      <option value="Geography">Pub Quiz: Geography (50)</option>
+      <option value="History">Pub Quiz: History (50)</option>
+      <option value="Sport">Pub Quiz: Sport (50)</option>
+      <option value="Science & Nature">Pub Quiz: Science & Nature (50)</option>
+      <option value="Music">Pub Quiz: Music (50)</option>
+      <option value="Arts & Literature">Pub Quiz: Arts & Literature (50)</option>
+    </select>
+    <select id="durationSelect" style="max-width: 130px;" onchange="setTimerDuration()">
+      <option value="30" selected>30 Secs</option>
+      <option value="45">45 Secs</option>
+      <option value="60">60 Secs</option>
+    </select>
+  </div>
+</div>
+
+<div class="category-box">
+  <div class="badge" id="categoryTheme">Ready to Play</div>
+  <div class="category-text" id="categoryDisplay">Tap "Next Category" to Start!</div>
+  <div style="margin-top: 14px;">
+    <button onclick="nextCategory()" style="font-size: 1.05rem; padding: 12px 24px;">Next Category</button>
+  </div>
+  <div class="meta-info" id="deckRemaining">600 categories remaining in deck</div>
+</div>
+
+<div class="panel">
+  <div class="row" style="justify-content: space-around;">
+    <div style="text-align: center;">
+      <div class="section-title">Target Wager</div>
+      <div class="wager-controls">
+        <button class="secondary" onclick="changeWager(-1)">−</button>
+        <div class="wager-num" id="wagerDisplay">5</div>
+        <button class="secondary" onclick="changeWager(1)">+</button>
+      </div>
+    </div>
+
+    <div style="text-align: center;">
+      <div class="section-title">Countdown Timer</div>
+      <div class="timer-display" id="timerDisplay">30</div>
+      <div class="row" style="justify-content: center;">
+        <button class="success" id="startBtn" onclick="toggleTimer()">Start</button>
+        <button class="secondary" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="round-count">
+    <span class="section-title" style="margin-right: 10px;">Named So Far:</span>
+    <button class="secondary small-btn" onclick="changeNamed(-1)">−</button>
+    <span id="namedDisplay" style="font-size: 1.4rem; font-weight: 800; margin: 0 12px;">0</span>
+    <button class="warning small-btn" onclick="changeNamed(1)">+1 Named</button>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="section-title">Scoreboard</div>
+  <div class="row">
+    <input type="text" id="newPlayerName" placeholder="Add player or team name..." style="flex: 1;" onkeydown="if(event.key==='Enter') addPlayer()">
+    <button onclick="addPlayer()">Add</button>
+  </div>
+  <div class="player-list" id="playerList"></div>
+</div>
+
+<script>
+  const ALL_CATEGORIES = {"General": ["US States", "Capital cities", "Sea creatures", "Chocolate bars or sweets", "Things you find in a school classroom", "Countries in South America", "Ice cream flavors", "Office supplies", "Types of soup", "Things that are round", "Things made of glass", "Herbs and spices", "Languages spoken around the world", "Things found in a hotel room", "Household chores", "Things you pack in a suitcase", "Islands", "Sports played with a ball", "Things you find at a campsite", "Cartoon dogs", "Board games", "Video game franchises", "Animated TV shows", "Famous scientists or inventors", "Animals at a zoo", "Things you see at an airport", "Elements on the Periodic Table", "Movies with a number in the title", "Planets, moons, or space terms", "Songs with a color in the title", "Fast-food chains", "Bodies of water", "Modes of transportation", "Car brands", "Colors in a crayon box", "Famous landmarks", "Historic empires or civilizations", "Things you take to the beach", "Bugs and insects", "Things you put on a burger", "Oscar Best Picture winners", "Superheroes", "Books turned into movies", "Countries in Europe", "Types of nuts", "Things with wheels", "Things in a bathroom cabinet", "Things in a kitchen drawer", "Fruits with seeds", "Video game consoles", "Phobias", "Airlines", "Types of pasta", "Famous bridges", "Foods you eat with your hands", "Musical instruments", "National parks", "Things that are sticky", "Disney or Pixar movies", "Clothing items you wear in winter", "Sitcoms from the 90s or 2000s", "Types of cheese", "Vegetables that are green", "Types of shoes", "Olympic sports", "Breakfast foods", "Things you find in a glovebox", "Countries starting with the letter B", "Types of weather", "Movies starting with the letter A", "Pizza toppings", "Flowers", "Currencies of the world", "Dinosaurs", "Mountain ranges", "Things that fly", "Bands with one-word names", "Things you find in a wallet or purse", "UK Prime Ministers or US Presidents", "Types of furniture", "Tools in a toolbox", "Pok\u00e9mon", "Famous movie villains", "Mythological gods or creatures", "Types of birds", "Cocktails or mixed drinks", "Cities in the UK", "Things that smell bad", "Types of bread", "Things you plug into an outlet", "Types of trees", "Coffee shop drinks", "Salad dressings or sauces", "Reality TV shows", "Actors named Chris", "Horror movies", "Parts of the human body", "Breakfast cereals", "Sodas or fizzy drinks", "Dog breeds"], "Pop Culture": ["Boy bands", "Girl groups", "Reality TV competition shows", "Famous YouTubers", "TikTok trends or dances", "Celebrity couples", "Superheroes", "Supervillains", "Video game characters", "Taylor Swift songs", "Disney Channel stars", "Fashion brands", "Social media platforms", "Music festivals", "Famous TV hosts", "Awards shows", "Celebrity chefs", "Sitcom catchphrases", "Famous podcasts", "Marvel characters", "DC Comics characters", "Viral memes", "Video game consoles", "Anime series", "Stand-up comedians", "Rappers", "Rock bands", "Pop divas", "TV talent show judges", "Famous fictional pets", "Makeup or beauty brands", "Late-night talk shows", "WWE wrestlers", "Toy brands", "Board games", "Card games", "Famous DJs", "Netflix original series", "HBO shows", "British TV soaps", "Star Wars characters", "Harry Potter spells or characters", "Lord of the Rings characters", "Simpsons characters", "Friends characters", "Video game weapons or items", "Pok\u00e9mon", "Celebrity perfumes", "Famous fashion designers", "Magazine titles"], "Movies": ["Movies starting with the letter S", "Movies starting with the letter M", "Movies with a color in the title", "Movies with a number in the title", "Pixar movies", "Disney animated classics", "Horror movie villains", "Romantic comedies", "Action movie stars", "Oscar Best Picture winners", "Movies set in New York City", "Movies set in space", "Time travel movies", "Zombie movies", "Musical movies", "Movies based on books", "Movies based on video games", "Movies based on true stories", "Superhero movies", "James Bond movies", "Quentin Tarantino movies", "Steven Spielberg movies", "Christopher Nolan movies", "Tim Burton movies", "Adam Sandler movies", "Tom Hanks movies", "Leonardo DiCaprio movies", "Meryl Streep movies", "Movies with a one-word title", "Animated movies from DreamWorks", "Sports movies", "War movies", "Western movies", "Heist movies", "Disaster movies", "High school movies", "Christmas movies", "Halloween movies", "Movie sequels", "Movie trilogies", "Movies featuring talking animals", "Spy movies", "Sci-fi movies", "Fantasy movies", "Mafia or gangster movies", "Courtroom dramas", "Biopics", "Movie soundtracks", "Disney villains", "Movies that won Best Animated Feature"], "The 90s": ["90s sitcoms", "90s cartoons", "90s boy bands", "90s one-hit wonders", "90s toys", "90s video games", "90s movies", "90s fashion trends", "90s snacks or sweets", "90s slang words", "90s rock bands", "90s R&B artists", "90s teen heartthrobs", "90s TV commercials", "90s kids TV shows", "90s board games", "90s sports stars", "90s pop songs", "90s action movies", "90s romantic comedies", "90s horror movies", "90s Disney movies", "90s PlayStation games", "90s Nintendo 64 games", "90s Game Boy games", "90s Nickelodeon shows", "90s Cartoon Network shows", "90s British bands (Britpop)", "90s dance tracks", "90s hairstyles", "90s magazines", "90s technology or gadgets", "90s school supplies", "90s fast-food toys", "90s supermodels", "90s TV theme songs", "90s sci-fi shows", "90s wrestling stars", "90s comedy movies", "90s book series for kids", "90s cereal brands", "90s drinks", "90s arcade games", "90s movie villains", "90s famous couples", "90s reality shows", "90s news events", "90s car models", "90s catchphrases", "90s musical instruments or DJ gear"], "The 2010s": ["2010s pop songs", "2010s movies", "2010s TV shows", "2010s viral challenges", "2010s memes", "2010s video games", "2010s apps", "2010s fashion trends", "2010s rappers", "2010s EDM DJs", "2010s indie bands", "2010s slang words", "2010s Marvel movies", "2010s animated movies", "2010s Netflix shows", "2010s reality TV shows", "2010s YouTubers", "2010s Vine stars", "2010s beauty trends", "2010s dance crazes", "2010s book-to-movie adaptations", "2010s young adult novels", "2010s mobile games", "2010s PlayStation 4 games", "2010s Xbox One games", "2010s Nintendo Switch games", "2010s boy bands or girl groups", "2010s Disney Channel shows", "2010s horror movies", "2010s comedy movies", "2010s sci-fi movies", "2010s sports moments", "2010s tech gadgets", "2010s social media trends", "2010s TV theme songs", "2010s sitcoms", "2010s crime dramas", "2010s food trends", "2010s hairstyles", "2010s sneakers or shoes", "2010s music festivals", "2010s celebrity scandals", "2010s awards show moments", "2010s British TV shows", "2010s animated TV shows", "2010s country songs", "2010s rock songs", "2010s collaborations or featuring tracks", "2010s one-hit wonders", "2010s emojis"], "Geography": ["Countries in Europe", "Capital cities in Europe", "Countries in Africa", "Countries in Asia", "Countries in South America", "US States", "Cities in the UK", "English counties", "Scottish islands", "London Underground stations", "Motorways in the UK", "Famous rivers", "Mountain ranges", "Deserts of the world", "Seas and oceans", "Islands in the Mediterranean", "Countries starting with the letter S", "Countries starting with the letter M", "Landlocked countries", "Currencies of the world", "National parks in the UK", "Famous volcanoes", "Capital cities starting with B", "US cities", "Australian cities or states", "Canadian provinces", "Famous bridges", "World wonders or landmarks", "Flags with red white and blue", "Flags with stars on them", "Languages spoken in Europe", "Countries that drive on the left", "Famous waterfalls", "Airports in the UK", "Seaside towns in the UK", "Countries bordering France", "Countries bordering Brazil", "Caribbean islands", "Ski resorts", "Famous stadiums around the world", "Microstates or tiny countries", "Peninsulas", "Straits or channels", "Lakes in the UK", "Famous palaces or castles", "Tube lines in London", "Australian animals", "Regions of France or Italy", "Countries with a coastline on the Atlantic", "World capitals south of the equator"], "History": ["UK Prime Ministers", "Kings and Queens of England", "Roman Emperors", "Ancient civilizations", "US Presidents", "Famous battles", "World War II leaders", "Tudor monarchs", "Wives of Henry VIII", "Famous inventors", "Historic ships", "Ancient Greek gods", "Egyptian pharaohs", "Famous explorers", "Medieval weapons", "Historic London landmarks", "Events of the 20th century", "Cold War leaders", "Famous revolutions", "Historic treaties or documents", "Castles in the UK", "Viking terms or figures", "Roman gods", "Historic plagues or diseases", "Famous assassins or outlaws", "Historic queens", "Empires of history", "1960s historical events", "1980s historical events", "Space race milestones", "Famous archaeologists or discoveries", "Historic currencies", "Knights of the Round Table", "Industrial Revolution inventions", "Famous speeches", "Historic royal houses (e.g. Tudor, Stuart)", "Civil Rights leaders", "World War I battles", "Famous spies", "Historic universities", "Wonders of the Ancient World", "Pirates of history", "Scottish clans or historical figures", "Famous trials", "Historic disasters", "Nobel Peace Prize winners", "Renaissance artists", "Philosophers", "Famous historical quotes", "British monarchs before 1066"], "Sport": ["Premier League football clubs", "Championship football clubs", "Football World Cup winners", "Olympic sports", "Winter Olympic sports", "Tennis Grand Slam winners", "Formula 1 teams", "Formula 1 drivers", "Golf majors or famous golfers", "Rugby Union nations", "Cricket test nations", "Boxing weight classes", "Snooker players", "Darts players", "Famous racehorses or races", "Olympic host cities", "Sports played with a racket", "Sports played on ice", "Sports played in water", "Football stadiums in the UK", "Managers of the England football team", "Ballon d'Or winners", "Tour de France winners or terms", "Athletics track events", "Athletics field events", "Gymnastics apparatus", "Martial arts", "NFL teams", "NBA teams", "Baseball teams", "Sports brands", "Famous sports commentators", "Footballers who played for Manchester United", "Footballers who played for Liverpool", "Footballers who played for Arsenal", "Footballers who played for Chelsea", "World Cup golden boot winners", "Ashes cricket venues", "Famous tennis tournaments", "Snooker terms", "Golf clubs (irons, woods, etc.)", "Swimming strokes", "Equestrian events", "Cycling events", "Extreme sports", "Sports movies", "Stadiums in London", "Famous sports trophies", "Chess pieces or terms", "Card games"], "Science & Nature": ["Elements on the Periodic Table", "Planets and dwarf planets", "Bones in the human body", "Organs in the human body", "Dog breeds", "Cat breeds", "Types of trees", "British garden birds", "Birds of prey", "Big cats", "Sharks", "Whales and dolphins", "Dinosaurs", "Poisonous plants or animals", "Types of clouds", "Rocks and minerals", "Gemstones", "Space missions or spacecraft", "Moons in our solar system", "Constellations", "Famous scientists", "Nobel Prize winners in science", "Units of measurement", "Parts of a flower", "Insects", "Spiders or arachnids", "Reptiles", "Amphibians", "Farm animals", "Nocturnal animals", "Animals native to Africa", "Animals native to Australia", "Types of weather", "Phobias", "Medical specialties", "Vitamins", "Gases in the atmosphere", "Scientific instruments", "Types of energy", "Mathematical shapes", "Computer programming languages", "Tech companies", "Chemical compounds", "Parts of a cell", "Blood types", "Infectious diseases", "Marsupials", "Primates", "Freshwater fish", "Crustaceans or shellfish"], "Music": ["UK Number 1 singles", "Bands from Manchester", "Bands from London", "British rock bands", "80s pop bands", "90s Britpop bands", "Boy bands", "Girl groups", "Solo female pop stars", "Solo male pop stars", "Beatles songs", "Queen songs", "David Bowie songs", "Elton John songs", "Taylor Swift songs", "Musical instruments", "Brass instruments", "Woodwind instruments", "String instruments", "Percussion instruments", "Classical composers", "Opera titles", "Musical theatre shows", "West End musicals", "Eurovision winners", "Glastonbury headliners", "Music genres", "Record labels", "Famous guitarists", "Famous drummers", "Rap or hip-hop artists", "Motown artists", "Reggae artists", "Country music stars", "Punk bands", "Heavy metal bands", "Bands with a color in their name", "Bands with an animal in their name", "Bands with a number in their name", "Songs with a girl's name in the title", "Songs with a city in the title", "One-hit wonders", "Christmas songs", "James Bond theme songs", "Duets", "Music festivals in the UK", "Famous music venues", "DJs or electronic artists", "Classical instruments", "Grammy Award categories"], "Arts & Literature": ["William Shakespeare plays", "Shakespeare characters", "Charles Dickens novels", "Roald Dahl books", "Harry Potter characters", "Harry Potter spells", "Agatha Christie novels", "Jane Austen novels", "Stephen King books", "Classic children's books", "Famous painters", "Art movements (e.g. Impressionism)", "Famous paintings", "Sculptors", "Famous museums or galleries", "Poets", "Fairy tales", "Greek mythology monsters", "Literary genres", "Poetry forms (e.g. sonnet, haiku)", "Famous fictional detectives", "Comic book publishers", "Graphic novels", "Books won the Booker Prize", "Fantasy book series", "Sci-fi novels", "Famous autobiographies", "Greek tragedies", "Ballet productions", "Famous architects", "Buildings in London", "Types of paint", "Photography terms", "Fashion designers", "Famous plays", "Theatre terms", "Fictional islands", "Fictional schools", "Literary villains", "Classic Russian novels", "American authors", "British authors", "Irish authors", "Graphic design or font names", "Colours on a traditional artist's palette", "Famous statues", "Musicals based on books", "Books banned in history", "Famous opening lines or quotes", "Magazines or newspapers in the UK"]};
+
+  let deck = [];
+  let wager = 5;
+  let namedCount = 0;
+  let duration = 30;
+  let timeLeft = 30;
+  let timerInterval = null;
+  let players = [
+    { name: "Player 1", score: 0 },
+    { name: "Player 2", score: 0 }
+  ];
+
+  // Simple Web Audio API beep so it works offline without external sound files
+  function playBuzzer() {
+    try {
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(150, ctx.currentTime);
+      gain.gain.setValueAtTime(0.3, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.8);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.8);
+    } catch (e) {}
+  }
+
+  function resetDeck() {
+    const selected = document.getElementById("themeSelect").value;
+    deck = [];
+    if (selected === "ALL") {
+      for (const [theme, items] of Object.entries(ALL_CATEGORIES)) {
+        items.forEach(item => deck.push({ theme, text: item }));
+      }
+    } else {
+      ALL_CATEGORIES[selected].forEach(item => deck.push({ theme: selected, text: item }));
+    }
+    // Fisher-Yates shuffle
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+    updateDeckCount();
+  }
+
+  function updateDeckCount() {
+    document.getElementById("deckRemaining").textContent = `${deck.length} categories remaining in deck`;
+  }
+
+  function nextCategory() {
+    if (deck.length === 0) {
+      resetDeck();
+    }
+    const card = deck.pop();
+    document.getElementById("categoryTheme").textContent = card.theme;
+    document.getElementById("categoryDisplay").textContent = card.text;
+    namedCount = 0;
+    document.getElementById("namedDisplay").textContent = namedCount;
+    resetTimer();
+    updateDeckCount();
+  }
+
+  function changeWager(delta) {
+    wager = Math.max(1, wager + delta);
+    document.getElementById("wagerDisplay").textContent = wager;
+  }
+
+  function changeNamed(delta) {
+    namedCount = Math.max(0, namedCount + delta);
+    document.getElementById("namedDisplay").textContent = namedCount;
+  }
+
+  function setTimerDuration() {
+    duration = parseInt(document.getElementById("durationSelect").value, 10);
+    resetTimer();
+  }
+
+  function updateTimerDisplay() {
+    const el = document.getElementById("timerDisplay");
+    el.textContent = timeLeft;
+    if (timeLeft <= 5 && timeLeft > 0) {
+      el.classList.add("low");
+    } else {
+      el.classList.remove("low");
+    }
+  }
+
+  function toggleTimer() {
+    const btn = document.getElementById("startBtn");
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      btn.textContent = "Resume";
+      btn.className = "success";
+    } else {
+      if (timeLeft <= 0) timeLeft = duration;
+      btn.textContent = "Pause";
+      btn.className = "warning";
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          btn.textContent = "Start";
+          btn.className = "success";
+          playBuzzer();
+        }
+      }, 1000);
+    }
+  }
+
+  function resetTimer() {
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+    timeLeft = duration;
+    updateTimerDisplay();
+    const btn = document.getElementById("startBtn");
+    btn.textContent = "Start";
+    btn.className = "success";
+  }
+
+  function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+  function renderPlayers() {
+    const list = document.getElementById("playerList");
+    list.innerHTML = "";
+    try { localStorage.setItem("bidalist-players", JSON.stringify(players)); } catch(e) {}
+    players.forEach((p, idx) => {
+      const row = document.createElement("div");
+      row.className = "player-row";
+      row.innerHTML = `
+        <span class="player-name">${escapeHtml(p.name)}</span>
+        <div class="player-actions">
+          <button class="secondary small-btn" onclick="updateScore(${idx}, -1)">−1</button>
+          <span class="player-score">${p.score}</span>
+          <button class="success small-btn" onclick="updateScore(${idx}, 1)">+1</button>
+          <button class="danger small-btn" onclick="removePlayer(${idx})" title="Remove">✕</button>
+        </div>
+      `;
+      list.appendChild(row);
+    });
+  }
+
+  function addPlayer() {
+    const input = document.getElementById("newPlayerName");
+    const name = input.value.trim();
+    if (!name) return;
+    players.push({ name, score: 0 });
+    input.value = "";
+    renderPlayers();
+  }
+
+  function updateScore(idx, delta) {
+    players[idx].score += delta;
+    renderPlayers();
+  }
+
+  function removePlayer(idx) {
+    players.splice(idx, 1);
+    renderPlayers();
+  }
+
+  try { const saved = JSON.parse(localStorage.getItem("bidalist-players")); if (Array.isArray(saved) && saved.every(p => typeof p.name === "string" && Number.isFinite(p.score))) players = saved; } catch(e) {}
+  resetDeck();
+  renderPlayers();
+  if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+</script>
+</body>
+</html>
