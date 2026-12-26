@@ -26,14 +26,15 @@ let deck = [];
 let totalDeckSize = 0;
 let currentCard = null;
 let isCardRevealed = false;
+let isCurrentCardAccepted = false;
 let isAnimatingCard = false;
 let roundNum = 1;
 let wager = 5;
 let duration = 30;
 let timeLeft = 30;
 let timerInterval = null;
-let revealCountdownInterval = null;
 let selectedAvatarIdx = 0;
+
 let players = [
   { name: "Player 1", score: 0, avatar: AVATARS[0] },
   { name: "Player 2", score: 0, avatar: AVATARS[1] }
@@ -43,18 +44,16 @@ function $(id) {
   return document.getElementById(id);
 }
 
-/* SCREEN NAVIGATION */
-
 function showScreen(screenId) {
   document.querySelectorAll(".game-screen").forEach(screen => {
     screen.classList.remove("active");
   });
-
   const target = $(screenId);
   if (target) target.classList.add("active");
-
   window.scrollTo({ top: 0, behavior: "instant" });
 }
+
+/* SETUP FLOW */
 
 function showRules() {
   showScreen("screenRules");
@@ -67,14 +66,10 @@ function showPlayersSetup() {
   ArcadeAudio.playClick();
 }
 
-/* PLAYER SETUP AND CONFIRMATION */
-
 function updateConfirmation() {
   const theme = $("themeSelect").value;
-
   $("confirmTheme").textContent =
     theme === "ALL" ? "ALL THEMES SHUFFLED" : theme.toUpperCase();
-
   $("confirmDuration").textContent = `${duration} SECONDS`;
   $("confirmPlayerCount").textContent =
     `${players.length} PLAYER${players.length === 1 ? "" : "S"}`;
@@ -83,7 +78,7 @@ function updateConfirmation() {
   list.innerHTML = "";
 
   players.forEach(player => {
-    const item = document.createElement("li");
+    const item = document.createElement("div");
     item.className = "confirm-player";
 
     const avatar = document.createElement("img");
@@ -99,13 +94,15 @@ function updateConfirmation() {
 }
 
 function showConfirmation() {
+  const error = $("playersError");
+
   if (players.length < 1) {
-    $("playersError").textContent = "ADD AT LEAST ONE PLAYER TO CONTINUE.";
+    error.textContent = "ADD AT LEAST ONE PLAYER TO CONTINUE.";
     ArcadeAudio.playError();
     return;
   }
 
-  $("playersError").textContent = "";
+  error.textContent = "";
   updateConfirmation();
   showScreen("screenConfirm");
   ArcadeAudio.playClick();
@@ -115,14 +112,11 @@ function beginGame() {
   if (!players.length) return;
 
   players.forEach(player => player.score = 0);
-
   roundNum = 1;
-  wager = 5;
-  $("roundCounter").textContent = "1";
-  $("wagerDisplay").textContent = wager;
+  $("roundCounter").textContent = "ROUND 1";
 
   resetDeck();
-  dealCard();
+  dealCard(null);
   renderGamePlayers();
 
   showScreen("screenPlay");
@@ -155,16 +149,17 @@ function resetDeck() {
 
   currentCard = null;
   isCardRevealed = false;
+  isCurrentCardAccepted = false;
 
-  $("activeCard").classList.remove("revealed", "swipe-left", "swipe-right");
-  $("activeCard").style.transform = "";
+  const card = $("activeCard");
+  card.classList.remove("revealed", "swipe-left", "swipe-right", "crumbling", "dragging");
+  card.style.transform = "";
+
+  const inner = card.querySelector(".card-inner");
+  inner.style.transform = "";
 
   $("categoryTheme").textContent = "READY";
   $("categoryDisplay").textContent = "TAP TO REVEAL";
-
-  $("btnAccept").textContent = "REVEAL CARD";
-
-  resetTimer();
   updateDeckCount();
 }
 
@@ -172,156 +167,116 @@ function updateDeckCount() {
   $("deckRemaining").textContent = `${deck.length} / ${totalDeckSize}`;
 }
 
-/* TIMER AND REVEAL COUNTDOWN */
+/* GENTLER PIXEL DESTRUCTION */
 
-function stopRevealCountdown() {
-  if (revealCountdownInterval !== null) {
-    clearInterval(revealCountdownInterval);
-    revealCountdownInterval = null;
-  }
-
-  const display = $("timerDisplay");
-  if (display) display.classList.remove("countdown-active");
+function clearPixelFragments(activeCard) {
+  const layer = activeCard.querySelector(".pixel-fragment-layer");
+  if (layer) layer.remove();
+  activeCard.classList.remove("pixel-destroying");
 }
 
-function updateTimerDisplay() {
-  const display = $("timerDisplay");
-  display.textContent = timeLeft;
-  display.classList.toggle("low", timeLeft > 0 && timeLeft <= 10);
-}
+function createPixelDestruction(activeCard) {
+  clearPixelFragments(activeCard);
 
-function startGameTimer() {
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
+  const original = activeCard.querySelector(".card-inner");
+  if (!original) return 560;
 
-  timeLeft = duration;
-  updateTimerDisplay();
+  const width = original.offsetWidth;
+  const height = original.offsetHeight;
+  if (!width || !height) return 560;
 
-  timerInterval = setInterval(() => {
-    timeLeft -= 1;
-    updateTimerDisplay();
+  const columns = 5;
+  const rows = 6;
+  const tileWidth = width / columns;
+  const tileHeight = height / rows;
 
-    if (timeLeft > 0 && timeLeft <= 10) {
-      ArcadeAudio.playWarningTick();
-    } else if (timeLeft > 10) {
-      ArcadeAudio.playTick();
+  const layer = document.createElement("div");
+  layer.className = "pixel-fragment-layer";
+  layer.setAttribute("aria-hidden", "true");
+  activeCard.appendChild(layer);
+  activeCard.classList.add("pixel-destroying");
+
+  const random = (min, max) => Math.random() * (max - min) + min;
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+      const x = col * tileWidth;
+      const y = row * tileHeight;
+
+      const fragment = document.createElement("div");
+      fragment.className = "pixel-fragment";
+
+      const tile = original.cloneNode(true);
+      tile.removeAttribute("id");
+      tile.querySelectorAll("[id]").forEach(el => el.removeAttribute("id"));
+
+      tile.style.position = "absolute";
+      tile.style.left = `${-x}px`;
+      tile.style.top = `${-y}px`;
+      tile.style.width = `${width}px`;
+      tile.style.height = `${height}px`;
+      tile.style.margin = "0";
+      tile.style.transformOrigin = "center center";
+      tile.style.pointerEvents = "none";
+
+      fragment.appendChild(tile);
+      fragment.style.left = `${x}px`;
+      fragment.style.top = `${y}px`;
+      fragment.style.width = `${tileWidth + 1}px`;
+      fragment.style.height = `${tileHeight + 1}px`;
+
+      const centreX = x + tileWidth / 2 - width / 2;
+      const centreY = y + tileHeight / 2 - height / 2;
+
+      const dx = centreX * 0.45 + random(-18, 18);
+      const dy = centreY * 0.45 + random(-20, 20);
+
+      fragment.style.setProperty("--dx", `${dx}px`);
+      fragment.style.setProperty("--dy", `${dy}px`);
+      fragment.style.setProperty("--dx-mid", `${dx * 0.45}px`);
+      fragment.style.setProperty("--dy-mid", `${dy * 0.45}px`);
+      fragment.style.setProperty("--rot", `${random(-14, 14)}deg`);
+      fragment.style.setProperty("--rot-mid", `${random(-6, 6)}deg`);
+      fragment.style.animationDelay = `${random(0, 45)}ms`;
+      fragment.style.animationDuration = `${random(400, 470)}ms`;
+
+      layer.appendChild(fragment);
     }
-
-    if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timeLeft = 0;
-      updateTimerDisplay();
-      ArcadeAudio.playBuzzer();
-    }
-  }, 1000);
-}
-
-function startRevealCountdown() {
-  stopRevealCountdown();
-
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
   }
 
-  let count = 3;
-  const display = $("timerDisplay");
-
-  display.classList.add("countdown-active");
-  display.textContent = count;
-
-  ArcadeAudio.playWarningTick();
-
-  revealCountdownInterval = setInterval(() => {
-    count -= 1;
-
-    if (count > 0) {
-      display.textContent = count;
-      ArcadeAudio.playWarningTick();
-      return;
-    }
-
-    clearInterval(revealCountdownInterval);
-    revealCountdownInterval = null;
-
-    display.classList.remove("countdown-active");
-
-    ArcadeAudio.playClick();
-    startGameTimer();
-  }, 1000);
-}
-
-function resetTimer() {
-  stopRevealCountdown();
-
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-
-  timeLeft = duration;
-  updateTimerDisplay();
-}
-
-function setTimerDuration(seconds) {
-  duration = seconds;
-
-  document.querySelectorAll(".duration-btn").forEach(button => {
-    button.classList.toggle(
-      "active",
-      Number(button.dataset.duration) === seconds
-    );
-  });
-
-  resetTimer();
+  return 560;
 }
 
 /* CARD PROGRESSION */
 
-
-function revealCard() {
-  if (!currentCard || isAnimatingCard || isCardRevealed) return;
-
-  isCardRevealed = true;
-
-  const activeCard = $("activeCard");
-  const categoryTheme = $("categoryTheme");
-  const categoryDisplay = $("categoryDisplay");
-
-  categoryTheme.textContent = currentCard.theme;
-  categoryDisplay.textContent = currentCard.text;
-
-  activeCard.classList.add("revealed");
-  $("btnAccept").textContent = "NEXT CARD";
-
-  ArcadeAudio.playReveal();
-  startRevealCountdown();
-}
-
 function dealCard(direction = null) {
   if (isAnimatingCard) return;
-
-  resetTimer();
+  if (!currentCard && deck.length === 0) resetDeck();
 
   const activeCard = $("activeCard");
+  const completedAcceptedRound =
+    direction === "right" || isCurrentCardAccepted;
 
   function loadNextCard() {
-    activeCard.classList.remove("revealed", "swipe-left", "swipe-right");
+    clearPixelFragments(activeCard);
+
+    activeCard.classList.remove(
+      "swipe-left", "swipe-right", "revealed", "dragging", "crumbling"
+    );
     activeCard.style.transform = "";
 
-    isCardRevealed = false;
+    const inner = activeCard.querySelector(".card-inner");
+    inner.style.transform = "";
 
-    if (direction === "right") {
+    if (completedAcceptedRound) {
       roundNum += 1;
-      $("roundCounter").textContent = roundNum;
+      $("roundCounter").textContent = `ROUND ${roundNum}`;
     }
 
-    if (deck.length === 0) {
-      resetDeck();
-    }
+    isCardRevealed = false;
+    isCurrentCardAccepted = false;
+
+    if (deck.length === 0) resetDeck();
 
     currentCard = deck.pop();
 
@@ -332,11 +287,9 @@ function dealCard(direction = null) {
 
     $("categoryTheme").textContent = currentCard.theme;
     $("categoryDisplay").textContent = currentCard.text;
-    $("btnAccept").textContent = "REVEAL CARD";
 
-    updateDeckCount();
     resetTimer();
-
+    updateDeckCount();
     isAnimatingCard = false;
   }
 
@@ -349,33 +302,34 @@ function dealCard(direction = null) {
 
   if (direction === "left") {
     ArcadeAudio.playSwipe();
-    activeCard.classList.add("swipe-left");
-  } else {
+    const animationDuration = createPixelDestruction(activeCard);
+
+    setTimeout(loadNextCard, animationDuration);
+  } else if (direction === "right") {
+    isCurrentCardAccepted = true;
     ArcadeAudio.playSwipe();
     activeCard.classList.add("swipe-right");
+    setTimeout(loadNextCard, 300);
   }
-
-  setTimeout(loadNextCard, 300);
 }
-
 
 function nextCard() {
   if (!currentCard || isAnimatingCard) return;
-
-  if (!isCardRevealed) {
-    revealCard();
-    return;
-  }
-
   ArcadeAudio.playClick();
   dealCard("right");
 }
 
-/* CARD SWIPES */
+function revealCard() {
+  if (!currentCard || isAnimatingCard || isCardRevealed) return;
+  isCardRevealed = true;
+  $("activeCard").classList.add("revealed");
+  ArcadeAudio.playReveal();
+}
+
+/* SWIPE GESTURES */
 
 function setupSwipeGestures() {
   const card = $("activeCard");
-
   let startX = 0;
   let currentX = 0;
   let dragging = false;
@@ -385,102 +339,153 @@ function setupSwipeGestures() {
     dragging = false;
     activePointerId = null;
     card.classList.remove("dragging");
-
-    if (!isAnimatingCard) {
-      card.style.transform = "";
-    }
-
+    if (!isAnimatingCard) card.style.transform = "";
     currentX = 0;
   }
 
-  card.addEventListener("pointerdown", event => {
+  card.addEventListener("pointerdown", e => {
     if (isAnimatingCard || dragging) return;
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (e.pointerType === "mouse" && e.button !== 0) return;
 
     dragging = true;
-    activePointerId = event.pointerId;
-    startX = event.clientX;
+    activePointerId = e.pointerId;
+    startX = e.clientX;
     currentX = 0;
-
     card.classList.add("dragging");
 
-    if (card.setPointerCapture) {
-      card.setPointerCapture(event.pointerId);
-    }
+    if (card.setPointerCapture) card.setPointerCapture(e.pointerId);
   });
 
-  card.addEventListener("pointermove", event => {
-    if (!dragging || event.pointerId !== activePointerId) return;
-
-    currentX = event.clientX - startX;
-    card.style.transform =
-      `translateX(${currentX}px) rotate(${currentX * 0.045}deg)`;
+  card.addEventListener("pointermove", e => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    currentX = e.clientX - startX;
+    card.style.transform = `translateX(${currentX}px) rotate(${currentX * 0.045}deg)`;
   });
 
-  card.addEventListener("pointerup", event => {
-    if (!dragging || event.pointerId !== activePointerId) return;
-
-    const distance = currentX;
+  card.addEventListener("pointerup", e => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    const swipeDistance = currentX;
     resetDrag();
 
     if (isAnimatingCard) return;
-
-    if (distance < -90) {
-      dealCard("left");
-    } else if (distance > 90) {
-      dealCard("right");
-    } else if (Math.abs(distance) < 10) {
-      revealCard();
-    }
+    if (swipeDistance < -90) dealCard("left");
+    else if (swipeDistance > 90) dealCard("right");
+    else if (Math.abs(swipeDistance) < 10) revealCard();
   });
 
-  card.addEventListener("pointercancel", resetDrag);
+  card.addEventListener("pointercancel", e => {
+    if (dragging && e.pointerId === activePointerId) resetDrag();
+  });
+
+  card.addEventListener("lostpointercapture", e => {
+    if (dragging && e.pointerId === activePointerId) resetDrag();
+  });
 }
 
 /* WAGER */
 
-function changeWager(amount) {
-  wager = Math.max(1, Math.min(20, wager + amount));
+function changeWager(delta) {
+  wager = Math.max(1, Math.min(20, wager + delta));
   $("wagerDisplay").textContent = wager;
   ArcadeAudio.playClick();
 }
 
-/* AVATARS AND PLAYER LIST */
+/* TIMER */
+
+function setTimerDuration(sec) {
+  duration = sec;
+
+  document.querySelectorAll(".duration-btn").forEach(btn => {
+    btn.classList.toggle("active", parseInt(btn.dataset.sec, 10) === sec);
+  });
+
+  resetTimer();
+}
+
+function updateTimerDisplay() {
+  const el = $("timerDisplay");
+  el.textContent = timeLeft;
+  el.classList.toggle("low", timeLeft > 0 && timeLeft <= 10);
+}
+
+function toggleTimer() {
+  ArcadeAudio.playClick();
+  const btn = $("timerStartBtn");
+
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    btn.textContent = "RESUME TIMER";
+    ArcadeAudio.playPause(true);
+  } else {
+    if (timeLeft <= 0) timeLeft = duration;
+
+    btn.textContent = "PAUSE TIMER";
+    ArcadeAudio.playPause(false);
+
+    timerInterval = setInterval(() => {
+      timeLeft -= 1;
+      updateTimerDisplay();
+
+      if (timeLeft > 0 && timeLeft <= 10) ArcadeAudio.playWarningTick();
+      else if (timeLeft > 10) ArcadeAudio.playTick();
+
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "START TIMER";
+        ArcadeAudio.playBuzzer();
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+
+  timeLeft = duration;
+  updateTimerDisplay();
+  $("timerStartBtn").textContent = "START TIMER";
+}
+
+/* AVATARS AND PLAYERS */
 
 function updateAvatarPreview() {
   $("currentAvatarImg").src = AVATARS[selectedAvatarIdx];
 }
 
 function renderSetupPlayers() {
-  const list = $("setupPlayerList");
-  list.innerHTML = "";
+  const wrap = $("setupPlayerList");
+  wrap.innerHTML = "";
 
-  players.forEach((player, index) => {
-    const item = document.createElement("li");
+  players.forEach((p, idx) => {
+    const chip = document.createElement("div");
+    chip.className = "setup-player-chip";
+
+    const info = document.createElement("div");
+    info.style.cssText = "display:flex;align-items:center;gap:8px;min-width:0;";
 
     const avatar = document.createElement("img");
-    avatar.src = player.avatar;
+    avatar.src = p.avatar;
     avatar.alt = "";
-    avatar.style.width = "34px";
-    avatar.style.height = "34px";
-    avatar.style.objectFit = "contain";
-    avatar.style.verticalAlign = "middle";
-    avatar.style.marginRight = "10px";
 
     const name = document.createElement("span");
-    name.textContent = player.name;
+    name.style.cssText = "font-weight:800;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+    name.textContent = p.name;
+
+    info.append(avatar, name);
 
     const remove = document.createElement("button");
+    remove.className = "arcade-btn danger-btn small-btn";
     remove.textContent = "✕";
-    remove.className = "secondary-btn";
-    remove.style.float = "right";
-    remove.style.padding = "5px 10px";
-    remove.setAttribute("aria-label", `Remove ${player.name}`);
+    remove.setAttribute("aria-label", `Remove ${p.name}`);
+    remove.addEventListener("click", () => removePlayer(idx));
 
-    remove.addEventListener("click", () => removePlayer(index));
-
-    item.append(avatar, name, remove);
-    list.appendChild(item);
+    chip.append(info, remove);
+    wrap.appendChild(chip);
   });
 }
 
@@ -489,13 +494,12 @@ function addPlayer() {
   const name = input.value.trim();
 
   if (!name) {
-    $("playersError").textContent = "PLEASE ENTER A PLAYER NAME.";
     ArcadeAudio.playError();
     input.focus();
     return;
   }
 
-  if (players.some(player => player.name.toLowerCase() === name.toLowerCase())) {
+  if (players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
     $("playersError").textContent = "THAT PLAYER NAME IS ALREADY IN USE.";
     ArcadeAudio.playError();
     return;
@@ -509,22 +513,21 @@ function addPlayer() {
 
   input.value = "";
   $("playersError").textContent = "";
-
   ArcadeAudio.playClick();
+
   renderSetupPlayers();
   renderGamePlayers();
   input.focus();
 }
 
-function removePlayer(index) {
+function removePlayer(idx) {
   if (players.length <= 1) {
     $("playersError").textContent = "YOU NEED AT LEAST ONE PLAYER.";
     ArcadeAudio.playError();
     return;
   }
 
-  players.splice(index, 1);
-
+  players.splice(idx, 1);
   ArcadeAudio.playClick();
   renderSetupPlayers();
   renderGamePlayers();
@@ -536,136 +539,136 @@ function renderGamePlayers() {
   const grid = $("gamePlayerGrid");
   grid.innerHTML = "";
 
-  players.forEach((player, index) => {
+  players.forEach((p, idx) => {
     const card = document.createElement("div");
-    card.className = "player-card";
+    card.className = "player-card-8bit";
+
+    const info = document.createElement("div");
+    info.className = "player-card-info";
 
     const avatar = document.createElement("img");
-    avatar.src = player.avatar;
+    avatar.src = p.avatar;
     avatar.alt = "";
-    avatar.style.width = "34px";
-    avatar.style.height = "34px";
-    avatar.style.objectFit = "contain";
 
+    const details = document.createElement("div");
     const name = document.createElement("div");
-    name.textContent = player.name;
-    name.style.fontWeight = "bold";
+    name.className = "player-card-name";
+    name.textContent = p.name;
 
     const score = document.createElement("div");
-    score.textContent = `${player.score} PTS`;
+    score.className = "player-card-score";
+    score.textContent = `${p.score} PTS`;
+
+    details.append(name, score);
+    info.append(avatar, details);
+
+    const controls = document.createElement("div");
+    controls.className = "player-card-btns";
 
     const minus = document.createElement("button");
-    minus.textContent = "−1";
-    minus.className = "secondary-btn";
-    minus.style.padding = "5px 10px";
-    minus.addEventListener("click", () => updateScore(index, -1));
+    minus.className = "arcade-btn secondary-btn small-btn";
+    minus.textContent = "-1";
+    minus.addEventListener("click", () => updateScore(idx, -1));
 
     const plus = document.createElement("button");
+    plus.className = "arcade-btn success-btn small-btn";
     plus.textContent = "+1";
-    plus.className = "primary-btn";
-    plus.style.padding = "5px 10px";
-    plus.addEventListener("click", () => updateScore(index, 1));
+    plus.addEventListener("click", () => updateScore(idx, 1));
 
-    card.append(avatar, name, score, minus, plus);
+    controls.append(minus, plus);
+    card.append(info, controls);
     grid.appendChild(card);
   });
 }
 
-/* SCORING AND WINNER */
+/* SCORING AND VICTORY */
 
-function updateScore(index, amount) {
-  if (!players[index]) return;
+function updateScore(idx, delta) {
+  if (!players[idx]) return;
 
-  players[index].score = Math.max(0, players[index].score + amount);
+  players[idx].score = Math.max(0, players[idx].score + delta);
 
-  if (amount > 0) {
-    ArcadeAudio.playScoreUp();
-  } else {
-    ArcadeAudio.playClick();
-  }
+  if (delta > 0) ArcadeAudio.playScoreUp();
+  else ArcadeAudio.playClick();
 
   renderGamePlayers();
 
-  if (players[index].score >= 10) {
-    openCelebration(players[index]);
-  }
+  if (players[idx].score >= 10) openCelebration(players[idx]);
 }
 
 function openCelebration(winner) {
   resetTimer();
-
   ArcadeAudio.stopMusic();
   ArcadeAudio.playVictory();
 
-  $("winnerAvatar").src = winner.avatar;
-  $("winnerName").textContent = winner.name.toUpperCase();
+  $("winnerAvatarImg").src = winner.avatar;
+  $("winnerNameText").textContent = winner.name.toUpperCase();
   $("winnerScoreText").textContent = `SCORE: ${winner.score} PTS`;
+
+  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const podium = $("finalStandingsPodium");
+  podium.innerHTML = "";
+
+  sorted.forEach((p, i) => {
+    const row = document.createElement("div");
+    row.className = "podium-row";
+
+    const playerName = document.createElement("span");
+    playerName.textContent = `#${i + 1} ${p.name}`;
+
+    const playerScore = document.createElement("span");
+    playerScore.textContent = `${p.score} PTS`;
+
+    row.append(playerName, playerScore);
+    podium.appendChild(row);
+  });
 
   showScreen("screenCelebration");
 }
 
-/* AUDIO BUTTONS */
+/* HTML SAFETY */
 
-function updateAudioButtons() {
-  const musicButton = $("toggleMusicBtn");
-  const sfxButton = $("toggleSfxBtn");
-
-  if (musicButton && !musicButton.dataset.ready) {
-    musicButton.dataset.ready = "true";
-  }
-
-  if (sfxButton && !sfxButton.dataset.ready) {
-    sfxButton.dataset.ready = "true";
-  }
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, m => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[m]));
 }
 
 /* EVENT BINDINGS */
 
 function bindEvents() {
   $("startGameBtn").addEventListener("click", showRules);
-
   $("continueRulesBtn").addEventListener("click", showPlayersSetup);
-
-  $("rulesBackBtn").addEventListener("click", () => {
-    showScreen("screenSetup");
-  });
-
-  $("playersBackBtn").addEventListener("click", () => {
-    showScreen("screenRules");
-  });
-
+  $("rulesBackBtn").addEventListener("click", () => showScreen("screenSetup"));
+  $("playersBackBtn").addEventListener("click", () => showScreen("screenRules"));
   $("playersContinueBtn").addEventListener("click", showConfirmation);
-
-  $("confirmBackBtn").addEventListener("click", () => {
-    showScreen("screenPlayers");
-  });
-
+  $("confirmBackBtn").addEventListener("click", () => showScreen("screenPlayers"));
   $("beginGameBtn").addEventListener("click", beginGame);
 
   $("prevAvatarBtn").addEventListener("click", () => {
-    selectedAvatarIdx =
-      (selectedAvatarIdx - 1 + AVATARS.length) % AVATARS.length;
-
+    selectedAvatarIdx = (selectedAvatarIdx - 1 + AVATARS.length) % AVATARS.length;
     updateAvatarPreview();
     ArcadeAudio.playClick();
   });
 
   $("nextAvatarBtn").addEventListener("click", () => {
     selectedAvatarIdx = (selectedAvatarIdx + 1) % AVATARS.length;
-
     updateAvatarPreview();
     ArcadeAudio.playClick();
   });
 
   $("addPlayerBtn").addEventListener("click", addPlayer);
-
-  $("newPlayerName").addEventListener("keydown", event => {
-    if (event.key === "Enter") addPlayer();
+  $("newPlayerName").addEventListener("keydown", e => {
+    if (e.key === "Enter") addPlayer();
   });
 
-  document.querySelectorAll(".duration-btn").forEach(button => {
-    button.addEventListener("click", () => {
-      setTimerDuration(Number(button.dataset.duration));
+  document.querySelectorAll(".duration-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      setTimerDuration(parseInt(btn.dataset.sec, 10));
       ArcadeAudio.playClick();
     });
   });
@@ -680,6 +683,7 @@ function bindEvents() {
   $("wagerMinus").addEventListener("click", () => changeWager(-1));
   $("wagerPlus").addEventListener("click", () => changeWager(1));
 
+  $("timerStartBtn").addEventListener("click", toggleTimer);
   $("timerResetBtn").addEventListener("click", () => {
     resetTimer();
     ArcadeAudio.playClick();
@@ -693,49 +697,40 @@ function bindEvents() {
   });
 
   $("playAgainBtn").addEventListener("click", () => {
-    players.forEach(player => player.score = 0);
+    players.forEach(p => p.score = 0);
     beginGame();
   });
 
-  $("backToSetupBtn").addEventListener("click", () => {
-    players.forEach(player => player.score = 0);
-
+  $("returnMenuBtn").addEventListener("click", () => {
+    players.forEach(p => p.score = 0);
     renderSetupPlayers();
     renderGamePlayers();
-
     ArcadeAudio.stopMusic();
     showScreen("screenSetup");
   });
 
   $("toggleMusicBtn").addEventListener("click", () => {
     const enabled = ArcadeAudio.toggleMusic();
-
-    $("toggleMusicBtn").textContent =
-      `MUSIC: ${enabled ? "ON" : "OFF"}`;
-
     $("toggleMusicBtn").classList.toggle("muted", !enabled);
+    $("toggleMusicBtn").querySelector(".btn-text").textContent =
+      `MUSIC: ${enabled ? "ON" : "OFF"}`;
   });
 
   $("toggleSfxBtn").addEventListener("click", () => {
     const enabled = ArcadeAudio.toggleSfx();
-
-    $("toggleSfxBtn").textContent =
-      `SFX: ${enabled ? "ON" : "OFF"}`;
-
     $("toggleSfxBtn").classList.toggle("muted", !enabled);
+    $("toggleSfxBtn").querySelector(".btn-text").textContent =
+      `SFX: ${enabled ? "ON" : "OFF"}`;
   });
 }
 
 /* STARTUP */
 
 document.addEventListener("DOMContentLoaded", () => {
-  bindEvents();
+  resetDeck();
   updateAvatarPreview();
   renderSetupPlayers();
   renderGamePlayers();
   setupSwipeGestures();
-  updateAudioButtons();
-
-  resetDeck();
-  resetTimer();
+  bindEvents();
 });
