@@ -232,10 +232,13 @@ function dealCard(direction = null) {
 
   const activeCard = $("activeCard");
 
-  // Only accepting a category advances the round.
-  const completedAcceptedRound = isCurrentCardAccepted;
+  // Accepting this card advances the round.
+  const completedAcceptedRound =
+    direction === "right" || isCurrentCardAccepted;
 
   function loadNextCard() {
+    clearPixelFragments(activeCard);
+
     activeCard.classList.remove(
       "swipe-left",
       "swipe-right",
@@ -249,7 +252,6 @@ function dealCard(direction = null) {
     const inner = activeCard.querySelector(".card-inner");
     inner.style.transform = "";
 
-    // Advance round only after accepting the previous category.
     if (completedAcceptedRound) {
       roundNum += 1;
       $("roundCounter").textContent = `ROUND ${roundNum}`;
@@ -258,7 +260,6 @@ function dealCard(direction = null) {
     isCardRevealed = false;
     isCurrentCardAccepted = false;
 
-    // Rebuild and shuffle the deck if exhausted.
     if (deck.length === 0) {
       resetDeck();
     }
@@ -279,7 +280,7 @@ function dealCard(direction = null) {
     isAnimatingCard = false;
   }
 
-  // Initial card: no animation.
+  // Initial card.
   if (!direction) {
     loadNextCard();
     return;
@@ -288,16 +289,19 @@ function dealCard(direction = null) {
   isAnimatingCard = true;
 
   if (direction === "left") {
-    // DISCARD: pixel crumble.
+
+    // DISCARD: explode into pixel fragments.
     ArcadeAudio.playSwipe();
 
-    activeCard.classList.add("crumbling");
+    const animationDuration =
+      createPixelDestruction(activeCard);
 
     setTimeout(() => {
       loadNextCard();
-    }, 470);
+    }, animationDuration);
 
   } else if (direction === "right") {
+
     // ACCEPT: swipe off to the right.
     isCurrentCardAccepted = true;
 
