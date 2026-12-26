@@ -1,87 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Bid-a-List</title>
-<style>
-  :root{--pink:#ff4fe1;--cyan:#5cebff;--gold:#ffe66d;--panel:rgba(18,7,44,.9)}
-  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-  body{min-height:100dvh;color:#fff;padding:14px;background:#0b041c url("./1798239678309.jpg") center/cover fixed}
-  .wrap{max-width:680px;margin:0 auto;display:grid;gap:12px}
-  .panel{background:var(--panel);border:1px solid rgba(255,79,225,.5);border-radius:16px;padding:14px}
-  .logo{display:block;max-width:300px;width:100%;height:auto;margin:0 auto 8px}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center}
-  select,input{background:#0d0522;color:#fff;border:1px solid rgba(92,235,255,.4);border-radius:10px;padding:10px;flex:1;min-width:140px}
-  button{border:0;border-radius:10px;padding:10px 14px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pink),#7c3aed);cursor:pointer}
-  .sec{background:#271452}.ok{background:#10b981;color:#052e16}.warn{background:#f59e0b;color:#1c1917}
-  .card{min-height:190px;border-radius:20px;border:2px solid var(--cyan);padding:20px;background:linear-gradient(155deg,rgba(67,17,115,.94),rgba(13,24,54,.96));display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center}
-  .badge{font-size:.75rem;font-weight:900;color:var(--gold);text-transform:uppercase}
-  .cat{font-size:1.5rem;font-weight:900}
-  .big{font-size:2.2rem;font-weight:900;color:var(--cyan);font-variant-numeric:tabular-nums}
-  .wheel{width:88px;height:88px;object-fit:contain;transition:transform 1.1s cubic-bezier(.15,.85,.25,1)}
-  .player{display:flex;justify-content:space-between;align-items:center;background:#0d0522;padding:10px;border-radius:12px;margin-top:8px}
-  .sheets{display:grid;grid-template-columns:1fr 1fr;gap:8px}.sheets img{width:100%;border-radius:12px}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Bid-a-List • 8-Bit Party Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0b0d1b">
+  <link rel="apple-touch-icon" href="assets/1798242620106.png">
 </head>
 <body>
-<div class="wrap">
-  <div class="panel" style="text-align:center">
-    <img class="logo" src="./1798239665144.png" alt="Bid-a-List">
-    <select id="themeSelect" onchange="resetDeck()">
-      <option value="ALL">All Themes Shuffled (600)</option>
-      <option value="General">General (100)</option>
-      <option value="Pop Culture">Pop Culture (50)</option>
-      <option value="Movies">Movies (50)</option>
-      <option value="The 90s">The 90s (50)</option>
-      <option value="The 2010s">The 2010s (50)</option>
-      <option value="Geography">Pub Quiz: Geography (50)</option>
-      <option value="History">Pub Quiz: History (50)</option>
-      <option value="Sport">Pub Quiz: Sport (50)</option>
-      <option value="Science & Nature">Pub Quiz: Science & Nature (50)</option>
-      <option value="Music">Pub Quiz: Music (50)</option>
-      <option value="Arts & Literature">Pub Quiz: Arts & Literature (50)</option>
-    </select>
+  <div class="arcade-container">
+    <header class="arcade-header">
+      <div class="header-content">
+        <img src="assets/1798242544933.png" alt="Bid-a-List" class="game-logo" id="headerLogo">
+        <div class="header-tagline">8-BIT PARTY ARCADE</div>
+      </div>
+      <div class="audio-controls">
+        <button id="toggleMusicBtn" class="arcade-mini-btn" title="Toggle Music">
+          <span class="btn-pixel-icon">🎵</span> <span class="btn-text">MUSIC: ON</span>
+        </button>
+        <button id="toggleSfxBtn" class="arcade-mini-btn" title="Toggle Sound Effects">
+          <span class="btn-pixel-icon">🔊</span> <span class="btn-text">SFX: ON</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="arcade-screen">
+      <section id="screenSetup" class="game-screen active">
+        <div class="setup-box panel-8bit">
+          <h2 class="pixel-heading text-pink">SELECT THEME DECK</h2>
+          <div class="input-row">
+            <select id="themeSelect">
+              <option value="ALL">ALL THEMES SHUFFLED (600 Categories)</option>
+              <option value="General">GENERAL (100)</option>
+              <option value="Pop Culture">POP CULTURE (50)</option>
+              <option value="Movies">MOVIES (50)</option>
+              <option value="The 90s">THE 90S (50)</option>
+              <option value="The 2010s">THE 2010S (50)</option>
+              <option value="Geography">PUB QUIZ: GEOGRAPHY (50)</option>
+              <option value="History">PUB QUIZ: HISTORY (50)</option>
+              <option value="Sport">PUB QUIZ: SPORT (50)</option>
+              <option value="Science & Nature">PUB QUIZ: SCIENCE & NATURE (50)</option>
+              <option value="Music">PUB QUIZ: MUSIC (50)</option>
+              <option value="Arts & Literature">PUB QUIZ: ARTS & LITERATURE (50)</option>
+            </select>
+          </div>
+
+          <h2 class="pixel-heading text-mint">TIMER DURATION</h2>
+          <div class="timer-duration-options">
+            <button class="duration-btn active" data-sec="30">30S</button>
+            <button class="duration-btn" data-sec="45">45S</button>
+            <button class="duration-btn" data-sec="60">60S</button>
+          </div>
+        </div>
+
+        <div class="setup-box panel-8bit">
+          <h2 class="pixel-heading text-yellow">PLAYER MANAGEMENT</h2>
+          <div class="add-player-row">
+            <div class="avatar-carousel">
+              <button id="prevAvatarBtn" class="carousel-btn">◀</button>
+              <div class="avatar-preview-box">
+                <img id="currentAvatarImg" src="assets/1798242549536.png" alt="Avatar Preview">
+              </div>
+              <button id="nextAvatarBtn" class="carousel-btn">▶</button>
+            </div>
+            <div class="player-input-wrap">
+              <input type="text" id="newPlayerName" placeholder="ENTER PLAYER NAME..." maxlength="12">
+              <button id="addPlayerBtn" class="arcade-btn success-btn">ADD +</button>
+            </div>
+          </div>
+
+          <div class="setup-player-list" id="setupPlayerList"></div>
+        </div>
+
+        <button id="startGameBtn" class="arcade-btn start-game-btn pulse-glow">
+          INSERT COIN • START GAME
+        </button>
+      </section>
+
+      <section id="screenPlay" class="game-screen">
+        <div class="play-header-stats">
+          <div class="stat-badge panel-8bit text-lavender">
+            <div class="stat-label">ROUND</div>
+            <div id="roundCounter" class="stat-val">ROUND 1</div>
+          </div>
+          <div class="stat-badge panel-8bit text-mint">
+            <div class="stat-label">DECK REMAINING</div>
+            <div id="deckRemaining" class="stat-val">600 / 600</div>
+          </div>
+        </div>
+
+        <div class="card-stack-container" id="cardStackContainer">
+          <div class="tinder-card card-bottom panel-8bit" id="cardBottom">
+            <div class="card-back-art"></div>
+          </div>
+          <div class="tinder-card card-middle panel-8bit" id="cardMiddle">
+            <div class="card-back-art"></div>
+          </div>
+          <div class="tinder-card card-top panel-8bit" id="activeCard">
+            <div class="card-inner">
+              <div class="card-face card-back" id="cardFaceBack">
+                <div class="card-back-art">
+                  <img src="assets/1798242655428.png" alt="Card Back" class="pixel-card-pattern">
+                  <div class="card-prompt-text">TAP TO REVEAL!</div>
+                </div>
+              </div>
+              <div class="card-face card-front" id="cardFaceFront">
+                <img src="assets/1798242658410.png" alt="Card Frame" class="pixel-card-frame">
+                <div class="card-content-overlay">
+                  <div class="badge-8bit text-pink" id="categoryTheme">READY</div>
+                  <div class="category-text" id="categoryDisplay">TAP NEXT CATEGORY</div>
+                  <div class="swipe-hint-banner">
+                    <span class="swipe-arrow">◀ DISCARD</span>
+                    <span class="swipe-heart">ACCEPT ▶</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="swipe-action-controls">
+          <button id="btnDiscard" class="arcade-btn danger-btn flex-1">◀ DISCARD</button>
+          <button id="btnAccept" class="arcade-btn success-btn flex-1">PLAY THIS ▶</button>
+        </div>
+
+        <div class="gameplay-dashboard panel-8bit">
+          <div class="dashboard-row">
+            <div class="dash-block text-yellow">
+              <div class="dash-title">TARGET WAGER</div>
+              <div class="wager-adjuster">
+                <button class="adjust-btn" id="wagerMinus">−</button>
+                <div class="wager-num" id="wagerDisplay">5</div>
+                <button class="adjust-btn" id="wagerPlus">+</button>
+              </div>
+              <button class="arcade-btn warning-btn small-btn" id="spinWheelBtn">
+                SPIN WHEEL 🎡
+              </button>
+            </div>
+
+            <div class="dash-block text-pink timer-block">
+              <div class="dash-title">COUNTDOWN</div>
+              <div class="timer-digits" id="timerDisplay">30</div>
+              <div class="timer-controls">
+                <button class="arcade-btn success-btn" id="timerStartBtn">START</button>
+                <button class="arcade-btn secondary-btn" id="timerResetBtn">RESET</button>
+              </div>
+            </div>
+
+            <div class="dash-block text-mint">
+              <div class="dash-title">NAMED SO FAR</div>
+              <div class="named-counter-box">
+                <button class="adjust-btn" id="namedMinus">−</button>
+                <div class="named-num" id="namedDisplay">0</div>
+                <button class="adjust-btn" id="namedPlus">+</button>
+              </div>
+              <div class="target-status" id="targetStatus">0 / 5</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="in-game-scoreboard panel-8bit">
+          <h3 class="pixel-heading text-lavender">SCOREBOARD</h3>
+          <div class="player-grid" id="gamePlayerGrid"></div>
+        </div>
+
+        <div class="play-footer-bar">
+          <button id="quitGameBtn" class="arcade-btn danger-btn small-btn">EXIT GAME</button>
+        </div>
+      </section>
+
+      <div id="wheelModal" class="arcade-modal">
+        <div class="modal-content panel-8bit">
+          <h2 class="pixel-heading text-yellow">SPIN FOR TARGET!</h2>
+          <div class="wheel-outer">
+            <img src="assets/1798242662965.png" alt="Wager Wheel" id="pixelWagerWheel" class="wheel-graphic">
+            <div class="wheel-pointer">▼</div>
+          </div>
+          <div class="wheel-result-banner" id="wheelResultBanner">READY TO SPIN!</div>
+          <div class="modal-actions">
+            <button id="spinActionBtn" class="arcade-btn warning-btn">SPIN WHEEL</button>
+            <button id="closeWheelBtn" class="arcade-btn secondary-btn">CONFIRM</button>
+          </div>
+        </div>
+      </div>
+
+      <section id="screenCelebration" class="game-screen">
+        <div class="celebration-box panel-8bit text-center">
+          <div class="trophy-bounce-wrapper">
+            <img src="assets/1798242669915.png" alt="Winner Trophy" class="pixel-trophy">
+            <img src="assets/1798242671821.png" alt="Winner Crown" class="pixel-crown">
+          </div>
+          <h1 class="pixel-heading text-yellow massive-heading">VICTORY!</h1>
+          <div class="winner-avatar-wrap">
+            <img id="winnerAvatarImg" src="assets/1798242549536.png" alt="Winner Avatar" class="winner-avatar">
+          </div>
+          <h2 id="winnerNameText" class="pixel-heading text-mint">PLAYER 1</h2>
+          <div class="winning-score-banner text-pink" id="winnerScoreText">SCORE: 10 PTS</div>
+
+          <div class="celebration-podium panel-8bit" id="finalStandingsPodium"></div>
+
+          <div class="celebration-actions">
+            <button id="playAgainBtn" class="arcade-btn success-btn pulse-glow">PLAY AGAIN</button>
+            <button id="returnMenuBtn" class="arcade-btn secondary-btn">MAIN MENU</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="arcade-footer">
+      <div class="coin-door">
+        <div class="coin-slot">
+          <span class="slot-light">25¢</span>
+          <span class="slot-text">INSERT COIN TO PLAY</span>
+        </div>
+        <div class="arcade-status">PWA OFFLINE READY • 8-BIT EDITION</div>
+      </div>
+    </footer>
   </div>
-  <div class="card">
-    <div class="badge" id="cardTheme">Ready</div>
-    <div class="cat" id="cardText">Tap Next Category</div>
-    <div class="row" style="width:100%;justify-content:space-between;font-size:.82rem;color:#c4b5fd">
-      <span id="deckCount">Loading deck...</span>
-      <button onclick="nextCard()">Next Category</button>
-    </div>
-  </div>
-  <div class="panel row" style="justify-content:space-around;text-align:center">
-    <div><img class="wheel" id="wheelImg" src="./1798239677653.png" alt="Wheel"><div><button class="warn" onclick="spinWheel()">Spin</button></div></div>
-    <div><div class="big" id="wagerVal">5</div><button class="sec" onclick="chgWager(-1)">−</button><button class="sec" onclick="chgWager(1)">+</button></div>
-    <div><div class="big" id="timerVal">30</div><button class="ok" id="tBtn" onclick="toggleTimer()">Start</button><button class="sec" onclick="resetTimer()">Reset</button></div>
-    <div><div class="big" id="namedVal">0</div><button class="warn" onclick="chgNamed(1)">+1</button></div>
-  </div>
-  <div class="panel">
-    <div class="row"><input id="pName" placeholder="Add player..."><button onclick="addPlayer()">Add</button></div>
-    <div id="players"></div>
-  </div>
-  <div class="panel sheets"><img src="./1798239668542.png" alt="Cards"><img src="./1798239673073.png" alt="Sprites"></div>
-</div>
-<script>
-let CATS={Movies:["Pixar movies","Horror villains","Bond films"],Music:["80s pop","Queen songs","UK #1s"]};
-let deck=[],wager=5,named=0,t=30,iv=null,ang=0,players=[{name:"Player 1",score:0},{name:"Player 2",score:0}];
-function resetDeck(){
-  const s=themeSelect.value;deck=[];
-  const src=s==="ALL"?Object.entries(CATS):[[s,CATS[s]||[]]];
-  for(const[k,v]of src)(v||[]).forEach(x=>deck.push([k,x]));
-  deck.sort(()=>Math.random()-.5);
-  deckCount.textContent=`${deck.length} left`;
-}
-function nextCard(){if(!deck.length)resetDeck();const[k,v]=deck.pop()||["Deck","Empty"];cardTheme.textContent=k;cardText.textContent=v;named=0;namedVal.textContent=0;deckCount.textContent=`${deck.length} left`;resetTimer()}
-function spinWheel(){ang+=720+Math.random()*360;wheelImg.style.transform=`rotate(${ang}deg)`;wager=3+Math.floor(Math.random()*6);wagerVal.textContent=wager}
-function chgWager(d){wager=Math.max(1,wager+d);wagerVal.textContent=wager}
-function chgNamed(d){named=Math.max(0,named+d);namedVal.textContent=named}
-function resetTimer(){clearInterval(iv);iv=null;t=30;timerVal.textContent=t;tBtn.textContent="Start"}
-function toggleTimer(){if(iv){clearInterval(iv);iv=null;tBtn.textContent="Resume";return}tBtn.textContent="Pause";iv=setInterval(()=>{t--;timerVal.textContent=t;if(t<=0){clearInterval(iv);iv=null;tBtn.textContent="Start"}},1e3)}
-function addPlayer(){const n=pName.value.trim();if(!n)return;players.push({name:n,score:0});pName.value="";drawPlayers()}
-function drawPlayers(){const playersEl=document.getElementById("players");playersEl.innerHTML=players.map((p,i)=>`<div class="player"><strong>${p.name}</strong><div><button class="sec" onclick="players[${i}].score--;drawPlayers()">−</button> <strong style="margin:0 6px">${p.score}</strong> <button class="ok" onclick="players[${i}].score++;drawPlayers()">+</button></div></div>`).join("")}
-resetDeck();drawPlayers();
-fetch("./categories.json").then(r=>r.ok?r.json():Promise.reject()).then(d=>{CATS=d;resetDeck();}).catch(()=>{});
-</script>
-</body></html>
+
+  <script src="sound.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('SW Registered', reg))
+          .catch(err => console.error('SW Registration Failed', err));
+      });
+    }
+  </script>
+</body>
+</html>
