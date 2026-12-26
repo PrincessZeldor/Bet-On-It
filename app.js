@@ -1,14 +1,15 @@
+
 "use strict";
 
 /* =========================================================
    BET ON IT!
    Main game engine
+   Classic Mode + Swipe Mode
    ========================================================= */
 
 
 /* =========================================================
    CATEGORY LIBRARY
-   Each category belongs to a theme.
    ========================================================= */
 
 const ALL_CATEGORIES = {
@@ -360,6 +361,15 @@ let toastTimeout = null;
 let musicEnabled = true;
 let sfxEnabled = true;
 
+// New mode state
+let activePlayMode = "classic";
+let swipeDeck = [];
+let swipeCurrentCard = null;
+let swipeCardRevealed = false;
+let swipeCardCount = 0;
+let swipeTouchStartX = 0;
+let swipeTouchStartY = 0;
+
 
 /* =========================================================
    DEFAULT PLAYERS
@@ -427,14 +437,37 @@ function setButtonDisabled(id, disabled) {
 
 /* =========================================================
    SOUND HELPERS
+   Compatible with the new sound.js
    ========================================================= */
 
 function playSound(name) {
   if (!sfxEnabled) return;
 
   try {
-    if (window.ArcadeAudio && typeof window.ArcadeAudio.play === "function") {
-      window.ArcadeAudio.play(name);
+    if (!window.Sound) return;
+
+    const soundMap = {
+      select: "click",
+      card: "cardFlip",
+      cardFlip: "cardFlip",
+      discard: "cardDiscard",
+      bid: "bid",
+      pass: "pass",
+      challenge: "raiseBid",
+      timerStart: "startGame",
+      tick: "timerTick",
+      timeUp: "timerEnd",
+      pause: "click",
+      success: "success",
+      fail: "failure",
+      victory: "celebration",
+      start: "startGame"
+    };
+
+    const method = soundMap[name] || name;
+
+    if (typeof window.Sound[method] === "function") {
+      window.Sound[method]();
     }
   } catch (error) {
     console.warn("Sound playback unavailable:", error);
@@ -443,9 +476,7 @@ function playSound(name) {
 
 function stopMusic() {
   try {
-    if (window.ArcadeAudio && typeof window.ArcadeAudio.stopMusic === "function") {
-      window.ArcadeAudio.stopMusic();
-    }
+    window.Sound?.stopMusic();
   } catch (error) {
     console.warn("Music stop unavailable:", error);
   }
@@ -455,9 +486,7 @@ function startMusic() {
   if (!musicEnabled) return;
 
   try {
-    if (window.ArcadeAudio && typeof window.ArcadeAudio.startMusic === "function") {
-      window.ArcadeAudio.startMusic();
-    }
+    window.Sound?.startMusic();
   } catch (error) {
     console.warn("Music playback unavailable:", error);
   }
@@ -770,10 +799,12 @@ function drawCategory() {
 
 
 /* =========================================================
-   START GAME
+   CLASSIC MODE — START GAME
    ========================================================= */
 
 function beginGame() {
+  activePlayMode = "classic";
+
   if (players.length === 0) {
     showToast("ADD A PLAYER FIRST");
     return;
@@ -807,7 +838,7 @@ function beginGame() {
   setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
 
   showElement("nextCardBtn");
-  showElement("skipCardBtn");
+  hideElement("skipCardBtn");
 
   setText("nextCardBtn", "REVEAL CATEGORY");
 
@@ -854,12 +885,12 @@ function resetRoundState() {
   if (timer) timer.classList.remove("timer-warning", "timer-finished");
 
   showElement("nextCardBtn");
-  showElement("skipCardBtn");
+  hideElement("skipCardBtn");
 }
 
 
 /* =========================================================
-   CARD DEALING
+   CLASSIC MODE — CARD DEALING AND DISCARDING
    ========================================================= */
 
 function dealCard() {
@@ -892,8 +923,10 @@ function dealCard() {
     activeCard.classList.add("card-deal-animation");
   }
 
+  // Keep discard available throughout the round.
   hideElement("nextCardBtn");
-  hideElement("skipCardBtn");
+  showElement("skipCardBtn");
+  setText("skipCardBtn", "DISCARD CARD");
 
   showElement("biddingPanel");
 
@@ -903,12 +936,28 @@ function dealCard() {
 }
 
 function skipCategory() {
+  if (activePlayMode !== "classic") return;
+
   if (biddingActive || challengeActive) {
-    showToast("FINISH THE CURRENT ROUND BEFORE SKIPPING");
+    showToast("FINISH THE CURRENT ROUND BEFORE DISCARDING");
     return;
   }
 
+  // Discard the current card and immediately deal another.
+  playSound("discard");
+  showToast("CARD DISCARDED!");
+
   dealCard();
+}
+
+// A separate named function makes the discard action explicit.
+function discardCard() {
+  if (activePlayMode === "swipe") {
+    swipeDiscard();
+    return;
+  }
+
+  skipCategory();
 }
 
 
@@ -1047,7 +1096,15 @@ function finishBidding() {
     setText("cardInstruction", "NO CHALLENGE THIS ROUND");
 
     hideElement("biddingPanel");
-    showToast("NO BIDS — REVEAL THE NEXT CATEGORY");
+
+    // Both options must be available after everyone passes.
+    showElement("nextCardBtn");
+    showElement("skipCardBtn");
+
+    setText("nextCardBtn", "NEXT CATEGORY");
+    setText("skipCardBtn", "DISCARD CARD");
+
+    showToast("NO BIDS — CHOOSE YOUR NEXT CATEGORY");
 
     return;
   }
@@ -1241,6 +1298,13 @@ function judgeChallenge(success) {
 
   showElement("roundResultPanel");
 
+  // The next round controls appear after the result is judged.
+  showElement("nextCardBtn");
+  showElement("skipCardBtn");
+
+  setText("nextCardBtn", "NEXT CATEGORY");
+  setText("skipCardBtn", "DISCARD CARD");
+
   renderScoreboard();
 }
 
@@ -1250,6 +1314,11 @@ function judgeChallenge(success) {
    ========================================================= */
 
 function nextRound() {
+  if (biddingActive || challengeActive) {
+    showToast("FINISH THE CURRENT ROUND FIRST");
+    return;
+  }
+
   roundNum++;
 
   resetRoundState();
@@ -1261,7 +1330,7 @@ function nextRound() {
   setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
 
   showElement("nextCardBtn");
-  showElement("skipCardBtn");
+  hideElement("skipCardBtn");
 
   setText("nextCardBtn", "REVEAL CATEGORY");
 
@@ -1411,6 +1480,417 @@ function backToHome() {
 
 
 /* =========================================================
+   SWIPE MODE — SCREEN CREATION
+   No players, bidding, timer, points or scoreboard.
+   ========================================================= */
+
+function createSwipeModeScreen() {
+  if (getElement("screenSwipeMode")) return;
+
+  const screen = document.createElement("section");
+  screen.id = "screenSwipeMode";
+  screen.className = "screen";
+
+  screen.style.cssText = `
+    min-height: 100vh;
+    padding: 24px 18px 40px;
+    box-sizing: border-box;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 18px;
+    text-align: center;
+  `;
+
+  screen.innerHTML = `
+    <div style="width:100%;max-width:520px;margin:auto;display:flex;flex-direction:column;align-items:center;gap:18px;">
+
+      <button id="swipeHomeBtn" class="pixel-btn secondary-btn" type="button">
+        ← MAIN MENU
+      </button>
+
+      <h1 style="margin:8px 0 0;">SWIPE MODE</h1>
+
+      <p style="margin:0;opacity:.8;">
+        REVEAL IT. KEEP IT. OR THROW IT AWAY.
+      </p>
+
+      <div id="swipeCardCounter" style="font-weight:bold;letter-spacing:2px;">
+        CARDS REMAINING
+      </div>
+
+      <div id="swipeActiveCard"
+           role="button"
+           tabindex="0"
+           aria-label="Tap to reveal category"
+           style="
+             width:min(82vw,360px);
+             min-height:390px;
+             max-height:55vh;
+             box-sizing:border-box;
+             padding:28px 22px;
+             border:4px solid #0b0d1b;
+             border-radius:12px;
+             background:linear-gradient(145deg,#28204e,#151933);
+             box-shadow:0 8px 0 #05060d;
+             display:flex;
+             flex-direction:column;
+             align-items:center;
+             justify-content:center;
+             gap:22px;
+             cursor:pointer;
+             user-select:none;
+             touch-action:pan-y;
+           ">
+
+        <div id="swipeCardTheme"
+             style="font-size:12px;letter-spacing:3px;color:#b794f6;">
+          BET ON IT!
+        </div>
+
+        <div id="swipeCardContent"
+             style="font-size:clamp(26px,7vw,38px);font-weight:900;line-height:1.2;">
+          TAP TO REVEAL
+        </div>
+
+        <div id="swipeCardHint"
+             style="font-size:12px;letter-spacing:2px;opacity:.7;">
+          YOUR NEXT CATEGORY IS WAITING
+        </div>
+      </div>
+
+      <div id="swipeActionButtons"
+           style="width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+
+        <button id="swipeDiscardBtn"
+                class="pixel-btn"
+                type="button"
+                style="background:#ff6ec7;">
+          ✕ DISCARD
+        </button>
+
+        <button id="swipeNextBtn"
+                class="pixel-btn"
+                type="button"
+                style="background:#5ef2b6;color:#0b0d1b;">
+          NEXT →
+        </button>
+      </div>
+
+      <button id="swipeRevealBtn" class="pixel-btn" type="button">
+        REVEAL CATEGORY
+      </button>
+
+      <div id="swipeDeckFinished" style="display:none;">
+        <h2>YOU'VE SEEN THEM ALL!</h2>
+        <p>Want to shuffle the deck and start again?</p>
+        <button id="swipeRestartBtn" class="pixel-btn" type="button">
+          SHUFFLE AND RESTART
+        </button>
+      </div>
+
+      <button id="swipeChangeThemeBtn"
+              class="pixel-btn secondary-btn"
+              type="button">
+        CHANGE CATEGORY
+      </button>
+
+    </div>
+  `;
+
+  document.querySelectorAll(".screen").forEach(existing => {
+    existing.parentNode?.insertBefore(screen, existing.nextSibling);
+    return;
+  });
+
+  if (!screen.isConnected) {
+    document.body.appendChild(screen);
+  }
+
+  bindSwipeEvents();
+}
+
+
+/* =========================================================
+   SWIPE MODE — MENU
+   ========================================================= */
+
+function createModeMenu() {
+  const welcome = getElement("screenWelcome");
+  if (!welcome || getElement("modeChoicePanel")) return;
+
+  const panel = document.createElement("div");
+  panel.id = "modeChoicePanel";
+
+  panel.style.cssText = `
+    width:100%;
+    max-width:420px;
+    margin:22px auto 0;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    align-items:center;
+  `;
+
+  const classicButton = document.createElement("button");
+  classicButton.type = "button";
+  classicButton.id = "chooseClassicModeBtn";
+  classicButton.className = "pixel-btn";
+  classicButton.textContent = "CLASSIC MODE";
+  classicButton.style.width = "100%";
+
+  const swipeButton = document.createElement("button");
+  swipeButton.type = "button";
+  swipeButton.id = "chooseSwipeModeBtn";
+  swipeButton.className = "pixel-btn";
+  swipeButton.textContent = "SWIPE MODE";
+  swipeButton.style.width = "100%";
+  swipeButton.style.background = "#ff6ec7";
+
+  const description = document.createElement("p");
+  description.textContent =
+    "CLASSIC: PLAYERS, BIDDING AND POINTS.  SWIPE: JUST THE CARDS.";
+  description.style.cssText =
+    "font-size:11px;line-height:1.6;opacity:.75;max-width:340px;";
+
+  panel.append(classicButton, swipeButton, description);
+  welcome.appendChild(panel);
+
+  classicButton.addEventListener("click", () => {
+    showScreen("screenRules");
+    playSound("select");
+  });
+
+  swipeButton.addEventListener("click", () => {
+    startSwipeMode();
+  });
+
+  // The original welcome button is no longer needed.
+  const originalStart = getElement("startGameBtn");
+
+  if (originalStart) {
+    originalStart.style.display = "none";
+  }
+}
+
+
+/* =========================================================
+   SWIPE MODE — DECK
+   ========================================================= */
+
+function buildSwipeDeck() {
+  swipeDeck = shuffleArray(getAvailableCategories());
+  swipeCurrentCard = null;
+  swipeCardRevealed = false;
+  swipeCardCount = 0;
+}
+
+function updateSwipeCounter() {
+  const remaining = swipeDeck.length;
+
+  setText(
+    "swipeCardCounter",
+    remaining + (remaining === 1 ? " CARD REMAINING" : " CARDS REMAINING")
+  );
+}
+
+function startSwipeMode() {
+  stopTimer();
+  stopMusic();
+
+  activePlayMode = "swipe";
+
+  createSwipeModeScreen();
+
+  buildSwipeDeck();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  showElement("swipeRevealBtn");
+  showElement("swipeChangeThemeBtn");
+  hideElement("swipeDeckFinished");
+
+  startMusic();
+
+  showScreen("screenSwipeMode");
+
+  swipeDealNextCard();
+
+  playSound("start");
+}
+
+function swipeDealNextCard() {
+  if (activePlayMode !== "swipe") return;
+
+  if (swipeDeck.length === 0) {
+    swipeCurrentCard = null;
+    showSwipeDeckFinished();
+    return;
+  }
+
+  swipeCurrentCard = swipeDeck.pop();
+  swipeCardRevealed = false;
+  swipeCardCount++;
+
+  setText("swipeCardTheme", "BET ON IT!");
+  setText("swipeCardContent", "TAP TO REVEAL");
+  setText("swipeCardHint", "YOUR NEXT CATEGORY IS WAITING");
+
+  updateSwipeCounter();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  showElement("swipeRevealBtn");
+  showElement("swipeChangeThemeBtn");
+  hideElement("swipeDeckFinished");
+
+  const card = getElement("swipeActiveCard");
+
+  if (card) {
+    card.classList.remove("card-deal-animation");
+    void card.offsetWidth;
+    card.classList.add("card-deal-animation");
+  }
+}
+
+function swipeRevealCard() {
+  if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
+
+  if (swipeCardRevealed) return;
+
+  swipeCardRevealed = true;
+
+  setText("swipeCardTheme", swipeCurrentCard.theme.toUpperCase());
+  setText("swipeCardContent", swipeCurrentCard.category);
+  setText("swipeCardHint", "KEEP IT OR DISCARD IT");
+
+  setText("swipeRevealBtn", "REVEALED!");
+
+  playSound("cardFlip");
+}
+
+function swipeDiscard() {
+  if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
+
+  playSound("discard");
+
+  swipeDealNextCard();
+}
+
+function swipeNext() {
+  if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
+
+  // Next means keep this card and move on.
+  playSound("cardAccept");
+
+  swipeDealNextCard();
+}
+
+function showSwipeDeckFinished() {
+  hideElement("swipeActiveCard");
+  hideElement("swipeActionButtons");
+  hideElement("swipeRevealBtn");
+  hideElement("swipeChangeThemeBtn");
+
+  showElement("swipeDeckFinished");
+
+  setText("swipeCardCounter", "ALL " + swipeCardCount + " CARDS VIEWED");
+
+  playSound("success");
+}
+
+function restartSwipeDeck() {
+  buildSwipeDeck();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  showElement("swipeRevealBtn");
+  showElement("swipeChangeThemeBtn");
+  hideElement("swipeDeckFinished");
+
+  swipeDealNextCard();
+}
+
+function swipeChangeTheme() {
+  openModal(
+    "CHANGE CATEGORY?",
+    "Return to the category selection screen? Your current Swipe Mode deck will be restarted.",
+    "CHANGE CATEGORY",
+    () => {
+      stopMusic();
+      activePlayMode = "classic";
+      showScreen("screenOptions");
+    },
+    "?"
+  );
+}
+
+
+/* =========================================================
+   SWIPE MODE — TOUCH AND BUTTON EVENTS
+   ========================================================= */
+
+function bindSwipeEvents() {
+  getElement("swipeActiveCard")?.addEventListener("click", () => {
+    if (!swipeCardRevealed) {
+      swipeRevealCard();
+    }
+  });
+
+  getElement("swipeRevealBtn")?.addEventListener("click", swipeRevealCard);
+
+  getElement("swipeDiscardBtn")?.addEventListener("click", swipeDiscard);
+
+  getElement("swipeNextBtn")?.addEventListener("click", swipeNext);
+
+  getElement("swipeRestartBtn")?.addEventListener("click", restartSwipeDeck);
+
+  getElement("swipeChangeThemeBtn")?.addEventListener("click", swipeChangeTheme);
+
+  getElement("swipeHomeBtn")?.addEventListener("click", () => {
+    stopMusic();
+    activePlayMode = "classic";
+    showScreen("screenWelcome");
+  });
+
+  const card = getElement("swipeActiveCard");
+
+  if (card) {
+    card.addEventListener("touchstart", event => {
+      const touch = event.changedTouches[0];
+
+      swipeTouchStartX = touch.screenX;
+      swipeTouchStartY = touch.screenY;
+    }, { passive: true });
+
+    card.addEventListener("touchend", event => {
+      const touch = event.changedTouches[0];
+
+      const deltaX = touch.screenX - swipeTouchStartX;
+      const deltaY = touch.screenY - swipeTouchStartY;
+
+      if (Math.abs(deltaX) < 55 || Math.abs(deltaX) < Math.abs(deltaY)) {
+        return;
+      }
+
+      if (deltaX < 0) {
+        swipeDiscard();
+      } else {
+        swipeNext();
+      }
+    }, { passive: true });
+
+    card.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        swipeRevealCard();
+      }
+    });
+  }
+}
+
+
+/* =========================================================
    QUIT AND RESTART
    ========================================================= */
 
@@ -1514,9 +1994,10 @@ function bindEvents() {
   });
 
 
-  // Category cards
+  // Classic Mode cards
   getElement("nextCardBtn")?.addEventListener("click", dealCard);
-  getElement("skipCardBtn")?.addEventListener("click", skipCategory);
+
+  getElement("skipCardBtn")?.addEventListener("click", discardCard);
 
 
   // Bidding
@@ -1590,11 +2071,15 @@ function bindEvents() {
       stopMusic();
     }
 
+    window.Sound?.setMusic(musicEnabled);
     updateAudioButtons();
   });
 
   getElement("toggleSfxBtn")?.addEventListener("click", () => {
     sfxEnabled = !sfxEnabled;
+
+    window.Sound?.setSfx(sfxEnabled);
+
     updateAudioButtons();
   });
 
@@ -1629,6 +2114,9 @@ function initialiseGame() {
   showScreen("screenWelcome");
 
   bindEvents();
+
+  createSwipeModeScreen();
+  createModeMenu();
 
   console.log("BET ON IT! is ready to play.");
 }
