@@ -21,38 +21,74 @@ const AVATARS = [
   "assets/1798242616107.png"
 ];
 
+/* ==========================================
+   BET ON IT
+   GAME ENGINE - UPDATED VERSION
+   ========================================== */
+
+"use strict";
+
 /* GAME STATE */
+
+const MAX_BID = 20;
 
 let deck = [];
 let totalDeckSize = 0;
 let currentCard = null;
+
 let isCardRevealed = false;
 let isCurrentCardAccepted = false;
 let isAnimatingCard = false;
+
 let roundNum = 1;
 
 let wager = 1;
 let duration = 30;
 let timeLeft = 30;
 let timerInterval = null;
+
 let selectedAvatarIdx = 0;
 
-// Bidding state
+/* BIDDING STATE */
+
 let currentBidderIndex = 0;
 let highestBidderIndex = -1;
 let highestBid = 0;
+
 let bidTurnOrder = [];
 let bidTurnPosition = 0;
+
 let biddingActive = false;
 let challengeActive = false;
 
+/* PLAYERS */
+
 let players = [
-  { name: "Player 1", score: 0, avatar: AVATARS[0] },
-  { name: "Player 2", score: 0, avatar: AVATARS[1] }
+  {
+    name: "Player 1",
+    score: 0,
+    avatar: AVATARS[0]
+  },
+  {
+    name: "Player 2",
+    score: 0,
+    avatar: AVATARS[1]
+  }
 ];
+
+/* HELPERS */
 
 function $(id) {
   return document.getElementById(id);
+}
+
+function playSound(method, ...args) {
+  if (
+    window.ArcadeAudio &&
+    typeof window.ArcadeAudio[method] === "function"
+  ) {
+    window.ArcadeAudio...args;
+  }
 }
 
 function showScreen(screenId) {
@@ -61,36 +97,46 @@ function showScreen(screenId) {
   });
 
   const target = $(screenId);
-  if (target) target.classList.add("active");
 
-  window.scrollTo({ top: 0, behavior: "instant" });
+  if (target) {
+    target.classList.add("active");
+  }
+
+  window.scrollTo(0, 0);
 }
 
-/* SETUP FLOW */
+/* ==========================================
+   SETUP FLOW
+   ========================================== */
 
 function showRules() {
   showScreen("screenRules");
-  ArcadeAudio.playClick();
+  playSound("playClick");
 }
 
 function showPlayersSetup() {
   $("playersError").textContent = "";
+
   showScreen("screenPlayers");
-  ArcadeAudio.playClick();
+  playSound("playClick");
 }
 
 function updateConfirmation() {
   const theme = $("themeSelect").value;
 
   $("confirmTheme").textContent =
-    theme === "ALL" ? "ALL THEMES SHUFFLED" : theme.toUpperCase();
+    theme === "ALL"
+      ? "ALL THEMES SHUFFLED"
+      : theme.toUpperCase();
 
-  $("confirmDuration").textContent = `${duration} SECONDS`;
+  $("confirmDuration").textContent =
+    `${duration} SECONDS`;
 
   $("confirmPlayerCount").textContent =
     `${players.length} PLAYER${players.length === 1 ? "" : "S"}`;
 
   const list = $("confirmPlayerList");
+
   list.innerHTML = "";
 
   players.forEach(player => {
@@ -113,15 +159,19 @@ function showConfirmation() {
   const error = $("playersError");
 
   if (players.length < 1) {
-    error.textContent = "ADD AT LEAST ONE PLAYER TO CONTINUE.";
-    ArcadeAudio.playError();
+    error.textContent =
+      "ADD AT LEAST ONE PLAYER TO CONTINUE.";
+
+    playSound("playError");
     return;
   }
 
   error.textContent = "";
+
   updateConfirmation();
   showScreen("screenConfirm");
-  ArcadeAudio.playClick();
+
+  playSound("playClick");
 }
 
 function beginGame() {
@@ -132,68 +182,91 @@ function beginGame() {
   });
 
   roundNum = 1;
+
   $("roundCounter").textContent = "ROUND 1";
 
   resetTimer();
+  resetAuction();
   resetDeck();
 
-  biddingActive = false;
-  challengeActive = false;
-
-  $("placeBidBtn").style.display = "none";
-  $("passBidBtn").style.display = "none";
-  $("challengeResultControls").style.display = "none";
-
-  $("bidStatus").textContent = "REVEAL THE CATEGORY TO START BIDDING.";
-  $("currentBidText").textContent = "CURRENT HIGH BID: NO BIDS";
-
-  dealCard(null);
   renderGamePlayers();
 
+  // Load the first card before showing gameplay.
+  dealCard();
+
   showScreen("screenPlay");
-  ArcadeAudio.playClick();
-  ArcadeAudio.startMusic("gameplay");
+
+  playSound("playClick");
+  playSound("startMusic", "gameplay");
 }
 
-/* DECK */
+/* ==========================================
+   DECK MANAGEMENT
+   ========================================== */
 
 function resetDeck() {
   const selected = $("themeSelect").value;
+
   deck = [];
 
   if (selected === "ALL") {
     for (const [theme, items] of Object.entries(ALL_CATEGORIES)) {
-      items.forEach(item => deck.push({ theme, text: item }));
+      items.forEach(item => {
+        deck.push({
+          theme,
+          text: item
+        });
+      });
     }
   } else {
-    (ALL_CATEGORIES[selected] || []).forEach(item => {
-      deck.push({ theme: selected, text: item });
+    const items = ALL_CATEGORIES[selected] || [];
+
+    items.forEach(item => {
+      deck.push({
+        theme: selected,
+        text: item
+      });
     });
   }
 
   totalDeckSize = deck.length;
 
+  // Fisher-Yates shuffle.
   for (let i = deck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
+
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
 
   currentCard = null;
+
   isCardRevealed = false;
   isCurrentCardAccepted = false;
+  isAnimatingCard = false;
 
   const card = $("activeCard");
-  card.classList.remove(
-    "revealed",
-    "swipe-left",
-    "swipe-right",
-    "crumbling",
-    "dragging"
-  );
-  card.style.transform = "";
 
-  const inner = card.querySelector(".card-inner");
-  inner.style.transform = "";
+  if (card) {
+    clearPixelFragments(card);
+
+    card.classList.remove(
+      "revealed",
+      "swipe-left",
+      "swipe-right",
+      "crumbling",
+      "dragging",
+      "pixel-destroying"
+    );
+
+    card.style.transform = "";
+    card.style.opacity = "";
+
+    const inner = card.querySelector(".card-inner");
+
+    if (inner) {
+      inner.style.transform = "";
+    }
+  }
 
   $("categoryTheme").textContent = "READY";
   $("categoryDisplay").textContent = "TAP TO REVEAL";
@@ -202,14 +275,24 @@ function resetDeck() {
 }
 
 function updateDeckCount() {
-  $("deckRemaining").textContent = `${deck.length} / ${totalDeckSize}`;
+  $("deckRemaining").textContent =
+    `${deck.length} / ${totalDeckSize}`;
 }
 
-/* PIXEL CARD DESTRUCTION */
+/* ==========================================
+   PIXEL CARD DESTRUCTION
+   ========================================== */
 
 function clearPixelFragments(activeCard) {
-  const layer = activeCard.querySelector(".pixel-fragment-layer");
-  if (layer) layer.remove();
+  if (!activeCard) return;
+
+  const layer = activeCard.querySelector(
+    ".pixel-fragment-layer"
+  );
+
+  if (layer) {
+    layer.remove();
+  }
 
   activeCard.classList.remove("pixel-destroying");
 }
@@ -218,26 +301,32 @@ function createPixelDestruction(activeCard) {
   clearPixelFragments(activeCard);
 
   const original = activeCard.querySelector(".card-inner");
+
   if (!original) return 560;
 
   const width = original.offsetWidth;
   const height = original.offsetHeight;
 
-  if (!width || !height) return 560;
+  if (!width || !height) {
+    return 560;
+  }
 
   const columns = 5;
   const rows = 6;
+
   const tileWidth = width / columns;
   const tileHeight = height / rows;
 
   const layer = document.createElement("div");
+
   layer.className = "pixel-fragment-layer";
   layer.setAttribute("aria-hidden", "true");
 
   activeCard.appendChild(layer);
   activeCard.classList.add("pixel-destroying");
 
-  const random = (min, max) => Math.random() * (max - min) + min;
+  const random = (min, max) =>
+    Math.random() * (max - min) + min;
 
   for (let row = 0; row < rows; row++) {
     for (let col = 0; col < columns; col++) {
@@ -245,9 +334,11 @@ function createPixelDestruction(activeCard) {
       const y = row * tileHeight;
 
       const fragment = document.createElement("div");
+
       fragment.className = "pixel-fragment";
 
       const tile = original.cloneNode(true);
+
       tile.removeAttribute("id");
 
       tile.querySelectorAll("[id]").forEach(el => {
@@ -260,30 +351,63 @@ function createPixelDestruction(activeCard) {
       tile.style.width = `${width}px`;
       tile.style.height = `${height}px`;
       tile.style.margin = "0";
-      tile.style.transformOrigin = "center center";
       tile.style.pointerEvents = "none";
 
       fragment.appendChild(tile);
 
       fragment.style.left = `${x}px`;
       fragment.style.top = `${y}px`;
+
       fragment.style.width = `${tileWidth + 1}px`;
       fragment.style.height = `${tileHeight + 1}px`;
 
-      const centreX = x + tileWidth / 2 - width / 2;
-      const centreY = y + tileHeight / 2 - height / 2;
+      const centreX =
+        x + tileWidth / 2 - width / 2;
 
-      const dx = centreX * 0.45 + random(-18, 18);
-      const dy = centreY * 0.45 + random(-20, 20);
+      const centreY =
+        y + tileHeight / 2 - height / 2;
 
-      fragment.style.setProperty("--dx", `${dx}px`);
-      fragment.style.setProperty("--dy", `${dy}px`);
-      fragment.style.setProperty("--dx-mid", `${dx * 0.45}px`);
-      fragment.style.setProperty("--dy-mid", `${dy * 0.45}px`);
-      fragment.style.setProperty("--rot", `${random(-14, 14)}deg`);
-      fragment.style.setProperty("--rot-mid", `${random(-6, 6)}deg`);
-      fragment.style.animationDelay = `${random(0, 45)}ms`;
-      fragment.style.animationDuration = `${random(400, 470)}ms`;
+      const dx =
+        centreX * 0.45 + random(-18, 18);
+
+      const dy =
+        centreY * 0.45 + random(-20, 20);
+
+      fragment.style.setProperty(
+        "--dx",
+        `${dx}px`
+      );
+
+      fragment.style.setProperty(
+        "--dy",
+        `${dy}px`
+      );
+
+      fragment.style.setProperty(
+        "--dx-mid",
+        `${dx * 0.45}px`
+      );
+
+      fragment.style.setProperty(
+        "--dy-mid",
+        `${dy * 0.45}px`
+      );
+
+      fragment.style.setProperty(
+        "--rot",
+        `${random(-14, 14)}deg`
+      );
+
+      fragment.style.setProperty(
+        "--rot-mid",
+        `${random(-6, 6)}deg`
+      );
+
+      fragment.style.animationDelay =
+        `${random(0, 45)}ms`;
+
+      fragment.style.animationDuration =
+        `${random(400, 470)}ms`;
 
       layer.appendChild(fragment);
     }
@@ -292,25 +416,59 @@ function createPixelDestruction(activeCard) {
   return 560;
 }
 
-/* CARD PROGRESSION */
+/* ==========================================
+   AUCTION RESET
+   ========================================== */
+
+function resetAuction() {
+  resetTimer();
+
+  biddingActive = false;
+  challengeActive = false;
+
+  currentBidderIndex = 0;
+
+  highestBidderIndex = -1;
+  highestBid = 0;
+
+  bidTurnOrder = [];
+  bidTurnPosition = 0;
+
+  wager = 1;
+
+  $("wagerDisplay").textContent = wager;
+
+  $("placeBidBtn").style.display = "none";
+  $("passBidBtn").style.display = "none";
+
+  $("challengeResultControls").style.display = "none";
+
+  $("bidStatus").textContent =
+    "REVEAL THE CATEGORY TO START BIDDING.";
+
+  $("currentBidText").textContent =
+    "CURRENT HIGH BID: NO BIDS";
+}
+
+/* ==========================================
+   CARD PROGRESSION
+   ========================================== */
 
 function dealCard(direction = null) {
   if (isAnimatingCard) return;
 
-  // Do not allow the card to change while bidding or a challenge is active.
-  if (biddingActive || challengeActive) {
-    ArcadeAudio.playError();
-    return;
-  }
-
-  if (!currentCard && deck.length === 0) {
-    resetDeck();
-  }
-
   const activeCard = $("activeCard");
 
+  if (!activeCard) return;
+
+  // Players can change cards even during bidding.
+  // An unfinished auction or challenge is cancelled.
+  if (direction !== null) {
+    resetAuction();
+  }
+
   const completedAcceptedRound =
-    direction === "right" || isCurrentCardAccepted;
+    direction === "right";
 
   function loadNextCard() {
     clearPixelFragments(activeCard);
@@ -320,17 +478,24 @@ function dealCard(direction = null) {
       "swipe-right",
       "revealed",
       "dragging",
-      "crumbling"
+      "crumbling",
+      "pixel-destroying"
     );
 
     activeCard.style.transform = "";
+    activeCard.style.opacity = "";
 
     const inner = activeCard.querySelector(".card-inner");
-    inner.style.transform = "";
+
+    if (inner) {
+      inner.style.transform = "";
+    }
 
     if (completedAcceptedRound) {
       roundNum += 1;
-      $("roundCounter").textContent = `ROUND ${roundNum}`;
+
+      $("roundCounter").textContent =
+        `ROUND ${roundNum}`;
     }
 
     isCardRevealed = false;
@@ -340,35 +505,21 @@ function dealCard(direction = null) {
       resetDeck();
     }
 
-    currentCard = deck.pop();
+    currentCard = deck.pop() || null;
 
     if (!currentCard) {
       isAnimatingCard = false;
       return;
     }
 
-    $("categoryTheme").textContent = currentCard.theme;
-    $("categoryDisplay").textContent = currentCard.text;
+    $("categoryTheme").textContent =
+      currentCard.theme;
 
-    resetTimer();
+    $("categoryDisplay").textContent =
+      currentCard.text;
+
+    resetAuction();
     updateDeckCount();
-
-    // Reset the auction for the next category.
-    biddingActive = false;
-    challengeActive = false;
-    highestBid = 0;
-    highestBidderIndex = -1;
-    bidTurnOrder = [];
-    bidTurnPosition = 0;
-    wager = 1;
-
-    $("wagerDisplay").textContent = wager;
-    $("placeBidBtn").style.display = "none";
-    $("passBidBtn").style.display = "none";
-    $("challengeResultControls").style.display = "none";
-
-    $("bidStatus").textContent = "REVEAL THE CATEGORY TO START BIDDING.";
-    $("currentBidText").textContent = "CURRENT HIGH BID: NO BIDS";
 
     isAnimatingCard = false;
   }
@@ -381,52 +532,72 @@ function dealCard(direction = null) {
   isAnimatingCard = true;
 
   if (direction === "left") {
-    ArcadeAudio.playSwipe();
+    playSound("playSwipe");
 
-    const animationDuration = createPixelDestruction(activeCard);
-    setTimeout(loadNextCard, animationDuration);
+    const animationDuration =
+      createPixelDestruction(activeCard);
+
+    setTimeout(
+      loadNextCard,
+      animationDuration
+    );
 
   } else if (direction === "right") {
     isCurrentCardAccepted = true;
 
-    ArcadeAudio.playSwipe();
+    playSound("playSwipe");
+
     activeCard.classList.add("swipe-right");
 
     setTimeout(loadNextCard, 300);
+
+  } else {
+    isAnimatingCard = false;
   }
 }
 
 function nextCard() {
   if (!currentCard || isAnimatingCard) return;
 
-  if (biddingActive || challengeActive) {
-    ArcadeAudio.playError();
-    return;
-  }
-
-  ArcadeAudio.playClick();
   dealCard("right");
 }
 
+function discardCard() {
+  if (!currentCard || isAnimatingCard) return;
+
+  dealCard("left");
+}
+
 function revealCard() {
-  if (!currentCard || isAnimatingCard || isCardRevealed) return;
+  if (
+    !currentCard ||
+    isAnimatingCard ||
+    isCardRevealed
+  ) {
+    return;
+  }
 
   isCardRevealed = true;
+
   $("activeCard").classList.add("revealed");
 
-  ArcadeAudio.playReveal();
+  playSound("playReveal");
 
-  // The auction begins once the category is revealed.
   startBiddingRound();
 }
 
-/* SWIPE GESTURES */
+/* ==========================================
+   SWIPE GESTURES
+   ========================================== */
 
 function setupSwipeGestures() {
   const card = $("activeCard");
 
+  if (!card) return;
+
   let startX = 0;
   let currentX = 0;
+
   let dragging = false;
   let activePointerId = null;
 
@@ -445,22 +616,36 @@ function setupSwipeGestures() {
 
   card.addEventListener("pointerdown", e => {
     if (isAnimatingCard || dragging) return;
-    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    if (
+      e.pointerType === "mouse" &&
+      e.button !== 0
+    ) {
+      return;
+    }
 
     dragging = true;
+
     activePointerId = e.pointerId;
     startX = e.clientX;
     currentX = 0;
 
     card.classList.add("dragging");
 
-    if (card.setPointerCapture) {
+    try {
       card.setPointerCapture(e.pointerId);
+    } catch (error) {
+      // Pointer capture is optional.
     }
   });
 
   card.addEventListener("pointermove", e => {
-    if (!dragging || e.pointerId !== activePointerId) return;
+    if (
+      !dragging ||
+      e.pointerId !== activePointerId
+    ) {
+      return;
+    }
 
     currentX = e.clientX - startX;
 
@@ -469,70 +654,96 @@ function setupSwipeGestures() {
   });
 
   card.addEventListener("pointerup", e => {
-    if (!dragging || e.pointerId !== activePointerId) return;
+    if (
+      !dragging ||
+      e.pointerId !== activePointerId
+    ) {
+      return;
+    }
 
     const swipeDistance = currentX;
+
     resetDrag();
 
     if (isAnimatingCard) return;
 
     if (swipeDistance < -90) {
-      dealCard("left");
+      discardCard();
+
     } else if (swipeDistance > 90) {
-      dealCard("right");
+      nextCard();
+
     } else if (Math.abs(swipeDistance) < 10) {
       revealCard();
     }
   });
 
   card.addEventListener("pointercancel", e => {
-    if (dragging && e.pointerId === activePointerId) {
+    if (
+      dragging &&
+      e.pointerId === activePointerId
+    ) {
       resetDrag();
     }
   });
 
   card.addEventListener("lostpointercapture", e => {
-    if (dragging && e.pointerId === activePointerId) {
+    if (
+      dragging &&
+      e.pointerId === activePointerId
+    ) {
       resetDrag();
     }
   });
 }
 
-/* BIDDING SYSTEM */
+/* ==========================================
+   BIDDING SYSTEM
+   ========================================== */
 
 function changeWager(delta) {
   if (!biddingActive) return;
 
   const minimumBid = highestBid + 1;
 
-  wager = Math.max(
-    minimumBid,
-    Math.min(20, wager + delta)
+  if (minimumBid > MAX_BID) {
+    return;
+  }
+
+  wager = Math.min(
+    MAX_BID,
+    Math.max(minimumBid, wager + delta)
   );
 
   $("wagerDisplay").textContent = wager;
 
-  ArcadeAudio.playClick();
+  playSound("playClick");
 }
 
 function startBiddingRound() {
   if (!players.length) return;
 
   currentBidderIndex = 0;
+
   highestBidderIndex = -1;
   highestBid = 0;
 
-  bidTurnOrder = players.map((player, index) => index);
+  bidTurnOrder = players.map(
+    (player, index) => index
+  );
+
   bidTurnPosition = 0;
 
   biddingActive = true;
   challengeActive = false;
 
   wager = 1;
+
   $("wagerDisplay").textContent = wager;
 
   $("placeBidBtn").style.display = "inline-block";
   $("passBidBtn").style.display = "inline-block";
+
   $("challengeResultControls").style.display = "none";
 
   updateBidDisplay();
@@ -541,9 +752,21 @@ function startBiddingRound() {
 function updateBidDisplay() {
   if (!biddingActive) return;
 
-  currentBidderIndex = bidTurnOrder[bidTurnPosition];
+  if (highestBid >= MAX_BID) {
+    finishBidding();
+    return;
+  }
 
-  const currentPlayer = players[currentBidderIndex];
+  if (bidTurnPosition >= bidTurnOrder.length) {
+    finishBidding();
+    return;
+  }
+
+  currentBidderIndex =
+    bidTurnOrder[bidTurnPosition];
+
+  const currentPlayer =
+    players[currentBidderIndex];
 
   if (!currentPlayer) {
     finishBidding();
@@ -558,8 +781,10 @@ function updateBidDisplay() {
       ? `CURRENT HIGH BID: ${highestBid} — ${players[highestBidderIndex].name.toUpperCase()}`
       : "CURRENT HIGH BID: NO BIDS";
 
-  // Each new bidder starts at one point above the current high bid.
-  wager = Math.max(1, highestBid + 1);
+  wager = Math.min(
+    MAX_BID,
+    Math.max(1, highestBid + 1)
+  );
 
   $("wagerDisplay").textContent = wager;
 }
@@ -567,27 +792,35 @@ function updateBidDisplay() {
 function placeBid() {
   if (!biddingActive) return;
 
-  if (wager <= highestBid) {
+  if (
+    wager <= highestBid ||
+    wager > MAX_BID
+  ) {
     $("bidStatus").textContent =
-      `YOUR BID MUST BE HIGHER THAN ${highestBid}.`;
+      `BID MUST BE BETWEEN ${highestBid + 1} AND ${MAX_BID}.`;
 
-    ArcadeAudio.playError();
+    playSound("playError");
     return;
   }
 
   highestBid = wager;
   highestBidderIndex = currentBidderIndex;
 
-  ArcadeAudio.playClick();
+  playSound("playClick");
 
-  // Give every other player a chance to beat the new highest bid.
+  if (highestBid === MAX_BID) {
+    finishBidding();
+    return;
+  }
+
+  // Everyone except the current high bidder
+  // gets another opportunity to bid.
   bidTurnOrder = players
     .map((player, index) => index)
     .filter(index => index !== highestBidderIndex);
 
   bidTurnPosition = 0;
 
-  // If there is only one player, their bid wins automatically.
   if (bidTurnOrder.length === 0) {
     finishBidding();
     return;
@@ -599,11 +832,10 @@ function placeBid() {
 function passBid() {
   if (!biddingActive) return;
 
-  ArcadeAudio.playClick();
+  playSound("playClick");
 
   bidTurnPosition += 1;
 
-  // Everyone remaining has passed.
   if (bidTurnPosition >= bidTurnOrder.length) {
     finishBidding();
     return;
@@ -619,7 +851,8 @@ function finishBidding() {
   $("passBidBtn").style.display = "none";
 
   if (highestBidderIndex === -1) {
-    $("bidStatus").textContent = "EVERYONE PASSED!";
+    $("bidStatus").textContent =
+      "EVERYONE PASSED!";
 
     $("currentBidText").textContent =
       "NO CHALLENGE THIS ROUND. TAP NEXT CARD.";
@@ -631,7 +864,8 @@ function finishBidding() {
 
   challengeActive = true;
 
-  const challenger = players[highestBidderIndex];
+  const challenger =
+    players[highestBidderIndex];
 
   $("bidStatus").textContent =
     `${challenger.name.toUpperCase()} TAKES THE CHALLENGE!`;
@@ -643,15 +877,24 @@ function finishBidding() {
 
   resetTimer();
 
-  ArcadeAudio.playClick();
+  playSound("playClick");
 }
 
+/* ==========================================
+   CHALLENGE RESULTS
+   ========================================== */
+
 function judgeChallenge(success) {
-  if (!challengeActive || highestBidderIndex === -1) return;
+  if (
+    !challengeActive ||
+    highestBidderIndex === -1
+  ) {
+    return;
+  }
 
-  const challenger = players[highestBidderIndex];
+  const challenger =
+    players[highestBidderIndex];
 
-  // Award or deduct exactly the number of points bid.
   if (success) {
     challenger.score += highestBid;
   } else {
@@ -672,7 +915,7 @@ function judgeChallenge(success) {
     $("currentBidText").textContent =
       `+${highestBid} POINTS AWARDED!`;
 
-    ArcadeAudio.playScoreUp();
+    playSound("playScoreUp");
 
   } else {
     $("bidStatus").textContent =
@@ -681,13 +924,17 @@ function judgeChallenge(success) {
     $("currentBidText").textContent =
       `-${highestBid} POINTS!`;
 
-    ArcadeAudio.playError();
+    playSound("playError");
   }
 }
 
-/* TIMER */
+/* ==========================================
+   TIMER
+   ========================================== */
 
 function setTimerDuration(sec) {
+  if (![30, 45, 60].includes(sec)) return;
+
   duration = sec;
 
   document.querySelectorAll(".duration-btn").forEach(btn => {
@@ -711,17 +958,23 @@ function updateTimerDisplay() {
   );
 }
 
-
 function toggleTimer() {
-  // Only the player who won the bidding can start the challenge timer.
   if (!challengeActive) {
-    ArcadeAudio.playError();
+    playSound("playError");
+
     $("bidStatus").textContent =
       "THE TIMER IS ONLY AVAILABLE DURING A CHALLENGE.";
+
     return;
   }
 
-  ArcadeAudio.playClick();
+  if (timeLeft <= 0) {
+    $("bidStatus").textContent =
+      "TIME'S UP! JUDGE THE CHALLENGE.";
+
+    playSound("playError");
+    return;
+  }
 
   const btn = $("timerStartBtn");
 
@@ -730,24 +983,24 @@ function toggleTimer() {
     timerInterval = null;
 
     btn.textContent = "RESUME TIMER";
-    ArcadeAudio.playPause(true);
+
+    playSound("playPause", true);
 
   } else {
-    if (timeLeft <= 0) {
-      timeLeft = duration;
-    }
-
     btn.textContent = "PAUSE TIMER";
-    ArcadeAudio.playPause(false);
+
+    playSound("playPause", false);
 
     timerInterval = setInterval(() => {
-      timeLeft -= 1;
+      timeLeft = Math.max(0, timeLeft - 1);
+
       updateTimerDisplay();
 
       if (timeLeft > 0 && timeLeft <= 10) {
-        ArcadeAudio.playWarningTick();
+        playSound("playWarningTick");
+
       } else if (timeLeft > 10) {
-        ArcadeAudio.playTick();
+        playSound("playTick");
       }
 
       if (timeLeft <= 0) {
@@ -756,7 +1009,7 @@ function toggleTimer() {
 
         btn.textContent = "START TIMER";
 
-        ArcadeAudio.playBuzzer();
+        playSound("playBuzzer");
 
         $("bidStatus").textContent =
           "TIME'S UP! JUDGE THE CHALLENGE.";
@@ -764,7 +1017,6 @@ function toggleTimer() {
     }, 1000);
   }
 }
-
 
 function resetTimer() {
   if (timerInterval !== null) {
@@ -779,18 +1031,23 @@ function resetTimer() {
   $("timerStartBtn").textContent = "START TIMER";
 }
 
-/* AVATARS AND PLAYERS */
+/* ==========================================
+   AVATARS AND PLAYERS
+   ========================================== */
 
 function updateAvatarPreview() {
-  $("currentAvatarImg").src = AVATARS[selectedAvatarIdx];
+  $("currentAvatarImg").src =
+    AVATARS[selectedAvatarIdx];
 }
 
 function renderSetupPlayers() {
   const wrap = $("setupPlayerList");
+
   wrap.innerHTML = "";
 
   players.forEach((p, idx) => {
     const chip = document.createElement("div");
+
     chip.className = "setup-player-chip";
 
     const info = document.createElement("div");
@@ -799,6 +1056,7 @@ function renderSetupPlayers() {
       "display:flex;align-items:center;gap:8px;min-width:0;";
 
     const avatar = document.createElement("img");
+
     avatar.src = p.avatar;
     avatar.alt = "";
 
@@ -813,9 +1071,15 @@ function renderSetupPlayers() {
 
     const remove = document.createElement("button");
 
-    remove.className = "arcade-btn danger-btn small-btn";
+    remove.className =
+      "arcade-btn danger-btn small-btn";
+
     remove.textContent = "✕";
-    remove.setAttribute("aria-label", `Remove ${p.name}`);
+
+    remove.setAttribute(
+      "aria-label",
+      `Remove ${p.name}`
+    );
 
     remove.addEventListener("click", () => {
       removePlayer(idx);
@@ -831,16 +1095,20 @@ function addPlayer() {
   const name = input.value.trim();
 
   if (!name) {
-    ArcadeAudio.playError();
+    playSound("playError");
     input.focus();
     return;
   }
 
-  if (players.some(p => p.name.toLowerCase() === name.toLowerCase())) {
+  if (
+    players.some(
+      p => p.name.toLowerCase() === name.toLowerCase()
+    )
+  ) {
     $("playersError").textContent =
       "THAT PLAYER NAME IS ALREADY IN USE.";
 
-    ArcadeAudio.playError();
+    playSound("playError");
     return;
   }
 
@@ -851,9 +1119,10 @@ function addPlayer() {
   });
 
   input.value = "";
+
   $("playersError").textContent = "";
 
-  ArcadeAudio.playClick();
+  playSound("playClick");
 
   renderSetupPlayers();
   renderGamePlayers();
@@ -866,42 +1135,50 @@ function removePlayer(idx) {
     $("playersError").textContent =
       "YOU NEED AT LEAST ONE PLAYER.";
 
-    ArcadeAudio.playError();
+    playSound("playError");
     return;
   }
 
   players.splice(idx, 1);
 
-  ArcadeAudio.playClick();
+  playSound("playClick");
 
   renderSetupPlayers();
   renderGamePlayers();
 }
 
-/* SCOREBOARD */
+/* ==========================================
+   SCOREBOARD
+   ========================================== */
 
 function renderGamePlayers() {
   const grid = $("gamePlayerGrid");
+
   grid.innerHTML = "";
 
   players.forEach(p => {
     const card = document.createElement("div");
+
     card.className = "player-card-8bit";
 
     const info = document.createElement("div");
+
     info.className = "player-card-info";
 
     const avatar = document.createElement("img");
+
     avatar.src = p.avatar;
     avatar.alt = "";
 
     const details = document.createElement("div");
 
     const name = document.createElement("div");
+
     name.className = "player-card-name";
     name.textContent = p.name;
 
     const score = document.createElement("div");
+
     score.className = "player-card-score";
     score.textContent = `${p.score} PTS`;
 
@@ -913,11 +1190,13 @@ function renderGamePlayers() {
   });
 }
 
-/* END GAME AND WINNER */
+/* ==========================================
+   END GAME AND WINNER
+   ========================================== */
 
 function finishGame() {
   if (biddingActive || challengeActive) {
-    ArcadeAudio.playError();
+    playSound("playError");
 
     $("bidStatus").textContent =
       "FINISH THE CURRENT ROUND BEFORE ENDING THE GAME.";
@@ -927,7 +1206,9 @@ function finishGame() {
 
   if (!players.length) return;
 
-  const sorted = [...players].sort((a, b) => b.score - a.score);
+  const sorted = [...players].sort(
+    (a, b) => b.score - a.score
+  );
 
   openCelebration(sorted[0]);
 }
@@ -938,41 +1219,62 @@ function openCelebration(winner) {
   biddingActive = false;
   challengeActive = false;
 
-  ArcadeAudio.stopMusic();
-  ArcadeAudio.playVictory();
+  playSound("stopMusic");
+  playSound("playVictory");
 
   $("winnerAvatarImg").src = winner.avatar;
-  $("winnerNameText").textContent = winner.name.toUpperCase();
-  $("winnerScoreText").textContent = `SCORE: ${winner.score} PTS`;
 
-  const sorted = [...players].sort((a, b) => b.score - a.score);
+  $("winnerNameText").textContent =
+    winner.name.toUpperCase();
+
+  $("winnerScoreText").textContent =
+    `SCORE: ${winner.score} PTS`;
+
+  const sorted = [...players].sort(
+    (a, b) => b.score - a.score
+  );
 
   const podium = $("finalStandingsPodium");
+
   podium.innerHTML = "";
 
   sorted.forEach((p, i) => {
     const row = document.createElement("div");
+
     row.className = "podium-row";
 
     const playerName = document.createElement("span");
-    playerName.textContent = `#${i + 1} ${p.name}`;
+
+    playerName.textContent =
+      `#${i + 1} ${p.name}`;
 
     const playerScore = document.createElement("span");
-    playerScore.textContent = `${p.score} PTS`;
+
+    playerScore.textContent =
+      `${p.score} PTS`;
 
     row.append(playerName, playerScore);
+
     podium.appendChild(row);
   });
 
   showScreen("screenCelebration");
 }
 
-/* EVENT BINDINGS */
+/* ==========================================
+   EVENT BINDINGS
+   ========================================== */
 
 function bindEvents() {
-  $("startGameBtn").addEventListener("click", showRules);
+  $("startGameBtn").addEventListener(
+    "click",
+    showRules
+  );
 
-  $("continueRulesBtn").addEventListener("click", showPlayersSetup);
+  $("continueRulesBtn").addEventListener(
+    "click",
+    showPlayersSetup
+  );
 
   $("rulesBackBtn").addEventListener("click", () => {
     showScreen("screenSetup");
@@ -982,20 +1284,29 @@ function bindEvents() {
     showScreen("screenRules");
   });
 
-  $("playersContinueBtn").addEventListener("click", showConfirmation);
+  $("playersContinueBtn").addEventListener(
+    "click",
+    showConfirmation
+  );
 
   $("confirmBackBtn").addEventListener("click", () => {
     showScreen("screenPlayers");
   });
 
-  $("beginGameBtn").addEventListener("click", beginGame);
+  $("beginGameBtn").addEventListener(
+    "click",
+    beginGame
+  );
+
+  /* AVATARS */
 
   $("prevAvatarBtn").addEventListener("click", () => {
     selectedAvatarIdx =
-      (selectedAvatarIdx - 1 + AVATARS.length) % AVATARS.length;
+      (selectedAvatarIdx - 1 + AVATARS.length) %
+      AVATARS.length;
 
     updateAvatarPreview();
-    ArcadeAudio.playClick();
+    playSound("playClick");
   });
 
   $("nextAvatarBtn").addEventListener("click", () => {
@@ -1003,10 +1314,15 @@ function bindEvents() {
       (selectedAvatarIdx + 1) % AVATARS.length;
 
     updateAvatarPreview();
-    ArcadeAudio.playClick();
+    playSound("playClick");
   });
 
-  $("addPlayerBtn").addEventListener("click", addPlayer);
+  /* PLAYERS */
+
+  $("addPlayerBtn").addEventListener(
+    "click",
+    addPlayer
+  );
 
   $("newPlayerName").addEventListener("keydown", e => {
     if (e.key === "Enter") {
@@ -1014,19 +1330,31 @@ function bindEvents() {
     }
   });
 
+  /* TIMER DURATION */
+
   document.querySelectorAll(".duration-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      setTimerDuration(parseInt(btn.dataset.sec, 10));
-      ArcadeAudio.playClick();
+      setTimerDuration(
+        parseInt(btn.dataset.sec, 10)
+      );
+
+      playSound("playClick");
     });
   });
 
-  $("btnDiscard").addEventListener("click", () => {
-    if (!currentCard || isAnimatingCard) return;
-    dealCard("left");
-  });
+  /* CARD BUTTONS */
 
-  $("btnAccept").addEventListener("click", nextCard);
+  $("btnDiscard").addEventListener(
+    "click",
+    discardCard
+  );
+
+  $("btnAccept").addEventListener(
+    "click",
+    nextCard
+  );
+
+  /* WAGERS */
 
   $("wagerMinus").addEventListener("click", () => {
     changeWager(-1);
@@ -1036,8 +1364,19 @@ function bindEvents() {
     changeWager(1);
   });
 
-  $("placeBidBtn").addEventListener("click", placeBid);
-  $("passBidBtn").addEventListener("click", passBid);
+  /* BIDDING */
+
+  $("placeBidBtn").addEventListener(
+    "click",
+    placeBid
+  );
+
+  $("passBidBtn").addEventListener(
+    "click",
+    passBid
+  );
+
+  /* CHALLENGE RESULTS */
 
   $("challengeSuccessBtn").addEventListener("click", () => {
     judgeChallenge(true);
@@ -1047,81 +1386,121 @@ function bindEvents() {
     judgeChallenge(false);
   });
 
-  $("timerStartBtn").addEventListener("click", toggleTimer);
+  /* TIMER */
+
+  $("timerStartBtn").addEventListener(
+    "click",
+    toggleTimer
+  );
 
   $("timerResetBtn").addEventListener("click", () => {
+    // Do not allow an expired challenge to restart.
+    if (challengeActive && timeLeft <= 0) {
+      $("bidStatus").textContent =
+        "TIME'S UP! JUDGE THE CHALLENGE.";
+
+      playSound("playError");
+      return;
+    }
+
     resetTimer();
-    ArcadeAudio.playClick();
+    playSound("playClick");
   });
 
-  $("finishGameBtn").addEventListener("click", finishGame);
+  /* END GAME */
+
+  $("finishGameBtn").addEventListener(
+    "click",
+    finishGame
+  );
+
+  /* EXIT GAME */
 
   $("quitGameBtn").addEventListener("click", () => {
-    resetTimer();
+    resetAuction();
 
-    biddingActive = false;
-    challengeActive = false;
+    playSound("stopMusic");
 
-    ArcadeAudio.stopMusic();
     showScreen("screenSetup");
 
-    ArcadeAudio.playClick();
+    playSound("playClick");
   });
+
+  /* PLAY AGAIN */
 
   $("playAgainBtn").addEventListener("click", () => {
-    players.forEach(p => {
-      p.score = 0;
-    });
-
     beginGame();
   });
+
+  /* MAIN MENU */
 
   $("returnMenuBtn").addEventListener("click", () => {
     players.forEach(p => {
       p.score = 0;
     });
 
-    biddingActive = false;
-    challengeActive = false;
+    resetAuction();
 
     renderSetupPlayers();
     renderGamePlayers();
 
-    ArcadeAudio.stopMusic();
+    playSound("stopMusic");
+
     showScreen("screenSetup");
   });
 
+  /* AUDIO CONTROLS */
+
   $("toggleMusicBtn").addEventListener("click", () => {
+    if (!window.ArcadeAudio) return;
+
     const enabled = ArcadeAudio.toggleMusic();
 
-    $("toggleMusicBtn").classList.toggle("muted", !enabled);
+    $("toggleMusicBtn").classList.toggle(
+      "muted",
+      !enabled
+    );
 
-    $("toggleMusicBtn").querySelector(".btn-text").textContent =
+    $("toggleMusicBtn")
+      .querySelector(".btn-text")
+      .textContent =
       `MUSIC: ${enabled ? "ON" : "OFF"}`;
   });
 
   $("toggleSfxBtn").addEventListener("click", () => {
+    if (!window.ArcadeAudio) return;
+
     const enabled = ArcadeAudio.toggleSfx();
 
-    $("toggleSfxBtn").classList.toggle("muted", !enabled);
+    $("toggleSfxBtn").classList.toggle(
+      "muted",
+      !enabled
+    );
 
-    $("toggleSfxBtn").querySelector(".btn-text").textContent =
+    $("toggleSfxBtn")
+      .querySelector(".btn-text")
+      .textContent =
       `SFX: ${enabled ? "ON" : "OFF"}`;
   });
 }
 
-/* STARTUP */
+/* ==========================================
+   STARTUP
+   ========================================== */
 
 document.addEventListener("DOMContentLoaded", () => {
   resetDeck();
+
   updateAvatarPreview();
+
   renderSetupPlayers();
   renderGamePlayers();
+
   setupSwipeGestures();
   bindEvents();
 
-  // Keep bidding controls hidden until a category is revealed.
   $("placeBidBtn").style.display = "none";
   $("passBidBtn").style.display = "none";
+
   $("challengeResultControls").style.display = "none";
 });
