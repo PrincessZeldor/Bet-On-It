@@ -1173,3 +1173,111 @@ img {
   transition: none;
 }
 
+/* ==========================================
+   FINAL GAMEPLAY UPDATE
+   ========================================== */
+
+/* Two-column gameplay dashboard */
+.dashboard-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+/* Remove the wheel and named counter */
+#spinWheelBtn,
+#wheelModal,
+.named-counter-box,
+.target-status,
+.dash-block:has(#namedDisplay) {
+  display: none !important;
+}
+
+/* Make both remaining dashboard blocks comfortable */
+.dash-block {
+  min-width: 0;
+  gap: 10px;
+}
+
+.dash-title {
+  font-size: 0.8rem;
+}
+
+.wager-adjuster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.wager-num {
+  min-width: 36px;
+  font-size: 1.8rem;
+}
+
+/* Keep the flip faces separate */
+.card-inner {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.card-face,
+.card-face > * {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+#cardFaceBack {
+  transform: rotateY(0deg);
+}
+
+#cardFaceFront {
+  transform: rotateY(180deg);
+}
+
+#activeCard.revealed .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Both swipe directions now mean discard */
+.swipe-heart {
+  color: #d73555;
+}
+
+/* Mobile dashboard */
+@media (max-width: 640px) {
+  .dashboard-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .gameplay-dashboard {
+    padding: 12px 10px;
+  }
+
+  .dash-title {
+    font-size: 0.7rem;
+  }
+
+  .timer-controls {
+    flex-direction: row;
+    gap: 5px;
+  }
+
+  .timer-controls .arcade-btn {
+    width: auto;
+    padding: 8px 5px;
+    font-size: 0.65rem;
+  }
+
+  .wager-adjuster {
+    gap: 5px;
+  }
+
+  .wager-num {
+    min-width: 26px;
+    font-size: 1.5rem;
+  }
+}
+
