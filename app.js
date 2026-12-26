@@ -99,7 +99,122 @@ function resetDeck() {
 function updateDeckCount() {
   $("deckRemaining").textContent = `${deck.length} / ${totalDeckSize}`;
 }
+/*
+  8-BIT PIXEL DESTRUCTION
+*/
 
+function clearPixelFragments(activeCard) {
+  const layer = activeCard.querySelector(".pixel-fragment-layer");
+
+  if (layer) layer.remove();
+
+  activeCard.classList.remove("pixel-destroying");
+}
+
+function createPixelDestruction(activeCard) {
+  clearPixelFragments(activeCard);
+
+  const original = activeCard.querySelector(".card-inner");
+
+  if (!original) return 900;
+
+  const width = original.offsetWidth;
+  const height = original.offsetHeight;
+
+  if (!width || !height) return 900;
+
+  const columns = 7;
+  const rows = 9;
+
+  const tileWidth = width / columns;
+  const tileHeight = height / rows;
+
+  const layer = document.createElement("div");
+  layer.className = "pixel-fragment-layer";
+  layer.setAttribute("aria-hidden", "true");
+
+  activeCard.appendChild(layer);
+  activeCard.classList.add("pixel-destroying");
+
+  for (let row = 0; row < rows; row++) {
+    for (let col = 0; col < columns; col++) {
+
+      const x = col * tileWidth;
+      const y = row * tileHeight;
+
+      const fragment = document.createElement("div");
+      fragment.className = "pixel-fragment";
+
+      const tile = original.cloneNode(true);
+
+      // Remove duplicate IDs from cloned card contents.
+      tile.removeAttribute("id");
+      tile.querySelectorAll("[id]").forEach(el => {
+        el.removeAttribute("id");
+      });
+
+      // Make each clone show the corresponding section of the card.
+      tile.style.position = "absolute";
+      tile.style.left = `${-x}px`;
+      tile.style.top = `${-y}px`;
+      tile.style.width = `${width}px`;
+      tile.style.height = `${height}px`;
+      tile.style.margin = "0";
+      tile.style.transformOrigin = "center center";
+      tile.style.pointerEvents = "none";
+
+      fragment.appendChild(tile);
+
+      fragment.style.left = `${x}px`;
+      fragment.style.top = `${y}px`;
+      fragment.style.width = `${tileWidth + 1}px`;
+      fragment.style.height = `${tileHeight + 1}px`;
+
+      // Scatter fragments away from the centre.
+      const centreX = x + tileWidth / 2 - width / 2;
+      const centreY = y + tileHeight / 2 - height / 2;
+
+      const random = (min, max) =>
+        Math.random() * (max - min) + min;
+
+      const dx = centreX * 1.6 + random(-90, 90);
+      const dy = centreY * 1.5 + random(-110, 100) - 35;
+
+      fragment.style.setProperty("--dx", `${dx}px`);
+      fragment.style.setProperty("--dy", `${dy}px`);
+
+      fragment.style.setProperty(
+        "--dx-mid",
+        `${dx * 0.35}px`
+      );
+
+      fragment.style.setProperty(
+        "--dy-mid",
+        `${dy * 0.35 - 35}px`
+      );
+
+      fragment.style.setProperty(
+        "--rot",
+        `${Math.round(random(-5, 5)) * 90}deg`
+      );
+
+      fragment.style.setProperty(
+        "--rot-mid",
+        `${Math.round(random(-2, 2)) * 90}deg`
+      );
+
+      fragment.style.animationDelay =
+        `${random(0, 170)}ms`;
+
+      fragment.style.animationDuration =
+        `${random(550, 750)}ms`;
+
+      layer.appendChild(fragment);
+    }
+  }
+
+  return 980;
+}
 /*
   CARD PROGRESSION
 
