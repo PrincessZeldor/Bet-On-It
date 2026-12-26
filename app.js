@@ -2,316 +2,122 @@
 
 /* =========================================================
    BET ON IT!
-   Main game engine
-   Classic Mode + Swipe Mode
+   Main game engine — Classic Mode + Swipe Mode
    ========================================================= */
 
-
-/* =========================================================
-   CATEGORY LIBRARY
-   ========================================================= */
+/* CATEGORY LIBRARY */
 
 const ALL_CATEGORIES = {
-
   "General": [
-    "Things You Find in a Kitchen",
-    "Things You Find in a Bathroom",
-    "Things That Are Red",
-    "Things That Are Round",
-    "Things That Make a Noise",
-    "Things You Wear",
-    "Things You Take on Holiday",
-    "Things Found in a Supermarket",
-    "Things You Find in a Garden",
-    "Things That Can Fly",
-    "Things That Are Cold",
-    "Things That Are Hot",
-    "Things That Have Wheels",
-    "Things You Find at a Party",
-    "Things That Come in Pairs",
-    "Things You Can Collect",
-    "Things That Smell",
-    "Things You Can Switch On",
-    "Things You Can Break",
-    "Things You Find in a Bedroom",
-    "Things You Find in a School",
-    "Things You Find at the Beach",
-    "Things That Are Made of Wood",
-    "Things That Have a Button",
-    "Things That Can Be Recycled",
-    "Things You Might Lose",
-    "Things You Keep in Your Bag",
-    "Things That Are Expensive",
-    "Things That Are Tiny",
-    "Things That Are Huge"
+    "Things You Find in a Kitchen", "Things You Find in a Bathroom",
+    "Things That Are Red", "Things That Are Round", "Things That Make a Noise",
+    "Things You Wear", "Things You Take on Holiday", "Things Found in a Supermarket",
+    "Things You Find in a Garden", "Things That Can Fly", "Things That Are Cold",
+    "Things That Are Hot", "Things That Have Wheels", "Things You Find at a Party",
+    "Things That Come in Pairs", "Things You Can Collect", "Things That Smell",
+    "Things You Can Switch On", "Things You Can Break", "Things You Find in a Bedroom",
+    "Things You Find in a School", "Things You Find at the Beach",
+    "Things That Are Made of Wood", "Things That Have a Button",
+    "Things That Can Be Recycled", "Things You Might Lose", "Things You Keep in Your Bag",
+    "Things That Are Expensive", "Things That Are Tiny", "Things That Are Huge"
   ],
-
   "Pop Culture": [
-    "Famous Celebrities",
-    "Reality TV Stars",
-    "Famous Couples",
-    "Famous Families",
-    "Famous Influencers",
-    "Popular TV Shows",
-    "Famous Talk Show Hosts",
-    "Famous Comedians",
-    "Superheroes",
-    "Villains",
-    "Famous Fictional Characters",
-    "Popular Video Games",
-    "Famous Cartoon Characters",
-    "Famous Internet Memes",
-    "Popular Streaming Shows",
-    "Famous Boy Bands",
-    "Famous Girl Groups",
-    "Celebrity Chefs",
-    "Famous Models",
-    "Famous YouTubers",
-    "Famous Social Media Platforms",
-    "Famous Animated Films",
-    "Famous Game Show Hosts",
-    "Famous Award Shows",
-    "Famous Catchphrases"
+    "Famous Celebrities", "Reality TV Stars", "Famous Couples", "Famous Families",
+    "Famous Influencers", "Popular TV Shows", "Famous Talk Show Hosts",
+    "Famous Comedians", "Superheroes", "Villains", "Famous Fictional Characters",
+    "Popular Video Games", "Famous Cartoon Characters", "Famous Internet Memes",
+    "Popular Streaming Shows", "Famous Boy Bands", "Famous Girl Groups",
+    "Celebrity Chefs", "Famous Models", "Famous YouTubers",
+    "Famous Social Media Platforms", "Famous Animated Films",
+    "Famous Game Show Hosts", "Famous Award Shows", "Famous Catchphrases"
   ],
-
   "Movies": [
-    "Disney Films",
-    "Pixar Films",
-    "Harry Potter Characters",
-    "Marvel Characters",
-    "DC Characters",
-    "James Bond Films",
-    "Horror Films",
-    "Romantic Comedies",
-    "Animated Films",
-    "Oscar-Winning Films",
-    "Films Starring Tom Hanks",
-    "Films Starring Julia Roberts",
-    "Films with a Sequel",
-    "Films Set in Space",
-    "Films About Animals",
-    "Films with a Famous Dance Scene",
-    "Famous Film Villains",
-    "Famous Film Heroes",
-    "Famous Film Directors",
-    "Famous Movie Quotes",
-    "Films Released in the 1990s",
-    "Films Released in the 2000s",
-    "Musical Films",
-    "Christmas Films",
-    "Films Based on Books"
+    "Disney Films", "Pixar Films", "Harry Potter Characters", "Marvel Characters",
+    "DC Characters", "James Bond Films", "Horror Films", "Romantic Comedies",
+    "Animated Films", "Oscar-Winning Films", "Films Starring Tom Hanks",
+    "Films Starring Julia Roberts", "Films with a Sequel", "Films Set in Space",
+    "Films About Animals", "Films with a Famous Dance Scene", "Famous Film Villains",
+    "Famous Film Heroes", "Famous Film Directors", "Famous Movie Quotes",
+    "Films Released in the 1990s", "Films Released in the 2000s", "Musical Films",
+    "Christmas Films", "Films Based on Books"
   ],
-
   "The 90s": [
-    "90s Pop Stars",
-    "90s Boy Bands",
-    "90s Girl Groups",
-    "90s TV Shows",
-    "90s Cartoons",
-    "90s Films",
-    "90s Fashion Trends",
-    "90s Toys",
-    "90s Video Games",
-    "90s Sitcom Characters",
-    "90s One-Hit Wonders",
-    "90s Dance Songs",
-    "90s Supermodels",
-    "90s R&B Singers",
-    "90s Hip-Hop Artists",
-    "90s Teen Idols",
-    "90s Advertisements",
-    "90s Slang",
-    "Things You Had in a 90s Bedroom",
-    "Things You Used Before Smartphones"
+    "90s Pop Stars", "90s Boy Bands", "90s Girl Groups", "90s TV Shows",
+    "90s Cartoons", "90s Films", "90s Fashion Trends", "90s Toys",
+    "90s Video Games", "90s Sitcom Characters", "90s One-Hit Wonders",
+    "90s Dance Songs", "90s Supermodels", "90s R&B Singers", "90s Hip-Hop Artists",
+    "90s Teen Idols", "90s Advertisements", "90s Slang",
+    "Things You Had in a 90s Bedroom", "Things You Used Before Smartphones"
   ],
-
   "The 2010s": [
-    "2010s Pop Stars",
-    "2010s Hit Songs",
-    "2010s TV Shows",
-    "2010s Films",
-    "2010s Reality Shows",
-    "2010s Viral Trends",
-    "2010s Internet Memes",
-    "2010s Social Media Apps",
-    "2010s Dance Challenges",
-    "2010s Celebrity Couples",
-    "2010s Boy Bands",
-    "2010s Girl Groups",
-    "2010s Video Games",
-    "2010s Fashion Trends",
-    "2010s Netflix Shows",
-    "2010s Award-Winning Films",
-    "2010s Famous YouTubers",
-    "2010s One-Hit Wonders",
-    "2010s Sporting Stars",
+    "2010s Pop Stars", "2010s Hit Songs", "2010s TV Shows", "2010s Films",
+    "2010s Reality Shows", "2010s Viral Trends", "2010s Internet Memes",
+    "2010s Social Media Apps", "2010s Dance Challenges", "2010s Celebrity Couples",
+    "2010s Boy Bands", "2010s Girl Groups", "2010s Video Games",
+    "2010s Fashion Trends", "2010s Netflix Shows", "2010s Award-Winning Films",
+    "2010s Famous YouTubers", "2010s One-Hit Wonders", "2010s Sporting Stars",
     "2010s News Stories"
   ],
-
   "Geography": [
-    "Countries in Europe",
-    "Countries in Africa",
-    "Countries in Asia",
-    "Countries in South America",
-    "Countries in North America",
-    "Countries in Oceania",
-    "Capital Cities",
-    "European Capital Cities",
-    "US States",
-    "Cities in the UK",
-    "Cities in the USA",
-    "Islands",
-    "Rivers",
-    "Mountains",
-    "Oceans and Seas",
-    "Deserts",
-    "Famous Landmarks",
-    "Countries That Start With S",
-    "Countries That Start With A",
-    "Countries That Start With B",
-    "Countries With Red in Their Flag",
-    "Countries With Blue in Their Flag",
-    "Countries That Have a Coastline",
-    "Famous Bridges",
-    "Famous Waterfalls"
+    "Countries in Europe", "Countries in Africa", "Countries in Asia",
+    "Countries in South America", "Countries in North America", "Countries in Oceania",
+    "Capital Cities", "European Capital Cities", "US States", "Cities in the UK",
+    "Cities in the USA", "Islands", "Rivers", "Mountains", "Oceans and Seas",
+    "Deserts", "Famous Landmarks", "Countries That Start With S",
+    "Countries That Start With A", "Countries That Start With B",
+    "Countries With Red in Their Flag", "Countries With Blue in Their Flag",
+    "Countries That Have a Coastline", "Famous Bridges", "Famous Waterfalls"
   ],
-
   "History": [
-    "Ancient Civilisations",
-    "Famous Kings and Queens",
-    "British Monarchs",
-    "Famous Historical Leaders",
-    "Famous Explorers",
-    "Famous Inventors",
-    "Ancient Roman Gods",
-    "Ancient Greek Gods",
-    "Historical Battles",
-    "Historical Empires",
-    "Famous Historical Events",
-    "Famous Scientists from History",
-    "Famous Women in History",
-    "Famous World Leaders",
-    "Historical Discoveries",
-    "Famous Pirates",
-    "Famous Castles",
-    "Ancient Wonders of the World",
-    "Famous Archaeological Sites",
-    "Historical Inventions"
+    "Ancient Civilisations", "Famous Kings and Queens", "British Monarchs",
+    "Famous Historical Leaders", "Famous Explorers", "Famous Inventors",
+    "Ancient Roman Gods", "Ancient Greek Gods", "Historical Battles",
+    "Historical Empires", "Famous Historical Events",
+    "Famous Scientists from History", "Famous Women in History",
+    "Famous World Leaders", "Historical Discoveries", "Famous Pirates",
+    "Famous Castles", "Ancient Wonders of the World",
+    "Famous Archaeological Sites", "Historical Inventions"
   ],
-
   "Sport": [
-    "Olympic Sports",
-    "Football Teams",
-    "Premier League Teams",
-    "Famous Footballers",
-    "Tennis Players",
-    "Formula One Drivers",
-    "Famous Boxers",
-    "Golfers",
-    "Cricket Teams",
-    "Rugby Teams",
-    "Basketball Teams",
-    "NBA Players",
-    "Famous Athletes",
-    "Winter Olympic Sports",
-    "Sports Played With a Ball",
-    "Sports Played in Water",
-    "Sports Equipment",
-    "Famous Stadiums",
-    "Grand Slam Tennis Tournaments",
-    "Countries That Have Hosted the Olympics",
-    "Famous Sporting Events",
-    "Women's Sports Stars",
-    "Football Managers",
-    "Famous Sports Commentators",
-    "Sports That Use a Racquet"
+    "Olympic Sports", "Football Teams", "Premier League Teams", "Famous Footballers",
+    "Tennis Players", "Formula One Drivers", "Famous Boxers", "Golfers",
+    "Cricket Teams", "Rugby Teams", "Basketball Teams", "NBA Players",
+    "Famous Athletes", "Winter Olympic Sports", "Sports Played With a Ball",
+    "Sports Played in Water", "Sports Equipment", "Famous Stadiums",
+    "Grand Slam Tennis Tournaments", "Countries That Have Hosted the Olympics",
+    "Famous Sporting Events", "Women's Sports Stars", "Football Managers",
+    "Famous Sports Commentators", "Sports That Use a Racquet"
   ],
-
   "Science & Nature": [
-    "Planets",
-    "Animals in the Jungle",
-    "Animals in the Ocean",
-    "Birds",
-    "Dog Breeds",
-    "Cat Breeds",
-    "Types of Fish",
-    "Types of Insects",
-    "Dinosaurs",
-    "Flowers",
-    "Trees",
-    "Fruits",
-    "Vegetables",
-    "Types of Weather",
-    "Natural Disasters",
-    "Human Body Parts",
-    "Bones in the Human Body",
-    "Chemical Elements",
-    "Constellations",
-    "Types of Clouds",
-    "Things Found in Space",
-    "Endangered Animals",
-    "Animals That Lay Eggs",
-    "Animals That Hibernate",
+    "Planets", "Animals in the Jungle", "Animals in the Ocean", "Birds",
+    "Dog Breeds", "Cat Breeds", "Types of Fish", "Types of Insects", "Dinosaurs",
+    "Flowers", "Trees", "Fruits", "Vegetables", "Types of Weather",
+    "Natural Disasters", "Human Body Parts", "Bones in the Human Body",
+    "Chemical Elements", "Constellations", "Types of Clouds", "Things Found in Space",
+    "Endangered Animals", "Animals That Lay Eggs", "Animals That Hibernate",
     "Things That Grow in the Ground"
   ],
-
   "Music": [
-    "Famous Singers",
-    "Famous Bands",
-    "Female Pop Singers",
-    "Male Pop Singers",
-    "Rock Bands",
-    "R&B Singers",
-    "Rap Artists",
-    "Country Singers",
-    "Music Festivals",
-    "Musical Instruments",
-    "Songs with a Number in the Title",
-    "Songs with a Colour in the Title",
-    "Songs with a Person's Name in the Title",
-    "Songs About Love",
-    "Christmas Songs",
-    "Eurovision Winners",
-    "Grammy Award Winners",
-    "Famous DJs",
-    "One-Hit Wonders",
-    "Songs from Musicals",
-    "Famous Album Titles",
-    "Songs from the 1980s",
-    "Songs from the 1990s",
-    "Songs from the 2000s",
-    "Songs from the 2010s"
+    "Famous Singers", "Famous Bands", "Female Pop Singers", "Male Pop Singers",
+    "Rock Bands", "R&B Singers", "Rap Artists", "Country Singers",
+    "Music Festivals", "Musical Instruments", "Songs with a Number in the Title",
+    "Songs with a Colour in the Title", "Songs with a Person's Name in the Title",
+    "Songs About Love", "Christmas Songs", "Eurovision Winners",
+    "Grammy Award Winners", "Famous DJs", "One-Hit Wonders",
+    "Songs from Musicals", "Famous Album Titles", "Songs from the 1980s",
+    "Songs from the 1990s", "Songs from the 2000s", "Songs from the 2010s"
   ],
-
   "Arts & Literature": [
-    "Famous Authors",
-    "Classic Novels",
-    "Children's Books",
-    "Fairy Tales",
-    "Shakespeare Plays",
-    "Famous Poets",
-    "Famous Paintings",
-    "Famous Painters",
-    "Art Movements",
-    "Literary Characters",
-    "Book-to-Film Adaptations",
-    "Famous Museums",
-    "Famous Sculptures",
-    "Types of Poetry",
-    "Fictional Detectives",
-    "Famous Book Series",
-    "Famous Playwrights",
-    "Musical Theatre Shows",
-    "Famous Ballets",
-    "Famous Opera Composers"
+    "Famous Authors", "Classic Novels", "Children's Books", "Fairy Tales",
+    "Shakespeare Plays", "Famous Poets", "Famous Paintings", "Famous Painters",
+    "Art Movements", "Literary Characters", "Book-to-Film Adaptations",
+    "Famous Museums", "Famous Sculptures", "Types of Poetry",
+    "Fictional Detectives", "Famous Book Series", "Famous Playwrights",
+    "Musical Theatre Shows", "Famous Ballets", "Famous Opera Composers"
   ]
-
 };
 
-
-/* =========================================================
-   AVATARS
-   ========================================================= */
+/* AVATARS */
 
 const AVATARS = [
   "assets/1798242549536.png",
@@ -322,13 +128,9 @@ const AVATARS = [
   "assets/1798242616107.png"
 ];
 
-
-/* =========================================================
-   GAME STATE
-   ========================================================= */
+/* GAME STATE */
 
 let players = [];
-
 let gameMode = "solo";
 let selectedTheme = "ALL";
 let duration = 30;
@@ -360,13 +162,19 @@ let toastTimeout = null;
 let musicEnabled = true;
 let sfxEnabled = true;
 
-// Swipe Mode state
+/* Swipe Mode state */
+
 let activePlayMode = "classic";
 let swipeDeck = [];
 let swipeCurrentCard = null;
 let swipeCardRevealed = false;
 let swipeCardCount = 0;
 let swipeSelectedTheme = "ALL";
+
+let swipeDuration = 30;
+let swipeTimeLeft = 30;
+let swipeTimerInterval = null;
+let swipeTimerRunning = false;
 
 let swipePointerStartX = 0;
 let swipePointerStartY = 0;
@@ -375,10 +183,7 @@ let swipePointerActive = false;
 let suppressSwipeClick = false;
 let suppressSwipeClickTimeout = null;
 
-
-/* =========================================================
-   DEFAULT PLAYERS
-   ========================================================= */
+/* DEFAULT PLAYER */
 
 function createPlayer(name, avatarIndex) {
   return {
@@ -388,14 +193,9 @@ function createPlayer(name, avatarIndex) {
   };
 }
 
-players = [
-  createPlayer("Player 1", 0)
-];
+players = [createPlayer("Player 1", 0)];
 
-
-/* =========================================================
-   DOM HELPERS
-   ========================================================= */
+/* DOM HELPERS */
 
 function getElement(id) {
   return document.getElementById(id);
@@ -421,6 +221,11 @@ function setHTML(id, value) {
   if (element) element.innerHTML = value;
 }
 
+function setButtonDisabled(id, disabled) {
+  const button = getElement(id);
+  if (button) button.disabled = disabled;
+}
+
 function showScreen(screenId) {
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
@@ -436,15 +241,7 @@ function showScreen(screenId) {
   updateClassicDiscardButton();
 }
 
-function setButtonDisabled(id, disabled) {
-  const button = getElement(id);
-  if (button) button.disabled = disabled;
-}
-
-
-/* =========================================================
-   SOUND HELPERS
-   ========================================================= */
+/* SOUND HELPERS */
 
 function playSound(name) {
   if (!sfxEnabled) return;
@@ -514,10 +311,7 @@ function updateAudioButtons() {
   }
 }
 
-
-/* =========================================================
-   TOAST NOTIFICATIONS
-   ========================================================= */
+/* TOAST NOTIFICATIONS */
 
 function showToast(message) {
   const toast = getElement("toastMessage");
@@ -533,10 +327,7 @@ function showToast(message) {
   }, 2400);
 }
 
-
-/* =========================================================
-   MODAL
-   ========================================================= */
+/* MODAL */
 
 function openModal(title, message, confirmText, action, icon = "!") {
   setText("modalTitle", title);
@@ -546,28 +337,21 @@ function openModal(title, message, confirmText, action, icon = "!") {
 
   modalConfirmAction = typeof action === "function" ? action : null;
 
-  const modal = getElement("gameModal");
-  if (modal) modal.classList.add("show");
+  getElement("gameModal")?.classList.add("show");
 }
 
 function closeModal() {
-  const modal = getElement("gameModal");
-  if (modal) modal.classList.remove("show");
-
+  getElement("gameModal")?.classList.remove("show");
   modalConfirmAction = null;
 }
 
 function confirmModal() {
   const action = modalConfirmAction;
   closeModal();
-
   if (action) action();
 }
 
-
-/* =========================================================
-   PLAYER SETUP
-   ========================================================= */
+/* PLAYER SETUP */
 
 function setGameMode(mode) {
   gameMode = mode;
@@ -576,13 +360,8 @@ function setGameMode(mode) {
   getElement("modeGroupBtn")?.classList.toggle("selected", mode === "group");
 
   if (mode === "solo") {
-    if (players.length > 1) {
-      players = [players[0]];
-    }
-
-    if (players.length === 0) {
-      players.push(createPlayer("Player 1", 0));
-    }
+    if (players.length > 1) players = [players[0]];
+    if (players.length === 0) players.push(createPlayer("Player 1", 0));
   } else if (players.length < 2) {
     players.push(createPlayer("Player 2", 1));
   }
@@ -612,11 +391,7 @@ function addPlayer() {
     return;
   }
 
-  const duplicate = players.some(player =>
-    player.name.toLowerCase() === name.toLowerCase()
-  );
-
-  if (duplicate) {
+  if (players.some(player => player.name.toLowerCase() === name.toLowerCase())) {
     showToast("THAT NAME IS ALREADY IN THE LINE-UP");
     return;
   }
@@ -628,7 +403,6 @@ function addPlayer() {
 
   updateAvatarPreview();
   renderPlayerSetup();
-
   playSound("select");
 }
 
@@ -690,10 +464,7 @@ function changeAvatar(direction) {
   updateAvatarPreview();
 }
 
-
-/* =========================================================
-   OPTIONS AND CONFIRMATION
-   ========================================================= */
+/* OPTIONS AND CONFIRMATION */
 
 function selectTheme(theme) {
   selectedTheme = theme;
@@ -752,24 +523,16 @@ function prepareConfirmation() {
   showScreen("screenConfirm");
 }
 
-
-/* =========================================================
-   CATEGORY DECK
-   ========================================================= */
+/* CATEGORY DECK */
 
 function getAvailableCategories(theme = selectedTheme) {
   if (theme === "ALL") {
     return Object.entries(ALL_CATEGORIES).flatMap(([categoryTheme, categories]) =>
-      categories.map(category => ({
-        theme: categoryTheme,
-        category
-      }))
+      categories.map(category => ({ theme: categoryTheme, category }))
     );
   }
 
-  const categories = ALL_CATEGORIES[theme] || [];
-
-  return categories.map(category => ({
+  return (ALL_CATEGORIES[theme] || []).map(category => ({
     theme,
     category
   }));
@@ -798,14 +561,10 @@ function drawCategory() {
   }
 
   currentCard = deck.pop();
-
   return currentCard;
 }
 
-
-/* =========================================================
-   CLASSIC MODE — DISCARD BUTTON STATE
-   ========================================================= */
+/* CLASSIC MODE — DISCARD BUTTON */
 
 function updateClassicDiscardButton() {
   const button = getElement("skipCardBtn");
@@ -817,9 +576,7 @@ function updateClassicDiscardButton() {
 
   button.style.display = gameStarted ? "" : "none";
 
-  const locked =
-    challengeActive ||
-    (biddingActive && highestBid > 0);
+  const locked = challengeActive || (biddingActive && highestBid > 0);
 
   button.disabled = !gameStarted || locked;
   button.setAttribute("aria-disabled", String(!gameStarted || locked));
@@ -829,10 +586,7 @@ function updateClassicDiscardButton() {
     : "Discard this category and draw another";
 }
 
-
-/* =========================================================
-   CLASSIC MODE — START GAME
-   ========================================================= */
+/* CLASSIC MODE — START GAME */
 
 function beginGame() {
   activePlayMode = "classic";
@@ -843,6 +597,7 @@ function beginGame() {
   }
 
   stopTimer();
+  stopSwipeTimer();
 
   players.forEach(player => {
     player.score = 0;
@@ -873,20 +628,15 @@ function beginGame() {
   setText("nextCardBtn", "REVEAL CATEGORY");
 
   renderScoreboard();
-
   showScreen("screenPlay");
 
-  // Refresh after activating the gameplay screen.
   updateClassicDiscardButton();
 
   startMusic();
   playSound("start");
 }
 
-
-/* =========================================================
-   ROUND STATE
-   ========================================================= */
+/* ROUND STATE */
 
 function resetRoundState() {
   stopTimer();
@@ -897,7 +647,6 @@ function resetRoundState() {
   currentBidderIndex = 0;
   highestBidderIndex = -1;
   highestBid = 0;
-
   eligibleBidders = [];
 
   biddingActive = false;
@@ -917,15 +666,14 @@ function resetRoundState() {
   const timer = getElement("timerDisplay");
   if (timer) timer.classList.remove("timer-warning", "timer-finished");
 
-  showElement("nextCardBtn");
+  setButtonDisabled("startTimerBtn", false);
+  setButtonDisabled("pauseTimerBtn", true);
 
+  showElement("nextCardBtn");
   updateClassicDiscardButton();
 }
 
-
-/* =========================================================
-   CLASSIC MODE — CARD DEALING AND DISCARDING
-   ========================================================= */
+/* CLASSIC MODE — CARD DEALING AND DISCARDING */
 
 function dealCard() {
   if (activePlayMode !== "classic") return;
@@ -963,7 +711,6 @@ function dealCard() {
   showElement("biddingPanel");
 
   startBiddingRound();
-
   updateClassicDiscardButton();
 
   playSound("card");
@@ -984,14 +731,11 @@ function skipCategory() {
     return;
   }
 
-  // A category can be discarded during bidding
-  // only if nobody has placed a bid.
   if (biddingActive && highestBid === 0) {
     biddingActive = false;
     eligibleBidders = [];
 
     hideElement("biddingPanel");
-
     setButtonDisabled("placeBidBtn", true);
     setButtonDisabled("passBidBtn", true);
   }
@@ -1011,15 +755,11 @@ function discardCard() {
   skipCategory();
 }
 
-
-/* =========================================================
-   BIDDING SYSTEM
-   ========================================================= */
+/* BIDDING SYSTEM */
 
 function startBiddingRound() {
   highestBid = 0;
   highestBidderIndex = -1;
-
   wager = 1;
 
   eligibleBidders = players.map((player, index) => index);
@@ -1029,11 +769,12 @@ function startBiddingRound() {
 
   updateBidDisplay();
 
-  if (players.length === 1) {
-    setText("bidStatus", players[0].name + " — PLACE YOUR BID");
-  } else {
-    setText("bidStatus", players[currentBidderIndex].name + " — YOUR TURN");
-  }
+  setText(
+    "bidStatus",
+    players.length === 1
+      ? players[0].name + " — PLACE YOUR BID"
+      : players[currentBidderIndex].name + " — YOUR TURN"
+  );
 
   setText("currentBidText", "NO BID YET — START THE BIDDING");
 
@@ -1046,12 +787,11 @@ function startBiddingRound() {
 function updateBidDisplay() {
   setText("wagerDisplay", String(wager));
 
-  if (highestBid > 0) {
+  if (highestBid > 0 && players[highestBidderIndex]) {
     setText(
       "currentBidText",
       players[highestBidderIndex].name.toUpperCase() +
-      " IS CURRENTLY BIDDING " +
-      highestBid
+      " IS CURRENTLY BIDDING " + highestBid
     );
   } else {
     setText("currentBidText", "NO BID YET");
@@ -1062,7 +802,6 @@ function changeWager(amount) {
   if (!biddingActive) return;
 
   const minimum = highestBid > 0 ? highestBid + 1 : 1;
-
   wager = Math.max(minimum, wager + amount);
 
   updateBidDisplay();
@@ -1080,7 +819,6 @@ function placeBid() {
   highestBidderIndex = currentBidderIndex;
 
   playSound("bid");
-
   updateClassicDiscardButton();
 
   if (players.length === 1) {
@@ -1112,11 +850,6 @@ function placeBid() {
 function passBid() {
   if (!biddingActive) return;
 
-  if (eligibleBidders.length === 0) {
-    finishBidding();
-    return;
-  }
-
   eligibleBidders = eligibleBidders.filter(
     index => index !== currentBidderIndex
   );
@@ -1129,7 +862,6 @@ function passBid() {
   }
 
   currentBidderIndex = eligibleBidders[0];
-
   wager = highestBid > 0 ? highestBid + 1 : 1;
 
   updateBidDisplay();
@@ -1141,6 +873,8 @@ function passBid() {
 }
 
 function finishBidding() {
+  if (!biddingActive) return;
+
   biddingActive = false;
 
   setButtonDisabled("placeBidBtn", true);
@@ -1151,30 +885,27 @@ function finishBidding() {
     setText("cardInstruction", "NO CHALLENGE THIS ROUND");
 
     hideElement("biddingPanel");
+    hideElement("challengePanel");
+    hideElement("roundResultPanel");
 
     showElement("nextCardBtn");
     setText("nextCardBtn", "NEXT CATEGORY");
 
     updateClassicDiscardButton();
-
     showToast("NO BIDS — CHOOSE YOUR NEXT CATEGORY");
-
     return;
   }
 
   startChallenge();
-
   updateClassicDiscardButton();
 }
 
-
-/* =========================================================
-   CHALLENGE
-   ========================================================= */
+/* CHALLENGE */
 
 function startChallenge() {
   challengeActive = true;
 
+  stopTimer();
   timeLeft = duration;
 
   const challenger = players[highestBidderIndex];
@@ -1190,8 +921,7 @@ function startChallenge() {
 
   setText(
     "cardInstruction",
-    challenger.name.toUpperCase() +
-    " MUST NAME " + highestBid + "!"
+    challenger.name.toUpperCase() + " MUST NAME " + highestBid + "!"
   );
 
   hideElement("biddingPanel");
@@ -1207,20 +937,15 @@ function startChallenge() {
   if (timer) timer.classList.remove("timer-warning", "timer-finished");
 
   updateClassicDiscardButton();
-
   playSound("challenge");
 }
 
-
-/* =========================================================
-   TIMER
-   ========================================================= */
+/* CLASSIC TIMER */
 
 function updateTimerDisplay() {
   setText("timerDisplay", String(timeLeft));
 
   const timer = getElement("timerDisplay");
-
   if (!timer) return;
 
   timer.classList.toggle("timer-warning", timeLeft <= 10 && timeLeft > 0);
@@ -1228,40 +953,39 @@ function updateTimerDisplay() {
 }
 
 function startTimer() {
-  if (!challengeActive || timerRunning) return;
+  if (activePlayMode !== "classic" || !challengeActive || timerRunning) return;
+  if (timeLeft <= 0) return;
 
   timerRunning = true;
 
   setText("timerMessage", "GO! GO! GO!");
-
   setButtonDisabled("startTimerBtn", true);
   setButtonDisabled("pauseTimerBtn", false);
 
   playSound("timerStart");
 
   timerInterval = setInterval(() => {
-    timeLeft--;
-
-    updateTimerDisplay();
-
-    if (timeLeft <= 10 && timeLeft > 0) {
-      playSound("tick");
+    if (!challengeActive) {
+      stopTimer();
+      return;
     }
 
-    if (timeLeft <= 0) {
-      stopTimer();
+    timeLeft--;
+    updateTimerDisplay();
 
+    if (timeLeft <= 10 && timeLeft > 0) playSound("tick");
+
+    if (timeLeft <= 0) {
       timeLeft = 0;
+      stopTimer();
       updateTimerDisplay();
 
       setText("timerMessage", "TIME'S UP! JUDGE THE CHALLENGE!");
-
       setButtonDisabled("startTimerBtn", true);
       setButtonDisabled("pauseTimerBtn", true);
 
       playSound("timeUp");
     }
-
   }, 1000);
 }
 
@@ -1271,7 +995,6 @@ function pauseTimer() {
   stopTimer();
 
   setText("timerMessage", "TIMER PAUSED");
-
   setButtonDisabled("startTimerBtn", false);
   setButtonDisabled("pauseTimerBtn", true);
 
@@ -1279,7 +1002,7 @@ function pauseTimer() {
 }
 
 function stopTimer() {
-  if (timerInterval) {
+  if (timerInterval !== null) {
     clearInterval(timerInterval);
     timerInterval = null;
   }
@@ -1288,33 +1011,25 @@ function stopTimer() {
 }
 
 function toggleTimer() {
-  if (timerRunning) {
-    pauseTimer();
-  } else {
-    startTimer();
-  }
+  if (timerRunning) pauseTimer();
+  else startTimer();
 }
 
-
-/* =========================================================
-   CHALLENGE JUDGEMENT
-   ========================================================= */
+/* CHALLENGE JUDGEMENT */
 
 function judgeChallenge(success) {
   if (!challengeActive) return;
 
   stopTimer();
-
   challengeActive = false;
 
   const challenger = players[highestBidderIndex];
+  if (!challenger) return;
 
-  let pointsChange;
+  const pointsChange = success ? highestBid : -highestBid;
+  challenger.score += pointsChange;
 
   if (success) {
-    pointsChange = highestBid;
-    challenger.score += pointsChange;
-
     setText("roundResultIcon", "🏆");
     setText("roundResultTitle", "CHALLENGE COMPLETE!");
     setText(
@@ -1322,13 +1037,8 @@ function judgeChallenge(success) {
       challenger.name + " successfully completed the challenge!"
     );
     setText("roundPointsChange", "+" + pointsChange + " POINTS");
-
     playSound("success");
-
   } else {
-    pointsChange = -highestBid;
-    challenger.score += pointsChange;
-
     setText("roundResultIcon", "💥");
     setText("roundResultTitle", "CHALLENGE FAILED!");
     setText(
@@ -1336,7 +1046,6 @@ function judgeChallenge(success) {
       challenger.name + " didn't complete the challenge."
     );
     setText("roundPointsChange", pointsChange + " POINTS");
-
     playSound("fail");
   }
 
@@ -1358,14 +1067,10 @@ function judgeChallenge(success) {
   setText("nextCardBtn", "NEXT CATEGORY");
 
   updateClassicDiscardButton();
-
   renderScoreboard();
 }
 
-
-/* =========================================================
-   NEXT ROUND
-   ========================================================= */
+/* NEXT ROUND */
 
 function nextRound() {
   if (biddingActive || challengeActive) {
@@ -1387,14 +1092,10 @@ function nextRound() {
   setText("nextCardBtn", "REVEAL CATEGORY");
 
   updateClassicDiscardButton();
-
   playSound("select");
 }
 
-
-/* =========================================================
-   SCOREBOARD
-   ========================================================= */
+/* SCOREBOARD */
 
 function renderScoreboard() {
   const grid = getElement("gamePlayerGrid");
@@ -1436,30 +1137,23 @@ function renderScoreboard() {
 }
 
 function toggleScoreboard() {
-  const panel = getElement("scoreboardPanel");
-  if (!panel) return;
-
-  panel.classList.toggle("show");
+  getElement("scoreboardPanel")?.classList.toggle("show");
 }
 
 function closeScoreboard() {
-  const panel = getElement("scoreboardPanel");
-  if (panel) panel.classList.remove("show");
+  getElement("scoreboardPanel")?.classList.remove("show");
 }
 
-
-/* =========================================================
-   END GAME
-   ========================================================= */
+/* END GAME */
 
 function finishGame() {
   stopTimer();
+  stopSwipeTimer();
 
   biddingActive = false;
   challengeActive = false;
 
   updateClassicDiscardButton();
-
   openCelebration();
 }
 
@@ -1467,11 +1161,8 @@ function openCelebration() {
   stopMusic();
 
   const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
-
   const topScore = sortedPlayers.length ? sortedPlayers[0].score : 0;
-
   const winners = sortedPlayers.filter(player => player.score === topScore);
-
   const winnerNames = winners.map(player => player.name).join(" & ");
 
   setText(
@@ -1513,7 +1204,6 @@ function openCelebration() {
   }
 
   showScreen("screenCelebration");
-
   playSound("victory");
 }
 
@@ -1527,15 +1217,14 @@ function playAgain() {
 
 function backToHome() {
   stopTimer();
+  stopSwipeTimer();
   stopMusic();
 
   activePlayMode = "classic";
-
   resetRoundState();
 
   showScreen("screenWelcome");
 }
-
 
 /* =========================================================
    SWIPE MODE — SCREEN CREATION
@@ -1551,15 +1240,12 @@ function createSwipeModeScreen() {
   screen.innerHTML = `
     <div class="swipe-mode-shell">
 
-      <button id="swipeHomeBtn"
-              class="secondary-btn"
-              type="button">
+      <button id="swipeHomeBtn" class="secondary-btn" type="button">
         ← MAIN MENU
       </button>
 
       <div class="swipe-mode-header">
         <h1>SWIPE MODE</h1>
-
         <p class="swipe-mode-intro">
           REVEAL IT. KEEP IT. OR THROW IT AWAY.
         </p>
@@ -1567,10 +1253,50 @@ function createSwipeModeScreen() {
 
       <div class="swipe-category-picker">
         <label for="swipeThemeSelect">CHOOSE YOUR CATEGORIES</label>
-
         <select id="swipeThemeSelect" class="swipe-category-select">
           <option value="ALL">ALL CATEGORIES</option>
         </select>
+      </div>
+
+      <div class="swipe-timer-panel">
+
+        <div class="swipe-timer-label">CHALLENGE TIMER</div>
+
+        <div class="swipe-duration-options">
+          <button type="button"
+                  class="swipe-duration-btn selected"
+                  data-swipe-duration="30">30 SEC</button>
+
+          <button type="button"
+                  class="swipe-duration-btn"
+                  data-swipe-duration="45">45 SEC</button>
+
+          <button type="button"
+                  class="swipe-duration-btn"
+                  data-swipe-duration="60">60 SEC</button>
+        </div>
+
+        <div id="swipeTimerDisplay" class="swipe-timer-display">30</div>
+
+        <div class="swipe-timer-controls">
+          <button id="swipeStartTimerBtn"
+                  class="primary-btn"
+                  type="button">START</button>
+
+          <button id="swipePauseTimerBtn"
+                  class="secondary-btn"
+                  type="button"
+                  disabled>PAUSE</button>
+
+          <button id="swipeResetTimerBtn"
+                  class="secondary-btn"
+                  type="button">RESET</button>
+        </div>
+
+        <div id="swipeTimerMessage" class="swipe-timer-message">
+          READY WHEN YOU ARE
+        </div>
+
       </div>
 
       <div id="swipeCardCounter" class="swipe-card-counter">
@@ -1620,7 +1346,6 @@ function createSwipeModeScreen() {
 
       <div id="swipeDeckFinished" class="swipe-deck-finished">
         <h2>YOU'VE SEEN THEM ALL!</h2>
-
         <p>Want to shuffle the deck and start again?</p>
 
         <button id="swipeRestartBtn"
@@ -1633,7 +1358,6 @@ function createSwipeModeScreen() {
     </div>
   `;
 
-  // Append exactly once.
   const appShell =
     document.querySelector(".app-shell") ||
     document.querySelector("#app") ||
@@ -1645,10 +1369,7 @@ function createSwipeModeScreen() {
   bindSwipeEvents();
 }
 
-
-/* =========================================================
-   SWIPE MODE — MENU
-   ========================================================= */
+/* SWIPE MODE — MENU */
 
 function createModeMenu() {
   const welcome = getElement("screenWelcome");
@@ -1677,7 +1398,14 @@ function createModeMenu() {
     "CLASSIC: PLAYERS, BIDDING AND POINTS. SWIPE: JUST THE CATEGORIES.";
 
   panel.append(classicButton, swipeButton, description);
-  welcome.appendChild(panel);
+
+  // Use the existing menu container if it is present.
+  const host =
+    getElement("gameModeChoices") ||
+    welcome.querySelector(".welcome-content") ||
+    welcome;
+
+  host.appendChild(panel);
 
   classicButton.addEventListener("click", () => {
     showScreen("screenRules");
@@ -1687,16 +1415,10 @@ function createModeMenu() {
   swipeButton.addEventListener("click", startSwipeMode);
 
   const originalStart = getElement("startGameBtn");
-
-  if (originalStart) {
-    originalStart.style.display = "none";
-  }
+  if (originalStart) originalStart.style.display = "none";
 }
 
-
-/* =========================================================
-   SWIPE MODE — CATEGORY SELECTOR
-   ========================================================= */
+/* SWIPE MODE — CATEGORY SELECTOR */
 
 function populateSwipeThemeSelect() {
   const select = getElement("swipeThemeSelect");
@@ -1707,15 +1429,12 @@ function populateSwipeThemeSelect() {
   const allOption = document.createElement("option");
   allOption.value = "ALL";
   allOption.textContent = "ALL CATEGORIES";
-
   select.appendChild(allOption);
 
   Object.keys(ALL_CATEGORIES).forEach(theme => {
     const option = document.createElement("option");
-
     option.value = theme;
     option.textContent = theme.toUpperCase();
-
     select.appendChild(option);
   });
 
@@ -1730,6 +1449,8 @@ function changeSwipeTheme(theme) {
     theme = "ALL";
   }
 
+  stopSwipeTimer();
+
   swipeSelectedTheme = theme;
 
   const select = getElement("swipeThemeSelect");
@@ -1742,6 +1463,7 @@ function changeSwipeTheme(theme) {
   showElement("swipeRevealBtn");
   hideElement("swipeDeckFinished");
 
+  resetSwipeTimer();
   swipeDealNextCard();
 
   playSound("select");
@@ -1753,15 +1475,10 @@ function changeSwipeTheme(theme) {
   );
 }
 
-
-/* =========================================================
-   SWIPE MODE — DECK
-   ========================================================= */
+/* SWIPE MODE — DECK */
 
 function buildSwipeDeck() {
-  swipeDeck = shuffleArray(
-    getAvailableCategories(swipeSelectedTheme)
-  );
+  swipeDeck = shuffleArray(getAvailableCategories(swipeSelectedTheme));
 
   swipeCurrentCard = null;
   swipeCardRevealed = false;
@@ -1779,6 +1496,7 @@ function updateSwipeCounter() {
 
 function startSwipeMode() {
   stopTimer();
+  stopSwipeTimer();
   stopMusic();
 
   activePlayMode = "swipe";
@@ -1786,30 +1504,29 @@ function startSwipeMode() {
   createSwipeModeScreen();
 
   const themeSelect = getElement("swipeThemeSelect");
-
-  if (themeSelect) {
-    themeSelect.value = swipeSelectedTheme;
-  }
+  if (themeSelect) themeSelect.value = swipeSelectedTheme;
 
   buildSwipeDeck();
 
   showElement("swipeActiveCard");
   showElement("swipeActionButtons");
   showElement("swipeRevealBtn");
-
   hideElement("swipeDeckFinished");
 
-  startMusic();
+  resetSwipeTimer();
 
+  startMusic();
   showScreen("screenSwipeMode");
 
   swipeDealNextCard();
-
   playSound("start");
 }
 
 function swipeDealNextCard() {
   if (activePlayMode !== "swipe") return;
+
+  stopSwipeTimer();
+  resetSwipeTimer();
 
   if (swipeDeck.length === 0) {
     swipeCurrentCard = null;
@@ -1823,12 +1540,7 @@ function swipeDealNextCard() {
 
   setText("swipeCardTheme", "BET ON IT!");
   setText("swipeCardContent", "TAP TO REVEAL");
-
-  setText(
-    "swipeCardHint",
-    "SWIPE LEFT TO DISCARD · RIGHT TO KEEP"
-  );
-
+  setText("swipeCardHint", "SWIPE LEFT TO DISCARD · RIGHT TO KEEP");
   setText("swipeRevealBtn", "REVEAL CATEGORY");
 
   const card = getElement("swipeActiveCard");
@@ -1851,33 +1563,24 @@ function swipeDealNextCard() {
   showElement("swipeActiveCard");
   showElement("swipeActionButtons");
   showElement("swipeRevealBtn");
-
   hideElement("swipeDeckFinished");
 
   if (card) {
     card.classList.remove("card-deal-animation");
-
     void card.offsetWidth;
-
     card.classList.add("card-deal-animation");
   }
 }
 
 function swipeRevealCard() {
   if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
-
   if (swipeCardRevealed) return;
 
   swipeCardRevealed = true;
 
   setText("swipeCardTheme", swipeCurrentCard.theme.toUpperCase());
   setText("swipeCardContent", swipeCurrentCard.category);
-
-  setText(
-    "swipeCardHint",
-    "SWIPE LEFT TO DISCARD · RIGHT TO KEEP"
-  );
-
+  setText("swipeCardHint", "SWIPE LEFT TO DISCARD · RIGHT TO KEEP");
   setText("swipeRevealBtn", "CATEGORY REVEALED");
 
   const card = getElement("swipeActiveCard");
@@ -1899,72 +1602,176 @@ function swipeDiscard() {
   if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
 
   const card = getElement("swipeActiveCard");
-
-  if (card) {
-    card.classList.add("is-discarding");
-  }
+  if (card) card.classList.add("is-discarding");
 
   playSound("discard");
-
   swipeDealNextCard();
 }
 
 function swipeNext() {
   if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
 
-  // Keeping a card moves to the next one.
-  // The category does not need to be revealed first.
   const card = getElement("swipeActiveCard");
-
-  if (card) {
-    card.classList.add("is-keeping");
-  }
+  if (card) card.classList.add("is-keeping");
 
   playSound("keep");
-
   swipeDealNextCard();
 }
 
 function showSwipeDeckFinished() {
+  stopSwipeTimer();
+
   hideElement("swipeActiveCard");
   hideElement("swipeActionButtons");
   hideElement("swipeRevealBtn");
 
   showElement("swipeDeckFinished");
 
-  setText(
-    "swipeCardCounter",
-    "ALL " + swipeCardCount + " CARDS VIEWED"
-  );
+  setText("swipeCardCounter", "ALL " + swipeCardCount + " CARDS VIEWED");
 
   playSound("success");
 }
 
 function restartSwipeDeck() {
+  stopSwipeTimer();
+
   buildSwipeDeck();
 
   showElement("swipeActiveCard");
   showElement("swipeActionButtons");
   showElement("swipeRevealBtn");
-
   hideElement("swipeDeckFinished");
 
+  resetSwipeTimer();
   swipeDealNextCard();
 
   playSound("select");
 }
 
+/* SWIPE MODE — TIMER */
 
-/* =========================================================
-   SWIPE MODE — CATEGORY CHANGE
-   ========================================================= */
+function updateSwipeTimerDisplay() {
+  setText("swipeTimerDisplay", String(swipeTimeLeft));
+
+  const display = getElement("swipeTimerDisplay");
+  if (!display) return;
+
+  display.classList.toggle(
+    "timer-warning",
+    swipeTimeLeft <= 10 && swipeTimeLeft > 0
+  );
+
+  display.classList.toggle("timer-finished", swipeTimeLeft <= 0);
+}
+
+function selectSwipeDuration(seconds) {
+  if (swipeTimerRunning) {
+    stopSwipeTimer();
+  }
+
+  swipeDuration = Number(seconds);
+
+  if (![30, 45, 60].includes(swipeDuration)) {
+    swipeDuration = 30;
+  }
+
+  document.querySelectorAll(".swipe-duration-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.swipeDuration) === swipeDuration
+    );
+  });
+
+  resetSwipeTimer();
+  playSound("select");
+}
+
+function resetSwipeTimer() {
+  stopSwipeTimer();
+
+  swipeTimeLeft = swipeDuration;
+
+  updateSwipeTimerDisplay();
+
+  setText("swipeTimerMessage", "READY WHEN YOU ARE");
+
+  setButtonDisabled("swipeStartTimerBtn", false);
+  setButtonDisabled("swipePauseTimerBtn", true);
+
+  const display = getElement("swipeTimerDisplay");
+  if (display) display.classList.remove("timer-warning", "timer-finished");
+}
+
+function startSwipeTimer() {
+  if (activePlayMode !== "swipe" || swipeTimerRunning) return;
+  if (swipeTimeLeft <= 0 || !swipeCurrentCard) return;
+
+  swipeTimerRunning = true;
+
+  setText("swipeTimerMessage", "GO! GO! GO!");
+
+  setButtonDisabled("swipeStartTimerBtn", true);
+  setButtonDisabled("swipePauseTimerBtn", false);
+
+  playSound("timerStart");
+
+  swipeTimerInterval = setInterval(() => {
+    if (activePlayMode !== "swipe" || !swipeCurrentCard) {
+      stopSwipeTimer();
+      return;
+    }
+
+    swipeTimeLeft--;
+    updateSwipeTimerDisplay();
+
+    if (swipeTimeLeft <= 10 && swipeTimeLeft > 0) {
+      playSound("tick");
+    }
+
+    if (swipeTimeLeft <= 0) {
+      swipeTimeLeft = 0;
+      stopSwipeTimer();
+      updateSwipeTimerDisplay();
+
+      setText("swipeTimerMessage", "TIME'S UP!");
+
+      setButtonDisabled("swipeStartTimerBtn", true);
+      setButtonDisabled("swipePauseTimerBtn", true);
+
+      playSound("timeUp");
+    }
+  }, 1000);
+}
+
+function pauseSwipeTimer() {
+  if (!swipeTimerRunning) return;
+
+  stopSwipeTimer();
+
+  setText("swipeTimerMessage", "TIMER PAUSED");
+
+  setButtonDisabled("swipeStartTimerBtn", false);
+  setButtonDisabled("swipePauseTimerBtn", true);
+
+  playSound("pause");
+}
+
+function stopSwipeTimer() {
+  if (swipeTimerInterval !== null) {
+    clearInterval(swipeTimerInterval);
+    swipeTimerInterval = null;
+  }
+
+  swipeTimerRunning = false;
+}
+
+/* SWIPE MODE — CATEGORY CHANGE */
 
 function swipeChangeTheme() {
   const select = getElement("swipeThemeSelect");
 
   if (select) {
     select.focus();
-
     select.scrollIntoView({
       behavior: "smooth",
       block: "center"
@@ -1972,10 +1779,7 @@ function swipeChangeTheme() {
   }
 }
 
-
-/* =========================================================
-   SWIPE MODE — POINTER / TOUCH HANDLING
-   ========================================================= */
+/* SWIPE MODE — POINTER / TOUCH HANDLING */
 
 function suppressNextSwipeClick() {
   suppressSwipeClick = true;
@@ -1990,72 +1794,62 @@ function suppressNextSwipeClick() {
 function bindSwipeEvents() {
   const card = getElement("swipeActiveCard");
 
-  getElement("swipeRevealBtn")?.addEventListener(
-    "click",
-    swipeRevealCard
-  );
-
-  getElement("swipeDiscardBtn")?.addEventListener(
-    "click",
-    swipeDiscard
-  );
-
-  getElement("swipeNextBtn")?.addEventListener(
-    "click",
-    swipeNext
-  );
-
-  getElement("swipeRestartBtn")?.addEventListener(
-    "click",
-    restartSwipeDeck
-  );
-
-  getElement("swipeChangeThemeBtn")?.addEventListener(
-    "click",
-    swipeChangeTheme
-  );
+  getElement("swipeRevealBtn")?.addEventListener("click", swipeRevealCard);
+  getElement("swipeDiscardBtn")?.addEventListener("click", swipeDiscard);
+  getElement("swipeNextBtn")?.addEventListener("click", swipeNext);
+  getElement("swipeRestartBtn")?.addEventListener("click", restartSwipeDeck);
+  getElement("swipeChangeThemeBtn")?.addEventListener("click", swipeChangeTheme);
 
   getElement("swipeHomeBtn")?.addEventListener("click", () => {
+    stopSwipeTimer();
     stopMusic();
 
     activePlayMode = "classic";
-
     showScreen("screenWelcome");
   });
 
-  getElement("swipeThemeSelect")?.addEventListener(
-    "change",
-    event => {
-      changeSwipeTheme(event.target.value);
-    }
+  getElement("swipeThemeSelect")?.addEventListener("change", event => {
+    changeSwipeTheme(event.target.value);
+  });
+
+  document.querySelectorAll(".swipe-duration-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      selectSwipeDuration(button.dataset.swipeDuration);
+    });
+  });
+
+  getElement("swipeStartTimerBtn")?.addEventListener(
+    "click",
+    startSwipeTimer
+  );
+
+  getElement("swipePauseTimerBtn")?.addEventListener(
+    "click",
+    pauseSwipeTimer
+  );
+
+  getElement("swipeResetTimerBtn")?.addEventListener(
+    "click",
+    resetSwipeTimer
   );
 
   if (!card) return;
 
-  // A tap reveals the category. A completed horizontal swipe
-  // is handled by pointer events and suppresses the follow-up click.
   card.addEventListener("click", () => {
     if (suppressSwipeClick) {
       suppressSwipeClick = false;
-
       clearTimeout(suppressSwipeClickTimeout);
-
       return;
     }
 
-    if (!swipeCardRevealed) {
-      swipeRevealCard();
-    }
+    if (!swipeCardRevealed) swipeRevealCard();
   });
 
   card.addEventListener("pointerdown", event => {
-    if (event.pointerType === "mouse" && event.button !== 0) {
-      return;
-    }
+    if (event.pointerType === "mouse" && event.button !== 0) return;
 
     swipePointerStartX = event.clientX;
     swipePointerStartY = event.clientY;
-
     swipePointerActive = true;
   });
 
@@ -2075,11 +1869,8 @@ function bindSwipeEvents() {
 
     suppressNextSwipeClick();
 
-    if (deltaX < 0) {
-      swipeDiscard();
-    } else {
-      swipeNext();
-    }
+    if (deltaX < 0) swipeDiscard();
+    else swipeNext();
   });
 
   card.addEventListener("pointercancel", () => {
@@ -2089,28 +1880,22 @@ function bindSwipeEvents() {
   card.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-
       swipeRevealCard();
     }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-
       swipeDiscard();
     }
 
     if (event.key === "ArrowRight") {
       event.preventDefault();
-
       swipeNext();
     }
   });
 }
 
-
-/* =========================================================
-   QUIT AND RESTART
-   ========================================================= */
+/* QUIT AND RESTART */
 
 function quitGame() {
   openModal(
@@ -2122,14 +1907,9 @@ function quitGame() {
   );
 }
 
-
-/* =========================================================
-   EVENT LISTENERS
-   ========================================================= */
+/* EVENT LISTENERS */
 
 function bindEvents() {
-
-  // Welcome and rules
   getElement("startGameBtn")?.addEventListener("click", () => {
     showScreen("screenRules");
     playSound("select");
@@ -2144,8 +1924,6 @@ function bindEvents() {
     showScreen("screenWelcome");
   });
 
-
-  // Player setup
   getElement("modeSoloBtn")?.addEventListener("click", () => {
     setGameMode("solo");
   });
@@ -2157,9 +1935,7 @@ function bindEvents() {
   getElement("addPlayerBtn")?.addEventListener("click", addPlayer);
 
   getElement("playerNameInput")?.addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-      addPlayer();
-    }
+    if (event.key === "Enter") addPlayer();
   });
 
   getElement("avatarPrevBtn")?.addEventListener("click", () => {
@@ -2183,24 +1959,18 @@ function bindEvents() {
     showScreen("screenRules");
   });
 
-
-  // Classic category themes
   document.querySelectorAll(".theme-btn").forEach(button => {
     button.addEventListener("click", () => {
       selectTheme(button.dataset.theme);
     });
   });
 
-
-  // Timer duration
   document.querySelectorAll(".duration-btn").forEach(button => {
     button.addEventListener("click", () => {
       selectDuration(button.dataset.duration);
     });
   });
 
-
-  // Options and confirmation
   getElement("optionsContinueBtn")?.addEventListener(
     "click",
     prepareConfirmation
@@ -2216,14 +1986,9 @@ function bindEvents() {
     showScreen("screenOptions");
   });
 
-
-  // Classic Mode cards
   getElement("nextCardBtn")?.addEventListener("click", dealCard);
-
   getElement("skipCardBtn")?.addEventListener("click", discardCard);
 
-
-  // Bidding
   getElement("wagerMinus")?.addEventListener("click", () => {
     changeWager(-1);
   });
@@ -2233,17 +1998,11 @@ function bindEvents() {
   });
 
   getElement("placeBidBtn")?.addEventListener("click", placeBid);
-
   getElement("passBidBtn")?.addEventListener("click", passBid);
 
-
-  // Challenge timer
   getElement("startTimerBtn")?.addEventListener("click", startTimer);
-
   getElement("pauseTimerBtn")?.addEventListener("click", pauseTimer);
 
-
-  // Manual challenge result
   getElement("challengeSuccessBtn")?.addEventListener("click", () => {
     judgeChallenge(true);
   });
@@ -2252,12 +2011,8 @@ function bindEvents() {
     judgeChallenge(false);
   });
 
-
-  // Round progression
   getElement("continueRoundBtn")?.addEventListener("click", nextRound);
 
-
-  // Scoreboard
   getElement("showScoreboardBtn")?.addEventListener(
     "click",
     toggleScoreboard
@@ -2268,8 +2023,6 @@ function bindEvents() {
     closeScoreboard
   );
 
-
-  // End game
   getElement("finishGameBtn")?.addEventListener("click", () => {
     openModal(
       "END THE GAME?",
@@ -2282,31 +2035,19 @@ function bindEvents() {
 
   getElement("quitGameBtn")?.addEventListener("click", quitGame);
 
-
-  // Celebration
   getElement("playAgainBtn")?.addEventListener("click", playAgain);
-
   getElement("backToHomeBtn")?.addEventListener("click", backToHome);
 
-
-  // Modal
   getElement("modalConfirmBtn")?.addEventListener("click", confirmModal);
-
   getElement("modalCancelBtn")?.addEventListener("click", closeModal);
 
-
-  // Audio
   getElement("toggleMusicBtn")?.addEventListener("click", () => {
     musicEnabled = !musicEnabled;
 
-    if (musicEnabled) {
-      startMusic();
-    } else {
-      stopMusic();
-    }
+    if (musicEnabled) startMusic();
+    else stopMusic();
 
     window.Sound?.setMusic(musicEnabled);
-
     updateAudioButtons();
   });
 
@@ -2314,12 +2055,9 @@ function bindEvents() {
     sfxEnabled = !sfxEnabled;
 
     window.Sound?.setSfx(sfxEnabled);
-
     updateAudioButtons();
   });
 
-
-  // Escape closes modal and scoreboard
   document.addEventListener("keydown", event => {
     if (event.key === "Escape") {
       closeModal();
@@ -2328,14 +2066,10 @@ function bindEvents() {
   });
 }
 
-
-/* =========================================================
-   INITIALISE
-   ========================================================= */
+/* INITIALISE */
 
 function initialiseGame() {
   renderPlayerSetup();
-
   updateAvatarPreview();
   updateAudioButtons();
 
