@@ -18,7 +18,6 @@
 </head>
 
 <body>
-
   <div class="app-shell">
 
     <!-- AUDIO CONTROLS -->
@@ -38,10 +37,8 @@
       </div>
     </div>
 
-
     <!-- WELCOME SCREEN -->
     <section id="screenWelcome" class="screen active">
-
       <div class="welcome-content">
 
         <div class="logo-wrap">
@@ -62,6 +59,10 @@
           Put your knowledge on the line.
         </div>
 
+        <!-- app.js creates the Classic / Swipe mode choices here -->
+        <div id="gameModeChoices"></div>
+
+        <!-- Fallback / Classic entry button -->
         <button id="startGameBtn" class="primary-btn large-btn" type="button">
           LET'S PLAY!
           <span class="btn-arrow">▶</span>
@@ -70,14 +71,11 @@
         <div class="welcome-footer">
           A CATEGORY BIDDING PARTY GAME
         </div>
-
       </div>
     </section>
 
-
     <!-- RULES SCREEN -->
     <section id="screenRules" class="screen">
-
       <div class="screen-heading">
         <div class="eyebrow">BEFORE YOU PLAY</div>
         <h1>HOW TO PLAY</h1>
@@ -85,7 +83,6 @@
       </div>
 
       <div class="rules-list">
-
         <article class="rule-card">
           <div class="rule-number">01</div>
           <div class="rule-content">
@@ -140,7 +137,6 @@
             </p>
           </div>
         </article>
-
       </div>
 
       <div class="rules-note">
@@ -155,13 +151,10 @@
       <button id="rulesBackBtn" class="text-btn" type="button">
         BACK
       </button>
-
     </section>
-
 
     <!-- PLAYER SETUP SCREEN -->
     <section id="screenPlayers" class="screen">
-
       <div class="screen-heading">
         <div class="eyebrow">BUILD YOUR LINE-UP</div>
         <h1>WHO'S PLAYING?</h1>
@@ -169,7 +162,6 @@
       </div>
 
       <div class="setup-panel">
-
         <div class="setup-section">
           <label class="section-label">GAME MODE</label>
 
@@ -196,9 +188,7 @@
           </div>
         </div>
 
-
         <div class="setup-section">
-
           <label class="section-label" for="playerNameInput">
             ADD PLAYER OR TEAM
           </label>
@@ -251,12 +241,9 @@
           </div>
 
           <div class="avatar-caption">CHOOSE YOUR CHARACTER</div>
-
         </div>
 
-
         <div class="setup-section">
-
           <div class="player-list-heading">
             <label class="section-label">YOUR LINE-UP</label>
             <span id="playerCount" class="player-count">1 PLAYER</span>
@@ -265,9 +252,7 @@
           <div id="playerSetupList" class="player-setup-list">
             <!-- Player entries added by app.js -->
           </div>
-
         </div>
-
       </div>
 
       <div class="screen-actions">
@@ -279,13 +264,10 @@
           BACK
         </button>
       </div>
-
     </section>
-
 
     <!-- GAME OPTIONS SCREEN -->
     <section id="screenOptions" class="screen">
-
       <div class="screen-heading">
         <div class="eyebrow">MAKE IT YOUR GAME</div>
         <h1>GAME OPTIONS</h1>
@@ -293,7 +275,6 @@
       </div>
 
       <div class="options-panel">
-
         <div class="setup-section">
           <label class="section-label">CATEGORY SELECTION</label>
 
@@ -302,7 +283,6 @@
           </p>
 
           <div class="category-theme-grid">
-
             <button class="theme-btn selected" type="button" data-theme="ALL">
               ALL CATEGORIES
             </button>
@@ -350,13 +330,10 @@
             <button class="theme-btn" type="button" data-theme="Arts & Literature">
               ARTS & LITERATURE
             </button>
-
           </div>
         </div>
 
-
         <div class="setup-section">
-
           <label class="section-label">CHALLENGE TIMER</label>
 
           <p class="option-description">
@@ -364,7 +341,6 @@
           </p>
 
           <div class="duration-options">
-
             <button
               class="duration-btn selected"
               type="button"
@@ -391,15 +367,11 @@
               <strong>60</strong>
               <span>SECONDS</span>
             </button>
-
           </div>
-
         </div>
-
       </div>
 
       <div class="screen-actions">
-
         <button id="optionsContinueBtn" class="primary-btn" type="button">
           CONTINUE
         </button>
@@ -407,15 +379,11 @@
         <button id="optionsBackBtn" class="text-btn" type="button">
           BACK
         </button>
-
       </div>
-
     </section>
-
 
     <!-- CONFIRMATION SCREEN -->
     <section id="screenConfirm" class="screen">
-
       <div class="screen-heading">
         <div class="eyebrow">READY TO PLAY?</div>
         <h1>LET'S DO THIS!</h1>
@@ -423,7 +391,6 @@
       </div>
 
       <div class="confirmation-panel">
-
         <div class="confirmation-item">
           <span class="confirmation-label">GAME MODE</span>
           <strong id="confirmMode">SOLO</strong>
@@ -450,11 +417,9 @@
             <!-- Confirmation players added by app.js -->
           </div>
         </div>
-
       </div>
 
       <div class="screen-actions">
-
         <button id="beginGameBtn" class="primary-btn large-btn" type="button">
           START THE GAME!
         </button>
@@ -462,17 +427,12 @@
         <button id="confirmBackBtn" class="text-btn" type="button">
           CHANGE SETUP
         </button>
-
       </div>
-
     </section>
-
 
     <!-- MAIN GAME SCREEN -->
     <section id="screenPlay" class="screen">
-
       <header class="game-header">
-
         <div class="game-header-left">
           <div class="game-logo-small">BET <span>ON IT!</span></div>
           <div id="roundDisplay" class="round-display">ROUND 1</div>
@@ -481,13 +441,10 @@
         <button id="showScoreboardBtn" class="scoreboard-toggle" type="button">
           🏆 SCORES
         </button>
-
       </header>
-
 
       <!-- SCOREBOARD -->
       <div id="scoreboardPanel" class="scoreboard-panel">
-
         <div class="scoreboard-title">
           <h2>LEADERBOARD</h2>
           <button id="closeScoreboardBtn" type="button" class="close-btn">
@@ -498,41 +455,31 @@
         <div id="gamePlayerGrid" class="game-player-grid">
           <!-- Scores added by app.js -->
         </div>
-
       </div>
-
 
       <!-- CATEGORY CARD AREA -->
       <div class="game-content">
-
         <div class="card-area">
-
           <div class="card-stack-container" id="cardStackContainer">
-
             <div class="card-shadow card-shadow-back"></div>
             <div class="card-shadow card-shadow-middle"></div>
 
             <article id="activeCard" class="game-card">
-
               <div class="card-topline">
                 <span class="card-brand">BET ON IT!</span>
                 <span class="card-star">★</span>
               </div>
 
               <div class="card-content">
-
                 <div id="categoryBadge" class="category-badge">
                   CATEGORY
                 </div>
 
-                <h2 id="categoryDisplay">
-                  READY?
-                </h2>
+                <h2 id="categoryDisplay">READY?</h2>
 
                 <p id="cardInstruction" class="card-instruction">
                   GET READY TO BID!
                 </p>
-
               </div>
 
               <div class="card-bottomline">
@@ -540,21 +487,16 @@
                 <span>★</span>
                 <span>PLAY SMART</span>
               </div>
-
             </article>
-
           </div>
 
           <div id="cardHint" class="card-hint">
             REVEAL YOUR NEXT CATEGORY
           </div>
-
         </div>
-
 
         <!-- CARD CONTROLS -->
         <div class="card-controls">
-
           <button id="nextCardBtn" class="primary-btn" type="button">
             REVEAL CATEGORY
           </button>
@@ -562,13 +504,10 @@
           <button id="skipCardBtn" class="secondary-btn" type="button">
             SKIP CATEGORY
           </button>
-
         </div>
-
 
         <!-- BIDDING AREA -->
         <section id="biddingPanel" class="bidding-panel">
-
           <div class="panel-heading">
             <span class="eyebrow">PLACE YOUR BET</span>
             <h2>HOW MANY CAN YOU NAME?</h2>
@@ -579,7 +518,6 @@
           </div>
 
           <div class="bid-display-area">
-
             <button
               id="wagerMinus"
               class="wager-adjust"
@@ -602,7 +540,6 @@
             >
               +
             </button>
-
           </div>
 
           <div id="currentBidText" class="current-bid-text">
@@ -610,7 +547,6 @@
           </div>
 
           <div class="bid-action-buttons">
-
             <button id="placeBidBtn" class="primary-btn" type="button">
               PLACE BID
             </button>
@@ -618,15 +554,11 @@
             <button id="passBidBtn" class="secondary-btn" type="button">
               PASS
             </button>
-
           </div>
-
         </section>
-
 
         <!-- CHALLENGE TIMER -->
         <section id="challengePanel" class="challenge-panel">
-
           <div class="challenge-heading">
             <span class="eyebrow">THE CHALLENGE IS ON</span>
             <h2 id="challengePlayerName">PLAYER</h2>
@@ -635,14 +567,11 @@
             </p>
           </div>
 
-          <div id="timerDisplay" class="timer-display">
-            30
-          </div>
+          <div id="timerDisplay" class="timer-display">30</div>
 
           <div class="timer-label">SECONDS REMAINING</div>
 
           <div class="timer-controls">
-
             <button id="startTimerBtn" class="primary-btn" type="button">
               START TIMER
             </button>
@@ -650,7 +579,6 @@
             <button id="pauseTimerBtn" class="secondary-btn" type="button">
               PAUSE
             </button>
-
           </div>
 
           <div id="timerMessage" class="timer-message">
@@ -659,7 +587,6 @@
 
           <!-- MANUAL CHALLENGE JUDGEMENT -->
           <div id="challengeResultControls" class="challenge-result-controls">
-
             <div class="result-heading">
               DID THEY COMPLETE THE CHALLENGE?
             </div>
@@ -679,15 +606,11 @@
             >
               ✕ CHALLENGE FAILED
             </button>
-
           </div>
-
         </section>
-
 
         <!-- ROUND RESULT -->
         <section id="roundResultPanel" class="round-result-panel">
-
           <div id="roundResultIcon" class="round-result-icon">★</div>
 
           <h2 id="roundResultTitle">ROUND COMPLETE</h2>
@@ -699,15 +622,11 @@
           <button id="continueRoundBtn" class="primary-btn" type="button">
             NEXT ROUND
           </button>
-
         </section>
-
       </div>
-
 
       <!-- GAME FOOTER -->
       <footer class="game-footer">
-
         <button id="finishGameBtn" class="finish-game-btn" type="button">
           🏆 END GAME
         </button>
@@ -715,17 +634,12 @@
         <button id="quitGameBtn" class="quit-game-btn" type="button">
           QUIT GAME
         </button>
-
       </footer>
-
     </section>
-
 
     <!-- CELEBRATION / END GAME SCREEN -->
     <section id="screenCelebration" class="screen">
-
       <div class="celebration-content">
-
         <div class="celebration-stars">✦ ★ ✦</div>
 
         <div class="eyebrow">GAME OVER</div>
@@ -735,31 +649,22 @@
         <div class="winner-trophy">🏆</div>
 
         <div class="winner-card">
-
           <div class="winner-label">CHAMPION</div>
 
-          <div id="winnerName" class="winner-name">
-            PLAYER 1
-          </div>
+          <div id="winnerName" class="winner-name">PLAYER 1</div>
 
-          <div id="winnerScore" class="winner-score">
-            0 POINTS
-          </div>
-
+          <div id="winnerScore" class="winner-score">0 POINTS</div>
         </div>
 
         <div class="final-standings">
-
           <h2>FINAL STANDINGS</h2>
 
           <div id="finalStandingsList" class="final-standings-list">
             <!-- Final standings added by app.js -->
           </div>
-
         </div>
 
         <div class="celebration-actions">
-
           <button id="playAgainBtn" class="primary-btn large-btn" type="button">
             PLAY AGAIN
           </button>
@@ -767,19 +672,13 @@
           <button id="backToHomeBtn" class="secondary-btn" type="button">
             BACK TO HOME
           </button>
-
         </div>
-
       </div>
-
     </section>
-
 
     <!-- GENERAL MESSAGE / MODAL -->
     <div id="gameModal" class="game-modal">
-
       <div class="modal-box">
-
         <div id="modalIcon" class="modal-icon">!</div>
 
         <h2 id="modalTitle">ARE YOU SURE?</h2>
@@ -787,7 +686,6 @@
         <p id="modalMessage">Do you want to continue?</p>
 
         <div class="modal-actions">
-
           <button id="modalConfirmBtn" class="primary-btn" type="button">
             CONFIRM
           </button>
@@ -795,19 +693,14 @@
           <button id="modalCancelBtn" class="secondary-btn" type="button">
             CANCEL
           </button>
-
         </div>
-
       </div>
-
     </div>
 
-
     <!-- TOAST NOTIFICATIONS -->
-    <div id="toastMessage" class="toast-message" role="status"></div>
+    <div id="toastMessage" class="toast-message" role="status" aria-live="polite"></div>
 
   </div>
-
 
   <!-- SCRIPTS -->
   <script src="sound.js"></script>
@@ -822,6 +715,5 @@
       });
     }
   </script>
-
 </body>
 </html>
