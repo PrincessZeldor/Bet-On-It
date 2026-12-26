@@ -1,5 +1,7 @@
 BET ON IT
 
+Play here at: https://princesszeldor.github.io/Bet-On-It/
+
 A multiplayer party game built around categories, challenges and wagers.
 
 Think you know the answer? Put your points on it.
