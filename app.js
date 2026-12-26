@@ -352,6 +352,15 @@ function openCelebration(winner) {
 
 function openWheelModal() {
   ArcadeAudio.playClick();
+
+  // Pause the timer while the wheel is open.
+  if (timerInterval) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+    $("timerStartBtn").textContent = "RESUME";
+    ArcadeAudio.playPause(true);
+  }
+
   $("wheelResultBanner").textContent = "READY TO SPIN!";
   $("wheelModal").classList.add("open");
 }
@@ -377,6 +386,11 @@ function spinWheel() {
 }
 
 function confirmWheelTarget() {
+  if (wheelSpinning) {
+    ArcadeAudio.playError();
+    return;
+  }
+
   wager = wheelValue;
   $("wagerDisplay").textContent = wager;
   updateTargetStatus();
