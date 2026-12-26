@@ -26,6 +26,7 @@ let deck = [];
 let totalDeckSize = 600;
 let currentCard = null;
 let isCardRevealed = false;
+let isCurrentCardAccepted = false;
 let isAnimatingCard = false;
 let roundNum = 1;
 let wager = 5;
@@ -73,7 +74,9 @@ function resetDeck() {
 
   currentCard = null;
   isCardRevealed = false;
-  $("activeCard").classList.remove("revealed");
+  isCurrentCardAccepted = false;
+
+  $("activeCard").classList.remove("revealed", "swipe-left", "swipe-right");
   $("categoryTheme").textContent = "READY";
   $("categoryDisplay").textContent = "TAP TO REVEAL OR SWIPE";
   updateDeckCount();
@@ -86,53 +89,80 @@ function updateDeckCount() {
 function dealCard(direction = null) {
   if (isAnimatingCard) return;
 
+  // Only completing an accepted category advances the round.
+  const completedAcceptedRound = Boolean(
+    currentCard && isCurrentCardAccepted
+  );
+
   if (deck.length === 0) {
     resetDeck();
-    roundNum = 1;
   }
 
   const activeCard = $("activeCard");
 
-  if (direction) {
-    isAnimatingCard = true;
-    ArcadeAudio.playSwipe();
-    activeCard.classList.add(direction === "left" ? "swipe-left" : "swipe-right");
+  function loadNextCard() {
+    activeCard.classList.remove("swipe-left", "swipe-right", "revealed");
+    activeCard.style.transform = "";
 
-    setTimeout(() => {
-      activeCard.classList.remove("swipe-left", "swipe-right", "revealed");
-      isCardRevealed = false;
-      currentCard = deck.pop();
-      $("categoryTheme").textContent = currentCard.theme;
-      $("categoryDisplay").textContent = currentCard.text;
-      namedCount = 0;
+    const inner = activeCard.querySelector(".card-inner");
+    inner.style.transform = "";
+
+    if (completedAcceptedRound) {
       roundNum += 1;
       $("roundCounter").textContent = `ROUND ${roundNum}`;
-      updateNamedDisplay();
-      resetTimer();
-      updateDeckCount();
-      isAnimatingCard = false;
-    }, 260);
-  } else {
+    }
+
+    isCardRevealed = false;
+    isCurrentCardAccepted = false;
+
     currentCard = deck.pop();
+
+    if (!currentCard) {
+      isAnimatingCard = false;
+      return;
+    }
+
     $("categoryTheme").textContent = currentCard.theme;
     $("categoryDisplay").textContent = currentCard.text;
+
     namedCount = 0;
     updateNamedDisplay();
     resetTimer();
     updateDeckCount();
+
+    isAnimatingCard = false;
+  }
+
+  if (direction) {
+    isAnimatingCard = true;
+    ArcadeAudio.playSwipe();
+
+    activeCard.classList.add(
+      direction === "left" ? "swipe-left" : "swipe-right"
+    );
+
+    setTimeout(loadNextCard, 260);
+  } else {
+    loadNextCard();
   }
 }
 
 function revealCard() {
-  if (!currentCard) {
-    dealCard(null);
-  }
+  if (!currentCard || isAnimatingCard) return;
 
   if (!isCardRevealed) {
     isCardRevealed = true;
     $("activeCard").classList.add("revealed");
     ArcadeAudio.playReveal();
   }
+}
+
+function acceptCategory() {
+  if (!currentCard || isAnimatingCard || isCurrentCardAccepted) return;
+
+  isCurrentCardAccepted = true;
+  revealCard();
+  ArcadeAudio.playClick();
 }
 
 function setupSwipeGestures() {
@@ -147,16 +177,16 @@ function setupSwipeGestures() {
   function resetDrag() {
     dragging = false;
     activePointerId = null;
+
     card.classList.remove("dragging");
     card.style.transform = "";
     inner.style.transform = "";
+
     currentX = 0;
   }
 
-  card.addEventListener("pointerdown", (e) => {
+  card.addEventListener("pointerdown", e => {
     if (isAnimatingCard || dragging) return;
-
-    // Only respond to the primary mouse button or a touch contact.
     if (e.pointerType === "mouse" && e.button !== 0) return;
 
     dragging = true;
@@ -166,13 +196,12 @@ function setupSwipeGestures() {
 
     card.classList.add("dragging");
 
-    // Keep receiving pointer events if the finger moves off the card.
     if (card.setPointerCapture) {
       card.setPointerCapture(e.pointerId);
     }
   });
 
-  card.addEventListener("pointermove", (e) => {
+  card.addEventListener("pointermove", e => {
     if (!dragging || e.pointerId !== activePointerId) return;
 
     currentX = e.clientX - startX;
@@ -187,33 +216,32 @@ function setupSwipeGestures() {
       `rotate(${rotation * 0.35}deg)${baseFlip}`;
   });
 
-  card.addEventListener("pointerup", (e) => {
+  card.addEventListener("pointerup", e => {
     if (!dragging || e.pointerId !== activePointerId) return;
 
     const swipeDistance = currentX;
-
     resetDrag();
 
     if (isAnimatingCard) return;
 
     if (swipeDistance < -90) {
-      // Swipe left: discard this card and move to the next.
+      // Left: discard the category.
       dealCard("left");
     } else if (swipeDistance > 90) {
-      // Swipe right: accept/reveal this card without advancing.
-      revealCard();
+      // Right: accept the category without starting the timer.
+      acceptCategory();
     } else if (Math.abs(swipeDistance) < 10) {
-      // Tap: preserve the existing reveal behaviour.
+      // Tap: reveal only.
       revealCard();
     }
   });
 
-  card.addEventListener("pointercancel", (e) => {
+  card.addEventListener("pointercancel", e => {
     if (!dragging || e.pointerId !== activePointerId) return;
     resetDrag();
   });
 
-  card.addEventListener("lostpointercapture", (e) => {
+  card.addEventListener("lostpointercapture", e => {
     if (!dragging || e.pointerId !== activePointerId) return;
     resetDrag();
   });
@@ -543,16 +571,19 @@ function bindEvents() {
 
     roundNum = 1;
     $("roundCounter").textContent = "ROUND 1";
+
     resetDeck();
     dealCard(null);
+
     renderGamePlayers();
     showScreen("screenPlay");
+
     ArcadeAudio.playClick();
     ArcadeAudio.startMusic("gameplay");
   });
 
   $("btnDiscard").addEventListener("click", () => dealCard("left"));
-  $("btnAccept").addEventListener("click", revealCard);
+  $("btnAccept").addEventListener("click", acceptCategory);
 
   $("wagerMinus").addEventListener("click", () => changeWager(-1));
   $("wagerPlus").addEventListener("click", () => changeWager(1));
@@ -581,8 +612,10 @@ function bindEvents() {
     players.forEach(p => { p.score = 0; });
     roundNum = 1;
     $("roundCounter").textContent = "ROUND 1";
+
     resetDeck();
     dealCard(null);
+
     renderGamePlayers();
     showScreen("screenPlay");
     ArcadeAudio.startMusic("gameplay");
