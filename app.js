@@ -137,42 +137,85 @@ function revealCard() {
 
 function setupSwipeGestures() {
   const card = $("activeCard");
+  const inner = card.querySelector(".card-inner");
+
   let startX = 0;
   let currentX = 0;
   let dragging = false;
+  let activePointerId = null;
 
-  card.addEventListener("pointerdown", (e) => {
-    if (isAnimatingCard) return;
-    dragging = true;
-    startX = e.clientX;
-    currentX = 0;
-    card.classList.add("dragging");
-  });
-
-  window.addEventListener("pointermove", (e) => {
-    if (!dragging) return;
-    currentX = e.clientX - startX;
-    const rot = currentX * 0.06;
-    const baseFlip = isCardRevealed ? " rotateY(180deg)" : "";
-    card.style.transform = `translateX(${currentX}px) rotate(${rot}deg)`;
-    $("activeCard").querySelector(".card-inner").style.transform =
-      `rotate(${rot * 0.35}deg)${baseFlip}`;
-  });
-
-  window.addEventListener("pointerup", () => {
-    if (!dragging) return;
+  function resetDrag() {
     dragging = false;
+    activePointerId = null;
     card.classList.remove("dragging");
     card.style.transform = "";
-    $("activeCard").querySelector(".card-inner").style.transform = "";
+    inner.style.transform = "";
+    currentX = 0;
+  }
 
-    if (currentX < -90) {
+  card.addEventListener("pointerdown", (e) => {
+    if (isAnimatingCard || dragging) return;
+
+    // Only respond to the primary mouse button or a touch contact.
+    if (e.pointerType === "mouse" && e.button !== 0) return;
+
+    dragging = true;
+    activePointerId = e.pointerId;
+    startX = e.clientX;
+    currentX = 0;
+
+    card.classList.add("dragging");
+
+    // Keep receiving pointer events if the finger moves off the card.
+    if (card.setPointerCapture) {
+      card.setPointerCapture(e.pointerId);
+    }
+  });
+
+  card.addEventListener("pointermove", (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+
+    currentX = e.clientX - startX;
+
+    const rotation = currentX * 0.06;
+    const baseFlip = isCardRevealed ? " rotateY(180deg)" : "";
+
+    card.style.transform =
+      `translateX(${currentX}px) rotate(${rotation}deg)`;
+
+    inner.style.transform =
+      `rotate(${rotation * 0.35}deg)${baseFlip}`;
+  });
+
+  card.addEventListener("pointerup", (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+
+    const swipeDistance = currentX;
+
+    resetDrag();
+
+    if (isAnimatingCard) return;
+
+    if (swipeDistance < -90) {
+      // Swipe left: discard this card and move to the next.
       dealCard("left");
-    } else if (currentX > 90) {
-      dealCard("right");
-    } else if (Math.abs(currentX) < 10) {
+    } else if (swipeDistance > 90) {
+      // Swipe right: accept/reveal this card without advancing.
+      revealCard();
+    } else if (Math.abs(swipeDistance) < 10) {
+      // Tap: preserve the existing reveal behaviour.
       revealCard();
     }
+  });
+
+  card.addEventListener("pointercancel", (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    resetDrag();
+  });
+
+  card.addEventListener("lostpointercapture", (e) => {
+    if (!dragging || e.pointerId !== activePointerId) return;
+    resetDrag();
   });
 }
 
