@@ -1607,27 +1607,42 @@ img {
   }
 }
 
-#activeCard.crumbling {
-  animation: pixelCrumble 470ms steps(8, end) forwards;
-  pointer-events: none;
-  overflow: hidden;
+@keyframes pixelCrumble {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: none;
+    clip-path: inset(0 0 0 0);
+  }
+
+  20% {
+    opacity: 1;
+    transform: scale(1.03) rotate(-2deg);
+    filter: contrast(1.5);
+    clip-path: inset(0 0 0 0);
+  }
+
+  45% {
+    opacity: 0.9;
+    transform: scale(0.95) rotate(3deg);
+    clip-path: inset(10% 5% 5% 10%);
+  }
+
+  70% {
+    opacity: 0.5;
+    transform: scale(0.8) rotate(-5deg);
+    clip-path: inset(25% 15% 20% 20%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.4) rotate(12deg);
+    clip-path: inset(50% 40% 50% 40%);
+  }
 }
 
 #activeCard.crumbling .card-inner {
-  animation: pixelCrumble 470ms steps(8, end) forwards;
-}
-
-/* Prevent accidental dragging during transitions */
-#activeCard.dragging {
-  transition: none !important;
-}
-
-#activeCard:not(.dragging) {
-  transition: transform 250ms ease;
-}
-
-/* Ensure the discard animation is not interrupted by the flip */
-#activeCard.crumbling .card-face {
-  backface-visibility: visible;
-  -webkit-backface-visibility: visible;
+  animation: pixelCrumble 470ms steps(7, end) forwards !important;
+  transform-origin: center;
+  pointer-events: none;
 }
