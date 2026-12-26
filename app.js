@@ -1,4 +1,3 @@
-
 "use strict";
 
 /* =========================================================
@@ -368,9 +367,11 @@ let swipeCurrentCard = null;
 let swipeCardRevealed = false;
 let swipeCardCount = 0;
 let swipeSelectedTheme = "ALL";
+
 let swipePointerStartX = 0;
 let swipePointerStartY = 0;
 let swipePointerActive = false;
+
 let suppressSwipeClick = false;
 let suppressSwipeClickTimeout = null;
 
@@ -431,6 +432,8 @@ function showScreen(screenId) {
     target.classList.add("active");
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
+  updateClassicDiscardButton();
 }
 
 function setButtonDisabled(id, disabled) {
@@ -454,6 +457,7 @@ function playSound(name) {
       card: "cardFlip",
       cardFlip: "cardFlip",
       discard: "cardDiscard",
+      keep: "cardAccept",
       bid: "bid",
       pass: "pass",
       challenge: "raiseBid",
@@ -807,17 +811,18 @@ function updateClassicDiscardButton() {
   const button = getElement("skipCardBtn");
   if (!button) return;
 
-  const gameStarted = activePlayMode === "classic" &&
+  const gameStarted =
+    activePlayMode === "classic" &&
     getElement("screenPlay")?.classList.contains("active");
 
   button.style.display = gameStarted ? "" : "none";
 
-  // Discard is allowed before the first bid.
-  // It is locked once a bid is placed or a challenge begins.
-  const locked = challengeActive || (biddingActive && highestBid > 0);
+  const locked =
+    challengeActive ||
+    (biddingActive && highestBid > 0);
 
-  button.disabled = locked;
-  button.setAttribute("aria-disabled", String(locked));
+  button.disabled = !gameStarted || locked;
+  button.setAttribute("aria-disabled", String(!gameStarted || locked));
 
   button.title = locked
     ? "Finish the current bid or challenge before discarding"
@@ -867,13 +872,13 @@ function beginGame() {
   showElement("nextCardBtn");
   setText("nextCardBtn", "REVEAL CATEGORY");
 
-  updateClassicDiscardButton();
-
   renderScoreboard();
 
   showScreen("screenPlay");
-  startMusic();
 
+  updateClassicDiscardButton();
+
+  startMusic();
   playSound("start");
 }
 
@@ -912,6 +917,7 @@ function resetRoundState() {
   if (timer) timer.classList.remove("timer-warning", "timer-finished");
 
   showElement("nextCardBtn");
+
   updateClassicDiscardButton();
 }
 
@@ -921,6 +927,8 @@ function resetRoundState() {
    ========================================================= */
 
 function dealCard() {
+  if (activePlayMode !== "classic") return;
+
   if (biddingActive || challengeActive) {
     showToast("FINISH THE CURRENT ROUND FIRST");
     return;
@@ -963,20 +971,29 @@ function dealCard() {
 function skipCategory() {
   if (activePlayMode !== "classic") return;
 
-  if (challengeActive || (biddingActive && highestBid > 0)) {
-    showToast("FINISH THE CURRENT BID OR CHALLENGE FIRST");
+  if (challengeActive) {
+    showToast("FINISH THE CURRENT CHALLENGE FIRST");
     updateClassicDiscardButton();
     return;
   }
 
-  // Allow discarding during bidding only if nobody has bid yet.
+  if (biddingActive && highestBid > 0) {
+    showToast("A BID HAS BEEN PLACED — FINISH THIS ROUND FIRST");
+    updateClassicDiscardButton();
+    return;
+  }
+
+  // A category can be discarded during bidding
+  // only if nobody has placed a bid.
   if (biddingActive && highestBid === 0) {
     biddingActive = false;
     eligibleBidders = [];
-    hideElement("biddingPanel");
-  }
 
-  if (challengeActive) return;
+    hideElement("biddingPanel");
+
+    setButtonDisabled("placeBidBtn", true);
+    setButtonDisabled("passBidBtn", true);
+  }
 
   playSound("discard");
   showToast("CARD DISCARDED!");
@@ -1438,6 +1455,8 @@ function finishGame() {
   biddingActive = false;
   challengeActive = false;
 
+  updateClassicDiscardButton();
+
   openCelebration();
 }
 
@@ -1534,15 +1553,18 @@ function createSwipeModeScreen() {
         ← MAIN MENU
       </button>
 
-      <h1>SWIPE MODE</h1>
+      <div class="swipe-mode-header">
+        <h1>SWIPE MODE</h1>
 
-      <p class="swipe-mode-intro">
-        REVEAL IT. KEEP IT. OR THROW IT AWAY.
-      </p>
+        <p class="swipe-mode-intro">
+          REVEAL IT. KEEP IT. OR THROW IT AWAY.
+        </p>
+      </div>
 
       <div class="swipe-category-picker">
         <label for="swipeThemeSelect">CHOOSE YOUR CATEGORIES</label>
-        <select id="swipeThemeSelect">
+
+        <select id="swipeThemeSelect" class="swipe-category-select">
           <option value="ALL">ALL CATEGORIES</option>
         </select>
       </div>
@@ -1573,30 +1595,32 @@ function createSwipeModeScreen() {
       <div id="swipeActionButtons" class="swipe-action-buttons">
 
         <button id="swipeDiscardBtn"
-                class="pixel-btn swipe-discard-btn"
+                class="secondary-btn swipe-discard-btn"
                 type="button">
           ✕ DISCARD
         </button>
 
         <button id="swipeNextBtn"
-                class="pixel-btn swipe-next-btn"
+                class="primary-btn swipe-next-btn"
                 type="button">
-          KEEP / NEXT →
+          ✓ KEEP / NEXT
         </button>
 
       </div>
 
       <button id="swipeRevealBtn"
-              class="pixel-btn swipe-reveal-btn"
+              class="primary-btn swipe-reveal-btn"
               type="button">
         REVEAL CATEGORY
       </button>
 
       <div id="swipeDeckFinished" class="swipe-deck-finished">
         <h2>YOU'VE SEEN THEM ALL!</h2>
+
         <p>Want to shuffle the deck and start again?</p>
+
         <button id="swipeRestartBtn"
-                class="pixel-btn swipe-next-btn"
+                class="primary-btn swipe-next-btn"
                 type="button">
           SHUFFLE AND RESTART
         </button>
@@ -1605,8 +1629,10 @@ function createSwipeModeScreen() {
     </div>
   `;
 
-  // Insert the screen only once.
-  const appShell = document.querySelector(".app-shell") ||
+  // Append exactly once. Do not repeatedly move the same screen
+  // between existing screens.
+  const appShell =
+    document.querySelector(".app-shell") ||
     document.querySelector("#app") ||
     document.body;
 
@@ -1623,10 +1649,12 @@ function createSwipeModeScreen() {
 
 function createModeMenu() {
   const welcome = getElement("screenWelcome");
+
   if (!welcome || getElement("modeChoicePanel")) return;
 
   const panel = document.createElement("div");
   panel.id = "modeChoicePanel";
+  panel.className = "mode-choice-panel";
 
   const classicButton = document.createElement("button");
   classicButton.type = "button";
@@ -1637,10 +1665,11 @@ function createModeMenu() {
   const swipeButton = document.createElement("button");
   swipeButton.type = "button";
   swipeButton.id = "chooseSwipeModeBtn";
-  swipeButton.className = "primary-btn";
+  swipeButton.className = "secondary-btn";
   swipeButton.textContent = "SWIPE MODE";
 
   const description = document.createElement("p");
+  description.className = "mode-choice-description";
   description.textContent =
     "CLASSIC: PLAYERS, BIDDING AND POINTS. SWIPE: JUST THE CATEGORIES.";
 
@@ -1675,12 +1704,15 @@ function populateSwipeThemeSelect() {
   const allOption = document.createElement("option");
   allOption.value = "ALL";
   allOption.textContent = "ALL CATEGORIES";
+
   select.appendChild(allOption);
 
   Object.keys(ALL_CATEGORIES).forEach(theme => {
     const option = document.createElement("option");
+
     option.value = theme;
     option.textContent = theme.toUpperCase();
+
     select.appendChild(option);
   });
 
@@ -1688,8 +1720,10 @@ function populateSwipeThemeSelect() {
 }
 
 function changeSwipeTheme(theme) {
-  if (!Object.prototype.hasOwnProperty.call(ALL_CATEGORIES, theme) &&
-      theme !== "ALL") {
+  if (
+    !Object.prototype.hasOwnProperty.call(ALL_CATEGORIES, theme) &&
+    theme !== "ALL"
+  ) {
     theme = "ALL";
   }
 
@@ -1713,7 +1747,10 @@ function changeSwipeTheme(theme) {
    ========================================================= */
 
 function buildSwipeDeck() {
-  swipeDeck = shuffleArray(getAvailableCategories(swipeSelectedTheme));
+  swipeDeck = shuffleArray(
+    getAvailableCategories(swipeSelectedTheme)
+  );
+
   swipeCurrentCard = null;
   swipeCardRevealed = false;
   swipeCardCount = 0;
@@ -1737,13 +1774,17 @@ function startSwipeMode() {
   createSwipeModeScreen();
 
   const themeSelect = getElement("swipeThemeSelect");
-  if (themeSelect) themeSelect.value = swipeSelectedTheme;
+
+  if (themeSelect) {
+    themeSelect.value = swipeSelectedTheme;
+  }
 
   buildSwipeDeck();
 
   showElement("swipeActiveCard");
   showElement("swipeActionButtons");
   showElement("swipeRevealBtn");
+
   hideElement("swipeDeckFinished");
 
   startMusic();
@@ -1770,15 +1811,27 @@ function swipeDealNextCard() {
 
   setText("swipeCardTheme", "BET ON IT!");
   setText("swipeCardContent", "TAP TO REVEAL");
-  setText("swipeCardHint", "SWIPE LEFT TO DISCARD · RIGHT TO KEEP");
+
+  setText(
+    "swipeCardHint",
+    "SWIPE LEFT TO DISCARD · RIGHT TO KEEP"
+  );
 
   setText("swipeRevealBtn", "REVEAL CATEGORY");
 
   const card = getElement("swipeActiveCard");
 
   if (card) {
-    card.setAttribute("aria-label", "Tap or press Enter to reveal category");
-    card.classList.remove("is-revealed", "is-discarding", "is-keeping");
+    card.setAttribute(
+      "aria-label",
+      "Tap or press Enter to reveal category"
+    );
+
+    card.classList.remove(
+      "is-revealed",
+      "is-discarding",
+      "is-keeping"
+    );
   }
 
   updateSwipeCounter();
@@ -1786,11 +1839,14 @@ function swipeDealNextCard() {
   showElement("swipeActiveCard");
   showElement("swipeActionButtons");
   showElement("swipeRevealBtn");
+
   hideElement("swipeDeckFinished");
 
   if (card) {
     card.classList.remove("card-deal-animation");
+
     void card.offsetWidth;
+
     card.classList.add("card-deal-animation");
   }
 }
@@ -1804,7 +1860,11 @@ function swipeRevealCard() {
 
   setText("swipeCardTheme", swipeCurrentCard.theme.toUpperCase());
   setText("swipeCardContent", swipeCurrentCard.category);
-  setText("swipeCardHint", "SWIPE LEFT TO DISCARD · RIGHT TO KEEP");
+
+  setText(
+    "swipeCardHint",
+    "SWIPE LEFT TO DISCARD · RIGHT TO KEEP"
+  );
 
   setText("swipeRevealBtn", "CATEGORY REVEALED");
 
@@ -1812,9 +1872,11 @@ function swipeRevealCard() {
 
   if (card) {
     card.classList.add("is-revealed");
+
     card.setAttribute(
       "aria-label",
-      swipeCurrentCard.category + ". Swipe left to discard or right to keep."
+      swipeCurrentCard.category +
+      ". Swipe left to discard or right to keep."
     );
   }
 
@@ -1826,7 +1888,9 @@ function swipeDiscard() {
 
   const card = getElement("swipeActiveCard");
 
-  if (card) card.classList.add("is-discarding");
+  if (card) {
+    card.classList.add("is-discarding");
+  }
 
   playSound("discard");
 
@@ -1837,11 +1901,14 @@ function swipeNext() {
   if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
 
   // Keeping a card moves to the next one.
+  // The category does not need to be revealed first.
   const card = getElement("swipeActiveCard");
 
-  if (card) card.classList.add("is-keeping");
+  if (card) {
+    card.classList.add("is-keeping");
+  }
 
-  playSound("select");
+  playSound("keep");
 
   swipeDealNextCard();
 }
@@ -1853,7 +1920,10 @@ function showSwipeDeckFinished() {
 
   showElement("swipeDeckFinished");
 
-  setText("swipeCardCounter", "ALL " + swipeCardCount + " CARDS VIEWED");
+  setText(
+    "swipeCardCounter",
+    "ALL " + swipeCardCount + " CARDS VIEWED"
+  );
 
   playSound("success");
 }
@@ -1864,6 +1934,7 @@ function restartSwipeDeck() {
   showElement("swipeActiveCard");
   showElement("swipeActionButtons");
   showElement("swipeRevealBtn");
+
   hideElement("swipeDeckFinished");
 
   swipeDealNextCard();
@@ -1881,6 +1952,7 @@ function swipeChangeTheme() {
 
   if (select) {
     select.focus();
+
     select.scrollIntoView({
       behavior: "smooth",
       block: "center"
@@ -1906,29 +1978,56 @@ function suppressNextSwipeClick() {
 function bindSwipeEvents() {
   const card = getElement("swipeActiveCard");
 
-  getElement("swipeRevealBtn")?.addEventListener("click", swipeRevealCard);
-  getElement("swipeDiscardBtn")?.addEventListener("click", swipeDiscard);
-  getElement("swipeNextBtn")?.addEventListener("click", swipeNext);
-  getElement("swipeRestartBtn")?.addEventListener("click", restartSwipeDeck);
-  getElement("swipeChangeThemeBtn")?.addEventListener("click", swipeChangeTheme);
+  getElement("swipeRevealBtn")?.addEventListener(
+    "click",
+    swipeRevealCard
+  );
+
+  getElement("swipeDiscardBtn")?.addEventListener(
+    "click",
+    swipeDiscard
+  );
+
+  getElement("swipeNextBtn")?.addEventListener(
+    "click",
+    swipeNext
+  );
+
+  getElement("swipeRestartBtn")?.addEventListener(
+    "click",
+    restartSwipeDeck
+  );
+
+  getElement("swipeChangeThemeBtn")?.addEventListener(
+    "click",
+    swipeChangeTheme
+  );
 
   getElement("swipeHomeBtn")?.addEventListener("click", () => {
     stopMusic();
+
     activePlayMode = "classic";
+
     showScreen("screenWelcome");
   });
 
-  getElement("swipeThemeSelect")?.addEventListener("change", event => {
-    changeSwipeTheme(event.target.value);
-  });
+  getElement("swipeThemeSelect")?.addEventListener(
+    "change",
+    event => {
+      changeSwipeTheme(event.target.value);
+    }
+  );
 
   if (!card) return;
 
-  // Tap reveals the card. Swipes are handled separately.
+  // A tap reveals the category. A completed horizontal swipe
+  // is handled by pointer events and suppresses the follow-up click.
   card.addEventListener("click", () => {
     if (suppressSwipeClick) {
       suppressSwipeClick = false;
+
       clearTimeout(suppressSwipeClickTimeout);
+
       return;
     }
 
@@ -1938,10 +2037,13 @@ function bindSwipeEvents() {
   });
 
   card.addEventListener("pointerdown", event => {
-    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
 
     swipePointerStartX = event.clientX;
     swipePointerStartY = event.clientY;
+
     swipePointerActive = true;
   });
 
@@ -1953,7 +2055,8 @@ function bindSwipeEvents() {
     const deltaX = event.clientX - swipePointerStartX;
     const deltaY = event.clientY - swipePointerStartY;
 
-    const horizontalSwipe = Math.abs(deltaX) >= 55 &&
+    const horizontalSwipe =
+      Math.abs(deltaX) >= 55 &&
       Math.abs(deltaX) > Math.abs(deltaY);
 
     if (!horizontalSwipe) return;
@@ -1974,16 +2077,19 @@ function bindSwipeEvents() {
   card.addEventListener("keydown", event => {
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
+
       swipeRevealCard();
     }
 
     if (event.key === "ArrowLeft") {
       event.preventDefault();
+
       swipeDiscard();
     }
 
     if (event.key === "ArrowRight") {
       event.preventDefault();
+
       swipeNext();
     }
   });
@@ -2039,7 +2145,9 @@ function bindEvents() {
   getElement("addPlayerBtn")?.addEventListener("click", addPlayer);
 
   getElement("playerNameInput")?.addEventListener("keydown", event => {
-    if (event.key === "Enter") addPlayer();
+    if (event.key === "Enter") {
+      addPlayer();
+    }
   });
 
   getElement("avatarPrevBtn")?.addEventListener("click", () => {
@@ -2081,7 +2189,10 @@ function bindEvents() {
 
 
   // Options and confirmation
-  getElement("optionsContinueBtn")?.addEventListener("click", prepareConfirmation);
+  getElement("optionsContinueBtn")?.addEventListener(
+    "click",
+    prepareConfirmation
+  );
 
   getElement("optionsBackBtn")?.addEventListener("click", () => {
     showScreen("screenPlayers");
@@ -2096,6 +2207,7 @@ function bindEvents() {
 
   // Classic Mode cards
   getElement("nextCardBtn")?.addEventListener("click", dealCard);
+
   getElement("skipCardBtn")?.addEventListener("click", discardCard);
 
 
@@ -2109,11 +2221,13 @@ function bindEvents() {
   });
 
   getElement("placeBidBtn")?.addEventListener("click", placeBid);
+
   getElement("passBidBtn")?.addEventListener("click", passBid);
 
 
   // Challenge timer
   getElement("startTimerBtn")?.addEventListener("click", startTimer);
+
   getElement("pauseTimerBtn")?.addEventListener("click", pauseTimer);
 
 
@@ -2132,8 +2246,15 @@ function bindEvents() {
 
 
   // Scoreboard
-  getElement("showScoreboardBtn")?.addEventListener("click", toggleScoreboard);
-  getElement("closeScoreboardBtn")?.addEventListener("click", closeScoreboard);
+  getElement("showScoreboardBtn")?.addEventListener(
+    "click",
+    toggleScoreboard
+  );
+
+  getElement("closeScoreboardBtn")?.addEventListener(
+    "click",
+    closeScoreboard
+  );
 
 
   // End game
@@ -2152,11 +2273,13 @@ function bindEvents() {
 
   // Celebration
   getElement("playAgainBtn")?.addEventListener("click", playAgain);
+
   getElement("backToHomeBtn")?.addEventListener("click", backToHome);
 
 
   // Modal
   getElement("modalConfirmBtn")?.addEventListener("click", confirmModal);
+
   getElement("modalCancelBtn")?.addEventListener("click", closeModal);
 
 
@@ -2171,6 +2294,7 @@ function bindEvents() {
     }
 
     window.Sound?.setMusic(musicEnabled);
+
     updateAudioButtons();
   });
 
@@ -2199,6 +2323,7 @@ function bindEvents() {
 
 function initialiseGame() {
   renderPlayerSetup();
+
   updateAvatarPreview();
   updateAudioButtons();
 
@@ -2216,6 +2341,8 @@ function initialiseGame() {
 
   createSwipeModeScreen();
   createModeMenu();
+
+  updateClassicDiscardButton();
 
   console.log("BET ON IT! is ready to play.");
 }
