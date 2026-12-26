@@ -1,399 +1,1190 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>BET ON IT</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="manifest" href="manifest.webmanifest">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="theme-color" content="#0b0d1b">
-  <link rel="apple-touch-icon" href="assets/1798242620106.png">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+  >
+
+  <meta
+    name="theme-color"
+    content="#0b0d1b"
+  >
+
+  <meta
+    name="description"
+    content="BET ON IT - The ultimate arcade-style category bidding party game. Bid big, beat the clock and win!"
+  >
+
+  <meta
+    name="apple-mobile-web-app-capable"
+    content="yes"
+  >
+
+  <meta
+    name="apple-mobile-web-app-status-bar-style"
+    content="black-translucent"
+  >
+
+  <title>BET ON IT | Arcade Party Game</title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
+
+  <link
+    rel="manifest"
+    href="manifest.webmanifest"
+  >
+
+  <link
+    rel="apple-touch-icon"
+    href="assets/1798242620106.png"
+  >
 </head>
+
 <body>
+
   <div class="arcade-container">
+
+    <!-- =====================================
+         HEADER
+         ===================================== -->
+
     <header class="arcade-header">
+
       <div class="header-content">
-        <img src="assets/1798242544933.png" alt="BET ON IT" class="game-logo" id="headerLogo">
-        <div class="header-tagline">Think you know more than the next person?</div>
+
+        <img
+          src="assets/1798242544933.png"
+          alt="BET ON IT"
+          class="game-logo"
+          id="headerLogo"
+        >
+
+        <div class="header-tagline">
+          Think you know more than the next person?
+        </div>
+
       </div>
+
     </header>
+
+    <!-- =====================================
+         MAIN GAME
+         ===================================== -->
 
     <main class="arcade-screen">
 
-      <!-- STEP 1: START GAME -->
-      <section id="screenSetup" class="game-screen active">
+      <!-- =====================================
+           SCREEN 1: WELCOME
+           ===================================== -->
+
+      <section
+        id="screenSetup"
+        class="game-screen active"
+      >
+
         <div class="welcome-box panel-8bit">
-          <div class="welcome-pixel">★ PLAYER ONE READY? ★</div>
-          <h1 class="pixel-heading text-pink welcome-title">BET ON IT</h1>
-          <p class="welcome-copy">GET YOUR TEAM TOGETHER. THINK FAST. NAME MORE!</p>
-          <button id="startGameBtn" class="arcade-btn start-game-btn pulse-glow">
+
+          <div class="welcome-pixel">
+            ★ PLAYER ONE READY? ★
+          </div>
+
+          <h1 class="pixel-heading text-pink welcome-title">
+            BET ON IT
+          </h1>
+
+          <p class="welcome-copy">
+            GET YOUR TEAM TOGETHER.
+            THINK FAST.
+            NAME MORE!
+          </p>
+
+          <button
+            type="button"
+            id="startGameBtn"
+            class="arcade-btn start-game-btn pulse-glow"
+          >
             START GAME ▶
           </button>
+
         </div>
+
       </section>
 
-      <!-- STEP 2: SHOW RULES -->
-      <section id="screenRules" class="game-screen">
+      <!-- =====================================
+           SCREEN 2: RULES
+           ===================================== -->
+
+      <section
+        id="screenRules"
+        class="game-screen"
+      >
+
         <div class="setup-box panel-8bit">
-          <div class="step-label">STEP 02 / HOW TO PLAY</div>
-          <h2 class="pixel-heading text-yellow">THE RULES</h2>
+
+          <div class="step-label">
+            STEP 02 / HOW TO PLAY
+          </div>
+
+          <h2 class="pixel-heading text-yellow">
+            THE RULES
+          </h2>
 
           <div class="rules-list">
+
             <div class="rule-item">
+
               <span class="rule-number">01</span>
+
               <div>
                 <strong>SOLO OR TEAM PLAY</strong>
-                <p>Play as individuals or enter teams as players. Each player or team competes for points.</p>
+
+                <p>
+                  Play as individuals or enter teams as players.
+                  Each player or team competes for points.
+                </p>
               </div>
+
             </div>
 
             <div class="rule-item">
+
               <span class="rule-number">02</span>
+
               <div>
                 <strong>REVEAL A CATEGORY</strong>
-                <p>Tap the card to reveal the category. Everyone bids on the same challenge.</p>
+
+                <p>
+                  Tap the card to reveal the category.
+                  Everyone bids on the same challenge.
+                </p>
               </div>
+
             </div>
 
             <div class="rule-item">
+
               <span class="rule-number">03</span>
+
               <div>
                 <strong>PLACE YOUR BIDS</strong>
-                <p>Bid on how many answers you can name. Raise the bid against each other until nobody wants to go higher.</p>
+
+                <p>
+                  Bid on how many answers you can name.
+                  Raise the bid against each other until
+                  nobody wants to go higher.
+                </p>
               </div>
+
             </div>
 
             <div class="rule-item">
+
               <span class="rule-number">04</span>
+
               <div>
                 <strong>BEAT THE CLOCK</strong>
-                <p>The highest bidder takes the challenge. Start the timer and name at least the number of answers you bid before time runs out.</p>
+
+                <p>
+                  The highest bidder takes the challenge.
+                  Start the timer and name at least the
+                  number of answers you bid before time runs out.
+                </p>
               </div>
+
             </div>
 
             <div class="rule-item">
+
               <span class="rule-number">05</span>
+
               <div>
                 <strong>WIN OR LOSE YOUR WAGER</strong>
-                <p>Every answer must be unique and valid. Complete the challenge and gain the exact number of points you bid. Fail and lose that same number of points.</p>
+
+                <p>
+                  Every answer must be unique and valid.
+                  Complete the challenge and gain the exact
+                  number of points you bid.
+                  Fail and lose that same number of points.
+                </p>
               </div>
+
             </div>
 
             <div class="rule-item">
+
               <span class="rule-number">06</span>
+
               <div>
                 <strong>WIN THE GAME</strong>
-                <p>Continue through the rounds, bidding and taking challenges. The player or team with the highest score at the end wins.</p>
+
+                <p>
+                  Continue through the rounds, bidding and
+                  taking challenges.
+                  The player or team with the highest score
+                  at the end wins.
+                </p>
               </div>
+
             </div>
+
           </div>
 
           <div class="rules-note">
             BID 10: WIN 10 OR LOSE 10 POINTS!
           </div>
 
-          <button id="continueRulesBtn" class="arcade-btn success-btn full-btn">
+          <button
+            type="button"
+            id="continueRulesBtn"
+            class="arcade-btn success-btn full-btn"
+          >
             GOT IT — NEXT ▶
           </button>
 
-          <button id="rulesBackBtn" class="arcade-btn secondary-btn full-btn">
+          <button
+            type="button"
+            id="rulesBackBtn"
+            class="arcade-btn secondary-btn full-btn"
+          >
             BACK
           </button>
+
         </div>
+
       </section>
 
-      <!-- STEP 3: ADD PLAYERS -->
-      <section id="screenPlayers" class="game-screen">
+      <!-- =====================================
+           SCREEN 3: PLAYER SETUP
+           ===================================== -->
+
+      <section
+        id="screenPlayers"
+        class="game-screen"
+      >
+
         <div class="setup-box panel-8bit">
-          <div class="step-label">STEP 03 / GAME SETUP</div>
-          <h2 class="pixel-heading text-pink">CHOOSE YOUR DECK</h2>
+
+          <div class="step-label">
+            STEP 03 / GAME SETUP
+          </div>
+
+          <h2 class="pixel-heading text-pink">
+            CHOOSE YOUR DECK
+          </h2>
 
           <div class="input-row">
-            <select id="themeSelect">
-              <option value="ALL">ALL THEMES SHUFFLED</option>
-              <option value="General">GENERAL</option>
-              <option value="Pop Culture">POP CULTURE</option>
-              <option value="Movies">MOVIES</option>
-              <option value="The 90s">THE 90S</option>
-              <option value="The 2010s">THE 2010S</option>
-              <option value="Geography">PUB QUIZ: GEOGRAPHY</option>
-              <option value="History">PUB QUIZ: HISTORY</option>
-              <option value="Sport">PUB QUIZ: SPORT</option>
-              <option value="Science & Nature">PUB QUIZ: SCIENCE & NATURE</option>
-              <option value="Music">PUB QUIZ: MUSIC</option>
-              <option value="Arts & Literature">PUB QUIZ: ARTS & LITERATURE</option>
+
+            <select
+              id="themeSelect"
+              aria-label="Choose category deck"
+            >
+
+              <option value="ALL">
+                ALL THEMES SHUFFLED
+              </option>
+
+              <option value="General">
+                GENERAL
+              </option>
+
+              <option value="Pop Culture">
+                POP CULTURE
+              </option>
+
+              <option value="Movies">
+                MOVIES
+              </option>
+
+              <option value="The 90s">
+                THE 90S
+              </option>
+
+              <option value="The 2010s">
+                THE 2010S
+              </option>
+
+              <option value="Geography">
+                PUB QUIZ: GEOGRAPHY
+              </option>
+
+              <option value="History">
+                PUB QUIZ: HISTORY
+              </option>
+
+              <option value="Sport">
+                PUB QUIZ: SPORT
+              </option>
+
+              <option value="Science & Nature">
+                PUB QUIZ: SCIENCE &amp; NATURE
+              </option>
+
+              <option value="Music">
+                PUB QUIZ: MUSIC
+              </option>
+
+              <option value="Arts & Literature">
+                PUB QUIZ: ARTS &amp; LITERATURE
+              </option>
+
             </select>
+
           </div>
 
-          <h2 class="pixel-heading text-mint">TIMER DURATION</h2>
+          <h2 class="pixel-heading text-mint">
+            TIMER DURATION
+          </h2>
+
           <div class="timer-duration-options">
-            <button class="duration-btn active" data-sec="30">30 SEC</button>
-            <button class="duration-btn" data-sec="45">45 SEC</button>
-            <button class="duration-btn" data-sec="60">60 SEC</button>
+
+            <button
+              type="button"
+              class="duration-btn active"
+              data-sec="30"
+            >
+              30 SEC
+            </button>
+
+            <button
+              type="button"
+              class="duration-btn"
+              data-sec="45"
+            >
+              45 SEC
+            </button>
+
+            <button
+              type="button"
+              class="duration-btn"
+              data-sec="60"
+            >
+              60 SEC
+            </button>
+
           </div>
+
         </div>
 
+        <!-- ADD PLAYERS -->
+
         <div class="setup-box panel-8bit">
-          <h2 class="pixel-heading text-yellow">ADD YOUR PLAYERS</h2>
+
+          <h2 class="pixel-heading text-yellow">
+            ADD YOUR PLAYERS
+          </h2>
 
           <div class="add-player-row">
+
             <div class="avatar-carousel">
-              <button id="prevAvatarBtn" class="carousel-btn" aria-label="Previous avatar">◀</button>
+
+              <button
+                type="button"
+                id="prevAvatarBtn"
+                class="carousel-btn"
+                aria-label="Previous avatar"
+              >
+                ◀
+              </button>
+
               <div class="avatar-preview-box">
-                <img id="currentAvatarImg" src="assets/1798242549536.png" alt="Avatar Preview">
+
+                <img
+                  id="currentAvatarImg"
+                  src="assets/1798242549536.png"
+                  alt="Selected player avatar"
+                >
+
               </div>
-              <button id="nextAvatarBtn" class="carousel-btn" aria-label="Next avatar">▶</button>
+
+              <button
+                type="button"
+                id="nextAvatarBtn"
+                class="carousel-btn"
+                aria-label="Next avatar"
+              >
+                ▶
+              </button>
+
             </div>
 
             <div class="player-input-wrap">
-              <input type="text" id="newPlayerName" placeholder="PLAYER NAME..." maxlength="12">
-              <button id="addPlayerBtn" class="arcade-btn success-btn">ADD +</button>
+
+              <input
+                type="text"
+                id="newPlayerName"
+                placeholder="PLAYER NAME..."
+                maxlength="12"
+                autocomplete="off"
+                aria-label="Player name"
+              >
+
+              <button
+                type="button"
+                id="addPlayerBtn"
+                class="arcade-btn success-btn"
+              >
+                ADD +
+              </button>
+
             </div>
+
           </div>
 
-          <div class="setup-player-list" id="setupPlayerList"></div>
-          <p class="setup-hint">ADD AT LEAST ONE PLAYER. TWO OR MORE IS EVEN BETTER!</p>
+          <div
+            class="setup-player-list"
+            id="setupPlayerList"
+          ></div>
+
+          <p class="setup-hint">
+            ADD AT LEAST ONE PLAYER.
+            TWO OR MORE IS EVEN BETTER!
+          </p>
+
         </div>
+
+        <!-- SETUP NAVIGATION -->
 
         <div class="setup-navigation">
-          <button id="playersBackBtn" class="arcade-btn secondary-btn">BACK</button>
-          <button id="playersContinueBtn" class="arcade-btn success-btn">CONFIRM PLAYERS ▶</button>
+
+          <button
+            type="button"
+            id="playersBackBtn"
+            class="arcade-btn secondary-btn"
+          >
+            BACK
+          </button>
+
+          <button
+            type="button"
+            id="playersContinueBtn"
+            class="arcade-btn success-btn"
+          >
+            CONFIRM PLAYERS ▶
+          </button>
+
         </div>
 
-        <p id="playersError" class="form-error" role="alert"></p>
+        <p
+          id="playersError"
+          class="form-error"
+          role="alert"
+        ></p>
+
       </section>
 
-      <!-- STEP 4: CONFIRM -->
-      <section id="screenConfirm" class="game-screen">
+      <!-- =====================================
+           SCREEN 4: CONFIRMATION
+           ===================================== -->
+
+      <section
+        id="screenConfirm"
+        class="game-screen"
+      >
+
         <div class="setup-box panel-8bit confirm-panel">
-          <div class="step-label">STEP 04 / CHECK YOUR SETUP</div>
-          <h2 class="pixel-heading text-mint">READY TO PLAY?</h2>
 
-          <div class="confirm-row"><span>DECK</span><strong id="confirmTheme">ALL THEMES</strong></div>
-          <div class="confirm-row"><span>TIMER</span><strong id="confirmDuration">30 SECONDS</strong></div>
-          <div class="confirm-row"><span>PLAYERS</span><strong id="confirmPlayerCount">2 PLAYERS</strong></div>
+          <div class="step-label">
+            STEP 04 / CHECK YOUR SETUP
+          </div>
 
-          <div id="confirmPlayerList" class="confirm-player-list"></div>
-          <p class="confirm-message">EVERYTHING LOOK GOOD? LET'S PLAY!</p>
+          <h2 class="pixel-heading text-mint">
+            READY TO PLAY?
+          </h2>
+
+          <div class="confirm-row">
+
+            <span>DECK</span>
+
+            <strong id="confirmTheme">
+              ALL THEMES
+            </strong>
+
+          </div>
+
+          <div class="confirm-row">
+
+            <span>TIMER</span>
+
+            <strong id="confirmDuration">
+              30 SECONDS
+            </strong>
+
+          </div>
+
+          <div class="confirm-row">
+
+            <span>PLAYERS</span>
+
+            <strong id="confirmPlayerCount">
+              2 PLAYERS
+            </strong>
+
+          </div>
+
+          <div
+            id="confirmPlayerList"
+            class="confirm-player-list"
+          ></div>
+
+          <p class="confirm-message">
+            EVERYTHING LOOK GOOD?
+            LET'S PLAY!
+          </p>
+
         </div>
 
         <div class="setup-navigation confirm-navigation">
-          <button id="confirmBackBtn" class="arcade-btn secondary-btn">BACK</button>
-          <button id="beginGameBtn" class="arcade-btn start-game-btn pulse-glow">BEGIN GAME ▶</button>
+
+          <button
+            type="button"
+            id="confirmBackBtn"
+            class="arcade-btn secondary-btn"
+          >
+            BACK
+          </button>
+
+          <button
+            type="button"
+            id="beginGameBtn"
+            class="arcade-btn start-game-btn pulse-glow"
+          >
+            BEGIN GAME ▶
+          </button>
+
         </div>
+
       </section>
 
-      <!-- GAMEPLAY -->
-      <section id="screenPlay" class="game-screen">
+      <!-- =====================================
+           SCREEN 5: GAMEPLAY
+           ===================================== -->
+
+      <section
+        id="screenPlay"
+        class="game-screen"
+      >
+
+        <!-- ROUND AND DECK COUNTERS -->
 
         <div class="play-header-stats">
+
           <div class="stat-badge panel-8bit text-lavender">
-            <div class="stat-label">ROUND</div>
-            <div id="roundCounter" class="stat-val">ROUND 1</div>
+
+            <div class="stat-label">
+              ROUND
+            </div>
+
+            <div
+              id="roundCounter"
+              class="stat-val"
+            >
+              ROUND 1
+            </div>
+
           </div>
 
           <div class="stat-badge panel-8bit text-mint">
-            <div class="stat-label">DECK REMAINING</div>
-            <div id="deckRemaining" class="stat-val">600 / 600</div>
+
+            <div class="stat-label">
+              DECK REMAINING
+            </div>
+
+            <div
+              id="deckRemaining"
+              class="stat-val"
+            >
+              0 / 0
+            </div>
+
           </div>
+
         </div>
 
-        <div class="card-stack-container" id="cardStackContainer">
-          <div class="tinder-card card-bottom panel-8bit" id="cardBottom">
+        <!-- =====================================
+             CATEGORY CARD STACK
+             ===================================== -->
+
+        <div
+          class="card-stack-container"
+          id="cardStackContainer"
+        >
+
+          <!-- BOTTOM CARD -->
+
+          <div
+            class="tinder-card card-bottom panel-8bit"
+            id="cardBottom"
+            aria-hidden="true"
+          >
+
             <div class="card-back-art"></div>
+
           </div>
 
-          <div class="tinder-card card-middle panel-8bit" id="cardMiddle">
+          <!-- MIDDLE CARD -->
+
+          <div
+            class="tinder-card card-middle panel-8bit"
+            id="cardMiddle"
+            aria-hidden="true"
+          >
+
             <div class="card-back-art"></div>
+
           </div>
 
-          <div class="tinder-card card-top panel-8bit" id="activeCard">
+          <!-- ACTIVE CARD -->
+
+          <div
+            class="tinder-card card-top panel-8bit"
+            id="activeCard"
+            role="button"
+            tabindex="0"
+            aria-label="Category card. Tap to reveal, swipe left to discard, or swipe right for the next card."
+          >
+
             <div class="card-inner">
 
-              <div class="card-face card-back" id="cardFaceBack">
+              <!-- CARD BACK -->
+
+              <div
+                class="card-face card-back"
+                id="cardFaceBack"
+              >
+
                 <div class="card-back-art">
-                  <img src="assets/1798242655428.png" alt="Card Back" class="pixel-card-pattern">
-                  <div class="card-prompt-text">TAP TO REVEAL!</div>
+
+                  <img
+                    src="assets/1798242655428.png"
+                    alt=""
+                    class="pixel-card-pattern"
+                    draggable="false"
+                  >
+
+                  <div class="card-prompt-text">
+                    TAP TO REVEAL!
+                  </div>
+
                 </div>
+
               </div>
 
-              <div class="card-face card-front" id="cardFaceFront">
-                <img src="assets/1798242658410.png" alt="Card Frame" class="pixel-card-frame">
+              <!-- CARD FRONT -->
+
+              <div
+                class="card-face card-front"
+                id="cardFaceFront"
+              >
+
+                <img
+                  src="assets/1798242658410.png"
+                  alt=""
+                  class="pixel-card-frame"
+                  draggable="false"
+                >
+
                 <div class="card-content-overlay">
-                  <div class="badge-8bit text-pink" id="categoryTheme">READY</div>
-                  <div class="category-text" id="categoryDisplay">TAP TO REVEAL</div>
-                  <div class="swipe-hint-banner">
-                    <span class="swipe-arrow">◀ DISCARD</span>
-                    <span class="swipe-heart">ACCEPT ▶</span>
+
+                  <div
+                    class="badge-8bit text-pink"
+                    id="categoryTheme"
+                  >
+                    READY
                   </div>
+
+                  <div
+                    class="category-text"
+                    id="categoryDisplay"
+                    aria-live="polite"
+                  >
+                    TAP TO REVEAL
+                  </div>
+
+                  <div class="swipe-hint-banner">
+
+                    <span class="swipe-arrow">
+                      ◀ DISCARD
+                    </span>
+
+                    <span class="swipe-heart">
+                      NEXT ▶
+                    </span>
+
+                  </div>
+
                 </div>
+
               </div>
 
             </div>
+
           </div>
+
         </div>
+
+        <!-- =====================================
+             CARD ACTION BUTTONS
+             ===================================== -->
 
         <div class="swipe-action-controls">
-          <button id="btnDiscard" class="arcade-btn danger-btn flex-1">◀ DISCARD</button>
-          <button id="btnAccept" class="arcade-btn success-btn flex-1">NEXT CARD ▶</button>
+
+          <button
+            type="button"
+            id="btnDiscard"
+            class="arcade-btn danger-btn flex-1"
+            aria-label="Discard current category and draw another card"
+          >
+            ◀ DISCARD
+          </button>
+
+          <button
+            type="button"
+            id="btnAccept"
+            class="arcade-btn success-btn flex-1"
+            aria-label="Move to the next category card"
+          >
+            NEXT CARD ▶
+          </button>
+
         </div>
 
-        <!-- BIDDING AND TIMER DASHBOARD -->
+        <!-- =====================================
+             GAMEPLAY DASHBOARD
+             ===================================== -->
+
         <div class="gameplay-dashboard panel-8bit">
 
           <div class="dashboard-row">
 
+            <!-- WAGER -->
+
             <div class="dash-block text-yellow">
-              <div class="dash-title">TARGET WAGER</div>
+
+              <div class="dash-title">
+                TARGET WAGER
+              </div>
 
               <div class="wager-adjuster">
-                <button class="adjust-btn" id="wagerMinus" aria-label="Decrease bid">−</button>
-                <div class="wager-num" id="wagerDisplay">1</div>
-                <button class="adjust-btn" id="wagerPlus" aria-label="Increase bid">+</button>
+
+                <button
+                  type="button"
+                  class="adjust-btn"
+                  id="wagerMinus"
+                  aria-label="Decrease bid"
+                >
+                  −
+                </button>
+
+                <div
+                  class="wager-num"
+                  id="wagerDisplay"
+                  aria-live="polite"
+                >
+                  1
+                </div>
+
+                <button
+                  type="button"
+                  class="adjust-btn"
+                  id="wagerPlus"
+                  aria-label="Increase bid"
+                >
+                  +
+                </button>
+
               </div>
+
             </div>
 
+            <!-- TIMER -->
+
             <div class="dash-block text-pink timer-block">
-              <div class="dash-title">COUNTDOWN</div>
-              <div class="timer-digits" id="timerDisplay">30</div>
+
+              <div class="dash-title">
+                COUNTDOWN
+              </div>
+
+              <div
+                class="timer-digits"
+                id="timerDisplay"
+                role="timer"
+                aria-label="Seconds remaining"
+              >
+                30
+              </div>
 
               <div class="timer-controls">
-                <button class="arcade-btn success-btn timer-start-btn" id="timerStartBtn">START TIMER</button>
-                <button class="arcade-btn secondary-btn" id="timerResetBtn">RESET</button>
+
+                <button
+                  type="button"
+                  class="arcade-btn success-btn timer-start-btn"
+                  id="timerStartBtn"
+                >
+                  START TIMER
+                </button>
+
+                <button
+                  type="button"
+                  class="arcade-btn secondary-btn"
+                  id="timerResetBtn"
+                >
+                  RESET
+                </button>
+
               </div>
+
             </div>
 
           </div>
 
-          <!-- BIDDING CONTROLS -->
+          <!-- =====================================
+               BIDDING CONTROLS
+               ===================================== -->
+
           <div class="bidding-controls">
 
-            <div id="bidStatus" class="bid-status">
-              PLAYER 1 — YOUR TURN TO BID
+            <div
+              id="bidStatus"
+              class="bid-status"
+              role="status"
+              aria-live="polite"
+            >
+              REVEAL THE CATEGORY TO START BIDDING.
             </div>
 
-            <div id="currentBidText" class="current-bid-text">
+            <div
+              id="currentBidText"
+              class="current-bid-text"
+              aria-live="polite"
+            >
               CURRENT HIGH BID: NO BIDS
             </div>
 
             <div class="bid-action-buttons">
-              <button id="placeBidBtn" class="arcade-btn success-btn">
+
+              <button
+                type="button"
+                id="placeBidBtn"
+                class="arcade-btn success-btn"
+                style="display:none;"
+              >
                 PLACE BID
               </button>
 
-              <button id="passBidBtn" class="arcade-btn secondary-btn">
+              <button
+                type="button"
+                id="passBidBtn"
+                class="arcade-btn secondary-btn"
+                style="display:none;"
+              >
                 PASS
               </button>
+
             </div>
 
-            <!-- MANUAL CHALLENGE JUDGING -->
-            <div id="challengeResultControls" style="display:none;">
-              <p>HAS THE CHALLENGER COMPLETED THE CHALLENGE?</p>
+            <!-- CHALLENGE JUDGING -->
 
-              <button id="challengeSuccessBtn" class="arcade-btn success-btn full-btn">
+            <div
+              id="challengeResultControls"
+              style="display:none;"
+            >
+
+              <p>
+                HAS THE CHALLENGER COMPLETED THE CHALLENGE?
+              </p>
+
+              <button
+                type="button"
+                id="challengeSuccessBtn"
+                class="arcade-btn success-btn full-btn"
+              >
                 CHALLENGE SUCCESS ✓
               </button>
 
-              <button id="challengeFailedBtn" class="arcade-btn danger-btn full-btn">
+              <button
+                type="button"
+                id="challengeFailedBtn"
+                class="arcade-btn danger-btn full-btn"
+              >
                 CHALLENGE FAILED ✕
               </button>
+
             </div>
 
           </div>
+
         </div>
 
-        <!-- SCOREBOARD -->
+        <!-- =====================================
+             SCOREBOARD
+             ===================================== -->
+
         <div class="in-game-scoreboard panel-8bit">
-          <h3 class="pixel-heading text-lavender">SCOREBOARD</h3>
-          <div class="player-grid" id="gamePlayerGrid"></div>
+
+          <h3 class="pixel-heading text-lavender">
+            SCOREBOARD
+          </h3>
+
+          <div
+            class="player-grid"
+            id="gamePlayerGrid"
+          ></div>
+
         </div>
 
-        <!-- GAME FOOTER -->
+        <!-- =====================================
+             GAME FOOTER BUTTONS
+             ===================================== -->
+
         <div class="play-footer-bar">
-          <button id="finishGameBtn" class="arcade-btn success-btn small-btn">
+
+          <button
+            type="button"
+            id="finishGameBtn"
+            class="arcade-btn success-btn small-btn"
+          >
             END GAME
           </button>
 
-          <button id="quitGameBtn" class="arcade-btn danger-btn small-btn">
+          <button
+            type="button"
+            id="quitGameBtn"
+            class="arcade-btn danger-btn small-btn"
+          >
             EXIT GAME
           </button>
+
         </div>
 
       </section>
 
-      <!-- CELEBRATION -->
-      <section id="screenCelebration" class="game-screen">
+      <!-- =====================================
+           SCREEN 6: WINNER CELEBRATION
+           ===================================== -->
+
+      <section
+        id="screenCelebration"
+        class="game-screen"
+      >
+
         <div class="celebration-box panel-8bit text-center">
 
           <div class="trophy-bounce-wrapper">
-            <img src="assets/1798242669915.png" alt="Winner Trophy" class="pixel-trophy">
-            <img src="assets/1798242671821.png" alt="Winner Crown" class="pixel-crown">
+
+            <img
+              src="assets/1798242669915.png"
+              alt="Winner trophy"
+              class="pixel-trophy"
+            >
+
+            <img
+              src="assets/1798242671821.png"
+              alt="Winner crown"
+              class="pixel-crown"
+            >
+
           </div>
 
-          <h1 class="pixel-heading text-yellow massive-heading">VICTORY!</h1>
+          <h1 class="pixel-heading text-yellow massive-heading">
+            VICTORY!
+          </h1>
 
           <div class="winner-avatar-wrap">
-            <img id="winnerAvatarImg" src="assets/1798242549536.png" alt="Winner Avatar" class="winner-avatar">
+
+            <img
+              id="winnerAvatarImg"
+              src="assets/1798242549536.png"
+              alt="Winning player avatar"
+              class="winner-avatar"
+            >
+
           </div>
 
-          <h2 id="winnerNameText" class="pixel-heading text-mint">PLAYER 1</h2>
+          <h2
+            id="winnerNameText"
+            class="pixel-heading text-mint"
+          >
+            PLAYER 1
+          </h2>
 
-          <div class="winning-score-banner text-pink" id="winnerScoreText">
-            SCORE: 10 PTS
+          <div
+            class="winning-score-banner text-pink"
+            id="winnerScoreText"
+          >
+            SCORE: 0 PTS
           </div>
 
-          <div class="celebration-podium panel-8bit" id="finalStandingsPodium"></div>
+          <div
+            class="celebration-podium panel-8bit"
+            id="finalStandingsPodium"
+          ></div>
 
           <div class="celebration-actions">
-            <button id="playAgainBtn" class="arcade-btn success-btn pulse-glow">PLAY AGAIN</button>
-            <button id="returnMenuBtn" class="arcade-btn secondary-btn">MAIN MENU</button>
+
+            <button
+              type="button"
+              id="playAgainBtn"
+              class="arcade-btn success-btn pulse-glow"
+            >
+              PLAY AGAIN
+            </button>
+
+            <button
+              type="button"
+              id="returnMenuBtn"
+              class="arcade-btn secondary-btn"
+            >
+              MAIN MENU
+            </button>
+
           </div>
 
         </div>
+
       </section>
 
     </main>
 
+    <!-- =====================================
+         ARCADE FOOTER
+         ===================================== -->
+
     <footer class="arcade-footer">
+
       <div class="coin-door">
+
         <div class="coin-slot">
-          <span class="slot-light">25¢</span>
-          <span class="slot-text">INSERT COIN TO PLAY</span>
+
+          <span class="slot-light">
+            25¢
+          </span>
+
+          <span class="slot-text">
+            INSERT COIN TO PLAY
+          </span>
+
         </div>
-        <div class="arcade-status">PWA OFFLINE READY • 8-BIT EDITION</div>
+
+        <div class="arcade-status">
+          PWA OFFLINE READY • 8-BIT EDITION
+        </div>
+
       </div>
+
     </footer>
+
   </div>
 
-  <!-- PERMANENT AUDIO BAR -->
-  <nav class="audio-bottom-bar" aria-label="Audio settings">
-    <span class="audio-bar-label">GAME AUDIO</span>
+  <!-- =====================================
+       PERMANENT AUDIO BAR
+       ===================================== -->
+
+  <nav
+    class="audio-bottom-bar"
+    aria-label="Audio settings"
+  >
+
+    <span class="audio-bar-label">
+      GAME AUDIO
+    </span>
 
     <div class="audio-controls">
-      <button id="toggleMusicBtn" class="arcade-mini-btn" title="Toggle Music">
-        <span class="btn-pixel-icon">🎵</span>
-        <span class="btn-text">MUSIC: ON</span>
+
+      <button
+        type="button"
+        id="toggleMusicBtn"
+        class="arcade-mini-btn"
+        title="Toggle Music"
+      >
+
+        <span class="btn-pixel-icon">
+          🎵
+        </span>
+
+        <span class="btn-text">
+          MUSIC: ON
+        </span>
+
       </button>
 
-      <button id="toggleSfxBtn" class="arcade-mini-btn" title="Toggle Sound Effects">
-        <span class="btn-pixel-icon">🔊</span>
-        <span class="btn-text">SFX: ON</span>
+      <button
+        type="button"
+        id="toggleSfxBtn"
+        class="arcade-mini-btn"
+        title="Toggle Sound Effects"
+      >
+
+        <span class="btn-pixel-icon">
+          🔊
+        </span>
+
+        <span class="btn-text">
+          SFX: ON
+        </span>
+
       </button>
+
     </div>
+
   </nav>
+
+  <!-- =====================================
+       GAME SCRIPTS
+       ===================================== -->
 
   <script src="sound.js"></script>
   <script src="app.js"></script>
 
+  <!-- =====================================
+       KEYBOARD ACCESSIBILITY
+       ===================================== -->
+
   <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('sw.js')
-          .catch(err => console.error('SW Registration Failed', err));
+    document.addEventListener("DOMContentLoaded", () => {
+      const card = document.getElementById("activeCard");
+
+      if (card) {
+        card.addEventListener("keydown", event => {
+          if (
+            event.key === "Enter" ||
+            event.key === " "
+          ) {
+            event.preventDefault();
+
+            if (typeof revealCard === "function") {
+              revealCard();
+            }
+          }
+        });
+      }
+    });
+  </script>
+
+  <!-- =====================================
+       SERVICE WORKER
+       ===================================== -->
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker
+          .register("sw.js")
+          .catch(error => {
+            console.error(
+              "Service worker registration failed:",
+              error
+            );
+          });
       });
     }
   </script>
+
 </body>
 </html>
