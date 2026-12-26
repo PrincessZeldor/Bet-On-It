@@ -281,11 +281,20 @@ function setTimerDuration(seconds) {
 
 /* CARD PROGRESSION */
 
+
 function revealCard() {
   if (!currentCard || isAnimatingCard || isCardRevealed) return;
 
   isCardRevealed = true;
-  $("activeCard").classList.add("revealed");
+
+  const activeCard = $("activeCard");
+  const categoryTheme = $("categoryTheme");
+  const categoryDisplay = $("categoryDisplay");
+
+  categoryTheme.textContent = currentCard.theme;
+  categoryDisplay.textContent = currentCard.text;
+
+  activeCard.classList.add("revealed");
   $("btnAccept").textContent = "NEXT CARD";
 
   ArcadeAudio.playReveal();
@@ -337,24 +346,18 @@ function dealCard(direction = null) {
   }
 
   isAnimatingCard = true;
-  resetTimer();
 
   if (direction === "left") {
     ArcadeAudio.playSwipe();
     activeCard.classList.add("swipe-left");
-
-    setTimeout(() => {
-      loadNextCard();
-    }, 300);
-  } else if (direction === "right") {
+  } else {
     ArcadeAudio.playSwipe();
     activeCard.classList.add("swipe-right");
-
-    setTimeout(() => {
-      loadNextCard();
-    }, 300);
   }
+
+  setTimeout(loadNextCard, 300);
 }
+
 
 function nextCard() {
   if (!currentCard || isAnimatingCard) return;
