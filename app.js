@@ -22,6 +22,7 @@ const AVATARS = [
   "assets/1798242616107.png"
 ];
 
+
 let deck = [];
 let totalDeckSize = 600;
 let currentCard = null;
@@ -74,9 +75,23 @@ function resetDeck() {
   isCardRevealed = false;
   isCurrentCardAccepted = false;
 
-  $("activeCard").classList.remove("revealed", "swipe-left", "swipe-right");
+  const card = $("activeCard");
+
+  card.classList.remove(
+    "revealed",
+    "swipe-left",
+    "swipe-right",
+    "crumbling",
+    "dragging"
+  );
+
+  card.style.transform = "";
+
+  const inner = card.querySelector(".card-inner");
+  inner.style.transform = "";
+
   $("categoryTheme").textContent = "READY";
-  $("categoryDisplay").textContent = "TAP TO REVEAL OR SWIPE";
+  $("categoryDisplay").textContent = "TAP TO REVEAL";
 
   updateDeckCount();
 }
@@ -85,27 +100,33 @@ function updateDeckCount() {
   $("deckRemaining").textContent = `${deck.length} / ${totalDeckSize}`;
 }
 
-// Deal the next card.
-// Only a card completed using NEXT CARD advances the round.
+/*
+  CARD PROGRESSION
+
+  LEFT = discard, no round increase.
+  RIGHT = accept, increase round.
+  NEXT CARD BUTTON = same as right swipe.
+*/
+
 function dealCard(direction = null) {
   if (isAnimatingCard) return;
 
-  const completedAcceptedRound = Boolean(
-    currentCard && isCurrentCardAccepted
-  );
-
-  if (deck.length === 0) {
+  if (!currentCard && deck.length === 0) {
     resetDeck();
   }
 
   const activeCard = $("activeCard");
+
+  // Only accepting a category advances the round.
+  const completedAcceptedRound = isCurrentCardAccepted;
 
   function loadNextCard() {
     activeCard.classList.remove(
       "swipe-left",
       "swipe-right",
       "revealed",
-      "dragging"
+      "dragging",
+      "crumbling"
     );
 
     activeCard.style.transform = "";
@@ -113,6 +134,7 @@ function dealCard(direction = null) {
     const inner = activeCard.querySelector(".card-inner");
     inner.style.transform = "";
 
+    // Advance round only after accepting the previous category.
     if (completedAcceptedRound) {
       roundNum += 1;
       $("roundCounter").textContent = `ROUND ${roundNum}`;
@@ -120,6 +142,11 @@ function dealCard(direction = null) {
 
     isCardRevealed = false;
     isCurrentCardAccepted = false;
+
+    // Rebuild and shuffle the deck if exhausted.
+    if (deck.length === 0) {
+      resetDeck();
+    }
 
     currentCard = deck.pop();
 
@@ -137,39 +164,60 @@ function dealCard(direction = null) {
     isAnimatingCard = false;
   }
 
-  if (direction) {
-    isAnimatingCard = true;
+  // Initial card: no animation.
+  if (!direction) {
+    loadNextCard();
+    return;
+  }
+
+  isAnimatingCard = true;
+
+  if (direction === "left") {
+    // DISCARD: pixel crumble.
     ArcadeAudio.playSwipe();
 
-    activeCard.classList.add(
-      direction === "right" ? "swipe-right" : "swipe-left"
-    );
+    activeCard.classList.add("crumbling");
 
-    setTimeout(loadNextCard, 260);
-  } else {
-    loadNextCard();
+    setTimeout(() => {
+      loadNextCard();
+    }, 470);
+
+  } else if (direction === "right") {
+    // ACCEPT: swipe off to the right.
+    isCurrentCardAccepted = true;
+
+    ArcadeAudio.playSwipe();
+
+    activeCard.classList.add("swipe-right");
+
+    setTimeout(() => {
+      loadNextCard();
+    }, 300);
   }
 }
 
-// NEXT CARD means the current category has been played.
-// This is the only action that completes a category and advances the round.
+// NEXT CARD button accepts the current category.
 function nextCard() {
   if (!currentCard || isAnimatingCard) return;
 
-  isCurrentCardAccepted = true;
   ArcadeAudio.playClick();
-  dealCard(null);
+  dealCard("right");
 }
 
-// Tapping the card only reveals it.
-// It does not complete the category or advance the round.
+// Tapping reveals the category without changing the round.
 function revealCard() {
   if (!currentCard || isAnimatingCard || isCardRevealed) return;
 
   isCardRevealed = true;
+
   $("activeCard").classList.add("revealed");
+
   ArcadeAudio.playReveal();
 }
+
+/*
+  SWIPE GESTURES
+*/
 
 function setupSwipeGestures() {
   const card = $("activeCard");
@@ -184,7 +232,11 @@ function setupSwipeGestures() {
     activePointerId = null;
 
     card.classList.remove("dragging");
-    card.style.transform = "";
+
+    // Don't reset the card if an animation has started.
+    if (!isAnimatingCard) {
+      card.style.transform = "";
+    }
 
     currentX = 0;
   }
@@ -212,7 +264,6 @@ function setupSwipeGestures() {
 
     const rotation = currentX * 0.06;
 
-    // Move the card itself. Do not override the inner flip transform.
     card.style.transform =
       `translateX(${currentX}px) rotate(${rotation}deg)`;
   });
@@ -221,18 +272,21 @@ function setupSwipeGestures() {
     if (!dragging || e.pointerId !== activePointerId) return;
 
     const swipeDistance = currentX;
+
     resetDrag();
 
     if (isAnimatingCard) return;
 
     if (swipeDistance < -90) {
-      // Swipe left: discard.
+      // LEFT = DISCARD.
       dealCard("left");
+
     } else if (swipeDistance > 90) {
-      // Swipe right: also discard.
+      // RIGHT = ACCEPT AND ADVANCE ROUND.
       dealCard("right");
+
     } else if (Math.abs(swipeDistance) < 10) {
-      // Tap: reveal only.
+      // TAP = REVEAL.
       revealCard();
     }
   });
@@ -248,11 +302,21 @@ function setupSwipeGestures() {
   });
 }
 
+/*
+  WAGER
+*/
+
 function changeWager(delta) {
   wager = Math.max(1, Math.min(20, wager + delta));
+
   $("wagerDisplay").textContent = wager;
+
   ArcadeAudio.playClick();
 }
+
+/*
+  TIMER
+*/
 
 function setTimerDuration(sec) {
   duration = sec;
@@ -269,8 +333,13 @@ function setTimerDuration(sec) {
 
 function updateTimerDisplay() {
   const el = $("timerDisplay");
+
   el.textContent = timeLeft;
-  el.classList.toggle("low", timeLeft > 0 && timeLeft <= 10);
+
+  el.classList.toggle(
+    "low",
+    timeLeft > 0 && timeLeft <= 10
+  );
 }
 
 function toggleTimer() {
@@ -281,18 +350,23 @@ function toggleTimer() {
   if (timerInterval !== null) {
     clearInterval(timerInterval);
     timerInterval = null;
+
     btn.textContent = "RESUME";
+
     ArcadeAudio.playPause(true);
+
   } else {
     if (timeLeft <= 0) {
       timeLeft = duration;
     }
 
     btn.textContent = "PAUSE";
+
     ArcadeAudio.playPause(false);
 
     timerInterval = setInterval(() => {
       timeLeft -= 1;
+
       updateTimerDisplay();
 
       if (timeLeft > 0 && timeLeft <= 10) {
@@ -304,7 +378,9 @@ function toggleTimer() {
       if (timeLeft <= 0) {
         clearInterval(timerInterval);
         timerInterval = null;
+
         btn.textContent = "START";
+
         ArcadeAudio.playBuzzer();
       }
     }, 1000);
@@ -318,9 +394,15 @@ function resetTimer() {
   }
 
   timeLeft = duration;
+
   updateTimerDisplay();
+
   $("timerStartBtn").textContent = "START";
 }
+
+/*
+  PLAYER AVATARS
+*/
 
 function updateAvatarPreview() {
   $("currentAvatarImg").src = AVATARS[selectedAvatarIdx];
@@ -328,16 +410,20 @@ function updateAvatarPreview() {
 
 function renderSetupPlayers() {
   const wrap = $("setupPlayerList");
+
   wrap.innerHTML = "";
 
   players.forEach((p, idx) => {
     const chip = document.createElement("div");
+
     chip.className = "setup-player-chip";
 
     chip.innerHTML = `
       <div style="display:flex;align-items:center;gap:8px;min-width:0;">
-        <img src="${p.avatar}" alt="${p.name}">
-        <span style="font-weight:800;font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(p.name)}</span>
+        <img src="${p.avatar}" alt="${escapeHtml(p.name)}">
+        <span style="font-weight:800;font-size:0.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          ${escapeHtml(p.name)}
+        </span>
       </div>
       <button class="arcade-btn danger-btn small-btn" onclick="removePlayer(${idx})">✕</button>
     `;
@@ -346,17 +432,23 @@ function renderSetupPlayers() {
   });
 }
 
+/*
+  SCOREBOARD
+*/
+
 function renderGamePlayers() {
   const grid = $("gamePlayerGrid");
+
   grid.innerHTML = "";
 
   players.forEach((p, idx) => {
     const card = document.createElement("div");
+
     card.className = "player-card-8bit";
 
     card.innerHTML = `
       <div class="player-card-info">
-        <img src="${p.avatar}" alt="${p.name}">
+        <img src="${p.avatar}" alt="${escapeHtml(p.name)}">
         <div>
           <div class="player-card-name">${escapeHtml(p.name)}</div>
           <div class="player-card-score">${p.score} PTS</div>
@@ -371,6 +463,10 @@ function renderGamePlayers() {
     grid.appendChild(card);
   });
 }
+
+/*
+  ADD AND REMOVE PLAYERS
+*/
 
 function addPlayer() {
   const input = $("newPlayerName");
@@ -388,6 +484,7 @@ function addPlayer() {
   });
 
   input.value = "";
+
   ArcadeAudio.playClick();
 
   renderSetupPlayers();
@@ -401,11 +498,16 @@ function removePlayer(idx) {
   }
 
   players.splice(idx, 1);
+
   ArcadeAudio.playClick();
 
   renderSetupPlayers();
   renderGamePlayers();
 }
+
+/*
+  SCORING AND VICTORY
+*/
 
 function updateScore(idx, delta) {
   players[idx].score += delta;
@@ -425,20 +527,31 @@ function updateScore(idx, delta) {
 
 function openCelebration(winner) {
   resetTimer();
+
   ArcadeAudio.stopMusic();
   ArcadeAudio.playVictory();
 
   $("winnerAvatarImg").src = winner.avatar;
-  $("winnerNameText").textContent = winner.name.toUpperCase();
-  $("winnerScoreText").textContent = `SCORE: ${winner.score} PTS`;
 
-  const sorted = [...players].sort((a, b) => b.score - a.score);
+  $("winnerNameText").textContent =
+    winner.name.toUpperCase();
+
+  $("winnerScoreText").textContent =
+    `SCORE: ${winner.score} PTS`;
+
+  const sorted = [...players].sort(
+    (a, b) => b.score - a.score
+  );
+
   const podium = $("finalStandingsPodium");
+
   podium.innerHTML = "";
 
   sorted.forEach((p, i) => {
     const row = document.createElement("div");
+
     row.className = "podium-row";
+
     row.innerHTML = `
       <span>#${i + 1} ${escapeHtml(p.name)}</span>
       <span>${p.score} PTS</span>
@@ -450,6 +563,10 @@ function openCelebration(winner) {
   showScreen("screenCelebration");
 }
 
+/*
+  HTML SAFETY
+*/
+
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, m => ({
     "&": "&amp;",
@@ -460,12 +577,17 @@ function escapeHtml(str) {
   }[m]));
 }
 
+/*
+  EVENT BINDINGS
+*/
+
 function bindEvents() {
   $("prevAvatarBtn").addEventListener("click", () => {
     selectedAvatarIdx =
       (selectedAvatarIdx - 1 + AVATARS.length) % AVATARS.length;
 
     updateAvatarPreview();
+
     ArcadeAudio.playClick();
   });
 
@@ -474,6 +596,7 @@ function bindEvents() {
       (selectedAvatarIdx + 1) % AVATARS.length;
 
     updateAvatarPreview();
+
     ArcadeAudio.playClick();
   });
 
@@ -500,28 +623,39 @@ function bindEvents() {
     }
 
     roundNum = 1;
+
     $("roundCounter").textContent = "ROUND 1";
 
     resetDeck();
     dealCard(null);
 
     renderGamePlayers();
+
     showScreen("screenPlay");
 
     ArcadeAudio.playClick();
     ArcadeAudio.startMusic("gameplay");
   });
 
+  // DISCARD BUTTON.
   $("btnDiscard").addEventListener("click", () => {
+    if (!currentCard || isAnimatingCard) return;
     dealCard("left");
   });
 
-  // The old PLAY THIS button is now NEXT CARD.
+  // NEXT CARD BUTTON.
   $("btnAccept").addEventListener("click", nextCard);
 
-  $("wagerMinus").addEventListener("click", () => changeWager(-1));
-  $("wagerPlus").addEventListener("click", () => changeWager(1));
+  // WAGER BUTTONS.
+  $("wagerMinus").addEventListener("click", () => {
+    changeWager(-1);
+  });
 
+  $("wagerPlus").addEventListener("click", () => {
+    changeWager(1);
+  });
+
+  // TIMER BUTTONS.
   $("timerStartBtn").addEventListener("click", toggleTimer);
 
   $("timerResetBtn").addEventListener("click", () => {
@@ -529,60 +663,81 @@ function bindEvents() {
     ArcadeAudio.playClick();
   });
 
+  // EXIT GAME.
   $("quitGameBtn").addEventListener("click", () => {
     resetTimer();
+
     ArcadeAudio.stopMusic();
+
     showScreen("screenSetup");
+
     ArcadeAudio.playClick();
   });
 
+  // PLAY AGAIN.
   $("playAgainBtn").addEventListener("click", () => {
     players.forEach(p => {
       p.score = 0;
     });
 
     roundNum = 1;
+
     $("roundCounter").textContent = "ROUND 1";
 
     resetDeck();
     dealCard(null);
 
     renderGamePlayers();
+
     showScreen("screenPlay");
+
     ArcadeAudio.startMusic("gameplay");
   });
 
+  // MAIN MENU.
   $("returnMenuBtn").addEventListener("click", () => {
     players.forEach(p => {
       p.score = 0;
     });
 
     renderSetupPlayers();
+
     showScreen("screenSetup");
   });
 
+  // MUSIC.
   $("toggleMusicBtn").addEventListener("click", () => {
     const enabled = ArcadeAudio.toggleMusic();
 
     $("toggleMusicBtn").classList.toggle("muted", !enabled);
+
     $("toggleMusicBtn").querySelector(".btn-text").textContent =
       `MUSIC: ${enabled ? "ON" : "OFF"}`;
   });
 
+  // SOUND EFFECTS.
   $("toggleSfxBtn").addEventListener("click", () => {
     const enabled = ArcadeAudio.toggleSfx();
 
     $("toggleSfxBtn").classList.toggle("muted", !enabled);
+
     $("toggleSfxBtn").querySelector(".btn-text").textContent =
       `SFX: ${enabled ? "ON" : "OFF"}`;
   });
 }
 
+/*
+  START GAME
+*/
+
 document.addEventListener("DOMContentLoaded", () => {
   resetDeck();
+
   updateAvatarPreview();
+
   renderSetupPlayers();
   renderGamePlayers();
+
   setupSwipeGestures();
   bindEvents();
 });
