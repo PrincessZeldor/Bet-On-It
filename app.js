@@ -1,3 +1,4 @@
+
 const ALL_CATEGORIES = {
   "General": ["US States", "Capital cities", "Sea creatures", "Chocolate bars or sweets", "Things you find in a school classroom", "Countries in South America", "Ice cream flavors", "Office supplies", "Types of soup", "Things that are round", "Things made of glass", "Herbs and spices", "Languages spoken around the world", "Things found in a hotel room", "Household chores", "Things you pack in a suitcase", "Islands", "Sports played with a ball", "Things you find at a campsite", "Cartoon dogs", "Board games", "Video game franchises", "Animated TV shows", "Famous scientists or inventors", "Animals at a zoo", "Things you see at an airport", "Elements on the Periodic Table", "Movies with a number in the title", "Planets, moons, or space terms", "Songs with a color in the title", "Fast-food chains", "Bodies of water", "Modes of transportation", "Car brands", "Colors in a crayon box", "Famous landmarks", "Historic empires or civilizations", "Things you take to the beach", "Bugs and insects", "Things you put on a burger", "Oscar Best Picture winners", "Superheroes", "Books turned into movies", "Countries in Europe", "Types of nuts", "Things with wheels", "Things in a bathroom cabinet", "Things in a kitchen drawer", "Fruits with seeds", "Video game consoles", "Phobias", "Airlines", "Types of pasta", "Famous bridges", "Foods you eat with your hands", "Musical instruments", "National parks", "Things that are sticky", "Disney or Pixar movies", "Clothing items you wear in winter", "Sitcoms from the 90s or 2000s", "Types of cheese", "Vegetables that are green", "Types of shoes", "Olympic sports", "Breakfast foods", "Things you find in a glovebox", "Countries starting with the letter B", "Types of weather", "Movies starting with the letter A", "Pizza toppings", "Flowers", "Currencies of the world", "Dinosaurs", "Mountain ranges", "Things that fly", "Bands with one-word names", "Things you find in a wallet or purse", "UK Prime Ministers or US Presidents", "Types of furniture", "Tools in a toolbox", "Pokémon", "Famous movie villains", "Mythological gods or creatures", "Types of birds", "Cocktails or mixed drinks", "Cities in the UK", "Things that smell bad", "Types of bread", "Things you plug into an outlet", "Types of trees", "Coffee shop drinks", "Salad dressings or sauces", "Reality TV shows", "Actors named Chris", "Horror movies", "Parts of the human body", "Breakfast cereals", "Sodas or fizzy drinks", "Dog breeds"],
   "Pop Culture": ["Boy bands", "Girl groups", "Reality TV competition shows", "Famous YouTubers", "TikTok trends or dances", "Celebrity couples", "Superheroes", "Supervillains", "Video game characters", "Taylor Swift songs", "Disney Channel stars", "Fashion brands", "Social media platforms", "Music festivals", "Famous TV hosts", "Awards shows", "Celebrity chefs", "Sitcom catchphrases", "Famous podcasts", "Marvel characters", "DC Comics characters", "Viral memes", "Video game consoles", "Anime series", "Stand-up comedians", "Rappers", "Rock bands", "Pop divas", "TV talent show judges", "Famous fictional pets", "Makeup or beauty brands", "Late-night talk shows", "WWE wrestlers", "Toy brands", "Board games", "Card games", "Famous DJs", "Netflix original series", "HBO shows", "British TV soaps", "Star Wars characters", "Harry Potter spells or characters", "Lord of the Rings characters", "Simpsons characters", "Friends characters", "Video game weapons or items", "Pokémon", "Celebrity perfumes", "Famous fashion designers", "Magazine titles"],
@@ -54,6 +55,7 @@ function showScreen(screenId) {
 function resetDeck() {
   const selected = $("themeSelect").value;
   deck = [];
+
   if (selected === "ALL") {
     for (const [theme, items] of Object.entries(ALL_CATEGORIES)) {
       items.forEach(item => deck.push({ theme, text: item }));
@@ -61,11 +63,14 @@ function resetDeck() {
   } else {
     (ALL_CATEGORIES[selected] || []).forEach(item => deck.push({ theme: selected, text: item }));
   }
+
   totalDeckSize = deck.length;
+
   for (let i = deck.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
     [deck[i], deck[j]] = [deck[j], deck[i]];
   }
+
   currentCard = null;
   isCardRevealed = false;
   $("activeCard").classList.remove("revealed");
@@ -80,16 +85,19 @@ function updateDeckCount() {
 
 function dealCard(direction = null) {
   if (isAnimatingCard) return;
+
   if (deck.length === 0) {
     resetDeck();
     roundNum = 1;
   }
 
   const activeCard = $("activeCard");
+
   if (direction) {
     isAnimatingCard = true;
     ArcadeAudio.playSwipe();
     activeCard.classList.add(direction === "left" ? "swipe-left" : "swipe-right");
+
     setTimeout(() => {
       activeCard.classList.remove("swipe-left", "swipe-right", "revealed");
       isCardRevealed = false;
@@ -119,6 +127,7 @@ function revealCard() {
   if (!currentCard) {
     dealCard(null);
   }
+
   if (!isCardRevealed) {
     isCardRevealed = true;
     $("activeCard").classList.add("revealed");
@@ -177,11 +186,13 @@ function changeWager(delta) {
 function changeNamed(delta) {
   const prev = namedCount;
   namedCount = Math.max(0, namedCount + delta);
+
   if (namedCount > prev) {
     ArcadeAudio.playCorrect();
   } else {
     ArcadeAudio.playClick();
   }
+
   updateNamedDisplay();
 }
 
@@ -209,25 +220,42 @@ function updateTimerDisplay() {
 }
 
 function toggleTimer() {
+  if ($("wheelModal").classList.contains("open")) {
+    ArcadeAudio.playError();
+    return;
+  }
+
   ArcadeAudio.playClick();
   const btn = $("timerStartBtn");
-  if (timerInterval) {
+
+  if (timerInterval !== null) {
     clearInterval(timerInterval);
     timerInterval = null;
     btn.textContent = "RESUME";
     ArcadeAudio.playPause(true);
   } else {
     if (timeLeft <= 0) timeLeft = duration;
+
     btn.textContent = "PAUSE";
     ArcadeAudio.playPause(false);
+
     timerInterval = setInterval(() => {
+      if ($("wheelModal").classList.contains("open")) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = "RESUME";
+        return;
+      }
+
       timeLeft -= 1;
       updateTimerDisplay();
+
       if (timeLeft > 0 && timeLeft <= 10) {
         ArcadeAudio.playWarningTick();
       } else if (timeLeft > 10) {
         ArcadeAudio.playTick();
       }
+
       if (timeLeft <= 0) {
         clearInterval(timerInterval);
         timerInterval = null;
@@ -239,10 +267,11 @@ function toggleTimer() {
 }
 
 function resetTimer() {
-  if (timerInterval) {
+  if (timerInterval !== null) {
     clearInterval(timerInterval);
     timerInterval = null;
   }
+
   timeLeft = duration;
   updateTimerDisplay();
   $("timerStartBtn").textContent = "START";
@@ -255,6 +284,7 @@ function updateAvatarPreview() {
 function renderSetupPlayers() {
   const wrap = $("setupPlayerList");
   wrap.innerHTML = "";
+
   players.forEach((p, idx) => {
     const chip = document.createElement("div");
     chip.className = "setup-player-chip";
@@ -272,6 +302,7 @@ function renderSetupPlayers() {
 function renderGamePlayers() {
   const grid = $("gamePlayerGrid");
   grid.innerHTML = "";
+
   players.forEach((p, idx) => {
     const card = document.createElement("div");
     card.className = "player-card-8bit";
@@ -295,10 +326,12 @@ function renderGamePlayers() {
 function addPlayer() {
   const input = $("newPlayerName");
   const name = input.value.trim();
+
   if (!name) {
     ArcadeAudio.playError();
     return;
   }
+
   players.push({ name, score: 0, avatar: AVATARS[selectedAvatarIdx] });
   input.value = "";
   ArcadeAudio.playClick();
@@ -311,6 +344,7 @@ function removePlayer(idx) {
     ArcadeAudio.playError();
     return;
   }
+
   players.splice(idx, 1);
   ArcadeAudio.playClick();
   renderSetupPlayers();
@@ -319,12 +353,15 @@ function removePlayer(idx) {
 
 function updateScore(idx, delta) {
   players[idx].score += delta;
+
   if (delta > 0) {
     ArcadeAudio.playScoreUp();
   } else {
     ArcadeAudio.playClick();
   }
+
   renderGamePlayers();
+
   if (players[idx].score >= 10) {
     openCelebration(players[idx]);
   }
@@ -341,66 +378,92 @@ function openCelebration(winner) {
   const sorted = [...players].sort((a, b) => b.score - a.score);
   const podium = $("finalStandingsPodium");
   podium.innerHTML = "";
+
   sorted.forEach((p, i) => {
     const row = document.createElement("div");
     row.className = "podium-row";
     row.innerHTML = `<span>#${i + 1} ${escapeHtml(p.name)}</span><span>${p.score} PTS</span>`;
     podium.appendChild(row);
   });
+
   showScreen("screenCelebration");
 }
 
 function openWheelModal() {
   ArcadeAudio.playClick();
 
-  // Pause the timer while the wheel is open.
-  if (timerInterval) {
+  if (timerInterval !== null) {
     clearInterval(timerInterval);
     timerInterval = null;
     $("timerStartBtn").textContent = "RESUME";
     ArcadeAudio.playPause(true);
   }
 
-  $("wheelResultBanner").textContent = "READY TO SPIN!";
+  $("closeWheelBtn").disabled = wheelSpinning;
+
+  $("wheelResultBanner").textContent =
+    wheelSpinning ? "SPINNING..." : "READY TO SPIN!";
+
   $("wheelModal").classList.add("open");
 }
 
 function spinWheel() {
   if (wheelSpinning) return;
+
   wheelSpinning = true;
+  $("closeWheelBtn").disabled = true;
+
   const extraSpins = 360 * 5 + Math.floor(Math.random() * 360);
   wheelAngle += extraSpins;
+
   $("pixelWagerWheel").style.transform = `rotate(${wheelAngle}deg)`;
   $("wheelResultBanner").textContent = "SPINNING...";
+
   ArcadeAudio.playWheelSpin();
 
   setTimeout(() => {
     const normalized = ((wheelAngle % 360) + 360) % 360;
     const slice = Math.floor(normalized / 36);
     const wheelNumbers = [1, 10, 9, 8, 7, 6, 5, 4, 3, 2];
+
     wheelValue = wheelNumbers[slice % wheelNumbers.length];
+
     $("wheelResultBanner").textContent = `TARGET: ${wheelValue}!`;
+
     ArcadeAudio.playWheelStop();
+
     wheelSpinning = false;
-  }, 2850);
+    $("closeWheelBtn").disabled = false;
+  }, 4000);
 }
 
 function confirmWheelTarget() {
-  if (wheelSpinning) {
+  if (wheelSpinning || $("closeWheelBtn").disabled) {
     ArcadeAudio.playError();
+    return;
+  }
+
+  if (!$("wheelModal").classList.contains("open")) {
     return;
   }
 
   wager = wheelValue;
   $("wagerDisplay").textContent = wager;
+
   updateTargetStatus();
+
   $("wheelModal").classList.remove("open");
+
   ArcadeAudio.playClick();
 }
 
 function escapeHtml(str) {
   return String(str).replace(/[&<>"']/g, m => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
   }[m]));
 }
 
@@ -410,12 +473,15 @@ function bindEvents() {
     updateAvatarPreview();
     ArcadeAudio.playClick();
   });
+
   $("nextAvatarBtn").addEventListener("click", () => {
     selectedAvatarIdx = (selectedAvatarIdx + 1) % AVATARS.length;
     updateAvatarPreview();
     ArcadeAudio.playClick();
   });
+
   $("addPlayerBtn").addEventListener("click", addPlayer);
+
   $("newPlayerName").addEventListener("keydown", e => {
     if (e.key === "Enter") addPlayer();
   });
@@ -431,6 +497,7 @@ function bindEvents() {
     if (players.length === 0) {
       players.push({ name: "Player 1", score: 0, avatar: AVATARS[0] });
     }
+
     roundNum = 1;
     $("roundCounter").textContent = "ROUND 1";
     resetDeck();
@@ -450,6 +517,7 @@ function bindEvents() {
   $("namedPlus").addEventListener("click", () => changeNamed(1));
 
   $("timerStartBtn").addEventListener("click", toggleTimer);
+
   $("timerResetBtn").addEventListener("click", () => {
     resetTimer();
     ArcadeAudio.playClick();
@@ -486,13 +554,15 @@ function bindEvents() {
   $("toggleMusicBtn").addEventListener("click", () => {
     const enabled = ArcadeAudio.toggleMusic();
     $("toggleMusicBtn").classList.toggle("muted", !enabled);
-    $("toggleMusicBtn").querySelector(".btn-text").textContent = `MUSIC: ${enabled ? "ON" : "OFF"}`;
+    $("toggleMusicBtn").querySelector(".btn-text").textContent =
+      `MUSIC: ${enabled ? "ON" : "OFF"}`;
   });
 
   $("toggleSfxBtn").addEventListener("click", () => {
     const enabled = ArcadeAudio.toggleSfx();
     $("toggleSfxBtn").classList.toggle("muted", !enabled);
-    $("toggleSfxBtn").querySelector(".btn-text").textContent = `SFX: ${enabled ? "ON" : "OFF"}`;
+    $("toggleSfxBtn").querySelector(".btn-text").textContent =
+      `SFX: ${enabled ? "ON" : "OFF"}`;
   });
 }
 
