@@ -677,33 +677,173 @@ img { max-width: 100%; }
     transition-duration: .01ms !important;
   }
 }
-/* WIDER GAME CARDS */
+
+/* ==========================================
+   BID-A-LIST — FINAL WIDE CARD LAYOUT
+   ========================================== */
+
+/* Wide card container */
 #cardStackContainer {
-  width: 100%;
-  max-width: none;
-  padding-left: 3vw;
-  padding-right: 3vw;
-  box-sizing: border-box;
-}
-
-#activeCard {
+  position: relative;
   width: 100% !important;
-  max-width: 560px !important;
-  min-width: 0;
+  max-width: 620px !important;
+  height: auto !important;
+  aspect-ratio: 1.4 / 1 !important;
+  padding: 0 !important;
+  margin: 5px auto 8px;
   box-sizing: border-box;
+  perspective: 1000px;
 }
 
-#cardFaceBack,
-#cardFaceFront {
+/* Card layers fill the container */
+#cardStackContainer .tinder-card {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  box-sizing: border-box;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
 }
 
+/* Card faces */
+#activeCard .card-face {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Artwork fills the card */
+#activeCard .pixel-card-pattern,
+#activeCard .pixel-card-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+/* Balanced content area */
+#activeCard .card-content-overlay {
+  position: absolute;
+  z-index: 2;
+  inset: 12% 9% 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(5px, 1.2vw, 10px);
+  padding: 4px;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* Category badge */
+#activeCard .badge-8bit {
+  flex: 0 1 auto;
+  max-width: 95%;
+  padding: 5px 9px;
+  font-size: clamp(10px, 2vw, 14px);
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+/* Main category title */
+#activeCard .category-text {
+  width: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  padding: 4px;
+  font-size: clamp(20px, 4.5vw, 35px);
+  line-height: 1.08;
+  font-weight: 1000;
+  letter-spacing: .5px;
+  text-align: center;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+/* Prompt text */
+#activeCard .card-prompt-text {
+  width: 95%;
+  max-width: 95%;
+  padding: 7px 10px;
+  font-size: clamp(12px, 2.5vw, 17px);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Images inside card content */
+#activeCard .card-content-overlay img {
+  max-width: 100%;
+  max-height: 30%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+/* Phones */
 @media (max-width: 600px) {
-  #activeCard {
-    max-width: none !important;
+  #cardStackContainer {
+    width: 100% !important;
+    max-width: 560px !important;
+    aspect-ratio: 1.4 / 1 !important;
+  }
+
+  #activeCard .card-content-overlay {
+    inset: 11% 7% 11%;
+    gap: 5px;
+    padding: 3px;
+  }
+
+  #activeCard .category-text {
+    font-size: clamp(19px, 5vw, 30px);
+    line-height: 1.06;
+  }
+
+  #activeCard .badge-8bit {
+    font-size: 10px;
+    padding: 4px 7px;
+  }
+
+  #activeCard .card-prompt-text {
+    font-size: clamp(11px, 3vw, 15px);
+    padding: 6px 8px;
   }
 }
+
+/* Very small phones */
+@media (max-width: 380px) {
+  #cardStackContainer {
+    aspect-ratio: 1.35 / 1 !important;
+  }
+
+  #activeCard .card-content-overlay {
+    inset: 10% 6%;
+    gap: 4px;
+  }
+
+  #activeCard .category-text {
+    font-size: clamp(17px, 5vw, 25px);
+  }
+}
+
+/* Landscape screens */
+@media (orientation: landscape) and (max-height: 650px) {
+  #screenPlay #cardStackContainer {
+    width: 100% !important;
+    max-width: 440px !important;
+    height: auto !important;
+    aspect-ratio: 1.4 / 1 !important;
+    margin: 0 auto;
+  }
+}
+
 
 /* WIDER, SHORTER GAME CARDS */
 #activeCard {
