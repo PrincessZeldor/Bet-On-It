@@ -672,3 +672,18 @@ input {
     transition-duration: .01ms !important;
   }
 }
+#confirmPlayerList img {
+  width: 42px !important;
+  height: 42px !important;
+  max-width: 42px !important;
+  max-height: 42px !important;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+#confirmPlayerList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+}
