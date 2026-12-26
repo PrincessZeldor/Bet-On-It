@@ -1,302 +1,317 @@
 "use strict";
 
-/* =====================================================
-   BET ON IT - GAME ENGINE
-   ===================================================== */
+/* =========================================================
+   BET ON IT!
+   Main game engine
+   ========================================================= */
 
-/* CATEGORY DATABASE */
+
+/* =========================================================
+   CATEGORY LIBRARY
+   Each category belongs to a theme.
+   ========================================================= */
 
 const ALL_CATEGORIES = {
+
   "General": [
-    "US States", "Capital cities", "Sea creatures",
-    "Chocolate bars or sweets", "Things you find in a school classroom",
-    "Countries in South America", "Ice cream flavors", "Office supplies",
-    "Types of soup", "Things that are round", "Things made of glass",
-    "Herbs and spices", "Languages spoken around the world",
-    "Things found in a hotel room", "Household chores",
-    "Things you pack in a suitcase", "Islands", "Sports played with a ball",
-    "Things you find at a campsite", "Cartoon dogs", "Board games",
-    "Video game franchises", "Animated TV shows",
-    "Famous scientists or inventors", "Animals at a zoo",
-    "Things you see at an airport", "Elements on the Periodic Table",
-    "Movies with a number in the title", "Planets, moons, or space terms",
-    "Songs with a color in the title", "Fast-food chains",
-    "Bodies of water", "Modes of transportation", "Car brands",
-    "Colors in a crayon box", "Famous landmarks",
-    "Historic empires or civilizations", "Things you take to the beach",
-    "Bugs and insects", "Things you put on a burger",
-    "Oscar Best Picture winners", "Superheroes", "Books turned into movies",
-    "Countries in Europe", "Types of nuts", "Things with wheels",
-    "Things in a bathroom cabinet", "Things in a kitchen drawer",
-    "Fruits with seeds", "Video game consoles", "Phobias", "Airlines",
-    "Types of pasta", "Famous bridges", "Foods you eat with your hands",
-    "Musical instruments", "National parks", "Things that are sticky",
-    "Disney or Pixar movies", "Clothing items you wear in winter",
-    "Sitcoms from the 90s or 2000s", "Types of cheese",
-    "Vegetables that are green", "Types of shoes", "Olympic sports",
-    "Breakfast foods", "Things you find in a glovebox",
-    "Countries starting with the letter B", "Types of weather",
-    "Movies starting with the letter A", "Pizza toppings", "Flowers",
-    "Currencies of the world", "Dinosaurs", "Mountain ranges",
-    "Things that fly", "Bands with one-word names",
-    "Things you find in a wallet or purse",
-    "UK Prime Ministers or US Presidents", "Types of furniture",
-    "Tools in a toolbox", "Pokémon", "Famous movie villains",
-    "Mythological gods or creatures", "Types of birds",
-    "Cocktails or mixed drinks", "Cities in the UK",
-    "Things that smell bad", "Types of bread",
-    "Things you plug into an outlet", "Types of trees",
-    "Coffee shop drinks", "Salad dressings or sauces",
-    "Reality TV shows", "Actors named Chris", "Horror movies",
-    "Parts of the human body", "Breakfast cereals",
-    "Sodas or fizzy drinks", "Dog breeds"
+    "Things You Find in a Kitchen",
+    "Things You Find in a Bathroom",
+    "Things That Are Red",
+    "Things That Are Round",
+    "Things That Make a Noise",
+    "Things You Wear",
+    "Things You Take on Holiday",
+    "Things Found in a Supermarket",
+    "Things You Find in a Garden",
+    "Things That Can Fly",
+    "Things That Are Cold",
+    "Things That Are Hot",
+    "Things That Have Wheels",
+    "Things You Find at a Party",
+    "Things That Come in Pairs",
+    "Things You Can Collect",
+    "Things That Smell",
+    "Things You Can Switch On",
+    "Things You Can Break",
+    "Things You Find in a Bedroom",
+    "Things You Find in a School",
+    "Things You Find at the Beach",
+    "Things That Are Made of Wood",
+    "Things That Have a Button",
+    "Things That Can Be Recycled",
+    "Things You Might Lose",
+    "Things You Keep in Your Bag",
+    "Things That Are Expensive",
+    "Things That Are Tiny",
+    "Things That Are Huge"
   ],
 
   "Pop Culture": [
-    "Boy bands", "Girl groups", "Reality TV competition shows",
-    "Famous YouTubers", "TikTok trends or dances", "Celebrity couples",
-    "Superheroes", "Supervillains", "Video game characters",
-    "Taylor Swift songs", "Disney Channel stars", "Fashion brands",
-    "Social media platforms", "Music festivals", "Famous TV hosts",
-    "Awards shows", "Celebrity chefs", "Sitcom catchphrases",
-    "Famous podcasts", "Marvel characters", "DC Comics characters",
-    "Viral memes", "Video game consoles", "Anime series",
-    "Stand-up comedians", "Rappers", "Rock bands", "Pop divas",
-    "TV talent show judges", "Famous fictional pets",
-    "Makeup or beauty brands", "Late-night talk shows",
-    "WWE wrestlers", "Toy brands", "Board games", "Card games",
-    "Famous DJs", "Netflix original series", "HBO shows",
-    "British TV soaps", "Star Wars characters",
-    "Harry Potter spells or characters", "Lord of the Rings characters",
-    "Simpsons characters", "Friends characters",
-    "Video game weapons or items", "Pokémon", "Celebrity perfumes",
-    "Famous fashion designers", "Magazine titles"
+    "Famous Celebrities",
+    "Reality TV Stars",
+    "Famous Couples",
+    "Famous Families",
+    "Famous Influencers",
+    "Popular TV Shows",
+    "Famous Talk Show Hosts",
+    "Famous Comedians",
+    "Superheroes",
+    "Villains",
+    "Famous Fictional Characters",
+    "Popular Video Games",
+    "Famous Cartoon Characters",
+    "Famous Internet Memes",
+    "Popular Streaming Shows",
+    "Famous Boy Bands",
+    "Famous Girl Groups",
+    "Celebrity Chefs",
+    "Famous Models",
+    "Famous YouTubers",
+    "Famous Social Media Platforms",
+    "Famous Animated Films",
+    "Famous Game Show Hosts",
+    "Famous Award Shows",
+    "Famous Catchphrases"
   ],
 
   "Movies": [
-    "Movies starting with the letter S", "Movies starting with the letter M",
-    "Movies with a color in the title", "Movies with a number in the title",
-    "Pixar movies", "Disney animated classics", "Horror movie villains",
-    "Romantic comedies", "Action movie stars", "Oscar Best Picture winners",
-    "Movies set in New York City", "Movies set in space",
-    "Time travel movies", "Zombie movies", "Musical movies",
-    "Movies based on books", "Movies based on video games",
-    "Movies based on true stories", "Superhero movies",
-    "James Bond movies", "Quentin Tarantino movies",
-    "Steven Spielberg movies", "Christopher Nolan movies",
-    "Tim Burton movies", "Adam Sandler movies", "Tom Hanks movies",
-    "Leonardo DiCaprio movies", "Meryl Streep movies",
-    "Movies with a one-word title", "Animated movies from DreamWorks",
-    "Sports movies", "War movies", "Western movies", "Heist movies",
-    "Disaster movies", "High school movies", "Christmas movies",
-    "Halloween movies", "Movie sequels", "Movie trilogies",
-    "Movies featuring talking animals", "Spy movies", "Sci-fi movies",
-    "Fantasy movies", "Mafia or gangster movies", "Courtroom dramas",
-    "Biopics", "Movie soundtracks", "Disney villains",
-    "Movies that won Best Animated Feature"
+    "Disney Films",
+    "Pixar Films",
+    "Harry Potter Characters",
+    "Marvel Characters",
+    "DC Characters",
+    "James Bond Films",
+    "Horror Films",
+    "Romantic Comedies",
+    "Animated Films",
+    "Oscar-Winning Films",
+    "Films Starring Tom Hanks",
+    "Films Starring Julia Roberts",
+    "Films with a Sequel",
+    "Films Set in Space",
+    "Films About Animals",
+    "Films with a Famous Dance Scene",
+    "Famous Film Villains",
+    "Famous Film Heroes",
+    "Famous Film Directors",
+    "Famous Movie Quotes",
+    "Films Released in the 1990s",
+    "Films Released in the 2000s",
+    "Musical Films",
+    "Christmas Films",
+    "Films Based on Books"
   ],
 
   "The 90s": [
-    "90s sitcoms", "90s cartoons", "90s boy bands",
-    "90s one-hit wonders", "90s toys", "90s video games",
-    "90s movies", "90s fashion trends", "90s snacks or sweets",
-    "90s slang words", "90s rock bands", "90s R&B artists",
-    "90s teen heartthrobs", "90s TV commercials", "90s kids TV shows",
-    "90s board games", "90s sports stars", "90s pop songs",
-    "90s action movies", "90s romantic comedies", "90s horror movies",
-    "90s Disney movies", "90s PlayStation games",
-    "90s Nintendo 64 games", "90s Game Boy games",
-    "90s Nickelodeon shows", "90s Cartoon Network shows",
-    "90s British bands (Britpop)", "90s dance tracks",
-    "90s hairstyles", "90s magazines", "90s technology or gadgets",
-    "90s school supplies", "90s fast-food toys", "90s supermodels",
-    "90s TV theme songs", "90s sci-fi shows", "90s wrestling stars",
-    "90s comedy movies", "90s book series for kids",
-    "90s cereal brands", "90s drinks", "90s arcade games",
-    "90s movie villains", "90s famous couples", "90s reality shows",
-    "90s news events", "90s car models", "90s catchphrases",
-    "90s musical instruments or DJ gear"
+    "90s Pop Stars",
+    "90s Boy Bands",
+    "90s Girl Groups",
+    "90s TV Shows",
+    "90s Cartoons",
+    "90s Films",
+    "90s Fashion Trends",
+    "90s Toys",
+    "90s Video Games",
+    "90s Sitcom Characters",
+    "90s One-Hit Wonders",
+    "90s Dance Songs",
+    "90s Supermodels",
+    "90s R&B Singers",
+    "90s Hip-Hop Artists",
+    "90s Teen Idols",
+    "90s Advertisements",
+    "90s Slang",
+    "Things You Had in a 90s Bedroom",
+    "Things You Used Before Smartphones"
   ],
 
   "The 2010s": [
-    "2010s pop songs", "2010s movies", "2010s TV shows",
-    "2010s viral challenges", "2010s memes", "2010s video games",
-    "2010s apps", "2010s fashion trends", "2010s rappers",
-    "2010s EDM DJs", "2010s indie bands", "2010s slang words",
-    "2010s Marvel movies", "2010s animated movies",
-    "2010s Netflix shows", "2010s reality TV shows",
-    "2010s YouTubers", "2010s Vine stars", "2010s beauty trends",
-    "2010s dance crazes", "2010s book-to-movie adaptations",
-    "2010s young adult novels", "2010s mobile games",
-    "2010s PlayStation 4 games", "2010s Xbox One games",
-    "2010s Nintendo Switch games", "2010s boy bands or girl groups",
-    "2010s Disney Channel shows", "2010s horror movies",
-    "2010s comedy movies", "2010s sci-fi movies",
-    "2010s sports moments", "2010s tech gadgets",
-    "2010s social media trends", "2010s TV theme songs",
-    "2010s sitcoms", "2010s crime dramas", "2010s food trends",
-    "2010s hairstyles", "2010s sneakers or shoes",
-    "2010s music festivals", "2010s celebrity scandals",
-    "2010s awards show moments", "2010s British TV shows",
-    "2010s animated TV shows", "2010s country songs",
-    "2010s rock songs", "2010s collaborations or featuring tracks",
-    "2010s one-hit wonders", "2010s emojis"
+    "2010s Pop Stars",
+    "2010s Hit Songs",
+    "2010s TV Shows",
+    "2010s Films",
+    "2010s Reality Shows",
+    "2010s Viral Trends",
+    "2010s Internet Memes",
+    "2010s Social Media Apps",
+    "2010s Dance Challenges",
+    "2010s Celebrity Couples",
+    "2010s Boy Bands",
+    "2010s Girl Groups",
+    "2010s Video Games",
+    "2010s Fashion Trends",
+    "2010s Netflix Shows",
+    "2010s Award-Winning Films",
+    "2010s Famous YouTubers",
+    "2010s One-Hit Wonders",
+    "2010s Sporting Stars",
+    "2010s News Stories"
   ],
 
   "Geography": [
-    "Countries in Europe", "Capital cities in Europe",
-    "Countries in Africa", "Countries in Asia",
-    "Countries in South America", "US States", "Cities in the UK",
-    "English counties", "Scottish islands", "London Underground stations",
-    "Motorways in the UK", "Famous rivers", "Mountain ranges",
-    "Deserts of the world", "Seas and oceans",
-    "Islands in the Mediterranean", "Countries starting with the letter S",
-    "Countries starting with the letter M", "Landlocked countries",
-    "Currencies of the world", "National parks in the UK",
-    "Famous volcanoes", "Capital cities starting with B",
-    "US cities", "Australian cities or states", "Canadian provinces",
-    "Famous bridges", "World wonders or landmarks",
-    "Flags with red white and blue", "Flags with stars on them",
-    "Languages spoken in Europe", "Countries that drive on the left",
-    "Famous waterfalls", "Airports in the UK",
-    "Seaside towns in the UK", "Countries bordering France",
-    "Countries bordering Brazil", "Caribbean islands", "Ski resorts",
-    "Famous stadiums around the world", "Microstates or tiny countries",
-    "Peninsulas", "Straits or channels", "Lakes in the UK",
-    "Famous palaces or castles", "Tube lines in London",
-    "Australian animals", "Regions of France or Italy",
-    "Countries with a coastline on the Atlantic",
-    "World capitals south of the equator"
+    "Countries in Europe",
+    "Countries in Africa",
+    "Countries in Asia",
+    "Countries in South America",
+    "Countries in North America",
+    "Countries in Oceania",
+    "Capital Cities",
+    "European Capital Cities",
+    "US States",
+    "Cities in the UK",
+    "Cities in the USA",
+    "Islands",
+    "Rivers",
+    "Mountains",
+    "Oceans and Seas",
+    "Deserts",
+    "Famous Landmarks",
+    "Countries That Start With S",
+    "Countries That Start With A",
+    "Countries That Start With B",
+    "Countries With Red in Their Flag",
+    "Countries With Blue in Their Flag",
+    "Countries That Have a Coastline",
+    "Famous Bridges",
+    "Famous Waterfalls"
   ],
 
   "History": [
-    "UK Prime Ministers", "Kings and Queens of England",
-    "Roman Emperors", "Ancient civilizations", "US Presidents",
-    "Famous battles", "World War II leaders", "Tudor monarchs",
-    "Wives of Henry VIII", "Famous inventors", "Historic ships",
-    "Ancient Greek gods", "Egyptian pharaohs", "Famous explorers",
-    "Medieval weapons", "Historic London landmarks",
-    "Events of the 20th century", "Cold War leaders",
-    "Famous revolutions", "Historic treaties or documents",
-    "Castles in the UK", "Viking terms or figures", "Roman gods",
-    "Historic plagues or diseases", "Famous assassins or outlaws",
-    "Historic queens", "Empires of history", "1960s historical events",
-    "1980s historical events", "Space race milestones",
-    "Famous archaeologists or discoveries", "Historic currencies",
-    "Knights of the Round Table", "Industrial Revolution inventions",
-    "Famous speeches", "Historic royal houses (e.g. Tudor, Stuart)",
-    "Civil Rights leaders", "World War I battles", "Famous spies",
-    "Historic universities", "Wonders of the Ancient World",
-    "Pirates of history", "Scottish clans or historical figures",
-    "Famous trials", "Historic disasters",
-    "Nobel Peace Prize winners", "Renaissance artists",
-    "Philosophers", "Famous historical quotes",
-    "British monarchs before 1066"
+    "Ancient Civilisations",
+    "Famous Kings and Queens",
+    "British Monarchs",
+    "Famous Historical Leaders",
+    "Famous Explorers",
+    "Famous Inventors",
+    "Ancient Roman Gods",
+    "Ancient Greek Gods",
+    "Historical Battles",
+    "Historical Empires",
+    "Famous Historical Events",
+    "Famous Scientists from History",
+    "Famous Women in History",
+    "Famous World Leaders",
+    "Historical Discoveries",
+    "Famous Pirates",
+    "Famous Castles",
+    "Ancient Wonders of the World",
+    "Famous Archaeological Sites",
+    "Historical Inventions"
   ],
 
   "Sport": [
-    "Premier League football clubs", "Championship football clubs",
-    "Football World Cup winners", "Olympic sports",
-    "Winter Olympic sports", "Tennis Grand Slam winners",
-    "Formula 1 teams", "Formula 1 drivers",
-    "Golf majors or famous golfers", "Rugby Union nations",
-    "Cricket test nations", "Boxing weight classes",
-    "Snooker players", "Darts players", "Famous racehorses or races",
-    "Olympic host cities", "Sports played with a racket",
-    "Sports played on ice", "Sports played in water",
-    "Football stadiums in the UK",
-    "Managers of the England football team", "Ballon d'Or winners",
-    "Tour de France winners or terms", "Athletics track events",
-    "Athletics field events", "Gymnastics apparatus", "Martial arts",
-    "NFL teams", "NBA teams", "Baseball teams", "Sports brands",
-    "Famous sports commentators",
-    "Footballers who played for Manchester United",
-    "Footballers who played for Liverpool",
-    "Footballers who played for Arsenal",
-    "Footballers who played for Chelsea",
-    "World Cup golden boot winners", "Ashes cricket venues",
-    "Famous tennis tournaments", "Snooker terms",
-    "Golf clubs (irons, woods, etc.)", "Swimming strokes",
-    "Equestrian events", "Cycling events", "Extreme sports",
-    "Sports movies", "Stadiums in London", "Famous sports trophies",
-    "Chess pieces or terms", "Card games"
+    "Olympic Sports",
+    "Football Teams",
+    "Premier League Teams",
+    "Famous Footballers",
+    "Tennis Players",
+    "Formula One Drivers",
+    "Famous Boxers",
+    "Golfers",
+    "Cricket Teams",
+    "Rugby Teams",
+    "Basketball Teams",
+    "NBA Players",
+    "Famous Athletes",
+    "Winter Olympic Sports",
+    "Sports Played With a Ball",
+    "Sports Played in Water",
+    "Sports Equipment",
+    "Famous Stadiums",
+    "Grand Slam Tennis Tournaments",
+    "Countries That Have Hosted the Olympics",
+    "Famous Sporting Events",
+    "Women's Sports Stars",
+    "Football Managers",
+    "Famous Sports Commentators",
+    "Sports That Use a Racquet"
   ],
 
   "Science & Nature": [
-    "Elements on the Periodic Table", "Planets and dwarf planets",
-    "Bones in the human body", "Organs in the human body",
-    "Dog breeds", "Cat breeds", "Types of trees",
-    "British garden birds", "Birds of prey", "Big cats",
-    "Sharks", "Whales and dolphins", "Dinosaurs",
-    "Poisonous plants or animals", "Types of clouds",
-    "Rocks and minerals", "Gemstones", "Space missions or spacecraft",
-    "Moons in our solar system", "Constellations",
-    "Famous scientists", "Nobel Prize winners in science",
-    "Units of measurement", "Parts of a flower", "Insects",
-    "Spiders or arachnids", "Reptiles", "Amphibians",
-    "Farm animals", "Nocturnal animals", "Animals native to Africa",
-    "Animals native to Australia", "Types of weather",
-    "Phobias", "Medical specialties", "Vitamins",
-    "Gases in the atmosphere", "Scientific instruments",
-    "Types of energy", "Mathematical shapes",
-    "Computer programming languages", "Tech companies",
-    "Chemical compounds", "Parts of a cell", "Blood types",
-    "Infectious diseases", "Marsupials", "Primates",
-    "Freshwater fish", "Crustaceans or shellfish"
+    "Planets",
+    "Animals in the Jungle",
+    "Animals in the Ocean",
+    "Birds",
+    "Dog Breeds",
+    "Cat Breeds",
+    "Types of Fish",
+    "Types of Insects",
+    "Dinosaurs",
+    "Flowers",
+    "Trees",
+    "Fruits",
+    "Vegetables",
+    "Types of Weather",
+    "Natural Disasters",
+    "Human Body Parts",
+    "Bones in the Human Body",
+    "Chemical Elements",
+    "Constellations",
+    "Types of Clouds",
+    "Things Found in Space",
+    "Endangered Animals",
+    "Animals That Lay Eggs",
+    "Animals That Hibernate",
+    "Things That Grow in the Ground"
   ],
 
   "Music": [
-    "UK Number 1 singles", "Bands from Manchester",
-    "Bands from London", "British rock bands", "80s pop bands",
-    "90s Britpop bands", "Boy bands", "Girl groups",
-    "Solo female pop stars", "Solo male pop stars",
-    "Beatles songs", "Queen songs", "David Bowie songs",
-    "Elton John songs", "Taylor Swift songs", "Musical instruments",
-    "Brass instruments", "Woodwind instruments", "String instruments",
-    "Percussion instruments", "Classical composers", "Opera titles",
-    "Musical theatre shows", "West End musicals", "Eurovision winners",
-    "Glastonbury headliners", "Music genres", "Record labels",
-    "Famous guitarists", "Famous drummers", "Rap or hip-hop artists",
-    "Motown artists", "Reggae artists", "Country music stars",
-    "Punk bands", "Heavy metal bands",
-    "Bands with a color in their name",
-    "Bands with an animal in their name",
-    "Bands with a number in their name",
-    "Songs with a girl's name in the title",
-    "Songs with a city in the title", "One-hit wonders",
-    "Christmas songs", "James Bond theme songs", "Duets",
-    "Music festivals in the UK", "Famous music venues",
-    "DJs or electronic artists", "Classical instruments",
-    "Grammy Award categories"
+    "Famous Singers",
+    "Famous Bands",
+    "Female Pop Singers",
+    "Male Pop Singers",
+    "Rock Bands",
+    "R&B Singers",
+    "Rap Artists",
+    "Country Singers",
+    "Music Festivals",
+    "Musical Instruments",
+    "Songs with a Number in the Title",
+    "Songs with a Colour in the Title",
+    "Songs with a Person's Name in the Title",
+    "Songs About Love",
+    "Christmas Songs",
+    "Eurovision Winners",
+    "Grammy Award Winners",
+    "Famous DJs",
+    "One-Hit Wonders",
+    "Songs from Musicals",
+    "Famous Album Titles",
+    "Songs from the 1980s",
+    "Songs from the 1990s",
+    "Songs from the 2000s",
+    "Songs from the 2010s"
   ],
 
   "Arts & Literature": [
-    "William Shakespeare plays", "Shakespeare characters",
-    "Charles Dickens novels", "Roald Dahl books",
-    "Harry Potter characters", "Harry Potter spells",
-    "Agatha Christie novels", "Jane Austen novels",
-    "Stephen King books", "Classic children's books",
-    "Famous painters", "Art movements (e.g. Impressionism)",
-    "Famous paintings", "Sculptors", "Famous museums or galleries",
-    "Poets", "Fairy tales", "Greek mythology monsters",
-    "Literary genres", "Poetry forms (e.g. sonnet, haiku)",
-    "Famous fictional detectives", "Comic book publishers",
-    "Graphic novels", "Books won the Booker Prize",
-    "Fantasy book series", "Sci-fi novels", "Famous autobiographies",
-    "Greek tragedies", "Ballet productions", "Famous architects",
-    "Buildings in London", "Types of paint", "Photography terms",
-    "Fashion designers", "Famous plays", "Theatre terms",
-    "Fictional islands", "Fictional schools", "Literary villains",
-    "Classic Russian novels", "American authors", "British authors",
-    "Irish authors", "Graphic design or font names",
-    "Colours on a traditional artist's palette", "Famous statues",
-    "Musicals based on books", "Books banned in history",
-    "Famous opening lines or quotes",
-    "Magazines or newspapers in the UK"
+    "Famous Authors",
+    "Classic Novels",
+    "Children's Books",
+    "Fairy Tales",
+    "Shakespeare Plays",
+    "Famous Poets",
+    "Famous Paintings",
+    "Famous Painters",
+    "Art Movements",
+    "Literary Characters",
+    "Book-to-Film Adaptations",
+    "Famous Museums",
+    "Famous Sculptures",
+    "Types of Poetry",
+    "Fictional Detectives",
+    "Famous Book Series",
+    "Famous Playwrights",
+    "Musical Theatre Shows",
+    "Famous Ballets",
+    "Famous Opera Composers"
   ]
+
 };
 
-/* AVATARS */
+
+/* =========================================================
+   AVATARS
+   ========================================================= */
 
 const AVATARS = [
   "assets/1798242549536.png",
@@ -307,1212 +322,1315 @@ const AVATARS = [
   "assets/1798242616107.png"
 ];
 
-/* GAME STATE */
 
-const MAX_BID = 20;
+/* =========================================================
+   GAME STATE
+   ========================================================= */
+
+let players = [];
+
+let gameMode = "solo";
+let selectedTheme = "ALL";
+let duration = 30;
 
 let deck = [];
 let totalDeckSize = 0;
 let currentCard = null;
-let isCardRevealed = false;
-let isAnimatingCard = false;
-let cardAnimationTimeout = null;
 let roundNum = 1;
 
 let wager = 1;
-let duration = 30;
 let timeLeft = 30;
 let timerInterval = null;
-let timerStarted = false;
-let timerExpired = false;
+let timerRunning = false;
 
 let selectedAvatarIdx = 0;
 
 let currentBidderIndex = 0;
 let highestBidderIndex = -1;
 let highestBid = 0;
-let bidTurnOrder = [];
-let bidTurnPosition = 0;
+let eligibleBidders = [];
+
 let biddingActive = false;
 let challengeActive = false;
+let cardRevealed = false;
 
-let players = [
-  { name: "Player 1", score: 0, avatar: AVATARS[0] },
-  { name: "Player 2", score: 0, avatar: AVATARS[1] }
+let modalConfirmAction = null;
+let toastTimeout = null;
+
+let musicEnabled = true;
+let sfxEnabled = true;
+
+
+/* =========================================================
+   DEFAULT PLAYERS
+   ========================================================= */
+
+function createPlayer(name, avatarIndex) {
+  return {
+    name,
+    avatar: AVATARS[avatarIndex % AVATARS.length],
+    score: 0
+  };
+}
+
+players = [
+  createPlayer("Player 1", 0)
 ];
 
-/* HELPERS */
 
-function $(id) {
+/* =========================================================
+   DOM HELPERS
+   ========================================================= */
+
+function getElement(id) {
   return document.getElementById(id);
 }
 
-function playSound(method, ...args) {
-  const audio = window.ArcadeAudio;
+function showElement(id) {
+  const element = getElement(id);
+  if (element) element.style.display = "";
+}
 
-  if (audio && typeof audio[method] === "function") {
-    try {
-      audio...args;
-    } catch (error) {
-      console.warn("Audio error:", error);
-    }
-  }
+function hideElement(id) {
+  const element = getElement(id);
+  if (element) element.style.display = "none";
+}
+
+function setText(id, value) {
+  const element = getElement(id);
+  if (element) element.textContent = value;
+}
+
+function setHTML(id, value) {
+  const element = getElement(id);
+  if (element) element.innerHTML = value;
 }
 
 function showScreen(screenId) {
-  document.querySelectorAll(".game-screen").forEach(screen => {
+  document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
 
-  const target = $(screenId);
+  const target = getElement(screenId);
 
   if (target) {
     target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+}
+
+function setButtonDisabled(id, disabled) {
+  const button = getElement(id);
+  if (button) button.disabled = disabled;
+}
+
+
+/* =========================================================
+   SOUND HELPERS
+   ========================================================= */
+
+function playSound(name) {
+  if (!sfxEnabled) return;
+
+  try {
+    if (window.ArcadeAudio && typeof window.ArcadeAudio.play === "function") {
+      window.ArcadeAudio.play(name);
+    }
+  } catch (error) {
+    console.warn("Sound playback unavailable:", error);
+  }
+}
+
+function stopMusic() {
+  try {
+    if (window.ArcadeAudio && typeof window.ArcadeAudio.stopMusic === "function") {
+      window.ArcadeAudio.stopMusic();
+    }
+  } catch (error) {
+    console.warn("Music stop unavailable:", error);
+  }
+}
+
+function startMusic() {
+  if (!musicEnabled) return;
+
+  try {
+    if (window.ArcadeAudio && typeof window.ArcadeAudio.startMusic === "function") {
+      window.ArcadeAudio.startMusic();
+    }
+  } catch (error) {
+    console.warn("Music playback unavailable:", error);
+  }
+}
+
+function updateAudioButtons() {
+  const musicButton = getElement("toggleMusicBtn");
+  const sfxButton = getElement("toggleSfxBtn");
+
+  if (musicButton) {
+    musicButton.textContent = musicEnabled ? "♫ MUSIC: ON" : "♫ MUSIC: OFF";
+    musicButton.classList.toggle("audio-off", !musicEnabled);
   }
 
-  window.scrollTo(0, 0);
+  if (sfxButton) {
+    sfxButton.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    sfxButton.classList.toggle("audio-off", !sfxEnabled);
+  }
 }
 
-/* SETUP FLOW */
 
-function showRules() {
-  showScreen("screenRules");
-  playSound("playClick");
+/* =========================================================
+   TOAST NOTIFICATIONS
+   ========================================================= */
+
+function showToast(message) {
+  const toast = getElement("toastMessage");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
 }
 
-function showPlayersSetup() {
-  $("playersError").textContent = "";
-  showScreen("screenPlayers");
-  playSound("playClick");
+
+/* =========================================================
+   MODAL
+   ========================================================= */
+
+function openModal(title, message, confirmText, action, icon = "!") {
+  setText("modalTitle", title);
+  setText("modalMessage", message);
+  setText("modalConfirmBtn", confirmText || "CONFIRM");
+  setText("modalIcon", icon);
+
+  modalConfirmAction = typeof action === "function" ? action : null;
+
+  const modal = getElement("gameModal");
+  if (modal) modal.classList.add("show");
 }
 
-function updateConfirmation() {
-  const theme = $("themeSelect").value;
+function closeModal() {
+  const modal = getElement("gameModal");
+  if (modal) modal.classList.remove("show");
 
-  $("confirmTheme").textContent =
-    theme === "ALL" ? "ALL THEMES SHUFFLED" : theme.toUpperCase();
+  modalConfirmAction = null;
+}
 
-  $("confirmDuration").textContent = `${duration} SECONDS`;
+function confirmModal() {
+  const action = modalConfirmAction;
+  closeModal();
 
-  $("confirmPlayerCount").textContent =
-    `${players.length} PLAYER${players.length === 1 ? "" : "S"}`;
+  if (action) action();
+}
 
-  const list = $("confirmPlayerList");
+
+/* =========================================================
+   PLAYER SETUP
+   ========================================================= */
+
+function setGameMode(mode) {
+  gameMode = mode;
+
+  getElement("modeSoloBtn")?.classList.toggle("selected", mode === "solo");
+  getElement("modeGroupBtn")?.classList.toggle("selected", mode === "group");
+
+  if (mode === "solo") {
+    if (players.length > 1) {
+      players = [players[0]];
+    }
+
+    if (players.length === 0) {
+      players.push(createPlayer("Player 1", 0));
+    }
+  } else {
+    if (players.length < 2) {
+      players.push(createPlayer("Player 2", 1));
+    }
+  }
+
+  renderPlayerSetup();
+}
+
+function addPlayer() {
+  const input = getElement("playerNameInput");
+  if (!input) return;
+
+  const name = input.value.trim();
+
+  if (!name) {
+    showToast("ENTER A PLAYER OR TEAM NAME");
+    input.focus();
+    return;
+  }
+
+  if (gameMode === "solo") {
+    showToast("SWITCH TO PLAYERS / TEAMS TO ADD MORE");
+    return;
+  }
+
+  if (players.length >= 12) {
+    showToast("MAXIMUM 12 PLAYERS OR TEAMS");
+    return;
+  }
+
+  const duplicate = players.some(player =>
+    player.name.toLowerCase() === name.toLowerCase()
+  );
+
+  if (duplicate) {
+    showToast("THAT NAME IS ALREADY IN THE LINE-UP");
+    return;
+  }
+
+  players.push(createPlayer(name, selectedAvatarIdx));
+
+  input.value = "";
+  selectedAvatarIdx = (selectedAvatarIdx + 1) % AVATARS.length;
+
+  updateAvatarPreview();
+  renderPlayerSetup();
+
+  playSound("select");
+}
+
+function removePlayer(index) {
+  if (players.length <= 1) {
+    showToast("YOU NEED AT LEAST ONE PLAYER");
+    return;
+  }
+
+  players.splice(index, 1);
+  renderPlayerSetup();
+}
+
+function renderPlayerSetup() {
+  const list = getElement("playerSetupList");
+  if (!list) return;
+
   list.innerHTML = "";
 
-  players.forEach(player => {
-    const item = document.createElement("div");
-    item.className = "confirm-player";
+  players.forEach((player, index) => {
+    const row = document.createElement("div");
+    row.className = "player-setup-item";
 
     const avatar = document.createElement("img");
     avatar.src = player.avatar;
     avatar.alt = "";
 
     const name = document.createElement("span");
+    name.className = "player-setup-name";
     name.textContent = player.name;
 
-    item.append(avatar, name);
-    list.appendChild(item);
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "remove-player-btn";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", "Remove " + player.name);
+    remove.disabled = players.length <= 1 || gameMode === "solo";
+    remove.addEventListener("click", () => removePlayer(index));
+
+    row.append(avatar, name, remove);
+    list.appendChild(row);
+  });
+
+  setText(
+    "playerCount",
+    players.length + (players.length === 1 ? " PLAYER" : " PLAYERS")
+  );
+}
+
+function updateAvatarPreview() {
+  const image = getElement("selectedAvatar");
+  if (image) image.src = AVATARS[selectedAvatarIdx];
+}
+
+function changeAvatar(direction) {
+  selectedAvatarIdx =
+    (selectedAvatarIdx + direction + AVATARS.length) % AVATARS.length;
+
+  updateAvatarPreview();
+}
+
+
+/* =========================================================
+   OPTIONS AND CONFIRMATION
+   ========================================================= */
+
+function selectTheme(theme) {
+  selectedTheme = theme;
+
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    button.classList.toggle("selected", button.dataset.theme === theme);
   });
 }
 
-function showConfirmation() {
-  if (!players.length) {
-    $("playersError").textContent =
-      "ADD AT LEAST ONE PLAYER TO CONTINUE.";
-    playSound("playError");
+function selectDuration(seconds) {
+  duration = Number(seconds);
+
+  document.querySelectorAll(".duration-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.duration) === duration
+    );
+  });
+}
+
+function prepareConfirmation() {
+  if (players.length === 0) {
+    showToast("ADD AT LEAST ONE PLAYER");
     return;
   }
 
-  $("playersError").textContent = "";
-  updateConfirmation();
+  setText("confirmMode", gameMode === "solo" ? "SOLO" : "PLAYERS / TEAMS");
+  setText("confirmPlayerCount", String(players.length));
+  setText(
+    "confirmCategory",
+    selectedTheme === "ALL" ? "ALL CATEGORIES" : selectedTheme.toUpperCase()
+  );
+  setText("confirmDuration", duration + " SECONDS");
+
+  const list = getElement("confirmPlayerList");
+
+  if (list) {
+    list.innerHTML = "";
+
+    players.forEach(player => {
+      const item = document.createElement("div");
+      item.className = "confirm-player";
+
+      const image = document.createElement("img");
+      image.src = player.avatar;
+      image.alt = "";
+
+      const name = document.createElement("span");
+      name.textContent = player.name;
+
+      item.append(image, name);
+      list.appendChild(item);
+    });
+  }
+
   showScreen("screenConfirm");
-  playSound("playClick");
 }
 
-function beginGame() {
-  if (!players.length) return;
 
-  cancelCardAnimation();
+/* =========================================================
+   CATEGORY DECK
+   ========================================================= */
+
+function getAvailableCategories() {
+  if (selectedTheme === "ALL") {
+    return Object.entries(ALL_CATEGORIES).flatMap(([theme, categories]) =>
+      categories.map(category => ({
+        theme,
+        category
+      }))
+    );
+  }
+
+  const categories = ALL_CATEGORIES[selectedTheme] || [];
+
+  return categories.map(category => ({
+    theme: selectedTheme,
+    category
+  }));
+}
+
+function shuffleArray(array) {
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+function buildDeck() {
+  deck = shuffleArray(getAvailableCategories());
+  totalDeckSize = deck.length;
+}
+
+function drawCategory() {
+  if (deck.length === 0) {
+    buildDeck();
+    showToast("NEW CATEGORY DECK!");
+  }
+
+  currentCard = deck.pop();
+
+  return currentCard;
+}
+
+
+/* =========================================================
+   START GAME
+   ========================================================= */
+
+function beginGame() {
+  if (players.length === 0) {
+    showToast("ADD A PLAYER FIRST");
+    return;
+  }
+
+  stopTimer();
 
   players.forEach(player => {
     player.score = 0;
   });
 
   roundNum = 1;
-  $("roundCounter").textContent = "ROUND 1";
-
-  resetAuction();
-  resetDeck();
-  renderGamePlayers();
-
-  showScreen("screenPlay");
-  dealCard();
-
-  playSound("playClick");
-  playSound("startMusic");
-}
-
-/* DECK */
-
-function resetDeck() {
-  const selected = $("themeSelect").value;
-
-  deck = [];
-
-  if (selected === "ALL") {
-    Object.entries(ALL_CATEGORIES).forEach(([theme, items]) => {
-      items.forEach(text => {
-        deck.push({ theme, text });
-      });
-    });
-  } else {
-    (ALL_CATEGORIES[selected] || []).forEach(text => {
-      deck.push({ theme: selected, text });
-    });
-  }
-
-  totalDeckSize = deck.length;
-
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
-  }
+  wager = 1;
+  timeLeft = duration;
 
   currentCard = null;
-  isCardRevealed = false;
-  isAnimatingCard = false;
+  cardRevealed = false;
 
-  resetCardAppearance();
+  resetRoundState();
+  buildDeck();
 
-  $("categoryTheme").textContent = "READY";
-  $("categoryDisplay").textContent = "TAP TO REVEAL";
+  hideElement("scoreboardPanel");
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
 
-  updateDeckCount();
+  setText("roundDisplay", "ROUND " + roundNum);
+  setText("categoryBadge", "CATEGORY");
+  setText("categoryDisplay", "READY?");
+  setText("cardInstruction", "REVEAL YOUR CATEGORY TO BEGIN");
+  setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
+
+  showElement("nextCardBtn");
+  showElement("skipCardBtn");
+
+  setText("nextCardBtn", "REVEAL CATEGORY");
+
+  renderScoreboard();
+
+  showScreen("screenPlay");
+  startMusic();
+
+  playSound("start");
 }
 
-function updateDeckCount() {
-  $("deckRemaining").textContent =
-    `${deck.length} / ${totalDeckSize}`;
-}
 
-/* CARD ANIMATIONS */
+/* =========================================================
+   ROUND STATE
+   ========================================================= */
 
-function clearPixelFragments(card) {
-  if (!card) return;
+function resetRoundState() {
+  stopTimer();
 
-  const layer = card.querySelector(".pixel-fragment-layer");
+  wager = 1;
+  timeLeft = duration;
 
-  if (layer) layer.remove();
+  currentBidderIndex = 0;
+  highestBidderIndex = -1;
+  highestBid = 0;
 
-  card.classList.remove("pixel-destroying");
-}
-
-function resetCardAppearance() {
-  const card = $("activeCard");
-
-  if (!card) return;
-
-  clearPixelFragments(card);
-
-  card.classList.remove(
-    "revealed",
-    "swipe-left",
-    "swipe-right",
-    "dragging",
-    "crumbling",
-    "pixel-destroying"
-  );
-
-  card.style.transform = "";
-  card.style.opacity = "";
-
-  const inner = card.querySelector(".card-inner");
-
-  if (inner) {
-    inner.style.transform = "";
-  }
-}
-
-function cancelCardAnimation() {
-  if (cardAnimationTimeout !== null) {
-    clearTimeout(cardAnimationTimeout);
-    cardAnimationTimeout = null;
-  }
-
-  isAnimatingCard = false;
-  resetCardAppearance();
-}
-
-function createPixelDestruction(card) {
-  clearPixelFragments(card);
-
-  const original = card.querySelector(".card-inner");
-
-  if (!original) return 560;
-
-  const width = original.offsetWidth;
-  const height = original.offsetHeight;
-
-  if (!width || !height) return 560;
-
-  const columns = 5;
-  const rows = 6;
-
-  const tileWidth = width / columns;
-  const tileHeight = height / rows;
-
-  const layer = document.createElement("div");
-  layer.className = "pixel-fragment-layer";
-  layer.setAttribute("aria-hidden", "true");
-
-  card.appendChild(layer);
-  card.classList.add("pixel-destroying");
-
-  const random = (min, max) =>
-    Math.random() * (max - min) + min;
-
-  for (let row = 0; row < rows; row++) {
-    for (let col = 0; col < columns; col++) {
-      const x = col * tileWidth;
-      const y = row * tileHeight;
-
-      const fragment = document.createElement("div");
-      fragment.className = "pixel-fragment";
-
-      const tile = original.cloneNode(true);
-      tile.removeAttribute("id");
-
-      tile.querySelectorAll("[id]").forEach(el => {
-        el.removeAttribute("id");
-      });
-
-      tile.style.position = "absolute";
-      tile.style.left = `${-x}px`;
-      tile.style.top = `${-y}px`;
-      tile.style.width = `${width}px`;
-      tile.style.height = `${height}px`;
-      tile.style.margin = "0";
-      tile.style.pointerEvents = "none";
-
-      fragment.appendChild(tile);
-
-      fragment.style.left = `${x}px`;
-      fragment.style.top = `${y}px`;
-      fragment.style.width = `${tileWidth + 1}px`;
-      fragment.style.height = `${tileHeight + 1}px`;
-
-      const centreX = x + tileWidth / 2 - width / 2;
-      const centreY = y + tileHeight / 2 - height / 2;
-
-      const dx = centreX * 0.45 + random(-18, 18);
-      const dy = centreY * 0.45 + random(-20, 20);
-
-      fragment.style.setProperty("--dx", `${dx}px`);
-      fragment.style.setProperty("--dy", `${dy}px`);
-      fragment.style.setProperty("--dx-mid", `${dx * 0.45}px`);
-      fragment.style.setProperty("--dy-mid", `${dy * 0.45}px`);
-      fragment.style.setProperty("--rot", `${random(-14, 14)}deg`);
-      fragment.style.setProperty("--rot-mid", `${random(-6, 6)}deg`);
-
-      fragment.style.animationDelay = `${random(0, 45)}ms`;
-      fragment.style.animationDuration = `${random(400, 470)}ms`;
-
-      layer.appendChild(fragment);
-    }
-  }
-
-  return 560;
-}
-
-/* AUCTION RESET */
-
-function resetAuction() {
-  resetTimer();
+  eligibleBidders = [];
 
   biddingActive = false;
   challengeActive = false;
+  timerRunning = false;
 
-  currentBidderIndex = 0;
-  highestBidderIndex = -1;
-  highestBid = 0;
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
 
-  bidTurnOrder = [];
-  bidTurnPosition = 0;
+  setText("wagerDisplay", "1");
+  setText("currentBidText", "NO BID YET");
+  setText("bidStatus", "WAITING TO START BIDDING");
+  setText("timerDisplay", String(duration));
+  setText("timerMessage", "GET READY!");
 
-  wager = 1;
+  const timer = getElement("timerDisplay");
+  if (timer) timer.classList.remove("timer-warning", "timer-finished");
 
-  $("wagerDisplay").textContent = wager;
-
-  $("placeBidBtn").style.display = "none";
-  $("passBidBtn").style.display = "none";
-  $("challengeResultControls").style.display = "none";
-
-  $("bidStatus").textContent =
-    "REVEAL THE CATEGORY TO START BIDDING.";
-
-  $("currentBidText").textContent =
-    "CURRENT HIGH BID: NO BIDS";
+  showElement("nextCardBtn");
+  showElement("skipCardBtn");
 }
 
-/* CARD PROGRESSION */
 
-function dealCard(direction = null) {
-  if (isAnimatingCard) return;
+/* =========================================================
+   CARD DEALING
+   ========================================================= */
 
-  const card = $("activeCard");
-
-  if (!card) return;
-  if (direction !== null && !currentCard) return;
-
-  if (direction !== null) {
-    resetAuction();
-  }
-
-  function loadNextCard() {
-    cardAnimationTimeout = null;
-
-    resetCardAppearance();
-
-    if (direction !== null) {
-      roundNum += 1;
-      $("roundCounter").textContent = `ROUND ${roundNum}`;
-    }
-
-    isCardRevealed = false;
-
-    if (deck.length === 0) {
-      resetDeck();
-    }
-
-    currentCard = deck.pop() || null;
-
-    if (!currentCard) {
-      isAnimatingCard = false;
-      return;
-    }
-
-    $("categoryTheme").textContent = currentCard.theme;
-    $("categoryDisplay").textContent = currentCard.text;
-
-    resetAuction();
-    updateDeckCount();
-
-    isAnimatingCard = false;
-  }
-
-  if (direction === null) {
-    loadNextCard();
+function dealCard() {
+  if (biddingActive || challengeActive) {
+    showToast("FINISH THE CURRENT ROUND FIRST");
     return;
   }
 
-  isAnimatingCard = true;
+  resetRoundState();
 
-  if (direction === "left") {
-    playSound("playSwipe");
+  const card = drawCategory();
 
-    const animationDuration = createPixelDestruction(card);
-
-    cardAnimationTimeout = setTimeout(
-      loadNextCard,
-      animationDuration
-    );
-
-  } else if (direction === "right") {
-    playSound("playSwipe");
-
-    card.classList.add("swipe-right");
-
-    cardAnimationTimeout = setTimeout(loadNextCard, 300);
-
-  } else {
-    isAnimatingCard = false;
-  }
-}
-
-function nextCard() {
-  if (!currentCard || isAnimatingCard) return;
-  dealCard("right");
-}
-
-function discardCard() {
-  if (!currentCard || isAnimatingCard) return;
-  dealCard("left");
-}
-
-function revealCard() {
-  if (!currentCard || isAnimatingCard || isCardRevealed) {
+  if (!card) {
+    showToast("NO CATEGORIES AVAILABLE");
     return;
   }
 
-  isCardRevealed = true;
+  cardRevealed = true;
 
-  $("activeCard").classList.add("revealed");
+  setText("categoryBadge", card.theme.toUpperCase());
+  setText("categoryDisplay", card.category);
+  setText("cardInstruction", "HOW MANY CAN YOU NAME?");
+  setText("cardHint", "PLACE YOUR BET!");
 
-  playSound("playReveal");
+  const activeCard = getElement("activeCard");
+
+  if (activeCard) {
+    activeCard.classList.remove("card-deal-animation");
+    void activeCard.offsetWidth;
+    activeCard.classList.add("card-deal-animation");
+  }
+
+  hideElement("nextCardBtn");
+  hideElement("skipCardBtn");
+
+  showElement("biddingPanel");
+
   startBiddingRound();
+
+  playSound("card");
 }
 
-/* SWIPE GESTURES */
-
-function setupSwipeGestures() {
-  const card = $("activeCard");
-
-  if (!card) return;
-
-  let startX = 0;
-  let startY = 0;
-  let currentX = 0;
-  let dragging = false;
-  let activePointerId = null;
-
-  function resetDrag() {
-    dragging = false;
-    activePointerId = null;
-
-    card.classList.remove("dragging");
-
-    if (!isAnimatingCard) {
-      card.style.transform = "";
-    }
-
-    currentX = 0;
+function skipCategory() {
+  if (biddingActive || challengeActive) {
+    showToast("FINISH THE CURRENT ROUND BEFORE SKIPPING");
+    return;
   }
 
-  card.addEventListener("pointerdown", e => {
-    if (isAnimatingCard || dragging) return;
-
-    if (e.pointerType === "mouse" && e.button !== 0) {
-      return;
-    }
-
-    dragging = true;
-    activePointerId = e.pointerId;
-
-    startX = e.clientX;
-    startY = e.clientY;
-    currentX = 0;
-
-    card.classList.add("dragging");
-
-    try {
-      card.setPointerCapture(e.pointerId);
-    } catch (error) {
-      // Pointer capture is optional.
-    }
-  });
-
-  card.addEventListener("pointermove", e => {
-    if (!dragging || e.pointerId !== activePointerId) {
-      return;
-    }
-
-    currentX = e.clientX - startX;
-
-    card.style.transform =
-      `translateX(${currentX}px) rotate(${currentX * 0.045}deg)`;
-  });
-
-  card.addEventListener("pointerup", e => {
-    if (!dragging || e.pointerId !== activePointerId) {
-      return;
-    }
-
-    const swipeDistance = e.clientX - startX;
-    const verticalDistance = e.clientY - startY;
-
-    resetDrag();
-
-    if (isAnimatingCard) return;
-
-    if (swipeDistance <= -90) {
-      discardCard();
-
-    } else if (swipeDistance >= 90) {
-      nextCard();
-
-    } else if (
-      Math.abs(swipeDistance) < 10 &&
-      Math.abs(verticalDistance) < 10
-    ) {
-      revealCard();
-    }
-  });
-
-  card.addEventListener("pointercancel", e => {
-    if (dragging && e.pointerId === activePointerId) {
-      resetDrag();
-    }
-  });
-
-  card.addEventListener("lostpointercapture", e => {
-    if (dragging && e.pointerId === activePointerId) {
-      resetDrag();
-    }
-  });
+  dealCard();
 }
 
-/* BIDDING SYSTEM */
 
-function changeWager(delta) {
-  if (!biddingActive) return;
-
-  const minimumBid = highestBid + 1;
-
-  if (minimumBid > MAX_BID) return;
-
-  wager = Math.min(
-    MAX_BID,
-    Math.max(minimumBid, wager + delta)
-  );
-
-  $("wagerDisplay").textContent = wager;
-  playSound("playClick");
-}
+/* =========================================================
+   BIDDING SYSTEM
+   ========================================================= */
 
 function startBiddingRound() {
-  if (!players.length) return;
-
-  currentBidderIndex = 0;
-  highestBidderIndex = -1;
   highestBid = 0;
-
-  bidTurnOrder = players.map((player, index) => index);
-  bidTurnPosition = 0;
-
-  biddingActive = true;
-  challengeActive = false;
+  highestBidderIndex = -1;
 
   wager = 1;
-  $("wagerDisplay").textContent = wager;
 
-  $("placeBidBtn").style.display = "inline-block";
-  $("passBidBtn").style.display = "inline-block";
-  $("challengeResultControls").style.display = "none";
+  eligibleBidders = players.map((player, index) => index);
+  currentBidderIndex = eligibleBidders[0];
+
+  biddingActive = true;
 
   updateBidDisplay();
+
+  if (players.length === 1) {
+    setText("bidStatus", players[0].name + " — PLACE YOUR BID");
+  } else {
+    setText("bidStatus", players[currentBidderIndex].name + " — YOUR TURN");
+  }
+
+  setText("currentBidText", "NO BID YET — START THE BIDDING");
+
+  setButtonDisabled("placeBidBtn", false);
+  setButtonDisabled("passBidBtn", false);
 }
 
 function updateBidDisplay() {
+  setText("wagerDisplay", String(wager));
+
+  if (highestBid > 0) {
+    setText(
+      "currentBidText",
+      players[highestBidderIndex].name.toUpperCase() +
+      " IS CURRENTLY BIDDING " +
+      highestBid
+    );
+  } else {
+    setText("currentBidText", "NO BID YET");
+  }
+}
+
+function changeWager(amount) {
   if (!biddingActive) return;
 
-  if (
-    highestBid >= MAX_BID ||
-    bidTurnPosition >= bidTurnOrder.length
-  ) {
-    finishBidding();
-    return;
-  }
+  const minimum = highestBid > 0 ? highestBid + 1 : 1;
 
-  currentBidderIndex = bidTurnOrder[bidTurnPosition];
+  wager = Math.max(minimum, wager + amount);
 
-  const currentPlayer = players[currentBidderIndex];
-
-  if (!currentPlayer) {
-    finishBidding();
-    return;
-  }
-
-  $("bidStatus").textContent =
-    `${currentPlayer.name.toUpperCase()} — YOUR TURN TO BID`;
-
-  $("currentBidText").textContent =
-    highestBid > 0
-      ? `CURRENT HIGH BID: ${highestBid} — ${players[highestBidderIndex].name.toUpperCase()}`
-      : "CURRENT HIGH BID: NO BIDS";
-
-  wager = Math.min(MAX_BID, Math.max(1, highestBid + 1));
-
-  $("wagerDisplay").textContent = wager;
+  updateBidDisplay();
 }
 
 function placeBid() {
   if (!biddingActive) return;
 
-  if (wager <= highestBid || wager > MAX_BID) {
-    $("bidStatus").textContent = "INVALID BID.";
-    playSound("playError");
+  if (wager <= highestBid) {
+    showToast("YOUR BID MUST BE HIGHER THAN " + highestBid);
     return;
   }
 
   highestBid = wager;
   highestBidderIndex = currentBidderIndex;
 
-  playSound("playClick");
+  playSound("bid");
 
-  if (highestBid === MAX_BID) {
+  if (players.length === 1) {
+    eligibleBidders = [];
     finishBidding();
     return;
   }
 
-  bidTurnOrder = players
+  eligibleBidders = players
     .map((player, index) => index)
     .filter(index => index !== highestBidderIndex);
 
-  bidTurnPosition = 0;
-
-  if (!bidTurnOrder.length) {
-    finishBidding();
-    return;
-  }
+  currentBidderIndex = eligibleBidders[0];
 
   updateBidDisplay();
+
+  setText(
+    "bidStatus",
+    players[currentBidderIndex].name + " — BEAT THE BID OR PASS"
+  );
+
+  setText(
+    "cardInstruction",
+    players[highestBidderIndex].name.toUpperCase() +
+    " HAS BID " + highestBid
+  );
 }
 
 function passBid() {
   if (!biddingActive) return;
 
-  playSound("playClick");
-
-  bidTurnPosition += 1;
-
-  if (bidTurnPosition >= bidTurnOrder.length) {
+  if (eligibleBidders.length === 0) {
     finishBidding();
     return;
   }
 
+  eligibleBidders = eligibleBidders.filter(
+    index => index !== currentBidderIndex
+  );
+
+  playSound("pass");
+
+  if (eligibleBidders.length === 0) {
+    finishBidding();
+    return;
+  }
+
+  currentBidderIndex = eligibleBidders[0];
+
+  wager = highestBid > 0 ? highestBid + 1 : 1;
+
   updateBidDisplay();
+
+  setText(
+    "bidStatus",
+    players[currentBidderIndex].name + " — YOUR TURN"
+  );
 }
 
 function finishBidding() {
   biddingActive = false;
 
-  $("placeBidBtn").style.display = "none";
-  $("passBidBtn").style.display = "none";
+  setButtonDisabled("placeBidBtn", true);
+  setButtonDisabled("passBidBtn", true);
 
   if (highestBidderIndex === -1) {
-    $("bidStatus").textContent = "EVERYONE PASSED!";
-    $("currentBidText").textContent =
-      "NO CHALLENGE THIS ROUND. TAP NEXT CARD.";
+    setText("bidStatus", "EVERYONE PASSED!");
+    setText("cardInstruction", "NO CHALLENGE THIS ROUND");
 
-    $("challengeResultControls").style.display = "none";
+    hideElement("biddingPanel");
+    showToast("NO BIDS — REVEAL THE NEXT CATEGORY");
+
     return;
   }
 
+  startChallenge();
+}
+
+
+/* =========================================================
+   CHALLENGE
+   ========================================================= */
+
+function startChallenge() {
   challengeActive = true;
 
-  const challenger = players[highestBidderIndex];
-
-  $("bidStatus").textContent =
-    `${challenger.name.toUpperCase()} TAKES THE CHALLENGE!`;
-
-  $("currentBidText").textContent =
-    `TARGET: ${highestBid} VALID ANSWERS — WAGER: ${highestBid} POINTS`;
-
-  $("challengeResultControls").style.display = "block";
-
-  resetTimer();
-  playSound("playClick");
-}
-
-/* CHALLENGE RESULTS */
-
-function judgeChallenge(success) {
-  if (!challengeActive || highestBidderIndex === -1) {
-    return;
-  }
+  timeLeft = duration;
 
   const challenger = players[highestBidderIndex];
 
-  if (success) {
-    challenger.score += highestBid;
-  } else {
-    challenger.score -= highestBid;
-  }
+  setText("challengePlayerName", challenger.name.toUpperCase());
+  setText(
+    "challengeInstruction",
+    "NAME AT LEAST " + highestBid + " VALID ANSWERS!"
+  );
 
-  challengeActive = false;
+  setText("timerDisplay", String(timeLeft));
+  setText("timerMessage", "GET READY!");
 
-  resetTimer();
-  renderGamePlayers();
+  setText(
+    "cardInstruction",
+    challenger.name.toUpperCase() +
+    " MUST NAME " + highestBid + "!"
+  );
 
-  $("challengeResultControls").style.display = "none";
+  hideElement("biddingPanel");
+  hideElement("nextCardBtn");
+  hideElement("skipCardBtn");
 
-  if (success) {
-    $("bidStatus").textContent =
-      `${challenger.name.toUpperCase()} COMPLETED THE CHALLENGE!`;
+  showElement("challengePanel");
+  showElement("challengeResultControls");
 
-    $("currentBidText").textContent =
-      `+${highestBid} POINTS AWARDED!`;
+  setButtonDisabled("startTimerBtn", false);
+  setButtonDisabled("pauseTimerBtn", true);
 
-    playSound("playScoreUp");
+  const timer = getElement("timerDisplay");
+  if (timer) timer.classList.remove("timer-warning", "timer-finished");
 
-  } else {
-    $("bidStatus").textContent =
-      `${challenger.name.toUpperCase()} FAILED THE CHALLENGE!`;
-
-    $("currentBidText").textContent =
-      `-${highestBid} POINTS!`;
-
-    playSound("playError");
-  }
+  playSound("challenge");
 }
 
-/* TIMER */
 
-function setTimerDuration(sec) {
-  if (![30, 45, 60].includes(sec)) return;
-
-  duration = sec;
-
-  document.querySelectorAll(".duration-btn").forEach(btn => {
-    btn.classList.toggle(
-      "active",
-      parseInt(btn.dataset.sec, 10) === sec
-    );
-  });
-
-  resetTimer();
-}
+/* =========================================================
+   TIMER
+   ========================================================= */
 
 function updateTimerDisplay() {
-  const el = $("timerDisplay");
+  setText("timerDisplay", String(timeLeft));
 
-  el.textContent = timeLeft;
+  const timer = getElement("timerDisplay");
 
-  el.classList.toggle(
-    "low",
-    timeLeft > 0 && timeLeft <= 10
-  );
+  if (!timer) return;
+
+  timer.classList.toggle("timer-warning", timeLeft <= 10 && timeLeft > 0);
+  timer.classList.toggle("timer-finished", timeLeft <= 0);
 }
 
-function toggleTimer() {
-  if (!challengeActive) {
-    playSound("playError");
+function startTimer() {
+  if (!challengeActive || timerRunning) return;
 
-    $("bidStatus").textContent =
-      "THE TIMER IS ONLY AVAILABLE DURING A CHALLENGE.";
+  timerRunning = true;
 
-    return;
-  }
+  setText("timerMessage", "GO! GO! GO!");
 
-  if (timerExpired || timeLeft <= 0) {
-    $("bidStatus").textContent =
-      "TIME'S UP! JUDGE THE CHALLENGE.";
+  setButtonDisabled("startTimerBtn", true);
+  setButtonDisabled("pauseTimerBtn", false);
 
-    playSound("playError");
-    return;
-  }
-
-  const btn = $("timerStartBtn");
-
-  if (timerInterval !== null) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-
-    btn.textContent = "RESUME TIMER";
-    playSound("playPause", true);
-    return;
-  }
-
-  timerStarted = true;
-  btn.textContent = "PAUSE TIMER";
-
-  playSound("playPause", false);
+  playSound("timerStart");
 
   timerInterval = setInterval(() => {
-    timeLeft = Math.max(0, timeLeft - 1);
+    timeLeft--;
+
     updateTimerDisplay();
 
-    if (timeLeft > 0 && timeLeft <= 10) {
-      playSound("playWarningTick");
-    } else if (timeLeft > 10) {
-      playSound("playTick");
+    if (timeLeft <= 10 && timeLeft > 0) {
+      playSound("tick");
     }
 
     if (timeLeft <= 0) {
-      clearInterval(timerInterval);
-      timerInterval = null;
-      timerExpired = true;
+      stopTimer();
 
-      btn.textContent = "START TIMER";
+      timeLeft = 0;
+      updateTimerDisplay();
 
-      playSound("playBuzzer");
+      setText("timerMessage", "TIME'S UP! JUDGE THE CHALLENGE!");
 
-      $("bidStatus").textContent =
-        "TIME'S UP! JUDGE THE CHALLENGE.";
+      setButtonDisabled("startTimerBtn", true);
+      setButtonDisabled("pauseTimerBtn", true);
+
+      playSound("timeUp");
     }
+
   }, 1000);
 }
 
-function resetTimer() {
-  if (timerInterval !== null) {
+function pauseTimer() {
+  if (!timerRunning) return;
+
+  stopTimer();
+
+  setText("timerMessage", "TIMER PAUSED");
+
+  setButtonDisabled("startTimerBtn", false);
+  setButtonDisabled("pauseTimerBtn", true);
+
+  playSound("pause");
+}
+
+function stopTimer() {
+  if (timerInterval) {
     clearInterval(timerInterval);
     timerInterval = null;
   }
 
-  timerStarted = false;
-  timerExpired = false;
-  timeLeft = duration;
-
-  updateTimerDisplay();
-
-  $("timerStartBtn").textContent = "START TIMER";
+  timerRunning = false;
 }
 
-/* PLAYERS AND AVATARS */
-
-function updateAvatarPreview() {
-  $("currentAvatarImg").src = AVATARS[selectedAvatarIdx];
+function toggleTimer() {
+  if (timerRunning) {
+    pauseTimer();
+  } else {
+    startTimer();
+  }
 }
 
-function renderSetupPlayers() {
-  const wrap = $("setupPlayerList");
-  wrap.innerHTML = "";
 
-  players.forEach((p, idx) => {
-    const chip = document.createElement("div");
-    chip.className = "setup-player-chip";
+/* =========================================================
+   CHALLENGE JUDGEMENT
+   ========================================================= */
 
-    const info = document.createElement("div");
-    info.style.cssText =
-      "display:flex;align-items:center;gap:8px;min-width:0;";
+function judgeChallenge(success) {
+  if (!challengeActive) return;
+
+  stopTimer();
+
+  challengeActive = false;
+
+  const challenger = players[highestBidderIndex];
+
+  let pointsChange;
+
+  if (success) {
+    pointsChange = highestBid;
+    challenger.score += pointsChange;
+
+    setText("roundResultIcon", "🏆");
+    setText("roundResultTitle", "CHALLENGE COMPLETE!");
+    setText(
+      "roundResultMessage",
+      challenger.name + " successfully completed the challenge!"
+    );
+    setText("roundPointsChange", "+" + pointsChange + " POINTS");
+
+    playSound("success");
+
+  } else {
+    pointsChange = -highestBid;
+    challenger.score += pointsChange;
+
+    setText("roundResultIcon", "💥");
+    setText("roundResultTitle", "CHALLENGE FAILED!");
+    setText(
+      "roundResultMessage",
+      challenger.name + " didn't complete the challenge."
+    );
+    setText("roundPointsChange", pointsChange + " POINTS");
+
+    playSound("fail");
+  }
+
+  const pointsElement = getElement("roundPointsChange");
+
+  if (pointsElement) {
+    pointsElement.classList.toggle("points-positive", success);
+    pointsElement.classList.toggle("points-negative", !success);
+  }
+
+  setText("timerMessage", success ? "WELL PLAYED!" : "BETTER LUCK NEXT TIME!");
+
+  hideElement("challengePanel");
+  hideElement("biddingPanel");
+
+  showElement("roundResultPanel");
+
+  renderScoreboard();
+}
+
+
+/* =========================================================
+   NEXT ROUND
+   ========================================================= */
+
+function nextRound() {
+  roundNum++;
+
+  resetRoundState();
+
+  setText("roundDisplay", "ROUND " + roundNum);
+  setText("categoryBadge", "CATEGORY");
+  setText("categoryDisplay", "READY?");
+  setText("cardInstruction", "REVEAL YOUR NEXT CATEGORY");
+  setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
+
+  showElement("nextCardBtn");
+  showElement("skipCardBtn");
+
+  setText("nextCardBtn", "REVEAL CATEGORY");
+
+  playSound("select");
+}
+
+
+/* =========================================================
+   SCOREBOARD
+   ========================================================= */
+
+function renderScoreboard() {
+  const grid = getElement("gamePlayerGrid");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+
+  const sortedPlayers = players
+    .map((player, index) => ({ ...player, originalIndex: index }))
+    .sort((a, b) => b.score - a.score);
+
+  sortedPlayers.forEach((player, position) => {
+    const item = document.createElement("div");
+    item.className = "score-player";
+
+    if (position === 0 && player.score > 0) {
+      item.classList.add("score-leader");
+    }
+
+    const rank = document.createElement("span");
+    rank.className = "score-rank";
+    rank.textContent = position + 1;
 
     const avatar = document.createElement("img");
-    avatar.src = p.avatar;
+    avatar.src = player.avatar;
     avatar.alt = "";
 
     const name = document.createElement("span");
-    name.style.cssText =
-      "font-weight:800;font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;";
+    name.className = "score-name";
+    name.textContent = player.name;
 
-    name.textContent = p.name;
+    const score = document.createElement("strong");
+    score.className = "score-value";
+    score.textContent = player.score;
 
-    info.append(avatar, name);
-
-    const remove = document.createElement("button");
-    remove.className = "arcade-btn danger-btn small-btn";
-    remove.textContent = "✕";
-
-    remove.setAttribute("aria-label", `Remove ${p.name}`);
-
-    remove.addEventListener("click", () => {
-      removePlayer(idx);
-    });
-
-    chip.append(info, remove);
-    wrap.appendChild(chip);
+    item.append(rank, avatar, name, score);
+    grid.appendChild(item);
   });
 }
 
-function addPlayer() {
-  const input = $("newPlayerName");
-  const name = input.value.trim();
+function toggleScoreboard() {
+  const panel = getElement("scoreboardPanel");
+  if (!panel) return;
 
-  if (!name) {
-    playSound("playError");
-    input.focus();
-    return;
-  }
-
-  if (
-    players.some(
-      p => p.name.toLowerCase() === name.toLowerCase()
-    )
-  ) {
-    $("playersError").textContent =
-      "THAT PLAYER NAME IS ALREADY IN USE.";
-
-    playSound("playError");
-    return;
-  }
-
-  players.push({
-    name,
-    score: 0,
-    avatar: AVATARS[selectedAvatarIdx]
-  });
-
-  input.value = "";
-  $("playersError").textContent = "";
-
-  playSound("playClick");
-
-  renderSetupPlayers();
-  renderGamePlayers();
-
-  input.focus();
+  panel.classList.toggle("show");
 }
 
-function removePlayer(idx) {
-  if (players.length <= 1) {
-    $("playersError").textContent =
-      "YOU NEED AT LEAST ONE PLAYER.";
-
-    playSound("playError");
-    return;
-  }
-
-  players.splice(idx, 1);
-
-  playSound("playClick");
-
-  renderSetupPlayers();
-  renderGamePlayers();
+function closeScoreboard() {
+  const panel = getElement("scoreboardPanel");
+  if (panel) panel.classList.remove("show");
 }
 
-/* SCOREBOARD */
 
-function renderGamePlayers() {
-  const grid = $("gamePlayerGrid");
-  grid.innerHTML = "";
-
-  players.forEach(p => {
-    const card = document.createElement("div");
-    card.className = "player-card-8bit";
-
-    const info = document.createElement("div");
-    info.className = "player-card-info";
-
-    const avatar = document.createElement("img");
-    avatar.src = p.avatar;
-    avatar.alt = "";
-
-    const details = document.createElement("div");
-
-    const name = document.createElement("div");
-    name.className = "player-card-name";
-    name.textContent = p.name;
-
-    const score = document.createElement("div");
-    score.className = "player-card-score";
-    score.textContent = `${p.score} PTS`;
-
-    details.append(name, score);
-    info.append(avatar, details);
-
-    card.appendChild(info);
-    grid.appendChild(card);
-  });
-}
-
-/* END GAME AND WINNER */
+/* =========================================================
+   END GAME
+   ========================================================= */
 
 function finishGame() {
-  if (biddingActive || challengeActive) {
-    playSound("playError");
-
-    $("bidStatus").textContent =
-      "FINISH THE CURRENT ROUND BEFORE ENDING THE GAME.";
-
-    return;
-  }
-
-  if (!players.length) return;
-
-  const sorted = [...players].sort((a, b) => b.score - a.score);
-
-  openCelebration(sorted[0]);
-}
-
-function openCelebration(winner) {
-  resetTimer();
+  stopTimer();
 
   biddingActive = false;
   challengeActive = false;
 
-  playSound("stopMusic");
-  playSound("playVictory");
-
-  $("winnerAvatarImg").src = winner.avatar;
-  $("winnerNameText").textContent = winner.name.toUpperCase();
-  $("winnerScoreText").textContent =
-    `SCORE: ${winner.score} PTS`;
-
-  const sorted = [...players].sort((a, b) => b.score - a.score);
-
-  const podium = $("finalStandingsPodium");
-  podium.innerHTML = "";
-
-  sorted.forEach((p, i) => {
-    const row = document.createElement("div");
-    row.className = "podium-row";
-
-    const playerName = document.createElement("span");
-    playerName.textContent = `#${i + 1} ${p.name}`;
-
-    const playerScore = document.createElement("span");
-    playerScore.textContent = `${p.score} PTS`;
-
-    row.append(playerName, playerScore);
-    podium.appendChild(row);
-  });
-
-  showScreen("screenCelebration");
+  openCelebration();
 }
 
-/* EVENT BINDINGS */
+function openCelebration() {
+  stopMusic();
+
+  const sortedPlayers = [...players].sort((a, b) => b.score - a.score);
+
+  const topScore = sortedPlayers.length ? sortedPlayers[0].score : 0;
+
+  const winners = sortedPlayers.filter(player => player.score === topScore);
+
+  const winnerNames = winners.map(player => player.name).join(" & ");
+
+  setText(
+    "winnerHeading",
+    winners.length > 1 ? "IT'S A TIE!" : "WE HAVE A WINNER!"
+  );
+
+  setText("winnerName", winnerNames);
+  setText("winnerScore", topScore + (topScore === 1 ? " POINT" : " POINTS"));
+
+  const list = getElement("finalStandingsList");
+
+  if (list) {
+    list.innerHTML = "";
+
+    sortedPlayers.forEach((player, index) => {
+      const row = document.createElement("div");
+      row.className = "final-standing-item";
+
+      const rank = document.createElement("span");
+      rank.className = "final-rank";
+      rank.textContent = index + 1;
+
+      const avatar = document.createElement("img");
+      avatar.src = player.avatar;
+      avatar.alt = "";
+
+      const name = document.createElement("span");
+      name.className = "final-player-name";
+      name.textContent = player.name;
+
+      const score = document.createElement("strong");
+      score.className = "final-player-score";
+      score.textContent = player.score + " PTS";
+
+      row.append(rank, avatar, name, score);
+      list.appendChild(row);
+    });
+  }
+
+  showScreen("screenCelebration");
+
+  playSound("victory");
+}
+
+function playAgain() {
+  players.forEach(player => {
+    player.score = 0;
+  });
+
+  beginGame();
+}
+
+function backToHome() {
+  stopTimer();
+  stopMusic();
+
+  resetRoundState();
+
+  showScreen("screenWelcome");
+}
+
+
+/* =========================================================
+   QUIT AND RESTART
+   ========================================================= */
+
+function quitGame() {
+  openModal(
+    "QUIT GAME?",
+    "Are you sure you want to leave this game? Your current scores will be lost.",
+    "QUIT GAME",
+    backToHome,
+    "?"
+  );
+}
+
+
+/* =========================================================
+   EVENT LISTENERS
+   ========================================================= */
 
 function bindEvents() {
-  $("startGameBtn").addEventListener("click", showRules);
 
-  $("continueRulesBtn").addEventListener(
-    "click",
-    showPlayersSetup
-  );
-
-  $("rulesBackBtn").addEventListener("click", () => {
-    showScreen("screenSetup");
-  });
-
-  $("playersBackBtn").addEventListener("click", () => {
+  // Welcome and rules
+  getElement("startGameBtn")?.addEventListener("click", () => {
     showScreen("screenRules");
+    playSound("select");
   });
 
-  $("playersContinueBtn").addEventListener(
-    "click",
-    showConfirmation
-  );
-
-  $("confirmBackBtn").addEventListener("click", () => {
+  getElement("rulesContinueBtn")?.addEventListener("click", () => {
     showScreen("screenPlayers");
+    renderPlayerSetup();
   });
 
-  $("beginGameBtn").addEventListener("click", beginGame);
-
-  $("prevAvatarBtn").addEventListener("click", () => {
-    selectedAvatarIdx =
-      (selectedAvatarIdx - 1 + AVATARS.length) % AVATARS.length;
-
-    updateAvatarPreview();
-    playSound("playClick");
+  getElement("rulesBackBtn")?.addEventListener("click", () => {
+    showScreen("screenWelcome");
   });
 
-  $("nextAvatarBtn").addEventListener("click", () => {
-    selectedAvatarIdx =
-      (selectedAvatarIdx + 1) % AVATARS.length;
 
-    updateAvatarPreview();
-    playSound("playClick");
+  // Player setup
+  getElement("modeSoloBtn")?.addEventListener("click", () => {
+    setGameMode("solo");
   });
 
-  $("addPlayerBtn").addEventListener("click", addPlayer);
-
-  $("newPlayerName").addEventListener("keydown", e => {
-    if (e.key === "Enter") addPlayer();
+  getElement("modeGroupBtn")?.addEventListener("click", () => {
+    setGameMode("group");
   });
 
-  document.querySelectorAll(".duration-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      setTimerDuration(parseInt(btn.dataset.sec, 10));
-      playSound("playClick");
-    });
+  getElement("addPlayerBtn")?.addEventListener("click", addPlayer);
+
+  getElement("playerNameInput")?.addEventListener("keydown", event => {
+    if (event.key === "Enter") addPlayer();
   });
 
-  /* CARD CONTROLS */
-
-  $("btnDiscard").addEventListener("click", discardCard);
-  $("btnAccept").addEventListener("click", nextCard);
-
-  /* BIDDING */
-
-  $("wagerMinus").addEventListener("click", () => {
-    changeWager(-1);
+  getElement("avatarPrevBtn")?.addEventListener("click", () => {
+    changeAvatar(-1);
   });
 
-  $("wagerPlus").addEventListener("click", () => {
-    changeWager(1);
+  getElement("avatarNextBtn")?.addEventListener("click", () => {
+    changeAvatar(1);
   });
 
-  $("placeBidBtn").addEventListener("click", placeBid);
-  $("passBidBtn").addEventListener("click", passBid);
-
-  /* CHALLENGE */
-
-  $("challengeSuccessBtn").addEventListener("click", () => {
-    judgeChallenge(true);
-  });
-
-  $("challengeFailedBtn").addEventListener("click", () => {
-    judgeChallenge(false);
-  });
-
-  /* TIMER */
-
-  $("timerStartBtn").addEventListener("click", toggleTimer);
-
-  $("timerResetBtn").addEventListener("click", () => {
-    if (challengeActive && (timerStarted || timerExpired)) {
-      $("bidStatus").textContent =
-        "THE CHALLENGE TIMER CANNOT BE RESET ONCE STARTED.";
-
-      playSound("playError");
+  getElement("playersContinueBtn")?.addEventListener("click", () => {
+    if (players.length === 0) {
+      showToast("ADD AT LEAST ONE PLAYER");
       return;
     }
 
-    resetTimer();
-    playSound("playClick");
+    showScreen("screenOptions");
   });
 
-  /* GAME END */
-
-  $("finishGameBtn").addEventListener("click", finishGame);
-
-  $("quitGameBtn").addEventListener("click", () => {
-    cancelCardAnimation();
-    resetAuction();
-
-    playSound("stopMusic");
-
-    showScreen("screenSetup");
-    playSound("playClick");
+  getElement("playersBackBtn")?.addEventListener("click", () => {
+    showScreen("screenRules");
   });
 
-  $("playAgainBtn").addEventListener("click", beginGame);
 
-  $("returnMenuBtn").addEventListener("click", () => {
-    cancelCardAnimation();
-
-    players.forEach(p => {
-      p.score = 0;
+  // Category theme
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      selectTheme(button.dataset.theme);
     });
-
-    resetAuction();
-
-    renderSetupPlayers();
-    renderGamePlayers();
-
-    playSound("stopMusic");
-    showScreen("screenSetup");
   });
 
-  /* AUDIO CONTROLS */
 
-  $("toggleMusicBtn").addEventListener("click", () => {
-    if (!window.ArcadeAudio) return;
-
-    const enabled = window.ArcadeAudio.toggleMusic();
-
-    $("toggleMusicBtn").classList.toggle("muted", !enabled);
-
-    $("toggleMusicBtn").querySelector(".btn-text").textContent =
-      `MUSIC: ${enabled ? "ON" : "OFF"}`;
+  // Timer duration
+  document.querySelectorAll(".duration-btn").forEach(button => {
+    button.addEventListener("click", () => {
+      selectDuration(button.dataset.duration);
+    });
   });
 
-  $("toggleSfxBtn").addEventListener("click", () => {
-    if (!window.ArcadeAudio) return;
 
-    const enabled = window.ArcadeAudio.toggleSfx();
+  // Options and confirmation
+  getElement("optionsContinueBtn")?.addEventListener("click", prepareConfirmation);
 
-    $("toggleSfxBtn").classList.toggle("muted", !enabled);
+  getElement("optionsBackBtn")?.addEventListener("click", () => {
+    showScreen("screenPlayers");
+  });
 
-    $("toggleSfxBtn").querySelector(".btn-text").textContent =
-      `SFX: ${enabled ? "ON" : "OFF"}`;
+  getElement("beginGameBtn")?.addEventListener("click", beginGame);
+
+  getElement("confirmBackBtn")?.addEventListener("click", () => {
+    showScreen("screenOptions");
+  });
+
+
+  // Category cards
+  getElement("nextCardBtn")?.addEventListener("click", dealCard);
+  getElement("skipCardBtn")?.addEventListener("click", skipCategory);
+
+
+  // Bidding
+  getElement("wagerMinus")?.addEventListener("click", () => {
+    changeWager(-1);
+  });
+
+  getElement("wagerPlus")?.addEventListener("click", () => {
+    changeWager(1);
+  });
+
+  getElement("placeBidBtn")?.addEventListener("click", placeBid);
+  getElement("passBidBtn")?.addEventListener("click", passBid);
+
+
+  // Challenge timer
+  getElement("startTimerBtn")?.addEventListener("click", startTimer);
+  getElement("pauseTimerBtn")?.addEventListener("click", pauseTimer);
+
+
+  // Manual challenge result
+  getElement("challengeSuccessBtn")?.addEventListener("click", () => {
+    judgeChallenge(true);
+  });
+
+  getElement("challengeFailedBtn")?.addEventListener("click", () => {
+    judgeChallenge(false);
+  });
+
+
+  // Round progression
+  getElement("continueRoundBtn")?.addEventListener("click", nextRound);
+
+
+  // Scoreboard
+  getElement("showScoreboardBtn")?.addEventListener("click", toggleScoreboard);
+  getElement("closeScoreboardBtn")?.addEventListener("click", closeScoreboard);
+
+
+  // End game
+  getElement("finishGameBtn")?.addEventListener("click", () => {
+    openModal(
+      "END THE GAME?",
+      "Are you ready to see the final scores and crown the winner?",
+      "END GAME",
+      finishGame,
+      "🏆"
+    );
+  });
+
+  getElement("quitGameBtn")?.addEventListener("click", quitGame);
+
+
+  // Celebration
+  getElement("playAgainBtn")?.addEventListener("click", playAgain);
+  getElement("backToHomeBtn")?.addEventListener("click", backToHome);
+
+
+  // Modal
+  getElement("modalConfirmBtn")?.addEventListener("click", confirmModal);
+  getElement("modalCancelBtn")?.addEventListener("click", closeModal);
+
+
+  // Audio
+  getElement("toggleMusicBtn")?.addEventListener("click", () => {
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+      startMusic();
+    } else {
+      stopMusic();
+    }
+
+    updateAudioButtons();
+  });
+
+  getElement("toggleSfxBtn")?.addEventListener("click", () => {
+    sfxEnabled = !sfxEnabled;
+    updateAudioButtons();
+  });
+
+
+  // Escape closes modal and scoreboard
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeModal();
+      closeScoreboard();
+    }
   });
 }
 
-/* STARTUP */
 
-document.addEventListener("DOMContentLoaded", () => {
-  resetDeck();
+/* =========================================================
+   INITIALISE
+   ========================================================= */
+
+function initialiseGame() {
+  renderPlayerSetup();
   updateAvatarPreview();
+  updateAudioButtons();
 
-  renderSetupPlayers();
-  renderGamePlayers();
+  selectTheme("ALL");
+  selectDuration(30);
 
-  setupSwipeGestures();
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
+  hideElement("scoreboardPanel");
+
+  showScreen("screenWelcome");
+
   bindEvents();
 
-  $("placeBidBtn").style.display = "none";
-  $("passBidBtn").style.display = "none";
-  $("challengeResultControls").style.display = "none";
-});
+  console.log("BET ON IT! is ready to play.");
+}
+
+document.addEventListener("DOMContentLoaded", initialiseGame);
