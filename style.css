@@ -1543,3 +1543,91 @@ img {
 #activeCard.crumbling .card-inner {
   animation: pixelCrumble 450ms steps(7, end) forwards;
 }
+
+
+/* =========================================
+   BID-A-LIST: 8-BIT CRUMBLE
+   ========================================= */
+
+@keyframes pixelCrumble {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+    clip-path: inset(0 0 0 0);
+  }
+
+  15% {
+    opacity: 1;
+    transform: scale(1.02) rotate(-1deg);
+    filter: brightness(1.8);
+    clip-path: inset(0 0 0 0);
+  }
+
+  35% {
+    opacity: 0.95;
+    transform: scale(0.96) rotate(2deg);
+    clip-path: polygon(
+      0 0, 100% 0, 100% 30%,
+      90% 30%, 90% 45%, 100% 45%,
+      100% 100%, 65% 100%, 65% 90%,
+      40% 90%, 40% 100%, 0 100%
+    );
+  }
+
+  60% {
+    opacity: 0.7;
+    transform: scale(0.8) rotate(-5deg);
+    filter: brightness(2);
+    clip-path: polygon(
+      10% 0, 90% 0, 90% 20%,
+      75% 20%, 75% 40%, 100% 40%,
+      100% 70%, 70% 70%, 70% 100%,
+      30% 100%, 30% 75%, 0 75%, 0 20%
+    );
+  }
+
+  80% {
+    opacity: 0.3;
+    transform: scale(0.55) rotate(9deg);
+    filter: brightness(2.5);
+    clip-path: polygon(
+      25% 0, 75% 0, 75% 25%,
+      100% 25%, 100% 65%, 65% 65%,
+      65% 100%, 30% 100%, 30% 65%,
+      0 65%, 0 25%, 25% 25%
+    );
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(0.2) rotate(15deg);
+    filter: brightness(3);
+    clip-path: inset(50% 50% 50% 50%);
+  }
+}
+
+#activeCard.crumbling {
+  animation: pixelCrumble 470ms steps(8, end) forwards;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#activeCard.crumbling .card-inner {
+  animation: pixelCrumble 470ms steps(8, end) forwards;
+}
+
+/* Prevent accidental dragging during transitions */
+#activeCard.dragging {
+  transition: none !important;
+}
+
+#activeCard:not(.dragging) {
+  transition: transform 250ms ease;
+}
+
+/* Ensure the discard animation is not interrupted by the flip */
+#activeCard.crumbling .card-face {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
