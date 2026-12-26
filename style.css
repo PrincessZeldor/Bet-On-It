@@ -1,3 +1,4 @@
+
 :root {
   --bg-navy: #0b0d1b;
   --panel-navy: #151933;
@@ -19,37 +20,58 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-html, body {
-  background-color: var(--bg-navy);
-  color: var(--cream);
-  font-family: "Courier New", Courier, monospace, system-ui, sans-serif;
+html,
+body {
+  min-height: 100%;
   min-height: 100dvh;
+  background: var(--bg-navy);
+  color: var(--cream);
+  font-family: "Courier New", Courier, monospace;
   overflow-x: hidden;
-  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
 }
 
 body {
   background-image:
-    linear-gradient(rgba(183, 148, 246, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(183, 148, 246, 0.08) 1px, transparent 1px),
+    linear-gradient(rgba(183, 148, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(183, 148, 246, 0.055) 1px, transparent 1px),
     url("assets/1798242625030.jpg");
   background-size: 32px 32px, 32px 32px, cover;
   background-position: center top;
   background-attachment: fixed;
+  padding:
+    env(safe-area-inset-top)
+    env(safe-area-inset-right)
+    env(safe-area-inset-bottom)
+    env(safe-area-inset-left);
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  -webkit-appearance: none;
+  appearance: none;
+  touch-action: manipulation;
 }
 
 img {
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
+  image-rendering: auto;
+  max-width: 100%;
 }
 
+/* MAIN LAYOUT */
+
 .arcade-container {
+  width: 100%;
   max-width: 780px;
-  margin: 0 auto;
   min-height: 100dvh;
+  margin: 0 auto;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  padding: 12px;
   gap: 14px;
 }
 
@@ -59,7 +81,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  background: var(--panel-navy);
+  background: rgba(21, 25, 51, 0.96);
   border: var(--pixel-border);
   box-shadow: var(--pixel-shadow), inset 0 0 0 2px var(--lavender);
   padding: 12px 14px;
@@ -72,15 +94,16 @@ img {
 }
 
 .game-logo {
-  height: 44px;
   width: auto;
+  height: 44px;
+  object-fit: contain;
 }
 
 .header-tagline {
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
   color: var(--yellow);
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
 }
 
 .audio-controls {
@@ -92,10 +115,9 @@ img {
   background: var(--bg-navy);
   color: var(--mint);
   border: 2px solid var(--mint);
-  padding: 6px 10px;
-  font-family: inherit;
+  padding: 7px 10px;
   font-size: 0.75rem;
-  font-weight: 800;
+  font-weight: 900;
   cursor: pointer;
   box-shadow: 0 3px 0 #05060d;
 }
@@ -111,8 +133,10 @@ img {
   box-shadow: 0 1px 0 #05060d;
 }
 
+/* PANELS AND HEADINGS */
+
 .panel-8bit {
-  background: rgba(21, 25, 51, 0.94);
+  background: rgba(21, 25, 51, 0.96);
   border: var(--pixel-border);
   box-shadow: var(--pixel-shadow), inset 0 0 0 2px var(--panel-border);
   padding: 16px;
@@ -135,6 +159,8 @@ img {
 .text-lavender { color: var(--lavender); }
 .text-center { text-align: center; }
 
+/* SCREENS */
+
 .arcade-screen {
   flex: 1;
   display: flex;
@@ -151,6 +177,8 @@ img {
   display: flex;
 }
 
+/* SETUP SCREEN */
+
 .setup-box {
   display: flex;
   flex-direction: column;
@@ -160,11 +188,12 @@ img {
 .input-row select,
 .player-input-wrap input {
   width: 100%;
+  min-width: 0;
   background: var(--bg-navy);
   color: var(--cream);
   border: 2px solid var(--lavender);
-  padding: 11px 12px;
-  font-family: inherit;
+  border-radius: 5px;
+  padding: 12px;
   font-size: 0.92rem;
   font-weight: 700;
 }
@@ -179,8 +208,8 @@ img {
   background: var(--bg-navy);
   color: var(--cream);
   border: 2px solid var(--panel-border);
+  border-radius: 5px;
   padding: 12px;
-  font-family: inherit;
   font-size: 1rem;
   font-weight: 900;
   cursor: pointer;
@@ -206,12 +235,11 @@ img {
 }
 
 .carousel-btn {
+  width: 34px;
+  height: 44px;
   background: var(--bg-navy);
   color: var(--yellow);
   border: 2px solid var(--yellow);
-  width: 34px;
-  height: 44px;
-  font-family: inherit;
   font-weight: 900;
   cursor: pointer;
 }
@@ -262,17 +290,20 @@ img {
   object-fit: contain;
 }
 
+/* BUTTONS */
+
 .arcade-btn {
   background: var(--lavender);
   color: var(--bg-navy);
   border: var(--pixel-border);
+  border-radius: 5px;
   box-shadow: var(--pixel-shadow);
   padding: 11px 16px;
-  font-family: inherit;
   font-size: 0.95rem;
   font-weight: 900;
   text-transform: uppercase;
   cursor: pointer;
+  transition: transform 0.12s ease, filter 0.12s ease;
 }
 
 .arcade-btn:active {
@@ -282,10 +313,10 @@ img {
 
 .success-btn { background: var(--mint); color: var(--bg-navy); }
 .warning-btn { background: var(--yellow); color: var(--bg-navy); }
-.danger-btn  { background: var(--danger); color: var(--cream); }
+.danger-btn { background: var(--danger); color: var(--cream); }
 .secondary-btn { background: var(--panel-border); color: var(--cream); }
 .small-btn { padding: 7px 12px; font-size: 0.8rem; }
-.flex-1 { flex: 1; }
+.flex-1 { flex: 1; min-width: 0; }
 
 .start-game-btn {
   background: var(--pink);
@@ -303,6 +334,8 @@ img {
   50% { filter: brightness(1.18); }
 }
 
+/* GAME HEADER */
+
 .play-header-stats {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -313,43 +346,66 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   padding: 10px 14px;
 }
 
-.stat-label { font-size: 0.75rem; font-weight: 800; color: var(--cream); }
-.stat-val { font-size: 1.05rem; font-weight: 900; }
+.stat-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--cream);
+}
+
+.stat-val {
+  font-size: 1.05rem;
+  font-weight: 900;
+}
+
+/* ==================================================
+   MAIN GAME CARD — REDESIGNED
+   ================================================== */
 
 .card-stack-container {
   position: relative;
-  height: 310px;
-  perspective: 900px;
+  width: 100%;
+  max-width: 470px;
+  height: clamp(300px, 48svh, 440px);
+  margin: 4px auto 10px;
+  perspective: 1200px;
   touch-action: none;
   user-select: none;
+  -webkit-user-select: none;
 }
 
 .tinder-card {
   position: absolute;
   inset: 0;
-  border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  border-radius: 15px;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.25s ease;
 }
 
 .card-bottom {
-  transform: translateY(18px) scale(0.92);
+  transform: translateY(15px) scale(0.91);
   z-index: 1;
-  opacity: 0.75;
+  opacity: 0.55;
 }
 
 .card-middle {
-  transform: translateY(9px) scale(0.96);
+  transform: translateY(8px) scale(0.955);
   z-index: 2;
-  opacity: 0.9;
+  opacity: 0.8;
 }
 
 .card-top {
   z-index: 3;
   cursor: grab;
+  border: 3px solid #080a17;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.45),
+    0 0 0 2px rgba(183, 148, 246, 0.55);
 }
 
 .card-top.dragging {
@@ -358,12 +414,12 @@ img {
 }
 
 .card-top.swipe-left {
-  transform: translateX(-140%) rotate(-18deg);
+  transform: translateX(-140%) rotate(-16deg);
   opacity: 0;
 }
 
 .card-top.swipe-right {
-  transform: translateX(140%) rotate(18deg);
+  transform: translateX(140%) rotate(16deg);
   opacity: 0;
 }
 
@@ -372,7 +428,7 @@ img {
   width: 100%;
   height: 100%;
   transform-style: preserve-3d;
-  transition: transform 0.45s steps(6, end);
+  transition: transform 0.55s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .tinder-card.revealed .card-inner {
@@ -382,100 +438,187 @@ img {
 .card-face {
   position: absolute;
   inset: 0;
+  overflow: hidden;
+  border-radius: 12px;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
+/* CARD BACK */
+
 .card-back-art {
+  position: relative;
   width: 100%;
   height: 100%;
-  background: var(--panel-navy);
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at center, #28204c 0%, #151933 60%, #090b19 100%);
 }
 
 .pixel-card-pattern {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .card-prompt-text {
-  position: absolute;
-  background: var(--bg-navy);
+  position: relative;
+  z-index: 2;
+  max-width: 85%;
+  background: rgba(11, 13, 27, 0.94);
   color: var(--yellow);
   border: 2px solid var(--yellow);
-  padding: 8px 14px;
+  border-radius: 5px;
+  padding: 12px 16px;
+  font-size: clamp(0.85rem, 3vw, 1.1rem);
   font-weight: 900;
   letter-spacing: 0.08em;
+  text-align: center;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.5);
 }
+
+/* CARD FRONT */
 
 .card-face.card-front {
   transform: rotateY(180deg);
-  background: var(--cream);
+  background:
+    radial-gradient(circle at 50% 35%, #fffdf5 0%, #fff3d9 65%, #ead8b9 100%);
 }
 
+/* Keep the artwork inside the card without stretching its proportions. */
 .pixel-card-frame {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: fill;
+  pointer-events: none;
+  z-index: 1;
 }
 
+/* Content sits above the frame artwork. */
 .card-content-overlay {
   position: absolute;
+  z-index: 2;
   inset: 0;
-  padding: 46px 24px 24px;
+  padding:
+    clamp(28px, 7%, 48px)
+    clamp(20px, 7%, 38px)
+    clamp(22px, 6%, 34px);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   color: var(--bg-navy);
   text-align: center;
 }
 
+/* Theme badge */
+
 .badge-8bit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 90%;
+  min-height: 30px;
   background: var(--bg-navy);
-  padding: 5px 12px;
-  font-size: 0.85rem;
+  color: var(--pink);
+  border: 2px solid var(--lavender);
+  border-radius: 4px;
+  padding: 6px 13px;
+  font-size: clamp(0.7rem, 2.5vw, 0.85rem);
   font-weight: 900;
   letter-spacing: 0.08em;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
+/* Main category text */
+
 .category-text {
-  font-size: clamp(1.35rem, 4.5vw, 2rem);
+  width: 100%;
+  max-height: 65%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  hyphens: auto;
+  font-size: clamp(1.35rem, 5vw, 2.3rem);
+  line-height: 1.2;
   font-weight: 900;
-  color: var(--bg-navy);
-  padding: 0 8px;
+  color: #17142a;
+  text-align: center;
+  padding: 8px 4px;
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
+
+/* Swipe instructions */
 
 .swipe-hint-banner {
   width: 100%;
   display: flex;
+  align-items: center;
   justify-content: space-between;
-  font-size: 0.8rem;
+  gap: 8px;
+  border-top: 2px dashed rgba(21, 25, 51, 0.25);
+  padding-top: 10px;
+  font-size: clamp(0.65rem, 2.5vw, 0.8rem);
   font-weight: 900;
 }
 
+.swipe-arrow {
+  color: #d73555;
+}
+
+.swipe-heart {
+  color: #16875e;
+}
+
+/* CARD ACTION BUTTONS */
+
 .swipe-action-controls {
   display: flex;
-  gap: 10px;
+  gap: 12px;
+  width: 100%;
+}
+
+.swipe-action-controls .arcade-btn {
+  min-height: 48px;
+  font-size: 0.9rem;
+}
+
+/* ==================================================
+   GAMEPLAY DASHBOARD
+   ================================================== */
+
+.gameplay-dashboard {
+  width: 100%;
 }
 
 .dashboard-row {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
-  align-items: center;
+  align-items: stretch;
 }
 
 .dash-block {
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  justify-content: center;
+  gap: 9px;
+  text-align: center;
 }
 
 .dash-title {
@@ -488,16 +631,18 @@ img {
 .named-counter-box {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
 }
 
 .adjust-btn {
   width: 36px;
   height: 36px;
+  flex-shrink: 0;
   background: var(--bg-navy);
   color: var(--cream);
   border: 2px solid var(--cream);
-  font-family: inherit;
+  border-radius: 4px;
   font-size: 1.2rem;
   font-weight: 900;
   cursor: pointer;
@@ -505,14 +650,14 @@ img {
 
 .wager-num,
 .named-num {
+  min-width: 34px;
   font-size: 1.7rem;
   font-weight: 900;
-  min-width: 34px;
   text-align: center;
 }
 
 .timer-digits {
-  font-size: 3rem;
+  font-size: clamp(2.5rem, 8vw, 3rem);
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -531,12 +676,26 @@ img {
 .timer-controls {
   display: flex;
   gap: 6px;
+  width: 100%;
+}
+
+.timer-controls .arcade-btn {
+  flex: 1;
+  min-width: 0;
+  padding: 9px 6px;
+  font-size: 0.75rem;
 }
 
 .target-status {
   font-size: 0.85rem;
   font-weight: 900;
   color: var(--cream);
+}
+
+/* SCOREBOARD */
+
+.in-game-scoreboard {
+  width: 100%;
 }
 
 .player-grid {
@@ -588,11 +747,13 @@ img {
   gap: 4px;
 }
 
+/* WHEEL MODAL */
+
 .arcade-modal {
   display: none;
   position: fixed;
   inset: 0;
-  background: rgba(11, 13, 27, 0.88);
+  background: rgba(11, 13, 27, 0.9);
   z-index: 100;
   align-items: center;
   justify-content: center;
@@ -614,8 +775,8 @@ img {
 
 .wheel-outer {
   position: relative;
-  width: 240px;
-  height: 240px;
+  width: min(240px, 65vw);
+  aspect-ratio: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -631,8 +792,8 @@ img {
 }
 
 .wheel-graphic {
-  width: 220px;
-  height: 220px;
+  width: 100%;
+  height: 100%;
   object-fit: contain;
   transition: transform 2.8s cubic-bezier(0.15, 0.85, 0.25, 1);
 }
@@ -643,6 +804,7 @@ img {
   color: var(--mint);
   padding: 8px 14px;
   font-weight: 900;
+  text-align: center;
 }
 
 .modal-actions {
@@ -652,6 +814,8 @@ img {
   justify-content: center;
 }
 
+/* CELEBRATION SCREEN */
+
 .trophy-bounce-wrapper {
   position: relative;
   display: inline-flex;
@@ -660,8 +824,15 @@ img {
   animation: trophyHop 0.9s steps(4, end) infinite;
 }
 
-.pixel-crown { width: 72px; margin-bottom: -14px; z-index: 2; }
-.pixel-trophy { width: 120px; }
+.pixel-crown {
+  width: 72px;
+  margin-bottom: -14px;
+  z-index: 2;
+}
+
+.pixel-trophy {
+  width: 120px;
+}
 
 @keyframes trophyHop {
   0%, 100% { transform: translateY(0); }
@@ -694,6 +865,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   background: var(--bg-navy);
   border: 2px solid var(--yellow);
   padding: 8px 12px;
@@ -707,6 +879,8 @@ img {
   justify-content: center;
   flex-wrap: wrap;
 }
+
+/* FOOTER */
 
 .arcade-footer {
   background: var(--panel-navy);
@@ -738,19 +912,231 @@ img {
   font-weight: 900;
 }
 
-.arcade-status { color: var(--mint); }
+.arcade-status {
+  color: var(--mint);
+}
+
+/* ==================================================
+   RESPONSIVE MOBILE LAYOUT
+   ================================================== */
 
 @media (max-width: 640px) {
+  .arcade-container {
+    padding: 9px;
+    gap: 11px;
+  }
+
+  .arcade-header {
+    padding: 10px;
+  }
+
+  .header-content {
+    gap: 8px;
+  }
+
+  .game-logo {
+    height: 36px;
+  }
+
+  .header-tagline {
+    font-size: 0.62rem;
+  }
+
+  .audio-controls {
+    width: 100%;
+  }
+
+  .audio-controls button {
+    flex: 1;
+    padding: 7px 5px;
+    font-size: 0.68rem;
+  }
+
+  .play-header-stats {
+    gap: 8px;
+  }
+
+  .stat-badge {
+    padding: 9px;
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+
+  .stat-label {
+    font-size: 0.65rem;
+  }
+
+  .stat-val {
+    font-size: 0.95rem;
+  }
+
+  .card-stack-container {
+    width: min(100%, 430px);
+    height: clamp(290px, 43svh, 390px);
+    margin: 2px auto 8px;
+  }
+
+  .card-content-overlay {
+    padding:
+      clamp(25px, 7%, 38px)
+      clamp(18px, 6%, 28px)
+      clamp(20px, 6%, 28px);
+    gap: 8px;
+  }
+
+  .category-text {
+    font-size: clamp(1.35rem, 6vw, 2rem);
+    line-height: 1.16;
+    max-height: 68%;
+  }
+
+  .swipe-action-controls {
+    gap: 9px;
+  }
+
+  .swipe-action-controls .arcade-btn {
+    padding: 12px 8px;
+    font-size: 0.82rem;
+  }
+
   .dashboard-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .gameplay-dashboard {
+    padding: 12px 7px;
+  }
+
+  .dash-block {
+    gap: 7px;
+  }
+
+  .dash-title {
+    font-size: 0.61rem;
+    line-height: 1.2;
+  }
+
+  .adjust-btn {
+    width: 30px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .wager-adjuster,
+  .named-counter-box {
+    gap: 4px;
+  }
+
+  .wager-num,
+  .named-num {
+    min-width: 25px;
+    font-size: 1.35rem;
+  }
+
+  .timer-digits {
+    font-size: 2.35rem;
+  }
+
+  .timer-controls {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .timer-controls .arcade-btn {
+    width: 100%;
+    padding: 7px 4px;
+    font-size: 0.68rem;
+  }
+
+  #spinWheelBtn {
+    width: 100%;
+    padding: 7px 4px;
+    font-size: 0.65rem;
+  }
+
+  .player-grid {
     grid-template-columns: 1fr;
   }
-  .card-stack-container {
-    height: 270px;
+
+  .panel-8bit {
+    padding: 12px;
   }
 }
 
+/* SMALL PHONES */
+
+@media (max-width: 380px) {
+  .arcade-container {
+    padding: 7px;
+  }
+
+  .card-stack-container {
+    height: clamp(270px, 41svh, 340px);
+  }
+
+  .card-content-overlay {
+    padding: 23px 16px 19px;
+  }
+
+  .category-text {
+    font-size: clamp(1.2rem, 5.8vw, 1.65rem);
+  }
+
+  .badge-8bit {
+    font-size: 0.65rem;
+    padding: 5px 9px;
+  }
+
+  .swipe-hint-banner {
+    font-size: 0.62rem;
+  }
+
+  .swipe-action-controls .arcade-btn {
+    font-size: 0.74rem;
+  }
+
+  .dash-title {
+    font-size: 0.56rem;
+  }
+}
+
+/* SHORT LANDSCAPE SCREENS */
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .arcade-container {
+    max-width: 900px;
+  }
+
+  .card-stack-container {
+    height: 250px;
+    max-width: 390px;
+  }
+
+  .card-content-overlay {
+    padding: 20px 28px;
+  }
+
+  .game-screen {
+    gap: 9px;
+  }
+
+  .arcade-header {
+    padding: 7px 12px;
+  }
+
+  .game-logo {
+    height: 30px;
+  }
+}
+
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
