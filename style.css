@@ -677,3 +677,30 @@ img { max-width: 100%; }
     transition-duration: .01ms !important;
   }
 }
+/* WIDER GAME CARDS */
+#cardStackContainer {
+  width: 100%;
+  max-width: none;
+  padding-left: 3vw;
+  padding-right: 3vw;
+  box-sizing: border-box;
+}
+
+#activeCard {
+  width: 100% !important;
+  max-width: 560px !important;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#cardFaceBack,
+#cardFaceFront {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+@media (max-width: 600px) {
+  #activeCard {
+    max-width: none !important;
+  }
+}
