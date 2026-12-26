@@ -115,7 +115,7 @@
                   <div class="category-text" id="categoryDisplay">TAP NEXT CATEGORY</div>
                   <div class="swipe-hint-banner">
                     <span class="swipe-arrow">◀ DISCARD</span>
-                    <span class="swipe-heart">ACCEPT ▶</span>
+                    <span class="swipe-heart">DISCARD ▶</span>
                   </div>
                 </div>
               </div>
@@ -125,11 +125,11 @@
 
         <div class="swipe-action-controls">
           <button id="btnDiscard" class="arcade-btn danger-btn flex-1">◀ DISCARD</button>
-          <button id="btnAccept" class="arcade-btn success-btn flex-1">PLAY THIS ▶</button>
+          <button id="btnAccept" class="arcade-btn success-btn flex-1">NEXT CARD ▶</button>
         </div>
 
         <div class="gameplay-dashboard panel-8bit">
-          <div class="dashboard-row">
+          <div class="dashboard-row" style="grid-template-columns: repeat(2, minmax(0, 1fr));">
             <div class="dash-block text-yellow">
               <div class="dash-title">TARGET WAGER</div>
               <div class="wager-adjuster">
@@ -137,7 +137,7 @@
                 <div class="wager-num" id="wagerDisplay">5</div>
                 <button class="adjust-btn" id="wagerPlus">+</button>
               </div>
-              <button class="arcade-btn warning-btn small-btn" id="spinWheelBtn">
+              <button class="arcade-btn warning-btn small-btn" id="spinWheelBtn" hidden style="display: none;">
                 SPIN WHEEL 🎡
               </button>
             </div>
@@ -151,7 +151,7 @@
               </div>
             </div>
 
-            <div class="dash-block text-mint">
+            <div class="dash-block text-mint" hidden style="display: none;">
               <div class="dash-title">NAMED SO FAR</div>
               <div class="named-counter-box">
                 <button class="adjust-btn" id="namedMinus">−</button>
@@ -173,7 +173,7 @@
         </div>
       </section>
 
-      <div id="wheelModal" class="arcade-modal">
+      <div id="wheelModal" class="arcade-modal" style="display: none;">
         <div class="modal-content panel-8bit">
           <h2 class="pixel-heading text-yellow">SPIN FOR TARGET!</h2>
           <div class="wheel-outer">
