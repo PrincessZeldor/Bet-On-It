@@ -1646,3 +1646,72 @@ img {
   transform-origin: center;
   pointer-events: none;
 }
+
+/* ========================================
+   AUTHENTIC 8-BIT PIXEL CARD DESTRUCTION
+======================================== */
+
+#activeCard.pixel-destroying {
+  overflow: visible !important;
+}
+
+#activeCard.pixel-destroying > .card-inner {
+  visibility: hidden !important;
+}
+
+.pixel-fragment-layer {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.pixel-fragment {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+  will-change: transform, opacity;
+
+  animation-name: pixelFragmentBurst;
+  animation-timing-function: steps(6, end);
+  animation-fill-mode: forwards;
+}
+
+@keyframes pixelFragmentBurst {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    filter: brightness(1);
+  }
+
+  25% {
+    opacity: 1;
+    transform:
+      translate3d(var(--dx-mid), var(--dy-mid), 0)
+      rotate(var(--rot-mid))
+      scale(1);
+    filter: brightness(1.8);
+  }
+
+  55% {
+    opacity: 0.85;
+    transform:
+      translate3d(
+        calc(var(--dx-mid) + var(--dx) * 0.3),
+        calc(var(--dy-mid) + var(--dy) * 0.3),
+        0
+      )
+      rotate(var(--rot))
+      scale(0.9);
+  }
+
+  100% {
+    opacity: 0;
+    transform:
+      translate3d(var(--dx), var(--dy), 0)
+      rotate(var(--rot))
+      scale(0.65);
+    filter: brightness(2);
+  }
+}
