@@ -711,10 +711,13 @@ function updateTimerDisplay() {
   );
 }
 
+
 function toggleTimer() {
-  // The timer is only available once the auction has finished.
-  if (biddingActive) {
+  // Only the player who won the bidding can start the challenge timer.
+  if (!challengeActive) {
     ArcadeAudio.playError();
+    $("bidStatus").textContent =
+      "THE TIMER IS ONLY AVAILABLE DURING A CHALLENGE.";
     return;
   }
 
@@ -761,6 +764,7 @@ function toggleTimer() {
     }, 1000);
   }
 }
+
 
 function resetTimer() {
   if (timerInterval !== null) {
