@@ -321,7 +321,7 @@ img { max-width: 100%; }
 
 #cardStackContainer {
   position: relative;
-  width: min(72vw, 300px);
+  width: min(92vw, 560px);
   max-width: 300px;
   aspect-ratio: 3 / 4;
   height: auto;
