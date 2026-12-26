@@ -876,6 +876,7 @@ function beginGame() {
 
   showScreen("screenPlay");
 
+  // Refresh after activating the gameplay screen.
   updateClassicDiscardButton();
 
   startMusic();
@@ -1162,6 +1163,8 @@ function finishBidding() {
   }
 
   startChallenge();
+
+  updateClassicDiscardButton();
 }
 
 
@@ -1527,6 +1530,7 @@ function backToHome() {
   stopMusic();
 
   activePlayMode = "classic";
+
   resetRoundState();
 
   showScreen("screenWelcome");
@@ -1601,7 +1605,7 @@ function createSwipeModeScreen() {
         </button>
 
         <button id="swipeNextBtn"
-                class="primary-btn swipe-next-btn"
+                class="success-btn swipe-next-btn"
                 type="button">
           ✓ KEEP / NEXT
         </button>
@@ -1629,8 +1633,7 @@ function createSwipeModeScreen() {
     </div>
   `;
 
-  // Append exactly once. Do not repeatedly move the same screen
-  // between existing screens.
+  // Append exactly once.
   const appShell =
     document.querySelector(".app-shell") ||
     document.querySelector("#app") ||
@@ -1729,7 +1732,16 @@ function changeSwipeTheme(theme) {
 
   swipeSelectedTheme = theme;
 
+  const select = getElement("swipeThemeSelect");
+  if (select) select.value = theme;
+
   buildSwipeDeck();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  showElement("swipeRevealBtn");
+  hideElement("swipeDeckFinished");
+
   swipeDealNextCard();
 
   playSound("select");
