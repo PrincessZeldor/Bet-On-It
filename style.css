@@ -1142,3 +1142,34 @@ img {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Keep the two card faces correctly oriented */
+.card-inner {
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-face.card-back {
+  transform: rotateY(0deg);
+}
+
+.card-face.card-front {
+  transform: rotateY(180deg);
+}
+
+/* Only the inner card flips; the prompt stays on the back */
+.tinder-card.revealed .card-inner {
+  transform: rotateY(180deg);
+}
+
+/* Prevent swipe dragging from interfering with the card flip */
+.tinder-card.dragging .card-inner {
+  transition: none;
+}
+
