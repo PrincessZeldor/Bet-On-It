@@ -1,1 +1,25 @@
-{"name": "Bid-a-List Party Game", "short_name": "Bid-a-List", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#110d24", "theme_color": "#110d24", "icons": [{"src": "icon-192.png", "sizes": "192x192", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}
+{
+  "name": "Bid-a-List • 8-Bit Party Arcade",
+  "short_name": "Bid-a-List",
+  "description": "600-category 8-bit party game with wagers, countdown timers, swipeable cards, and offline Web Audio arcade sound.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b0d1b",
+  "theme_color": "#0b0d1b",
+  "icons": [
+    {
+      "src": "assets/1798242620106.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/1798242620106.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
