@@ -2761,6 +2761,7 @@ function bindChallengeCardsEvents() {
    ========================================================= */
 
 
+
 function bindModeSelection() {
   document.querySelectorAll("[data-game-mode]").forEach(button => {
     if (button.dataset.gameBound === "true") return;
@@ -2777,19 +2778,20 @@ function bindModeSelection() {
       if (mode === "classic") {
         showScreen("screenRules");
       } else if (mode === "swipe") {
-        startSwipeMode();
+        showScreen("screenSwipeRules");
       } else if (
         mode === "challenge" ||
         mode === "challenge-cards" ||
         mode === "challengeCards"
       ) {
-        startChallengeCardsMode();
+        showScreen("screenChallengeRules");
       }
     });
 
     button.dataset.gameBound = "true";
   });
 }
+
 
 
 /* =========================================================
@@ -2830,6 +2832,24 @@ function bindEvents() {
   bindClick("rulesBackBtn", () => {
     showScreen("screenWelcome");
   });
+
+   
+bindClick("swipeRulesContinueBtn", () => {
+  startSwipeMode();
+});
+
+bindClick("swipeRulesBackBtn", () => {
+  showScreen("screenWelcome");
+});
+
+bindClick("challengeRulesContinueBtn", () => {
+  startChallengeCardsMode();
+});
+
+bindClick("challengeRulesBackBtn", () => {
+  showScreen("screenWelcome");
+});
+
 
   bindClick("modeSoloBtn", () => setGameMode("solo"));
   bindClick("modeGroupBtn", () => setGameMode("group"));
