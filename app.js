@@ -1986,17 +1986,50 @@ function swipeRevealCard() {
   playSound("cardFlip");
 }
 
-function swipeDiscard() {
+
+function animateSwipeCard(direction) {
   if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
 
-  getElement("swipeActiveCard")
-    ?.classList.add("is-discarding");
+  const card = getElement("swipeActiveCard");
 
-  playSound("discard");
-  swipeDealNextCard();
+  // Prevent double taps or repeated swipes skipping cards.
+  if (card?.dataset.swiping === "true") return;
+
+  if (!card) {
+    swipeDealNextCard();
+    return;
+  }
+
+  card.dataset.swiping = "true";
+  card.classList.remove("is-discarding", "is-keeping");
+
+  // Restart the animation cleanly.
+  void card.offsetWidth;
+
+  card.classList.add(
+    direction === "left" ? "is-discarding" : "is-keeping"
+  );
+
+  playSound(direction === "left" ? "discard" : "keep");
+
+  // Deal the next card only after the exit animation finishes.
+  setTimeout(() => {
+    delete card.dataset.swiping;
+
+    if (activePlayMode === "swipe") {
+      swipeDealNextCard();
+    }
+  }, 350);
+}
+
+function swipeDiscard() {
+  animateSwipeCard("left");
 }
 
 function swipeNext() {
+  animateSwipeCard("right");
+}
+
   if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
 
   getElement("swipeActiveCard")
