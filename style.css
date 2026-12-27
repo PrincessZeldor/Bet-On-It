@@ -2159,6 +2159,14 @@ h3 {
 #toastMessage.show {
   display: block;
 }
+   /* Hide the toast until a message is shown */
+#toastMessage {
+  display: none !important;
+}
+
+#toastMessage.show {
+  display: block !important;
+}
 
 /* ---------- HOST SETTINGS ---------- */
 
