@@ -2817,6 +2817,19 @@ bindClick("challengeRulesBackBtn", () => {
   bindClick("modeSoloBtn", () => setGameMode("solo"));
   bindClick("modeGroupBtn", () => setGameMode("group"));
 
+   const playerCountSelect = getElement("playerCountSelect");
+
+if (playerCountSelect &&
+    playerCountSelect.dataset.countBound !== "true") {
+  playerCountSelect.addEventListener("change", () => {
+    if (gameMode === "group") {
+      setPlayerCount(playerCountSelect.value);
+    }
+  });
+
+  playerCountSelect.dataset.countBound = "true";
+}
+
   bindClick("addPlayerBtn", addPlayer);
 
   const playerInput = getElement("playerNameInput");
