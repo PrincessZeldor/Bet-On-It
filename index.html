@@ -18,702 +18,601 @@
 </head>
 
 <body>
-  <div class="app-shell">
+<div class="app-shell">
 
-    <!-- AUDIO CONTROLS -->
-    <div class="audio-bar">
-      <div class="audio-brand">
-        <span class="audio-indicator"></span>
-        <span>ARCADE MODE</span>
-      </div>
-
-      <div class="audio-controls">
-        <button id="toggleMusicBtn" class="audio-btn" type="button">
-          ♫ MUSIC: ON
-        </button>
-        <button id="toggleSfxBtn" class="audio-btn" type="button">
-          🔊 SFX: ON
-        </button>
-      </div>
+  <!-- AUDIO CONTROLS -->
+  <div class="audio-bar">
+    <div class="audio-brand">
+      <span class="audio-indicator"></span>
+      <span>ARCADE MODE</span>
     </div>
-
-    <!-- WELCOME SCREEN -->
-    <section id="screenWelcome" class="screen active">
-      <div class="welcome-content">
-
-        <div class="logo-wrap">
-          <img
-            src="assets/1798242544933.png"
-            alt="BET ON IT"
-            class="main-logo"
-          >
-        </div>
-
-        <div class="welcome-tagline">
-          THINK FAST. BID BIG. PROVE IT.
-        </div>
-
-        <div class="welcome-description">
-          How many can you name?
-          <br>
-          Put your knowledge on the line.
-        </div>
-
-        <!-- app.js creates the Classic / Swipe mode choices here -->
-        <div id="gameModeChoices"></div>
-
-        <!-- Fallback / Classic entry button -->
-        <button id="startGameBtn" class="primary-btn large-btn" type="button">
-          LET'S PLAY!
-          <span class="btn-arrow">▶</span>
-        </button>
-
-        <div class="welcome-footer">
-          A CATEGORY BIDDING PARTY GAME
-        </div>
-      </div>
-    </section>
-
-    <!-- RULES SCREEN -->
-    <section id="screenRules" class="screen">
-      <div class="screen-heading">
-        <div class="eyebrow">BEFORE YOU PLAY</div>
-        <h1>HOW TO PLAY</h1>
-        <p>Big bids. Bigger brains. No backing out!</p>
-      </div>
-
-      <div class="rules-list">
-        <article class="rule-card">
-          <div class="rule-number">01</div>
-          <div class="rule-content">
-            <h3>REVEAL A CATEGORY</h3>
-            <p>
-              A category appears. Everyone gets a chance to think
-              about how many valid answers they can name.
-            </p>
-          </div>
-        </article>
-
-        <article class="rule-card">
-          <div class="rule-number">02</div>
-          <div class="rule-content">
-            <h3>PLACE YOUR BET</h3>
-            <p>
-              Take turns bidding. Raise the number if you think
-              you can name more, or pass if you want out.
-            </p>
-          </div>
-        </article>
-
-        <article class="rule-card">
-          <div class="rule-number">03</div>
-          <div class="rule-content">
-            <h3>TAKE THE CHALLENGE</h3>
-            <p>
-              The highest bidder gets 30, 45 or 60 seconds
-              to name at least the number they bid.
-            </p>
-          </div>
-        </article>
-
-        <article class="rule-card">
-          <div class="rule-number">04</div>
-          <div class="rule-content">
-            <h3>WIN OR LOSE POINTS</h3>
-            <p>
-              The group decides whether the challenge was successful.
-              Success earns the points bid. Failure loses those points.
-            </p>
-          </div>
-        </article>
-
-        <article class="rule-card">
-          <div class="rule-number">05</div>
-          <div class="rule-content">
-            <h3>CLAIM THE CROWN</h3>
-            <p>
-              Keep playing and building your score.
-              The player or team with the highest score wins!
-            </p>
-          </div>
-        </article>
-      </div>
-
-      <div class="rules-note">
-        <span>★</span>
-        No answer counter. Your group judges each challenge!
-      </div>
-
-      <button id="rulesContinueBtn" class="primary-btn" type="button">
-        GOT IT — LET'S GO!
-      </button>
-
-      <button id="rulesBackBtn" class="text-btn" type="button">
-        BACK
-      </button>
-    </section>
-
-    <!-- PLAYER SETUP SCREEN -->
-    <section id="screenPlayers" class="screen">
-      <div class="screen-heading">
-        <div class="eyebrow">BUILD YOUR LINE-UP</div>
-        <h1>WHO'S PLAYING?</h1>
-        <p>Play solo or add your friends and teams.</p>
-      </div>
-
-      <div class="setup-panel">
-        <div class="setup-section">
-          <label class="section-label">GAME MODE</label>
-
-          <div class="mode-options">
-            <button
-              id="modeSoloBtn"
-              class="mode-btn selected"
-              type="button"
-              data-mode="solo"
-            >
-              <span class="mode-icon">👤</span>
-              <span>SOLO</span>
-            </button>
-
-            <button
-              id="modeGroupBtn"
-              class="mode-btn"
-              type="button"
-              data-mode="group"
-            >
-              <span class="mode-icon">👥</span>
-              <span>PLAYERS / TEAMS</span>
-            </button>
-          </div>
-        </div>
-
-        <div class="setup-section">
-          <label class="section-label" for="playerNameInput">
-            ADD PLAYER OR TEAM
-          </label>
-
-          <div class="player-input-row">
-            <input
-              id="playerNameInput"
-              type="text"
-              maxlength="20"
-              placeholder="Enter a name..."
-              autocomplete="off"
-            >
-
-            <button
-              id="addPlayerBtn"
-              class="add-player-btn"
-              type="button"
-              aria-label="Add player"
-            >
-              +
-            </button>
-          </div>
-
-          <div class="avatar-picker">
-            <button
-              id="avatarPrevBtn"
-              class="avatar-arrow"
-              type="button"
-              aria-label="Previous avatar"
-            >
-              ◀
-            </button>
-
-            <div class="avatar-preview">
-              <img
-                id="selectedAvatar"
-                src="assets/1798242549536.png"
-                alt="Selected avatar"
-              >
-            </div>
-
-            <button
-              id="avatarNextBtn"
-              class="avatar-arrow"
-              type="button"
-              aria-label="Next avatar"
-            >
-              ▶
-            </button>
-          </div>
-
-          <div class="avatar-caption">CHOOSE YOUR CHARACTER</div>
-        </div>
-
-        <div class="setup-section">
-          <div class="player-list-heading">
-            <label class="section-label">YOUR LINE-UP</label>
-            <span id="playerCount" class="player-count">1 PLAYER</span>
-          </div>
-
-          <div id="playerSetupList" class="player-setup-list">
-            <!-- Player entries added by app.js -->
-          </div>
-        </div>
-      </div>
-
-      <div class="screen-actions">
-        <button id="playersContinueBtn" class="primary-btn" type="button">
-          CONTINUE
-        </button>
-
-        <button id="playersBackBtn" class="text-btn" type="button">
-          BACK
-        </button>
-      </div>
-    </section>
-
-    <!-- GAME OPTIONS SCREEN -->
-    <section id="screenOptions" class="screen">
-      <div class="screen-heading">
-        <div class="eyebrow">MAKE IT YOUR GAME</div>
-        <h1>GAME OPTIONS</h1>
-        <p>Choose your categories and challenge time.</p>
-      </div>
-
-      <div class="options-panel">
-        <div class="setup-section">
-          <label class="section-label">CATEGORY SELECTION</label>
-
-          <p class="option-description">
-            Choose a category theme or mix everything together.
-          </p>
-
-          <div class="category-theme-grid">
-            <button class="theme-btn selected" type="button" data-theme="ALL">
-              ALL CATEGORIES
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="General">
-              GENERAL
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Pop Culture">
-              POP CULTURE
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Movies">
-              MOVIES
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="The 90s">
-              THE 90s
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="The 2010s">
-              THE 2010s
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Geography">
-              GEOGRAPHY
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="History">
-              HISTORY
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Sport">
-              SPORT
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Science & Nature">
-              SCIENCE & NATURE
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Music">
-              MUSIC
-            </button>
-
-            <button class="theme-btn" type="button" data-theme="Arts & Literature">
-              ARTS & LITERATURE
-            </button>
-          </div>
-        </div>
-
-        <div class="setup-section">
-          <label class="section-label">CHALLENGE TIMER</label>
-
-          <p class="option-description">
-            How long will the highest bidder have?
-          </p>
-
-          <div class="duration-options">
-            <button
-              class="duration-btn selected"
-              type="button"
-              data-duration="30"
-            >
-              <strong>30</strong>
-              <span>SECONDS</span>
-            </button>
-
-            <button
-              class="duration-btn"
-              type="button"
-              data-duration="45"
-            >
-              <strong>45</strong>
-              <span>SECONDS</span>
-            </button>
-
-            <button
-              class="duration-btn"
-              type="button"
-              data-duration="60"
-            >
-              <strong>60</strong>
-              <span>SECONDS</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="screen-actions">
-        <button id="optionsContinueBtn" class="primary-btn" type="button">
-          CONTINUE
-        </button>
-
-        <button id="optionsBackBtn" class="text-btn" type="button">
-          BACK
-        </button>
-      </div>
-    </section>
-
-    <!-- CONFIRMATION SCREEN -->
-    <section id="screenConfirm" class="screen">
-      <div class="screen-heading">
-        <div class="eyebrow">READY TO PLAY?</div>
-        <h1>LET'S DO THIS!</h1>
-        <p>Check your game setup before starting.</p>
-      </div>
-
-      <div class="confirmation-panel">
-        <div class="confirmation-item">
-          <span class="confirmation-label">GAME MODE</span>
-          <strong id="confirmMode">SOLO</strong>
-        </div>
-
-        <div class="confirmation-item">
-          <span class="confirmation-label">PLAYERS / TEAMS</span>
-          <strong id="confirmPlayerCount">1</strong>
-        </div>
-
-        <div class="confirmation-item">
-          <span class="confirmation-label">CATEGORY THEME</span>
-          <strong id="confirmCategory">ALL CATEGORIES</strong>
-        </div>
-
-        <div class="confirmation-item">
-          <span class="confirmation-label">CHALLENGE TIME</span>
-          <strong id="confirmDuration">30 SECONDS</strong>
-        </div>
-
-        <div class="confirmation-players">
-          <span class="confirmation-label">YOUR LINE-UP</span>
-          <div id="confirmPlayerList" class="confirm-player-list">
-            <!-- Confirmation players added by app.js -->
-          </div>
-        </div>
-      </div>
-
-      <div class="screen-actions">
-        <button id="beginGameBtn" class="primary-btn large-btn" type="button">
-          START THE GAME!
-        </button>
-
-        <button id="confirmBackBtn" class="text-btn" type="button">
-          CHANGE SETUP
-        </button>
-      </div>
-    </section>
-
-    <!-- MAIN GAME SCREEN -->
-    <section id="screenPlay" class="screen">
-      <header class="game-header">
-        <div class="game-header-left">
-          <div class="game-logo-small">BET <span>ON IT!</span></div>
-          <div id="roundDisplay" class="round-display">ROUND 1</div>
-        </div>
-
-        <button id="showScoreboardBtn" class="scoreboard-toggle" type="button">
-          🏆 SCORES
-        </button>
-      </header>
-
-      <!-- SCOREBOARD -->
-      <div id="scoreboardPanel" class="scoreboard-panel">
-        <div class="scoreboard-title">
-          <h2>LEADERBOARD</h2>
-          <button id="closeScoreboardBtn" type="button" class="close-btn">
-            ✕
-          </button>
-        </div>
-
-        <div id="gamePlayerGrid" class="game-player-grid">
-          <!-- Scores added by app.js -->
-        </div>
-      </div>
-
-      <!-- CATEGORY CARD AREA -->
-      <div class="game-content">
-        <div class="card-area">
-          <div class="card-stack-container" id="cardStackContainer">
-            <div class="card-shadow card-shadow-back"></div>
-            <div class="card-shadow card-shadow-middle"></div>
-
-            <article id="activeCard" class="game-card">
-              <div class="card-topline">
-                <span class="card-brand">BET ON IT!</span>
-                <span class="card-star">★</span>
-              </div>
-
-              <div class="card-content">
-                <div id="categoryBadge" class="category-badge">
-                  CATEGORY
-                </div>
-
-                <h2 id="categoryDisplay">READY?</h2>
-
-                <p id="cardInstruction" class="card-instruction">
-                  GET READY TO BID!
-                </p>
-              </div>
-
-              <div class="card-bottomline">
-                <span>THINK FAST</span>
-                <span>★</span>
-                <span>PLAY SMART</span>
-              </div>
-            </article>
-          </div>
-
-          <div id="cardHint" class="card-hint">
-            REVEAL YOUR NEXT CATEGORY
-          </div>
-        </div>
-
-        <!-- CARD CONTROLS -->
-        <div class="card-controls">
-          <button id="nextCardBtn" class="primary-btn" type="button">
-            REVEAL CATEGORY
-          </button>
-
-          <button id="skipCardBtn" class="secondary-btn" type="button">
-            SKIP CATEGORY
-          </button>
-        </div>
-
-        <!-- BIDDING AREA -->
-        <section id="biddingPanel" class="bidding-panel">
-          <div class="panel-heading">
-            <span class="eyebrow">PLACE YOUR BET</span>
-            <h2>HOW MANY CAN YOU NAME?</h2>
-          </div>
-
-          <div id="bidStatus" class="bid-status">
-            WAITING TO START BIDDING
-          </div>
-
-          <div class="bid-display-area">
-            <button
-              id="wagerMinus"
-              class="wager-adjust"
-              type="button"
-              aria-label="Decrease bid"
-            >
-              −
-            </button>
-
-            <div class="wager-number">
-              <span id="wagerDisplay">1</span>
-              <small>POINTS</small>
-            </div>
-
-            <button
-              id="wagerPlus"
-              class="wager-adjust"
-              type="button"
-              aria-label="Increase bid"
-            >
-              +
-            </button>
-          </div>
-
-          <div id="currentBidText" class="current-bid-text">
-            NO BID YET
-          </div>
-
-          <div class="bid-action-buttons">
-            <button id="placeBidBtn" class="primary-btn" type="button">
-              PLACE BID
-            </button>
-
-            <button id="passBidBtn" class="secondary-btn" type="button">
-              PASS
-            </button>
-          </div>
-        </section>
-
-        <!-- CHALLENGE TIMER -->
-        <section id="challengePanel" class="challenge-panel">
-          <div class="challenge-heading">
-            <span class="eyebrow">THE CHALLENGE IS ON</span>
-            <h2 id="challengePlayerName">PLAYER</h2>
-            <p id="challengeInstruction">
-              NAME AT LEAST 1 ANSWER!
-            </p>
-          </div>
-
-          <div id="timerDisplay" class="timer-display">30</div>
-
-          <div class="timer-label">SECONDS REMAINING</div>
-
-          <div class="timer-controls">
-            <button id="startTimerBtn" class="primary-btn" type="button">
-              START TIMER
-            </button>
-
-            <button id="pauseTimerBtn" class="secondary-btn" type="button">
-              PAUSE
-            </button>
-          </div>
-
-          <div id="timerMessage" class="timer-message">
-            GET READY!
-          </div>
-
-          <!-- MANUAL CHALLENGE JUDGEMENT -->
-          <div id="challengeResultControls" class="challenge-result-controls">
-            <div class="result-heading">
-              DID THEY COMPLETE THE CHALLENGE?
-            </div>
-
-            <button
-              id="challengeSuccessBtn"
-              class="success-btn"
-              type="button"
-            >
-              ✓ CHALLENGE SUCCESS
-            </button>
-
-            <button
-              id="challengeFailedBtn"
-              class="failed-btn"
-              type="button"
-            >
-              ✕ CHALLENGE FAILED
-            </button>
-          </div>
-        </section>
-
-        <!-- ROUND RESULT -->
-        <section id="roundResultPanel" class="round-result-panel">
-          <div id="roundResultIcon" class="round-result-icon">★</div>
-
-          <h2 id="roundResultTitle">ROUND COMPLETE</h2>
-
-          <p id="roundResultMessage"></p>
-
-          <div id="roundPointsChange" class="round-points-change"></div>
-
-          <button id="continueRoundBtn" class="primary-btn" type="button">
-            NEXT ROUND
-          </button>
-        </section>
-      </div>
-
-      <!-- GAME FOOTER -->
-      <footer class="game-footer">
-        <button id="finishGameBtn" class="finish-game-btn" type="button">
-          🏆 END GAME
-        </button>
-
-        <button id="quitGameBtn" class="quit-game-btn" type="button">
-          QUIT GAME
-        </button>
-      </footer>
-    </section>
-
-    <!-- CELEBRATION / END GAME SCREEN -->
-    <section id="screenCelebration" class="screen">
-      <div class="celebration-content">
-        <div class="celebration-stars">✦ ★ ✦</div>
-
-        <div class="eyebrow">GAME OVER</div>
-
-        <h1 id="winnerHeading">WE HAVE A WINNER!</h1>
-
-        <div class="winner-trophy">🏆</div>
-
-        <div class="winner-card">
-          <div class="winner-label">CHAMPION</div>
-
-          <div id="winnerName" class="winner-name">PLAYER 1</div>
-
-          <div id="winnerScore" class="winner-score">0 POINTS</div>
-        </div>
-
-        <div class="final-standings">
-          <h2>FINAL STANDINGS</h2>
-
-          <div id="finalStandingsList" class="final-standings-list">
-            <!-- Final standings added by app.js -->
-          </div>
-        </div>
-
-        <div class="celebration-actions">
-          <button id="playAgainBtn" class="primary-btn large-btn" type="button">
-            PLAY AGAIN
-          </button>
-
-          <button id="backToHomeBtn" class="secondary-btn" type="button">
-            BACK TO HOME
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- GENERAL MESSAGE / MODAL -->
-    <div id="gameModal" class="game-modal">
-      <div class="modal-box">
-        <div id="modalIcon" class="modal-icon">!</div>
-
-        <h2 id="modalTitle">ARE YOU SURE?</h2>
-
-        <p id="modalMessage">Do you want to continue?</p>
-
-        <div class="modal-actions">
-          <button id="modalConfirmBtn" class="primary-btn" type="button">
-            CONFIRM
-          </button>
-
-          <button id="modalCancelBtn" class="secondary-btn" type="button">
-            CANCEL
-          </button>
-        </div>
-      </div>
+    <div class="audio-controls">
+      <button id="toggleMusicBtn" class="audio-btn" type="button">♫ MUSIC: ON</button>
+      <button id="toggleSfxBtn" class="audio-btn" type="button">🔊 SFX: ON</button>
     </div>
-
-    <!-- TOAST NOTIFICATIONS -->
-    <div id="toastMessage" class="toast-message" role="status" aria-live="polite"></div>
-
   </div>
 
-  <!-- SCRIPTS -->
-  <script src="sound.js"></script>
-  <script src="app.js"></script>
+  <!-- WELCOME -->
+  <section id="screenWelcome" class="screen active">
+    <div class="welcome-content">
+      <div class="logo-wrap">
+        <img src="assets/1798242544933.png" alt="BET ON IT" class="main-logo">
+      </div>
 
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(error => {
-          console.warn("Service worker registration failed:", error);
-        });
+      <div class="welcome-tagline">THINK FAST. BID BIG. PROVE IT.</div>
+
+      <div class="welcome-description">
+        How many can you name?<br>
+        Put your knowledge on the line.
+      </div>
+
+      <div id="gameModeChoices" class="game-mode-options">
+        <button class="game-mode-option selected" type="button" data-game-mode="classic">
+          <span class="game-mode-icon">🎯</span>
+          <span class="game-mode-info">
+            <strong>CLASSIC</strong>
+            <span>Bid on categories and take on the challenge.</span>
+          </span>
+        </button>
+
+        <button class="game-mode-option" type="button" data-game-mode="swipe">
+          <span class="game-mode-icon">👆</span>
+          <span class="game-mode-info">
+            <strong>SWIPE</strong>
+            <span>Quick-fire category cards.</span>
+          </span>
+        </button>
+
+        <button class="game-mode-option" type="button" data-game-mode="challenge">
+          <span class="game-mode-icon">⚡</span>
+          <span class="game-mode-info">
+            <strong>CHALLENGE CARDS</strong>
+            <span>Take on a deck of standalone challenges.</span>
+          </span>
+        </button>
+      </div>
+
+      <button id="startGameBtn" class="primary-btn large-btn" type="button">
+        LET'S PLAY! <span class="btn-arrow">▶</span>
+      </button>
+
+      <div class="welcome-footer">A CATEGORY BIDDING PARTY GAME</div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <section id="screenRules" class="screen">
+    <div class="screen-heading">
+      <div class="eyebrow">BEFORE YOU PLAY</div>
+      <h1>HOW TO PLAY</h1>
+      <p>Big bids. Bigger brains. No backing out!</p>
+    </div>
+
+    <div class="rules-list">
+      <article class="rule-card">
+        <div class="rule-number">01</div>
+        <div class="rule-content">
+          <h3>REVEAL A CATEGORY</h3>
+          <p>A category appears. Everyone gets a chance to think about how many valid answers they can name.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-number">02</div>
+        <div class="rule-content">
+          <h3>PLACE YOUR BET</h3>
+          <p>Take turns bidding. Raise the number if you think you can name more, or pass if you want out.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-number">03</div>
+        <div class="rule-content">
+          <h3>TAKE THE CHALLENGE</h3>
+          <p>The highest bidder gets the selected time to name at least the number they bid.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-number">04</div>
+        <div class="rule-content">
+          <h3>WIN OR LOSE POINTS</h3>
+          <p>The group decides whether the challenge was successful. Success earns the points bid. Failure loses those points.</p>
+        </div>
+      </article>
+
+      <article class="rule-card">
+        <div class="rule-number">05</div>
+        <div class="rule-content">
+          <h3>CLAIM THE CROWN</h3>
+          <p>Keep playing and building your score. The player or team with the highest score wins!</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="rules-note">
+      <span>★</span> No answer counter. Your group judges each challenge!
+    </div>
+
+    <button id="rulesContinueBtn" class="primary-btn" type="button">GOT IT — LET'S GO!</button>
+    <button id="rulesBackBtn" class="text-btn" type="button">BACK</button>
+  </section>
+
+  <!-- PLAYER SETUP -->
+  <section id="screenPlayers" class="screen">
+    <div class="screen-heading">
+      <div class="eyebrow">BUILD YOUR LINE-UP</div>
+      <h1>WHO'S PLAYING?</h1>
+      <p>Play solo or add your friends and teams.</p>
+    </div>
+
+    <div class="setup-panel">
+      <div class="setup-section">
+        <label class="section-label">GAME MODE</label>
+        <div class="mode-options">
+          <button id="modeSoloBtn" class="mode-btn selected" type="button" data-mode="solo">
+            <span class="mode-icon">👤</span><span>SOLO</span>
+          </button>
+          <button id="modeGroupBtn" class="mode-btn" type="button" data-mode="group">
+            <span class="mode-icon">👥</span><span>PLAYERS / TEAMS</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="setup-section">
+        <label class="section-label" for="playerNameInput">ADD PLAYER OR TEAM</label>
+        <div class="player-input-row">
+          <input id="playerNameInput" type="text" maxlength="20" placeholder="Enter a name..." autocomplete="off">
+          <button id="addPlayerBtn" class="add-player-btn" type="button" aria-label="Add player">+</button>
+        </div>
+
+        <div class="avatar-picker">
+          <button id="avatarPrevBtn" class="avatar-arrow" type="button" aria-label="Previous avatar">◀</button>
+          <div class="avatar-preview">
+            <img id="selectedAvatar" src="assets/1798242549536.png" alt="Selected avatar">
+          </div>
+          <button id="avatarNextBtn" class="avatar-arrow" type="button" aria-label="Next avatar">▶</button>
+        </div>
+        <div class="avatar-caption">CHOOSE YOUR CHARACTER</div>
+      </div>
+
+      <div class="setup-section">
+        <div class="player-list-heading">
+          <label class="section-label">YOUR LINE-UP</label>
+          <span id="playerCount" class="player-count">1 PLAYER</span>
+        </div>
+        <div id="playerSetupList" class="player-setup-list"></div>
+      </div>
+    </div>
+
+    <div class="screen-actions">
+      <button id="playersContinueBtn" class="primary-btn" type="button">CONTINUE</button>
+      <button id="playersBackBtn" class="text-btn" type="button">BACK</button>
+    </div>
+  </section>
+
+  <!-- GAME OPTIONS -->
+  <section id="screenOptions" class="screen">
+    <div class="screen-heading">
+      <div class="eyebrow">MAKE IT YOUR GAME</div>
+      <h1>GAME OPTIONS</h1>
+      <p>Choose your themes, categories and difficulty.</p>
+    </div>
+
+    <div class="options-panel">
+
+      <!-- THEME SELECTION -->
+      <div class="setup-section">
+        <div class="category-selection-header">
+          <label class="section-label">CHOOSE YOUR THEMES</label>
+          <div class="category-selection-actions">
+            <button id="selectAllThemesBtn" type="button">SELECT ALL</button>
+            <button id="clearThemesBtn" type="button">CLEAR</button>
+          </div>
+        </div>
+
+        <p class="option-description">
+          Select one or more themes, or mix categories from across the game.
+        </p>
+
+        <div id="themeSelectionGrid" class="theme-selection-grid">
+          <!-- Themes generated by app.js -->
+        </div>
+      </div>
+
+      <!-- INDIVIDUAL CATEGORY SELECTION -->
+      <div class="setup-section">
+        <div class="category-selection-header">
+          <label class="section-label">INDIVIDUAL CATEGORIES</label>
+          <div class="category-selection-actions">
+            <button id="selectAllCategoriesBtn" type="button">SELECT ALL</button>
+            <button id="clearCategoriesBtn" type="button">CLEAR</button>
+          </div>
+        </div>
+
+        <p class="option-description">
+          Choose specific categories or use all categories within your selected themes.
+        </p>
+
+        <div id="categoryBrowser" class="category-browser">
+          <!-- Categories generated by app.js -->
+        </div>
+      </div>
+
+      <!-- SELECTION SUMMARY -->
+      <div id="selectionSummary" class="selection-summary">
+        <strong id="selectionCount">240 CATEGORIES AVAILABLE</strong>
+        <p id="selectionSummaryText">Choose the categories you want to play.</p>
+      </div>
+
+      <!-- DIFFICULTY -->
+      <div class="setup-section">
+        <label class="section-label">DIFFICULTY</label>
+        <p class="option-description">
+          Choose the difficulty of your categories. You can mix difficulties.
+        </p>
+
+        <div class="difficulty-options">
+          <button class="difficulty-btn difficulty-easy" type="button" data-difficulty="easy">
+            EASY
+          </button>
+          <button class="difficulty-btn difficulty-medium selected" type="button" data-difficulty="medium">
+            MEDIUM
+          </button>
+          <button class="difficulty-btn difficulty-hard" type="button" data-difficulty="hard">
+            HARD
+          </button>
+        </div>
+      </div>
+
+      <!-- TIMER -->
+      <div class="setup-section">
+        <label class="section-label">CHALLENGE TIMER</label>
+        <p class="option-description">How long will the highest bidder have?</p>
+
+        <div class="duration-options">
+          <button class="duration-btn selected" type="button" data-duration="30">
+            <strong>30</strong><span>SECONDS</span>
+          </button>
+          <button class="duration-btn" type="button" data-duration="45">
+            <strong>45</strong><span>SECONDS</span>
+          </button>
+          <button class="duration-btn" type="button" data-duration="60">
+            <strong>60</strong><span>SECONDS</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="screen-actions">
+      <button id="optionsContinueBtn" class="primary-btn" type="button">CONTINUE</button>
+      <button id="optionsBackBtn" class="text-btn" type="button">BACK</button>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION -->
+  <section id="screenConfirm" class="screen">
+    <div class="screen-heading">
+      <div class="eyebrow">READY TO PLAY?</div>
+      <h1>LET'S DO THIS!</h1>
+      <p>Check your game setup before starting.</p>
+    </div>
+
+    <div class="confirmation-panel">
+      <div class="confirmation-item">
+        <span class="confirmation-label">GAME MODE</span>
+        <strong id="confirmMode">SOLO</strong>
+      </div>
+      <div class="confirmation-item">
+        <span class="confirmation-label">PLAYERS / TEAMS</span>
+        <strong id="confirmPlayerCount">1</strong>
+      </div>
+      <div class="confirmation-item">
+        <span class="confirmation-label">CATEGORIES</span>
+        <strong id="confirmCategory">ALL CATEGORIES</strong>
+      </div>
+      <div class="confirmation-item">
+        <span class="confirmation-label">DIFFICULTY</span>
+        <strong id="confirmDifficulty">MIXED</strong>
+      </div>
+      <div class="confirmation-item">
+        <span class="confirmation-label">CHALLENGE TIME</span>
+        <strong id="confirmDuration">30 SECONDS</strong>
+      </div>
+      <div class="confirmation-players">
+        <span class="confirmation-label">YOUR LINE-UP</span>
+        <div id="confirmPlayerList" class="confirm-player-list"></div>
+      </div>
+    </div>
+
+    <div class="screen-actions">
+      <button id="beginGameBtn" class="primary-btn large-btn" type="button">START THE GAME!</button>
+      <button id="confirmBackBtn" class="text-btn" type="button">CHANGE SETUP</button>
+    </div>
+  </section>
+
+  <!-- CLASSIC GAME -->
+  <section id="screenPlay" class="screen">
+    <header class="game-header">
+      <div class="game-header-left">
+        <div class="game-logo-small">BET <span>ON IT!</span></div>
+        <div id="roundDisplay" class="round-display">ROUND 1</div>
+      </div>
+      <button id="showScoreboardBtn" class="scoreboard-toggle" type="button">🏆 SCORES</button>
+    </header>
+
+    <div id="scoreboardPanel" class="scoreboard-panel">
+      <div class="scoreboard-title">
+        <h2>LEADERBOARD</h2>
+        <button id="closeScoreboardBtn" type="button" class="close-btn">✕</button>
+      </div>
+      <div id="gamePlayerGrid" class="game-player-grid"></div>
+    </div>
+
+    <div class="game-content">
+      <div class="card-area">
+        <div class="card-stack-container" id="cardStackContainer">
+          <div class="card-shadow card-shadow-back"></div>
+          <div class="card-shadow card-shadow-middle"></div>
+
+          <article id="activeCard" class="game-card">
+            <div class="card-topline">
+              <span class="card-brand">BET ON IT!</span>
+              <span class="card-star">★</span>
+            </div>
+
+            <div class="card-content">
+              <div id="categoryBadge" class="category-badge">CATEGORY</div>
+              <h2 id="categoryDisplay">READY?</h2>
+              <p id="cardInstruction" class="card-instruction">GET READY TO BID!</p>
+            </div>
+
+            <div class="card-bottomline">
+              <span>THINK FAST</span><span>★</span><span>PLAY SMART</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="cardHint" class="card-hint">REVEAL YOUR NEXT CATEGORY</div>
+      </div>
+
+      <div class="card-controls">
+        <button id="nextCardBtn" class="primary-btn" type="button">REVEAL CATEGORY</button>
+        <button id="skipCardBtn" class="secondary-btn" type="button">SKIP CATEGORY</button>
+      </div>
+
+      <section id="biddingPanel" class="bidding-panel">
+        <div class="panel-heading">
+          <span class="eyebrow">PLACE YOUR BET</span>
+          <h2>HOW MANY CAN YOU NAME?</h2>
+        </div>
+        <div id="bidStatus" class="bid-status">WAITING TO START BIDDING</div>
+
+        <div class="bid-display-area">
+          <button id="wagerMinus" class="wager-adjust" type="button" aria-label="Decrease bid">−</button>
+          <div class="wager-number">
+            <span id="wagerDisplay">1</span>
+            <small>POINTS</small>
+          </div>
+          <button id="wagerPlus" class="wager-adjust" type="button" aria-label="Increase bid">+</button>
+        </div>
+
+        <div id="currentBidText" class="current-bid-text">NO BID YET</div>
+
+        <div class="bid-action-buttons">
+          <button id="placeBidBtn" class="primary-btn" type="button">PLACE BID</button>
+          <button id="passBidBtn" class="secondary-btn" type="button">PASS</button>
+        </div>
+      </section>
+
+      <section id="challengePanel" class="challenge-panel">
+        <div class="challenge-heading">
+          <span class="eyebrow">THE CHALLENGE IS ON</span>
+          <h2 id="challengePlayerName">PLAYER</h2>
+          <p id="challengeInstruction">NAME AT LEAST 1 ANSWER!</p>
+        </div>
+
+        <div id="timerDisplay" class="timer-display">30</div>
+        <div class="timer-label">SECONDS REMAINING</div>
+
+        <div class="timer-controls">
+          <button id="startTimerBtn" class="primary-btn" type="button">START TIMER</button>
+          <button id="pauseTimerBtn" class="secondary-btn" type="button">PAUSE</button>
+        </div>
+
+        <div id="timerMessage" class="timer-message">GET READY!</div>
+
+        <div id="challengeResultControls" class="challenge-result-controls">
+          <div class="result-heading">DID THEY COMPLETE THE CHALLENGE?</div>
+          <button id="challengeSuccessBtn" class="success-btn" type="button">✓ CHALLENGE SUCCESS</button>
+          <button id="challengeFailedBtn" class="failed-btn" type="button">✕ CHALLENGE FAILED</button>
+        </div>
+      </section>
+
+      <section id="roundResultPanel" class="round-result-panel">
+        <div id="roundResultIcon" class="round-result-icon">★</div>
+        <h2 id="roundResultTitle">ROUND COMPLETE</h2>
+        <p id="roundResultMessage"></p>
+        <div id="roundPointsChange" class="round-points-change"></div>
+        <button id="continueRoundBtn" class="primary-btn" type="button">NEXT ROUND</button>
+      </section>
+    </div>
+
+    <footer class="game-footer">
+      <button id="finishGameBtn" class="finish-game-btn" type="button">🏆 END GAME</button>
+      <button id="quitGameBtn" class="quit-game-btn" type="button">QUIT GAME</button>
+    </footer>
+  </section>
+
+  <!-- SWIPE MODE -->
+  <section id="screenSwipe" class="screen">
+    <div class="swipe-mode-shell">
+      <header class="swipe-mode-header">
+        <h1>SWIPE MODE</h1>
+        <p>Quick-fire categories. Keep the game moving!</p>
+      </header>
+
+      <div id="swipeCategorySelectContainer">
+        <select id="swipeCategorySelect" class="swipe-category-select">
+          <option value="ALL">ALL CATEGORIES</option>
+        </select>
+      </div>
+
+      <div id="swipeCard" class="swipe-card">
+        <div id="swipeCardTheme" class="swipe-card-theme">CATEGORY</div>
+        <div id="swipeCardContent" class="swipe-card-content">READY?</div>
+        <div id="swipeCardHint" class="swipe-card-hint">SWIPE OR USE THE BUTTONS</div>
+      </div>
+
+      <div id="swipeDeckFinished" class="swipe-deck-finished hidden">
+        DECK COMPLETE!
+      </div>
+
+      <div class="swipe-action-buttons">
+        <button id="swipeDiscardBtn" class="failed-btn swipe-discard-btn" type="button">✕ SKIP</button>
+        <button id="swipeNextBtn" class="success-btn swipe-next-btn" type="button">✓ NEXT</button>
+      </div>
+
+      <button id="swipeRevealBtn" class="primary-btn swipe-reveal-btn" type="button">REVEAL CATEGORY</button>
+
+      <div class="game-footer">
+        <button id="swipeFinishBtn" class="finish-game-btn" type="button">FINISH</button>
+        <button id="swipeBackBtn" class="quit-game-btn" type="button">BACK TO HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGE CARDS MODE -->
+  <section id="screenChallengeCards" class="screen">
+    <div class="challenge-cards-shell">
+      <header class="challenge-cards-header">
+        <div class="eyebrow">SPECIAL GAME MODE</div>
+        <h1>⚡ CHALLENGE CARDS</h1>
+        <p>Draw a challenge. Take it on. Earn your points.</p>
+      </header>
+
+      <div class="game-header">
+        <div>
+          <div class="game-logo-small">BET <span>ON IT!</span></div>
+          <div id="challengeCardsRound" class="round-display">CARD 1</div>
+        </div>
+        <button id="challengeCardsScoresBtn" class="scoreboard-toggle" type="button">🏆 SCORES</button>
+      </div>
+
+      <div id="challengeCardsScoreboard" class="scoreboard-panel">
+        <div class="scoreboard-title">
+          <h2>LEADERBOARD</h2>
+          <button id="challengeCardsCloseScoresBtn" class="close-btn" type="button">✕</button>
+        </div>
+        <div id="challengeCardsPlayerGrid" class="game-player-grid"></div>
+      </div>
+
+      <article id="challengeCard" class="challenge-card">
+        <div class="challenge-card-top">
+          <span>BET ON IT!</span>
+          <span>★</span>
+        </div>
+
+        <div class="challenge-card-content">
+          <div id="challengeCardCategory" class="challenge-card-category">CHALLENGE</div>
+          <h2 id="challengeCardTitle" class="challenge-card-title">READY?</h2>
+          <p id="challengeCardDescription" class="challenge-card-description">DRAW YOUR FIRST CHALLENGE</p>
+          <span id="challengeCardDifficulty" class="difficulty-badge medium">MEDIUM</span>
+        </div>
+
+        <div class="challenge-card-bottom">
+          <span>TAKE THE RISK</span>
+          <span>★</span>
+          <span>WIN POINTS</span>
+        </div>
+      </article>
+
+      <div id="challengeCardTimerPanel" class="challenge-card-timer hidden">
+        <div id="challengeCardTimerDisplay" class="challenge-card-timer-display">30</div>
+        <div class="challenge-card-timer-label">SECONDS REMAINING</div>
+        <div class="timer-controls">
+          <button id="challengeCardStartTimerBtn" class="primary-btn" type="button">START</button>
+          <button id="challengeCardPauseTimerBtn" class="secondary-btn" type="button">PAUSE</button>
+        </div>
+      </div>
+
+      <div id="challengeCardResult" class="challenge-card-result hidden">
+        <h2 id="challengeCardResultTitle">CHALLENGE COMPLETE</h2>
+        <p id="challengeCardResultMessage"></p>
+        <div id="challengeCardPointsChange" class="round-points-change"></div>
+      </div>
+
+      <div id="challengeCardControls" class="challenge-card-controls">
+        <button id="drawChallengeCardBtn" class="primary-btn large-btn" type="button">DRAW CHALLENGE</button>
+        <button id="completeChallengeCardBtn" class="success-btn hidden" type="button">✓ SUCCESS</button>
+        <button id="failChallengeCardBtn" class="failed-btn hidden" type="button">✕ FAILED</button>
+        <button id="nextChallengeCardBtn" class="primary-btn hidden" type="button">NEXT CARD</button>
+      </div>
+
+      <footer class="game-footer">
+        <button id="finishChallengeCardsBtn" class="finish-game-btn" type="button">🏆 END GAME</button>
+        <button id="quitChallengeCardsBtn" class="quit-game-btn" type="button">QUIT GAME</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- CELEBRATION -->
+  <section id="screenCelebration" class="screen">
+    <div class="celebration-content">
+      <div class="celebration-stars">✦ ★ ✦</div>
+      <div class="eyebrow">GAME OVER</div>
+      <h1 id="winnerHeading">WE HAVE A WINNER!</h1>
+      <div class="winner-trophy">🏆</div>
+
+      <div class="winner-card">
+        <div class="winner-label">CHAMPION</div>
+        <div id="winnerName" class="winner-name">PLAYER 1</div>
+        <div id="winnerScore" class="winner-score">0 POINTS</div>
+      </div>
+
+      <div class="final-standings">
+        <h2>FINAL STANDINGS</h2>
+        <div id="finalStandingsList" class="final-standings-list"></div>
+      </div>
+
+      <div class="celebration-actions">
+        <button id="playAgainBtn" class="primary-btn large-btn" type="button">PLAY AGAIN</button>
+        <button id="backToHomeBtn" class="secondary-btn" type="button">BACK TO HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="gameModal" class="game-modal">
+    <div class="modal-box">
+      <div id="modalIcon" class="modal-icon">!</div>
+      <h2 id="modalTitle">ARE YOU SURE?</h2>
+      <p id="modalMessage">Do you want to continue?</p>
+      <div class="modal-actions">
+        <button id="modalConfirmBtn" class="primary-btn" type="button">CONFIRM</button>
+        <button id="modalCancelBtn" class="secondary-btn" type="button">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite"></div>
+
+</div>
+
+<script src="sound.js"></script>
+<script src="app.js"></script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("sw.js").catch(error => {
+        console.warn("Service worker registration failed:", error);
       });
-    }
-  </script>
+    });
+  }
+</script>
+
 </body>
 </html>
