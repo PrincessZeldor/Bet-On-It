@@ -1399,6 +1399,9 @@ function showRoundScoreEntry() {
   }
 
   challengeActive = false;
+   getElement("screenPlay")
+  ?.querySelector(".game-content")
+  ?.classList.remove("challenge-live-layout");
   stopClassicTimer();
    setButtonDisabled("finishRoundBtn", true);
 
