@@ -3444,3 +3444,84 @@ select option {
   }
 }
 
+
+/* =====================================
+   BET ON IT — SCORE CELEBRATION
+===================================== */
+
+#roundScorePanel .score-total-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 22px auto;
+  padding: 25px 15px;
+  border: 2px solid rgba(255, 216, 77, 0.55);
+  border-radius: 20px;
+  background:
+    radial-gradient(circle, rgba(255, 216, 77, 0.16), transparent 75%),
+    #151d36;
+  box-shadow:
+    0 0 0 5px rgba(255, 216, 77, 0.06),
+    0 0 30px rgba(255, 216, 77, 0.13);
+  animation: scoreCelebration 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+#roundScorePanel .score-total-display strong {
+  color: var(--yellow);
+  font-size: clamp(48px, 13vw, 68px);
+  font-weight: 900;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 25px rgba(255, 216, 77, 0.35);
+}
+
+#roundScorePanel .score-total-display span {
+  color: #c4cbe0;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+@keyframes scoreCelebration {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* NEXT ROUND BUTTON */
+
+#roundScorePanel button {
+  transition: transform 0.2s ease, box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+#roundScorePanel button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+#roundScorePanel button:active {
+  transform: scale(0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #roundScorePanel .score-total-display {
+    animation: none;
+  }
+
+  #roundScorePanel button {
+    transition: none;
+  }
+}
