@@ -371,6 +371,7 @@ let selectedAvatarIdx = 0;
 
 let currentBidderIndex = 0;
 let highestBidderIndex = -1;
+let selectedPlayerIndex = -1;
 let highestBid = 0;
 let eligibleBidders = [];
 
@@ -1123,8 +1124,8 @@ function dealCard() {
         activeCard.classList.add("card-deal-animation");
       }
 
-      showElement("biddingPanel");
-      startBiddingRound();
+      hideElement("biddingPanel");
+startPlayerSelection();
       updateClassicDiscardButton();
       playSound("card");
     });
@@ -1170,30 +1171,58 @@ function discardCard() {
    CLASSIC BIDDING
    ========================================================= */
 
-function startBiddingRound() {
-  highestBid = 0;
-  highestBidderIndex = -1;
-  wager = 1;
+function startPlayerSelection() {
+  biddingActive = false;
+  selectedPlayerIndex = -1;
 
-  eligibleBidders = players.map((player, index) => index);
-  currentBidderIndex = eligibleBidders[0];
-  biddingActive = true;
+  hideElement("biddingPanel");
 
-  updateBidDisplay();
+  let panel = getElement("playerTurnPanel");
 
-  setText(
-    "bidStatus",
-    players.length === 1
-      ? players[0].name + " — PLACE YOUR BID"
-      : players[currentBidderIndex].name + " — YOUR TURN"
-  );
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "playerTurnPanel";
+    panel.className = "bidding-panel";
 
-  setText("currentBidText", "NO BID YET — START THE BIDDING");
+    const challengePanel = getElement("challengePanel");
 
-  setButtonDisabled("placeBidBtn", false);
-  setButtonDisabled("passBidBtn", false);
+    if (challengePanel) {
+      challengePanel.parentNode.insertBefore(panel, challengePanel);
+    } else {
+      getElement("cardStackContainer")?.parentNode.appendChild(panel);
+    }
+  }
 
-  updateClassicDiscardButton();
+  panel.innerHTML = `
+    <div class="panel-heading">
+      <span class="eyebrow">YOUR TURN</span>
+      <h2>WHO IS PLAYING THIS ROUND?</h2>
+    </div>
+    <div id="playerTurnChoices" class="player-turn-choices"></div>
+  `;
+
+  const choices = getElement("playerTurnChoices");
+
+  players.forEach((player, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "primary-btn player-turn-btn";
+    button.textContent = player.name;
+
+    button.addEventListener("click", () => {
+      if (selectedPlayerIndex !== -1 || challengeActive) return;
+
+      selectedPlayerIndex = index;
+      panel.style.display = "none";
+
+      startChallenge(index);
+    });
+
+    choices.appendChild(button);
+  });
+
+  panel.style.display = "";
+  playSound("select");
 }
 
 function updateBidDisplay() {
@@ -1312,38 +1341,38 @@ function finishBidding() {
   startChallenge();
 }
 
-function startChallenge() {
+function startChallenge(playerIndex) {
+  selectedPlayerIndex = playerIndex;
   challengeActive = true;
-  stopClassicTimer();
 
+  stopClassicTimer();
   timeLeft = duration;
 
-  const challenger = players[highestBidderIndex];
+  const challenger = players[selectedPlayerIndex];
 
   if (!challenger) {
     challengeActive = false;
-    showToast("CHALLENGER NOT FOUND");
+    showToast("PLAYER NOT FOUND");
     return;
   }
 
   setText("challengePlayerName", challenger.name.toUpperCase());
-  setText(
-    "challengeInstruction",
-    "NAME AT LEAST " + highestBid + " VALID ANSWERS!"
-  );
+  setText("challengeInstruction", "TAKE ON THE CATEGORY!");
 
   setText("timerDisplay", String(timeLeft));
   setText("timerMessage", "GET READY!");
 
   setText(
     "cardInstruction",
-    challenger.name.toUpperCase() + " MUST NAME " + highestBid + "!"
+    challenger.name.toUpperCase() + " IS PLAYING!"
   );
 
+  hideElement("playerTurnPanel");
   hideElement("biddingPanel");
   hideElement("nextCardBtn");
+  hideElement("challengeResultControls");
+
   showElement("challengePanel");
-  showElement("challengeResultControls");
 
   setButtonDisabled("startTimerBtn", false);
   setButtonDisabled("pauseTimerBtn", true);
@@ -1356,7 +1385,6 @@ function startChallenge() {
   updateClassicDiscardButton();
   playSound("challenge");
 }
-
 /* =========================================================
    CLASSIC TIMER
    ========================================================= */
