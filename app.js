@@ -583,6 +583,7 @@ function showToast(message) {
   }, 2400);
 }
 
+
 function openModal(title, message, confirmText, action, icon = "!") {
   setText("modalTitle", title);
   setText("modalMessage", message);
@@ -590,8 +591,21 @@ function openModal(title, message, confirmText, action, icon = "!") {
   setText("modalIcon", icon);
 
   modalConfirmAction = typeof action === "function" ? action : null;
+
+  const confirmButton = getElement("modalConfirmBtn");
+  const cancelButton = getElement("modalCancelBtn");
+
+  if (confirmButton) {
+    confirmButton.onclick = confirmModal;
+  }
+
+  if (cancelButton) {
+    cancelButton.onclick = closeModal;
+  }
+
   getElement("gameModal")?.classList.add("show");
 }
+
 
 function closeModal() {
   getElement("gameModal")?.classList.remove("show");
