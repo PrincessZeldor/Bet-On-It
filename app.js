@@ -740,19 +740,23 @@ function createAdvancedOptions() {
     return;
   }
 
-    // Hide the older category controls so only the advanced
-  // category selector is displayed.
+    
+  // Hide the old category and difficulty controls so the
+  // advanced selector is the only setup interface shown.
   const legacyCategorySections = [
     getElement("themeSelectionGrid")?.closest(".setup-section"),
     getElement("categoryBrowser")?.closest(".setup-section"),
-    getElement("selectionSummary")
+    getElement("selectionSummary"),
+    getElement("screenOptions")?.querySelector(".difficulty-options")
+      ?.closest(".setup-section")
   ];
 
   legacyCategorySections.forEach(section => {
     if (section) {
       section.style.display = "none";
     }
-  }); 
+  });
+
   const panel = document.createElement("div");
   panel.id = "advancedOptionsPanel";
   panel.className = "setup-section advanced-options-panel";
