@@ -3871,3 +3871,166 @@ select option {
   }
 }
 
+
+/* =========================================
+   BET ON IT — NEW CLASSIC RULES DESIGN
+   ========================================= */
+
+#screenRules {
+  padding-bottom: 18px;
+}
+
+.classic-rules-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 22px 14px 20px;
+  margin-bottom: 17px;
+  border: 1px solid #39466d;
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 50% 0%, #394777 0%, transparent 70%),
+    linear-gradient(145deg, #20294a, #11172f);
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+
+.classic-rules-eyebrow {
+  color: #ffd84d;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.classic-rules-hero h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(30px, 8vw, 43px);
+  font-weight: 1000;
+  letter-spacing: -1.5px;
+  text-shadow: 0 3px 0 #30395d;
+}
+
+.classic-rules-tagline {
+  margin-top: 7px;
+  color: #ffd84d;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.classic-rules-hero p {
+  margin: 9px 0 0;
+  color: #c3cbe1;
+  font-size: 12px;
+}
+
+.classic-rules-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.classic-rule-tile {
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid #394568;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #252e50, #171d38);
+  box-shadow: 0 5px 13px rgba(0, 0, 0, 0.18);
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.classic-rule-tile:active {
+  transform: scale(0.98);
+}
+
+.classic-rule-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 9px;
+}
+
+.classic-rule-number {
+  color: #ffd84d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.classic-rule-icon {
+  font-size: 25px;
+}
+
+.classic-rule-tile h3 {
+  margin: 0 0 6px;
+  color: #ffd84d;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.7px;
+}
+
+.classic-rule-tile p {
+  margin: 0;
+  color: #c3cbe1;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.classic-golden-rule {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px;
+  margin-top: 13px;
+  border: 1px solid #8b7131;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #40351d, #28243a);
+}
+
+.classic-golden-rule > span {
+  color: #ffd84d;
+  font-size: 23px;
+}
+
+.classic-golden-rule strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #ffd84d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.classic-golden-rule p {
+  margin: 0;
+  color: #f0e7cf;
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+#screenRules .screen-actions {
+  margin-top: 17px;
+}
+
+#screenRules .screen-actions .primary-btn {
+  width: 100%;
+}
+
+#screenRules .screen-actions .text-btn {
+  margin-top: 8px;
+}
+
+@media (max-width: 340px) {
+  .classic-rule-tile {
+    padding: 10px;
+  }
+
+  .classic-rule-tile p {
+    font-size: 10px;
+  }
+
+  .classic-rule-icon {
+    font-size: 21px;
+  }
+}
