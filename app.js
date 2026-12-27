@@ -1695,6 +1695,7 @@ function nextRound() {
    SCOREBOARD AND END GAME
    ========================================================= */
 
+
 function renderScoreboard() {
   const grid = getElement("gamePlayerGrid");
   if (!grid) return;
@@ -1706,19 +1707,42 @@ function renderScoreboard() {
       ...player,
       originalIndex: index
     }))
-    .sort((a, b) => b.score - a.score);
+    .sort((a, b) => b.score - a.score || a.originalIndex - b.originalIndex);
+
+  const topScore = sortedPlayers[0]?.score || 0;
+  let previousScore = null;
+  let currentRank = 0;
 
   sortedPlayers.forEach((player, position) => {
+    if (topScore > 0) {
+      if (player.score !== previousScore) {
+        currentRank = position + 1;
+      }
+    } else {
+      currentRank = position + 1;
+    }
+
+    previousScore = player.score;
+
     const item = document.createElement("div");
     item.className = "score-player";
 
-    if (position === 0 && player.score > 0) {
+    if (topScore > 0 && player.score === topScore) {
       item.classList.add("score-leader");
+    }
+
+    if (currentRank <= 3) {
+      item.classList.add("rank-" + currentRank);
     }
 
     const rank = document.createElement("span");
     rank.className = "score-rank";
-    rank.textContent = position + 1;
+
+    rank.textContent =
+      currentRank === 1 && topScore > 0 ? "🥇" :
+      currentRank === 2 && topScore > 0 ? "🥈" :
+      currentRank === 3 && topScore > 0 ? "🥉" :
+      String(currentRank);
 
     const name = document.createElement("span");
     name.className = "score-name";
@@ -1733,106 +1757,6 @@ function renderScoreboard() {
   });
 }
 
-function toggleScoreboard() {
-  getElement("scoreboardPanel")?.classList.toggle("show");
-}
-
-function closeScoreboard() {
-  getElement("scoreboardPanel")?.classList.remove("show");
-}
-
-function finishGame() {
-  stopAllTimers();
-
-  biddingActive = false;
-  challengeActive = false;
-
-  updateClassicDiscardButton();
-  openCelebration();
-}
-
-function openCelebration() {
-  stopMusic();
-
-  const sortedPlayers = [...players].sort(
-    (a, b) => b.score - a.score
-  );
-
-  const topScore = sortedPlayers.length
-    ? sortedPlayers[0].score
-    : 0;
-
-  const winners = sortedPlayers.filter(
-    player => player.score === topScore
-  );
-
-  const winnerNames = winners
-    .map(player => player.name)
-    .join(" & ");
-
-  setText(
-    "winnerHeading",
-    winners.length > 1 ? "IT'S A TIE!" : "WE HAVE A WINNER!"
-  );
-
-  setText("winnerName", winnerNames);
-
-  setText(
-    "winnerScore",
-    topScore + (topScore === 1 ? " POINT" : " POINTS")
-  );
-
-  const list = getElement("finalStandingsList");
-
-  if (list) {
-    list.innerHTML = "";
-
-    sortedPlayers.forEach((player, index) => {
-      const row = document.createElement("div");
-      row.className = "final-standing-item";
-
-      const rank = document.createElement("span");
-      rank.className = "final-rank";
-      rank.textContent = index + 1;
-
-      const name = document.createElement("span");
-      name.className = "final-player-name";
-      name.textContent = player.name;
-
-      const score = document.createElement("strong");
-      score.className = "final-player-score";
-      score.textContent = player.score + " PTS";
-
-      row.append(rank, name, score);
-      list.appendChild(row);
-    });
-  }
-
-  showScreen("screenCelebration");
-  playSound("victory");
-}
-
-function playAgain() {
-  players.forEach(player => {
-    player.score = 0;
-  });
-
-  if (activePlayMode === "challenge") {
-    startChallengeCardsMode();
-  } else {
-    beginGame();
-  }
-}
-
-function backToHome() {
-  stopAllTimers();
-  stopMusic();
-
-  activePlayMode = "classic";
-  resetRoundState();
-
-  showScreen("screenWelcome");
-}
 
 /* =========================================================
    SWIPE MODE — SCREEN SETUP
