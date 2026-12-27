@@ -1433,6 +1433,11 @@ function showRoundScoreEntry() {
       step="1"
       value="0"
     >
+    <div class="quick-score-buttons">
+  <button type="button" class="quick-score-btn" data-points="1">+1</button>
+  <button type="button" class="quick-score-btn" data-points="5">+5</button>
+  <button type="button" class="quick-score-btn" data-points="10">+10</button>
+</div>
     <button id="saveRoundScoreBtn" class="primary-btn">
       SAVE SCORE
     </button>
@@ -1441,6 +1446,17 @@ function showRoundScoreEntry() {
   setText("roundScorePlayer", player.name.toUpperCase());
 
   panel.style.display = "";
+
+   const scoreInput = getElement("roundScoreInput");
+
+panel.querySelectorAll(".quick-score-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const current = Number(scoreInput.value) || 0;
+    const addition = Number(button.dataset.points);
+
+    scoreInput.value = current + addition;
+  });
+});
 
   getElement("saveRoundScoreBtn").addEventListener("click", () => {
     const input = getElement("roundScoreInput");
@@ -1457,13 +1473,20 @@ function showRoundScoreEntry() {
       renderScoreboard();
     }
 
-    panel.innerHTML = `
-      <h2>SCORE SAVED!</h2>
-      <p>${player.name} earned ${score} points.</p>
-      <button id="continueNextRoundBtn" class="primary-btn">
-        NEXT ROUND
-      </button>
-    `;
+    const updatedTotal = Number(player.score) || 0;
+
+panel.innerHTML = `
+  <h2>SCORE SAVED!</h2>
+  <p>${player.name} earned ${score} points this round.</p>
+  <div class="score-total-display">
+    <span>UPDATED TOTAL</span>
+    <strong>${updatedTotal}</strong>
+    <span>POINTS</span>
+  </div>
+  <button id="continueNextRoundBtn" class="primary-btn">
+    NEXT ROUND
+  </button>
+`;
 
     getElement("continueNextRoundBtn").addEventListener("click", () => {
       panel.style.display = "none";
