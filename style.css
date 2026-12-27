@@ -2541,3 +2541,51 @@ select option {
   background: #ff537d;
   color: white;
 }
+/* QUICK SCORE ENTRY */
+
+.quick-score-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 16px auto;
+}
+
+.quick-score-btn {
+  flex: 1;
+  max-width: 90px;
+  min-height: 48px;
+  border: 2px solid #42e8ad;
+  border-radius: 12px;
+  background: transparent;
+  color: #42e8ad;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.quick-score-btn:hover {
+  background: #42e8ad;
+  color: #101020;
+}
+
+.score-total-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin: 24px auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(66, 232, 173, 0.1);
+}
+
+.score-total-display strong {
+  font-size: 42px;
+  color: #42e8ad;
+}
+
+.score-total-display span {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
