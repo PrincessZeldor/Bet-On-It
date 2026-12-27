@@ -3210,3 +3210,30 @@ select option {
   }
 }
 
+
+/* =====================================
+   LIVE CHALLENGE — REMOVE EXTRA LABELS
+===================================== */
+
+/* Hide the player-playing message on the card */
+.challenge-live-layout #cardInstruction {
+  display: none !important;
+}
+
+/* Remove BET ON IT and ROUND 1 from the top header.
+   Keep the scoreboard button visible. */
+.challenge-live-layout .game-header-left {
+  display: none !important;
+}
+
+.challenge-live-layout .game-header {
+  display: flex;
+  justify-content: flex-end;
+  min-height: 0;
+  margin-bottom: 8px;
+}
+
+/* Remove GET READY and other status text below timer */
+.challenge-live-layout #timerMessage {
+  display: none !important;
+}
