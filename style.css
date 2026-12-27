@@ -2523,3 +2523,21 @@ select option {
   min-height: 54px;
   margin-top: 12px;
 }
+#finishRoundBtn {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  min-height: 50px;
+  margin: 16px auto;
+  border: 2px solid #ff537d;
+  border-radius: 12px;
+  background: transparent;
+  color: #ff537d;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#finishRoundBtn:hover {
+  background: #ff537d;
+  color: white;
+}
