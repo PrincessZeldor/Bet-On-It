@@ -2405,3 +2405,68 @@ select option {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* CLASSIC — THREE DIFFICULTY CARDS */
+
+.classic-card-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  margin: 16px auto;
+}
+
+.classic-choice-card {
+  --choice-accent: #42e8ad;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 180px;
+  padding: 16px 6px;
+  border: 2px solid var(--choice-accent);
+  border-radius: 16px;
+  background: linear-gradient(160deg, #24243f, #101020);
+  color: var(--choice-accent);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 800;
+  box-shadow: 0 0 16px color-mix(
+    in srgb, var(--choice-accent) 25%, transparent
+  );
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.classic-choice-card span:first-child {
+  font-size: clamp(9px, 2vw, 13px);
+  color: #fff;
+}
+
+.classic-choice-card strong {
+  font-size: clamp(32px, 7vw, 56px);
+}
+
+.classic-choice-card span:last-child {
+  font-size: clamp(11px, 2.5vw, 16px);
+}
+
+.choice-medium {
+  --choice-accent: #ffd15a;
+}
+
+.choice-hard {
+  --choice-accent: #ff537d;
+}
+
+.classic-choice-card:hover,
+.classic-choice-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 0 22px color-mix(
+    in srgb, var(--choice-accent) 45%, transparent
+  );
+}
+
+.classic-choice-card:active {
+  transform: scale(0.96);
+}
