@@ -2853,3 +2853,148 @@ select option {
     transition: none;
   }
 }
+
+
+/* =====================================
+   BET ON IT — CHALLENGE & COUNTDOWN
+===================================== */
+
+.challenge-panel {
+  position: relative;
+  overflow: hidden;
+  margin-top: 22px;
+  padding: 25px 20px;
+  border: 1px solid rgba(255, 216, 77, 0.3);
+  border-radius: 22px;
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      rgba(255, 216, 77, 0.12),
+      transparent 55%
+    ),
+    linear-gradient(145deg, #252e50, #11172d);
+  box-shadow: 0 14px 35px rgba(0, 0, 0, 0.3);
+}
+
+.challenge-panel h2,
+.challenge-panel h3 {
+  color: var(--yellow);
+  text-align: center;
+  letter-spacing: 1.5px;
+}
+
+.challenge-panel {
+  text-align: center;
+}
+
+#challengePlayer,
+#challengePlayerName {
+  color: #fff;
+  font-weight: 900;
+  text-shadow: 0 0 18px rgba(255, 216, 77, 0.2);
+}
+
+/* Main countdown display */
+#timerDisplay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 150px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 4px solid var(--yellow);
+  border-radius: 50%;
+  background: radial-gradient(circle, #303b63, #151b33 72%);
+  color: var(--yellow);
+  font-size: clamp(42px, 11vw, 58px);
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-shadow: 0 0 18px rgba(255, 216, 77, 0.35);
+  box-shadow:
+    0 0 0 7px rgba(255, 216, 77, 0.07),
+    0 0 30px rgba(255, 216, 77, 0.16),
+    inset 0 0 22px rgba(255, 216, 77, 0.08);
+  transition: border-color 0.3s ease, color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Timer buttons */
+#startTimerBtn,
+#pauseTimerBtn,
+#finishRoundBtn {
+  min-height: 52px;
+  border-radius: 13px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  transition: transform 0.2s ease, filter 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#startTimerBtn:hover,
+#pauseTimerBtn:hover,
+#finishRoundBtn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+#startTimerBtn:active,
+#pauseTimerBtn:active,
+#finishRoundBtn:active {
+  transform: scale(0.97);
+}
+
+#finishRoundBtn {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+}
+
+/* Timer warning states — supports common timer class names */
+#timerDisplay.warning,
+#timerDisplay.timer-warning,
+#timerDisplay.low-time {
+  border-color: #ff9f43;
+  color: #ffb15e;
+  box-shadow: 0 0 25px rgba(255, 159, 67, 0.3);
+}
+
+#timerDisplay.critical,
+#timerDisplay.timer-critical,
+#timerDisplay.time-up {
+  border-color: #ff5b72;
+  color: #ff7185;
+  box-shadow: 0 0 30px rgba(255, 91, 114, 0.35);
+  animation: timerUrgentPulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes timerUrgentPulse {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.045);
+  }
+}
+
+@media (max-width: 420px) {
+  .challenge-panel {
+    padding: 20px 14px;
+  }
+
+  #timerDisplay {
+    min-width: 130px;
+    min-height: 130px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #startTimerBtn,
+  #pauseTimerBtn,
+  #finishRoundBtn,
+  #timerDisplay {
+    transition: none;
+    animation: none !important;
+  }
+}
+
