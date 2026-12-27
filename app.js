@@ -2821,10 +2821,6 @@ function quitGame() {
    ========================================================= */
 
 function bindEvents() {
-  bindClick("startGameBtn", () => {
-    showScreen("screenRules");
-    playSound("select");
-  });
 
   bindClick("rulesContinueBtn", () => {
     showScreen("screenPlayers");
