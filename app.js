@@ -723,14 +723,14 @@ function changeAvatar(direction) {
   updateAvatarPreview();
 }
 
-/* =========================================================
-   CATEGORY OPTIONS
-   ========================================================= */
-
 
 /* =========================================================
-   CATEGORY OPTIONS
+   SIMPLE CLASSIC CATEGORY SETUP
    ========================================================= */
+
+function categoryKey(card) {
+  return card.theme + "::" + card.category;
+}
 
 function createAdvancedOptions() {
   const optionsPanel = getElement("screenOptions")
@@ -738,83 +738,94 @@ function createAdvancedOptions() {
 
   if (!optionsPanel) return;
 
-  if (getElement("advancedOptionsPanel")) {
-    renderAdvancedOptions();
-    bindAdvancedOptions();
-    return;
-  }
+  // Hide all previous category, difficulty and timer controls.
+  optionsPanel.querySelectorAll(":scope > .setup-section, :scope > .selection-summary")
+    .forEach(section => {
+      section.style.display = "none";
+    });
 
-  // Hide the old category controls.
-  const legacyCategorySections = [
-    getElement("themeSelectionGrid")?.closest(".setup-section"),
-    getElement("categoryBrowser")?.closest(".setup-section"),
-    getElement("selectionSummary")
-  ];
+  let panel = getElement("advancedOptionsPanel");
 
-  legacyCategorySections.forEach(section => {
-    if (section) section.style.display = "none";
-  });
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "advancedOptionsPanel";
+    panel.className = "setup-section advanced-options-panel";
 
-  const panel = document.createElement("div");
-  panel.id = "advancedOptionsPanel";
-  panel.className = "setup-section advanced-options-panel";
+    panel.innerHTML = `
+      <div class="advanced-option-block">
+        <label class="section-label" for="classicCategorySelect">
+          CHOOSE YOUR CATEGORY
+        </label>
 
-  panel.innerHTML = `
-    <div class="advanced-option-block">
-      <label class="section-label">CHOOSE YOUR CATEGORIES</label>
-      <p class="option-description">
-        Select the categories you want to play. Every category
-        within your selected themes will be included automatically.
-      </p>
+        <p class="option-description">
+          Pick one category for your game.
+        </p>
 
-      <div class="selection-shortcuts">
-        <button type="button" id="selectAllThemesBtn" class="text-btn">
-          SELECT ALL
-        </button>
-        <button type="button" id="clearThemesBtn" class="text-btn">
-          CLEAR ALL
-        </button>
+        <select id="classicCategorySelect" class="swipe-category-select">
+        </select>
       </div>
 
-      <div id="newThemeChoices" class="new-theme-choices"></div>
-    </div>
+      <div class="advanced-option-block">
+        <label class="section-label">CHOOSE YOUR DIFFICULTY</label>
 
-    <div id="deckSelectionSummary" class="deck-selection-summary"></div>
-  `;
+        <p class="option-description">
+          Choose how challenging you want the game to be.
+        </p>
 
-  optionsPanel.insertBefore(panel, optionsPanel.firstChild);
+        <div id="difficultyChoices" class="difficulty-choices">
+          <button type="button" data-difficulty="Easy"
+            class="difficulty-btn difficulty-easy">EASY</button>
+
+          <button type="button" data-difficulty="Medium"
+            class="difficulty-btn difficulty-medium">MEDIUM</button>
+
+          <button type="button" data-difficulty="Hard"
+            class="difficulty-btn difficulty-hard">HARD</button>
+        </div>
+      </div>
+
+      <div id="deckSelectionSummary" class="deck-selection-summary"></div>
+    `;
+
+    optionsPanel.insertBefore(panel, optionsPanel.firstChild);
+  }
 
   renderAdvancedOptions();
   bindAdvancedOptions();
 }
 
 function renderAdvancedOptions() {
-  const themeHost = getElement("newThemeChoices");
+  const categorySelect = getElement("classicCategorySelect");
 
-  if (!themeHost) return;
+  if (categorySelect) {
+    const currentTheme = selectedThemes[0];
 
-  themeHost.innerHTML = "";
+    categorySelect.innerHTML = "";
 
-  Object.keys(ALL_CATEGORIES).forEach(theme => {
-    const label = document.createElement("label");
-    label.className = "theme-choice";
+    Object.keys(ALL_CATEGORIES).forEach(theme => {
+      const option = document.createElement("option");
+      option.value = theme;
+      option.textContent = theme;
+      categorySelect.appendChild(option);
+    });
 
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = theme;
-    checkbox.checked = selectedThemes.includes(theme);
+    categorySelect.value = ALL_CATEGORIES[currentTheme]
+      ? currentTheme
+      : Object.keys(ALL_CATEGORIES)[0];
+  }
 
-    const text = document.createElement("span");
-    text.textContent = theme;
-
-    const count = document.createElement("small");
-    count.textContent = ALL_CATEGORIES[theme].length + " CATEGORIES";
-
-    label.append(checkbox, text, count);
-    themeHost.appendChild(label);
-  });
-
+  updateDifficultyButtons();
   updateDeckSelectionSummary();
+}
+
+function updateDifficultyButtons() {
+  document.querySelectorAll("#difficultyChoices .difficulty-btn")
+    .forEach(button => {
+      button.classList.toggle(
+        "selected",
+        selectedDifficulties[0] === button.dataset.difficulty
+      );
+    });
 }
 
 function bindAdvancedOptions() {
@@ -824,53 +835,52 @@ function bindAdvancedOptions() {
 
   panel.dataset.eventsBound = "true";
 
-  panel.addEventListener("click", event => {
-    if (event.target.closest("#selectAllThemesBtn")) {
-      selectedThemes = Object.keys(ALL_CATEGORIES);
-      renderAdvancedOptions();
-      return;
-    }
-
-    if (event.target.closest("#clearThemesBtn")) {
-      selectedThemes = [];
-      renderAdvancedOptions();
+  panel.addEventListener("change", event => {
+    if (event.target.id === "classicCategorySelect") {
+      selectedThemes = [event.target.value];
+      selectedIndividualCategories = [];
+      updateDeckSelectionSummary();
     }
   });
 
-  panel.addEventListener("change", event => {
-    if (!event.target.matches("#newThemeChoices input")) return;
+  panel.addEventListener("click", event => {
+    const difficultyButton = event.target.closest(".difficulty-btn");
 
-    const theme = event.target.value;
+    if (!difficultyButton) return;
 
-    if (event.target.checked) {
-      if (!selectedThemes.includes(theme)) {
-        selectedThemes.push(theme);
-      }
-    } else {
-      selectedThemes = selectedThemes.filter(item => item !== theme);
-    }
+    selectedDifficulties = [difficultyButton.dataset.difficulty];
 
+    updateDifficultyButtons();
     updateDeckSelectionSummary();
+    playSound("select");
   });
 }
 
 function getFilteredCategories() {
-  return Object.values(ALL_CATEGORIES)
-    .flat()
-    .filter(card => selectedThemes.includes(card.theme));
-}
+  const selectedTheme = selectedThemes[0];
+  const selectedDifficulty = selectedDifficulties[0];
 
-function updateDeckSelectionSummary() {
-  const categoryCount = getFilteredCategories().length;
-  const themeCount = selectedThemes.length;
+  if (!selectedTheme || !ALL_CATEGORIES[selectedTheme]) {
+    return [];
+  }
 
-  setText(
-    "deckSelectionSummary",
-    themeCount + " THEMES SELECTED · " +
-    categoryCount + " CATEGORY CARDS IN YOUR DECK"
+  return ALL_CATEGORIES[selectedTheme].filter(card =>
+    card.difficulty === selectedDifficulty
   );
 }
 
+function updateDeckSelectionSummary() {
+  const count = getFilteredCategories().length;
+  const theme = selectedThemes[0] || "No category selected";
+  const difficulty = selectedDifficulties[0] || "No difficulty selected";
+
+  setText(
+    "deckSelectionSummary",
+    count + " CARDS AVAILABLE · " +
+    theme.toUpperCase() + " · " +
+    difficulty.toUpperCase()
+  );
+}
 
 /* =========================================================
    LEGACY OPTIONS SUPPORT
