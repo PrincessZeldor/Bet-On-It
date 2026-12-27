@@ -2152,6 +2152,12 @@ h3 {
   font-size: 12px;
   font-weight: 700;
   text-align: center;
+   .toast-message,
+#toastMessage {
+  display: none;
+.toast-message.show,
+#toastMessage.show {
+  display: block;
 }
 
 /* ---------- HOST SETTINGS ---------- */
