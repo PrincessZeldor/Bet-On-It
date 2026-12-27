@@ -709,153 +709,81 @@ function createAdvancedOptions() {
 
   if (!optionsPanel) return;
 
-  // Hide all previous category, difficulty and timer controls.
-  optionsPanel.querySelectorAll(":scope > .setup-section, :scope > .selection-summary")
-  .forEach(section => {
-    if (section.id !== "advancedOptionsPanel") {
-      section.style.display = "none";
-    }
-  });
-   
   let panel = getElement("advancedOptionsPanel");
 
   if (!panel) {
     panel = document.createElement("div");
     panel.id = "advancedOptionsPanel";
     panel.className = "setup-section advanced-options-panel";
-
-    panel.innerHTML = `
-      <div class="advanced-option-block">
-        <label class="section-label" for="classicCategorySelect">
-          CHOOSE YOUR CATEGORY
-        </label>
-
-        <p class="option-description">
-          Pick one category for your game.
-        </p>
-
-        <select id="classicCategorySelect" class="swipe-category-select">
-        </select>
-      </div>
-
-      <div class="advanced-option-block">
-        <label class="section-label">CHOOSE YOUR DIFFICULTY</label>
-
-        <p class="option-description">
-          Choose how challenging you want the game to be.
-        </p>
-
-        <div id="difficultyChoices" class="difficulty-choices">
-          <button type="button" data-difficulty="Easy"
-            class="difficulty-btn difficulty-easy">EASY</button>
-
-          <button type="button" data-difficulty="Medium"
-            class="difficulty-btn difficulty-medium">MEDIUM</button>
-
-          <button type="button" data-difficulty="Hard"
-            class="difficulty-btn difficulty-hard">HARD</button>
-        </div>
-      </div>
-
-      <div id="deckSelectionSummary" class="deck-selection-summary"></div>
-    `;
-
     optionsPanel.insertBefore(panel, optionsPanel.firstChild);
   }
 
-    panel.style.display = "";
+  optionsPanel.querySelectorAll(
+    ":scope > .setup-section, :scope > .selection-summary"
+  ).forEach(section => {
+    section.style.display = section === panel ? "" : "none";
+  });
+
+  panel.innerHTML = `
+    <div class="advanced-option-block">
+      <label class="section-label" for="classicCategorySelect">
+        CHOOSE YOUR THEME
+      </label>
+      <p class="option-description">
+        Choose a theme. You'll pick a difficulty each round.
+      </p>
+      <select id="classicCategorySelect"
+        class="swipe-category-select"></select>
+    </div>
+    <div id="deckSelectionSummary"
+      class="deck-selection-summary"></div>
+  `;
+
   renderAdvancedOptions();
   bindAdvancedOptions();
 }
 
 function renderAdvancedOptions() {
-  const categorySelect = getElement("classicCategorySelect");
+  const select = getElement("classicCategorySelect");
+  if (!select) return;
 
-  if (categorySelect) {
-    const currentTheme = selectedThemes[0];
+  select.innerHTML = "";
 
-    categorySelect.innerHTML = "";
+  Object.keys(ALL_CATEGORIES).forEach(theme => {
+    const option = document.createElement("option");
+    option.value = theme;
+    option.textContent = theme;
+    select.appendChild(option);
+  });
 
-    Object.keys(ALL_CATEGORIES).forEach(theme => {
-      const option = document.createElement("option");
-      option.value = theme;
-      option.textContent = theme;
-      categorySelect.appendChild(option);
-    });
-
-    categorySelect.value = ALL_CATEGORIES[currentTheme]
-      ? currentTheme
-      : Object.keys(ALL_CATEGORIES)[0];
-  }
-
-  updateDifficultyButtons();
+  select.value = selectedThemes[0] || Object.keys(ALL_CATEGORIES)[0];
+  selectedThemes = [select.value];
   updateDeckSelectionSummary();
 }
 
-function updateDifficultyButtons() {
-  document.querySelectorAll("#difficultyChoices .difficulty-btn")
-    .forEach(button => {
-      button.classList.toggle(
-        "selected",
-        selectedDifficulties[0] === button.dataset.difficulty
-      );
-    });
-}
-
 function bindAdvancedOptions() {
-  const panel = getElement("advancedOptionsPanel");
+  const select = getElement("classicCategorySelect");
+  if (!select) return;
 
-  if (!panel || panel.dataset.eventsBound === "true") return;
-
-  panel.dataset.eventsBound = "true";
-
-  panel.addEventListener("change", event => {
-    if (event.target.id === "classicCategorySelect") {
-      selectedThemes = [event.target.value];
-      selectedIndividualCategories = [];
-      updateDeckSelectionSummary();
-    }
-  });
-
-  panel.addEventListener("click", event => {
-    const difficultyButton = event.target.closest(".difficulty-btn");
-
-    if (!difficultyButton) return;
-
-    selectedDifficulties = [difficultyButton.dataset.difficulty];
-
-    updateDifficultyButtons();
+  select.addEventListener("change", () => {
+    selectedThemes = [select.value];
+    selectedIndividualCategories = [];
     updateDeckSelectionSummary();
     playSound("select");
   });
 }
 
 function getFilteredCategories() {
-  const selectedTheme = selectedThemes[0];
-  const selectedDifficulty = selectedDifficulties[0];
-
-  if (!selectedTheme || !ALL_CATEGORIES[selectedTheme]) {
-    return [];
-  }
-
-  return ALL_CATEGORIES[selectedTheme].filter(card =>
-    card.difficulty === selectedDifficulty
-  );
+  return ALL_CATEGORIES[selectedThemes[0]] || [];
 }
 
 function updateDeckSelectionSummary() {
   const count = getFilteredCategories().length;
-  const theme = selectedThemes[0] || "No category selected";
-  const difficulty = selectedDifficulties[0] || "No difficulty selected";
-
   setText(
     "deckSelectionSummary",
-    count + " CARDS AVAILABLE · " +
-    theme.toUpperCase() + " · " +
-    difficulty.toUpperCase()
+    count + " CARDS AVAILABLE · ALL DIFFICULTIES"
   );
 }
-
 /* =========================================================
    LEGACY OPTIONS SUPPORT
    ========================================================= */
@@ -918,10 +846,7 @@ function prepareConfirmation() {
    
   setText("confirmCategory", themeText.toUpperCase());
 
-  setText(
-    "confirmDifficulty",
-    selectedDifficulties.join(" / ").toUpperCase()
-  );
+  setText("confirmDifficulty", "CHOOSE EACH ROUND");
 
   setText(
     "confirmDuration",
@@ -1034,7 +959,10 @@ function beginGame() {
   cardRevealed = false;
 
   resetRoundState();
-  buildDeck();
+buildDeck();
+
+hideElement("classicCardPicker");
+showElement("cardStackContainer");
 
   hideElement("scoreboardPanel");
   hideElement("biddingPanel");
@@ -1048,7 +976,7 @@ function beginGame() {
   setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
 
   showElement("nextCardBtn");
-  setText("nextCardBtn", "REVEAL CATEGORY");
+  setText("nextCardBtn", "DRAW CARDS");
 
   renderScoreboard();
   showScreen("screenPlay");
@@ -1103,39 +1031,107 @@ function dealCard() {
   }
 
   resetRoundState();
+  currentCard = null;
+  cardRevealed = false;
 
-  currentCard = drawCategory();
+  const choices = DIFFICULTIES.map(difficulty => {
+    let index = deck.findIndex(
+      card => card.difficulty === difficulty
+    );
 
-  if (!currentCard) {
-    showToast("NO CATEGORIES AVAILABLE");
+    if (index === -1) {
+      const fresh = shuffleArray(
+        getFilteredCategories().filter(
+          card => card.difficulty === difficulty
+        )
+      );
+      deck.push(...fresh);
+      index = deck.findIndex(
+        card => card.difficulty === difficulty
+      );
+    }
+
+    return index === -1 ? null : deck.splice(index, 1)[0];
+  });
+
+  if (choices.some(card => !card)) {
+    showToast("NOT ENOUGH CARDS IN THIS THEME");
     return;
   }
 
-  cardRevealed = true;
+  const stack = getElement("cardStackContainer");
+  if (!stack) return;
 
-  setText(
-    "categoryBadge",
-    currentCard.theme.toUpperCase() + " · " +
-    currentCard.difficulty.toUpperCase()
-  );
+  let picker = getElement("classicCardPicker");
 
-  setText("categoryDisplay", currentCard.category);
-  setText("cardInstruction", "HOW MANY CAN YOU NAME?");
-  setText("cardHint", "PLACE YOUR BET!");
-
-  const activeCard = getElement("activeCard");
-
-  if (activeCard) {
-    activeCard.classList.remove("card-deal-animation");
-    void activeCard.offsetWidth;
-    activeCard.classList.add("card-deal-animation");
+  if (!picker) {
+    picker = document.createElement("div");
+    picker.id = "classicCardPicker";
+    picker.className = "classic-card-picker";
+    stack.parentNode.insertBefore(picker, stack);
   }
 
-  hideElement("nextCardBtn");
-  showElement("biddingPanel");
+  picker.innerHTML = "";
+  picker.style.display = "";
 
-  startBiddingRound();
-  updateClassicDiscardButton();
+  hideElement("cardStackContainer");
+  hideElement("nextCardBtn");
+  hideElement("skipCardBtn");
+
+  setText("cardHint", "CHOOSE ONE CARD");
+
+  choices.forEach(card => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className =
+      "classic-choice-card choice-" + card.difficulty.toLowerCase();
+
+    const brand = document.createElement("span");
+    brand.textContent = "BET ON IT!";
+
+    const star = document.createElement("strong");
+    star.textContent = "★";
+
+    const level = document.createElement("span");
+    level.textContent = card.difficulty.toUpperCase();
+
+    button.append(brand, star, level);
+
+    button.addEventListener("click", () => {
+      if (currentCard || biddingActive || challengeActive) return;
+
+      currentCard = card;
+      cardRevealed = true;
+
+      picker.innerHTML = "";
+      picker.style.display = "none";
+      showElement("cardStackContainer");
+
+      setText(
+        "categoryBadge",
+        card.theme.toUpperCase() + " · " +
+        card.difficulty.toUpperCase()
+      );
+      setText("categoryDisplay", card.category);
+      setText("cardInstruction", "HOW MANY CAN YOU NAME?");
+      setText("cardHint", "PLACE YOUR BET!");
+
+      const activeCard = getElement("activeCard");
+      if (activeCard) {
+        activeCard.classList.remove("card-deal-animation");
+        void activeCard.offsetWidth;
+        activeCard.classList.add("card-deal-animation");
+      }
+
+      showElement("biddingPanel");
+      startBiddingRound();
+      updateClassicDiscardButton();
+      playSound("card");
+    });
+
+    picker.appendChild(button);
+  });
+
   playSound("card");
 }
 
@@ -1536,19 +1532,13 @@ function nextRound() {
   }
 
   roundNum++;
+  currentCard = null;
+  cardRevealed = false;
+
   resetRoundState();
-
   setText("roundDisplay", "ROUND " + roundNum);
-  setText("categoryBadge", "CATEGORY");
-  setText("categoryDisplay", "READY?");
-  setText("cardInstruction", "REVEAL YOUR NEXT CATEGORY");
-  setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
 
-  showElement("nextCardBtn");
-  setText("nextCardBtn", "REVEAL CATEGORY");
-
-  updateClassicDiscardButton();
-  playSound("select");
+  dealCard();
 }
 
 /* =========================================================
