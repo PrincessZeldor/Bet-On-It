@@ -2495,3 +2495,31 @@ select option {
     gap: 12px;
   }
 }
+
+/* ROUND SCORE ENTRY */
+
+#roundScorePanel {
+  text-align: center;
+  padding: 24px 16px;
+  margin: 20px 0;
+  border-radius: 18px;
+}
+
+#roundScorePanel input {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 18px auto;
+  padding: 14px;
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  border-radius: 12px;
+}
+
+#roundScorePanel button {
+  width: 100%;
+  max-width: 320px;
+  min-height: 54px;
+  margin-top: 12px;
+}
