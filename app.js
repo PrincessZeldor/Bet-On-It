@@ -727,34 +727,32 @@ function changeAvatar(direction) {
    CATEGORY OPTIONS
    ========================================================= */
 
-function categoryKey(card) {
-  return card.theme + "::" + card.category;
-}
+
+/* =========================================================
+   CATEGORY OPTIONS
+   ========================================================= */
 
 function createAdvancedOptions() {
   const optionsPanel = getElement("screenOptions")
     ?.querySelector(".options-panel");
 
-  if (!optionsPanel || getElement("advancedOptionsPanel")) {
+  if (!optionsPanel) return;
+
+  if (getElement("advancedOptionsPanel")) {
     renderAdvancedOptions();
+    bindAdvancedOptions();
     return;
   }
 
-    
-  // Hide the old category and difficulty controls so the
-  // advanced selector is the only setup interface shown.
+  // Hide the old category controls.
   const legacyCategorySections = [
     getElement("themeSelectionGrid")?.closest(".setup-section"),
     getElement("categoryBrowser")?.closest(".setup-section"),
-    getElement("selectionSummary"),
-    getElement("screenOptions")?.querySelector(".difficulty-options")
-      ?.closest(".setup-section")
+    getElement("selectionSummary")
   ];
 
   legacyCategorySections.forEach(section => {
-    if (section) {
-      section.style.display = "none";
-    }
+    if (section) section.style.display = "none";
   });
 
   const panel = document.createElement("div");
@@ -763,37 +761,22 @@ function createAdvancedOptions() {
 
   panel.innerHTML = `
     <div class="advanced-option-block">
-      <label class="section-label">DIFFICULTY LEVELS</label>
-      <p class="option-description">Choose one, two or all three difficulty levels.</p>
-      <div id="difficultyChoices" class="difficulty-choices">
-        <button type="button" data-difficulty="Easy" class="difficulty-btn selected">EASY</button>
-        <button type="button" data-difficulty="Medium" class="difficulty-btn selected">MEDIUM</button>
-        <button type="button" data-difficulty="Hard" class="difficulty-btn selected">HARD</button>
-      </div>
-    </div>
+      <label class="section-label">CHOOSE YOUR CATEGORIES</label>
+      <p class="option-description">
+        Select the categories you want to play. Every category
+        within your selected themes will be included automatically.
+      </p>
 
-    <div class="advanced-option-block">
-      <label class="section-label">CATEGORY THEMES</label>
-      <p class="option-description">Choose as many themes as you like, or select individual cards.</p>
       <div class="selection-shortcuts">
-        <button type="button" id="selectAllThemesBtn" class="text-btn">SELECT ALL</button>
-        <button type="button" id="clearThemesBtn" class="text-btn">CLEAR ALL</button>
+        <button type="button" id="selectAllThemesBtn" class="text-btn">
+          SELECT ALL
+        </button>
+        <button type="button" id="clearThemesBtn" class="text-btn">
+          CLEAR ALL
+        </button>
       </div>
+
       <div id="newThemeChoices" class="new-theme-choices"></div>
-    </div>
-
-    <div class="advanced-option-block">
-      <div class="individual-category-heading">
-        <label class="section-label" for="individualThemeSelect">PICK INDIVIDUAL CATEGORIES</label>
-        <span id="individualSelectionCount" class="player-count">0 SELECTED</span>
-      </div>
-      <p class="option-description">Choose a theme below, then tick the exact cards you want included.</p>
-      <select id="individualThemeSelect" class="swipe-category-select"></select>
-      <div class="selection-shortcuts">
-        <button type="button" id="selectAllCardsBtn" class="text-btn">SELECT ALL IN THEME</button>
-        <button type="button" id="clearIndividualCardsBtn" class="text-btn">CLEAR INDIVIDUAL PICKS</button>
-      </div>
-      <div id="individualCategoryChoices" class="individual-category-choices"></div>
     </div>
 
     <div id="deckSelectionSummary" class="deck-selection-summary"></div>
@@ -807,248 +790,87 @@ function createAdvancedOptions() {
 
 function renderAdvancedOptions() {
   const themeHost = getElement("newThemeChoices");
-  const themeSelect = getElement("individualThemeSelect");
 
-  if (themeHost) {
-    themeHost.innerHTML = "";
+  if (!themeHost) return;
 
-    Object.keys(ALL_CATEGORIES).forEach(theme => {
-      const label = document.createElement("label");
-      label.className = "theme-choice";
+  themeHost.innerHTML = "";
 
-      const checkbox = document.createElement("input");
-      checkbox.type = "checkbox";
-      checkbox.value = theme;
-      checkbox.checked = selectedThemes.includes(theme);
+  Object.keys(ALL_CATEGORIES).forEach(theme => {
+    const label = document.createElement("label");
+    label.className = "theme-choice";
 
-      checkbox.addEventListener("change", () => {
-        if (checkbox.checked) {
-          if (!selectedThemes.includes(theme)) selectedThemes.push(theme);
-        } else {
-          selectedThemes = selectedThemes.filter(item => item !== theme);
-        }
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.value = theme;
+    checkbox.checked = selectedThemes.includes(theme);
 
-        updateDeckSelectionSummary();
-      });
+    const text = document.createElement("span");
+    text.textContent = theme;
 
-      const text = document.createElement("span");
-      text.textContent = theme;
+    const count = document.createElement("small");
+    count.textContent = ALL_CATEGORIES[theme].length + " CATEGORIES";
 
-      const count = document.createElement("small");
-      count.textContent = "20 CARDS";
-
-      label.append(checkbox, text, count);
-      themeHost.appendChild(label);
-    });
-  }
-
-  if (themeSelect) {
-    const previousValue = themeSelect.value;
-    themeSelect.innerHTML = "";
-
-    Object.keys(ALL_CATEGORIES).forEach(theme => {
-      const option = document.createElement("option");
-      option.value = theme;
-      option.textContent = theme;
-      themeSelect.appendChild(option);
-    });
-
-    if (ALL_CATEGORIES[previousValue]) {
-      themeSelect.value = previousValue;
-    }
-  }
-
-  renderIndividualCategories();
-  updateDifficultyButtons();
-  updateDeckSelectionSummary();
-}
-
-function updateDifficultyButtons() {
-  document.querySelectorAll(".difficulty-btn").forEach(button => {
-    button.classList.toggle(
-      "selected",
-      selectedDifficulties.includes(button.dataset.difficulty)
-    );
+    label.append(checkbox, text, count);
+    themeHost.appendChild(label);
   });
+
+  updateDeckSelectionSummary();
 }
 
 function bindAdvancedOptions() {
   const panel = getElement("advancedOptionsPanel");
+
   if (!panel || panel.dataset.eventsBound === "true") return;
 
   panel.dataset.eventsBound = "true";
 
   panel.addEventListener("click", event => {
-    const difficultyButton = event.target.closest(".difficulty-btn");
-    if (difficultyButton) {
-      const difficulty = difficultyButton.dataset.difficulty;
-
-      if (selectedDifficulties.includes(difficulty)) {
-        if (selectedDifficulties.length === 1) {
-          showToast("CHOOSE AT LEAST ONE DIFFICULTY");
-          return;
-        }
-
-        selectedDifficulties = selectedDifficulties.filter(
-          item => item !== difficulty
-        );
-      } else {
-        selectedDifficulties.push(difficulty);
-      }
-
-      updateDifficultyButtons();
-      updateDeckSelectionSummary();
-      return;
-    }
-
     if (event.target.closest("#selectAllThemesBtn")) {
       selectedThemes = Object.keys(ALL_CATEGORIES);
-      panel.querySelectorAll("#newThemeChoices input").forEach(input => {
-        input.checked = true;
-      });
-      updateDeckSelectionSummary();
+      renderAdvancedOptions();
       return;
     }
 
     if (event.target.closest("#clearThemesBtn")) {
       selectedThemes = [];
-      panel.querySelectorAll("#newThemeChoices input").forEach(input => {
-        input.checked = false;
-      });
-      updateDeckSelectionSummary();
-      return;
-    }
-
-    if (event.target.closest("#selectAllCardsBtn")) {
-      const theme = getElement("individualThemeSelect")?.value;
-      if (!theme || !ALL_CATEGORIES[theme]) return;
-
-      ALL_CATEGORIES[theme].forEach(card => {
-        const key = categoryKey(card);
-        if (!selectedIndividualCategories.includes(key)) {
-          selectedIndividualCategories.push(key);
-        }
-      });
-
-      renderIndividualCategories();
-      updateDeckSelectionSummary();
-      return;
-    }
-
-    if (event.target.closest("#clearIndividualCardsBtn")) {
-      selectedIndividualCategories = [];
-      renderIndividualCategories();
-      updateDeckSelectionSummary();
+      renderAdvancedOptions();
     }
   });
 
   panel.addEventListener("change", event => {
-    if (event.target.matches("#newThemeChoices input")) {
-      const theme = event.target.value;
+    if (!event.target.matches("#newThemeChoices input")) return;
 
-      if (event.target.checked) {
-        if (!selectedThemes.includes(theme)) selectedThemes.push(theme);
-      } else {
-        selectedThemes = selectedThemes.filter(item => item !== theme);
+    const theme = event.target.value;
+
+    if (event.target.checked) {
+      if (!selectedThemes.includes(theme)) {
+        selectedThemes.push(theme);
       }
-
-      updateDeckSelectionSummary();
+    } else {
+      selectedThemes = selectedThemes.filter(item => item !== theme);
     }
 
-    if (event.target.matches("#individualThemeSelect")) {
-      renderIndividualCategories();
-    }
-
-    if (event.target.matches("#individualCategoryChoices input")) {
-      const theme = getElement("individualThemeSelect")?.value;
-      const category = event.target.value;
-      const key = theme + "::" + category;
-
-      if (event.target.checked) {
-        if (!selectedIndividualCategories.includes(key)) {
-          selectedIndividualCategories.push(key);
-        }
-      } else {
-        selectedIndividualCategories =
-          selectedIndividualCategories.filter(item => item !== key);
-      }
-
-      updateDeckSelectionSummary();
-    }
+    updateDeckSelectionSummary();
   });
-}
-
-function renderIndividualCategories() {
-  const host = getElement("individualCategoryChoices");
-  const theme = getElement("individualThemeSelect")?.value;
-
-  if (!host || !theme || !ALL_CATEGORIES[theme]) return;
-
-  host.innerHTML = "";
-
-  ALL_CATEGORIES[theme].forEach(card => {
-    const label = document.createElement("label");
-    label.className = "individual-category-item";
-
-    const checkbox = document.createElement("input");
-    checkbox.type = "checkbox";
-    checkbox.value = card.category;
-    checkbox.checked = selectedIndividualCategories.includes(categoryKey(card));
-
-    const name = document.createElement("span");
-    name.textContent = card.category;
-
-    const difficulty = document.createElement("small");
-    difficulty.textContent = card.difficulty.toUpperCase();
-    difficulty.className =
-      "difficulty-label difficulty-" + card.difficulty.toLowerCase();
-
-    label.append(checkbox, name, difficulty);
-    host.appendChild(label);
-  });
-
-  setText(
-    "individualSelectionCount",
-    selectedIndividualCategories.length + " SELECTED"
-  );
 }
 
 function getFilteredCategories() {
-  const hasIndividualPicks = selectedIndividualCategories.length > 0;
-
-  let cards = Object.values(ALL_CATEGORIES).flat();
-
-  cards = cards.filter(card =>
-    selectedDifficulties.includes(card.difficulty)
-  );
-
-  if (hasIndividualPicks) {
-    cards = cards.filter(card =>
-      selectedIndividualCategories.includes(categoryKey(card))
-    );
-  } else {
-    cards = cards.filter(card =>
-      selectedThemes.includes(card.theme)
-    );
-  }
-
-  return cards;
+  return Object.values(ALL_CATEGORIES)
+    .flat()
+    .filter(card => selectedThemes.includes(card.theme));
 }
 
 function updateDeckSelectionSummary() {
-  const count = getFilteredCategories().length;
+  const categoryCount = getFilteredCategories().length;
+  const themeCount = selectedThemes.length;
 
   setText(
     "deckSelectionSummary",
-    count + " CATEGORY CARDS IN YOUR DECK · " +
-    selectedDifficulties.join(", ").toUpperCase()
-  );
-
-  setText(
-    "individualSelectionCount",
-    selectedIndividualCategories.length + " SELECTED"
+    themeCount + " THEMES SELECTED · " +
+    categoryCount + " CATEGORY CARDS IN YOUR DECK"
   );
 }
+
 
 /* =========================================================
    LEGACY OPTIONS SUPPORT
