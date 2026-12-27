@@ -1749,18 +1749,23 @@ h3 {
   margin-top: 18px;
 }
 
+
 /* ---------- MODAL ---------- */
 
 .game-modal {
   position: fixed;
   z-index: 1000;
   inset: 0;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: center;
   padding: 18px;
   background: rgba(4, 6, 16, 0.82);
   backdrop-filter: blur(5px);
+}
+
+.game-modal.show {
+  display: flex;
 }
 
 .game-modal.hidden,
@@ -1804,14 +1809,6 @@ h3 {
   flex-wrap: wrap;
   gap: 9px;
   margin-top: 17px;
-}
-
-.close-btn {
-  padding: 8px 12px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--panel-light);
-  color: var(--white);
 }
 
 /* ---------- TOAST MESSAGE ---------- */
