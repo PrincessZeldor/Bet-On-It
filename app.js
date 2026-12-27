@@ -711,10 +711,12 @@ function createAdvancedOptions() {
 
   // Hide all previous category, difficulty and timer controls.
   optionsPanel.querySelectorAll(":scope > .setup-section, :scope > .selection-summary")
-    .forEach(section => {
+  .forEach(section => {
+    if (section.id !== "advancedOptionsPanel") {
       section.style.display = "none";
-    });
-
+    }
+  });
+   
   let panel = getElement("advancedOptionsPanel");
 
   if (!panel) {
@@ -761,6 +763,7 @@ function createAdvancedOptions() {
     optionsPanel.insertBefore(panel, optionsPanel.firstChild);
   }
 
+    panel.style.display = "";
   renderAdvancedOptions();
   bindAdvancedOptions();
 }
@@ -934,14 +937,10 @@ function prepareConfirmation() {
       const item = document.createElement("div");
       item.className = "confirm-player";
 
-      const image = document.createElement("img");
-      image.src = player.avatar;
-      image.alt = "";
-
       const name = document.createElement("span");
-      name.textContent = player.name;
+name.textContent = player.name;
 
-      item.append(image, name);
+item.append(name);
       list.appendChild(item);
     });
   }
