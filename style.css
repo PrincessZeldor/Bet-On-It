@@ -2470,3 +2470,28 @@ select option {
 .classic-choice-card:active {
   transform: scale(0.96);
 }
+/* PLAYER TURN SELECTION */
+
+.player-turn-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  width: 100%;
+  margin: 22px 0;
+}
+
+.player-turn-btn {
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 10px;
+  white-space: normal;
+  line-height: 1.3;
+  border-radius: 14px;
+}
+
+@media (max-width: 420px) {
+  .player-turn-choices {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
