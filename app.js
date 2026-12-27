@@ -3083,8 +3083,8 @@ function initialiseGame() {
   hideElement("roundResultPanel");
   hideElement("scoreboardPanel");
 
-  bindEvents();
-  bindModeSelection();
+ bindModeSelection();
+bindEvents();
 
   createSwipeModeScreen();
   createChallengeCardsScreen();
