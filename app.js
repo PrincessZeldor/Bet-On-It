@@ -1344,6 +1344,9 @@ function finishBidding() {
 function startChallenge(playerIndex) {
   selectedPlayerIndex = playerIndex;
   challengeActive = true;
+   getElement("screenPlay")
+  ?.querySelector(".game-content")
+  ?.classList.add("challenge-live-layout");
 
   stopClassicTimer();
   timeLeft = duration;
