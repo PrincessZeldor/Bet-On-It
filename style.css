@@ -3807,3 +3807,67 @@ select option {
     animation: none !important;
   }
 }
+
+
+/* ---------- COMPACT ARCADE RULES ---------- */
+
+#screenRules .screen-heading,
+#screenSwipeRules .screen-heading,
+#screenChallengeRules .screen-heading {
+  margin-bottom: 16px;
+}
+
+#screenRules .rules-list,
+#screenSwipeRules .rules-list,
+#screenChallengeRules .rules-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#screenRules .rule-card,
+#screenSwipeRules .rule-card,
+#screenChallengeRules .rule-card {
+  align-items: center;
+  gap: 9px;
+  padding: 11px;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #20294a, #171b34);
+  border-color: #394568;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+#screenRules .rule-number,
+#screenSwipeRules .rule-number,
+#screenChallengeRules .rule-number {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: rgba(255, 216, 77, 0.14);
+  color: var(--yellow);
+}
+
+#screenRules .rule-content h3,
+#screenSwipeRules .rule-content h3,
+#screenChallengeRules .rule-content h3 {
+  margin: 0 0 4px;
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+#screenRules .rule-content p,
+#screenSwipeRules .rule-content p,
+#screenChallengeRules .rule-content p {
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+@media (max-width: 420px) {
+  #screenRules .rules-list,
+  #screenSwipeRules .rules-list,
+  #screenChallengeRules .rules-list {
+    grid-template-columns: 1fr;
+  }
+}
+
