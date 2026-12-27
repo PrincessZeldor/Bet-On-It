@@ -928,12 +928,10 @@ function prepareConfirmation() {
   setText("confirmMode", gameMode === "solo" ? "SOLO" : "PLAYERS / TEAMS");
   setText("confirmPlayerCount", String(players.length));
 
-  const themeText = selectedIndividualCategories.length
-    ? selectedIndividualCategories.length + " INDIVIDUAL CATEGORIES"
-    : selectedThemes.length === Object.keys(ALL_CATEGORIES).length
-      ? "ALL 12 THEMES"
-      : selectedThemes.join(", ");
-
+    const themeText = selectedThemes.length === Object.keys(ALL_CATEGORIES).length
+    ? "ALL 12 THEMES"
+    : selectedThemes.join(", ");
+   
   setText("confirmCategory", themeText.toUpperCase());
 
   setText(
