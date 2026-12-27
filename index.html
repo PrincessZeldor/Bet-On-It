@@ -251,57 +251,65 @@
 
 
   <!-- PLAYER SETUP -->
-  <section id="screenPlayers" class="screen">
-    <div class="screen-heading">
-      <div class="eyebrow">BUILD YOUR LINE-UP</div>
-      <h1>WHO'S PLAYING?</h1>
-      <p>Play solo or add your friends and teams.</p>
-    </div>
 
-    <div class="setup-panel">
-      <div class="setup-section">
-        <label class="section-label">GAME MODE</label>
-        <div class="mode-options">
-          <button id="modeSoloBtn" class="mode-btn selected" type="button" data-mode="solo">
-            <span class="mode-icon">👤</span><span>SOLO</span>
-          </button>
-          <button id="modeGroupBtn" class="mode-btn" type="button" data-mode="group">
-            <span class="mode-icon">👥</span><span>PLAYERS / TEAMS</span>
-          </button>
-        </div>
-      </div>
+<!-- PLAYER SETUP -->
+<section id="screenPlayers" class="screen">
+  <div class="screen-heading">
+    <div class="eyebrow">BUILD YOUR LINE-UP</div>
+    <h1>WHO'S PLAYING?</h1>
+    <p>Choose your players or teams and give everyone a name.</p>
+  </div>
 
-      <div class="setup-section">
-        <label class="section-label" for="playerNameInput">ADD PLAYER OR TEAM</label>
-        <div class="player-input-row">
-          <input id="playerNameInput" type="text" maxlength="20" placeholder="Enter a name..." autocomplete="off">
-          <button id="addPlayerBtn" class="add-player-btn" type="button" aria-label="Add player">+</button>
-        </div>
+  <div class="setup-panel">
+    <div class="setup-section">
+      <label class="section-label">GAME MODE</label>
+      <div class="mode-options">
+        <button id="modeSoloBtn" class="mode-btn selected" type="button" data-mode="solo">
+          <span class="mode-icon">👤</span>
+          <span>SOLO</span>
+        </button>
 
-        <div class="avatar-picker">
-          <button id="avatarPrevBtn" class="avatar-arrow" type="button" aria-label="Previous avatar">◀</button>
-          <div class="avatar-preview">
-            <img id="selectedAvatar" src="assets/1798242549536.png" alt="Selected avatar">
-          </div>
-          <button id="avatarNextBtn" class="avatar-arrow" type="button" aria-label="Next avatar">▶</button>
-        </div>
-        <div class="avatar-caption">CHOOSE YOUR CHARACTER</div>
-      </div>
-
-      <div class="setup-section">
-        <div class="player-list-heading">
-          <label class="section-label">YOUR LINE-UP</label>
-          <span id="playerCount" class="player-count">1 PLAYER</span>
-        </div>
-        <div id="playerSetupList" class="player-setup-list"></div>
+        <button id="modeGroupBtn" class="mode-btn" type="button" data-mode="group">
+          <span class="mode-icon">👥</span>
+          <span>PLAYERS / TEAMS</span>
+        </button>
       </div>
     </div>
 
-    <div class="screen-actions">
-      <button id="playersContinueBtn" class="primary-btn" type="button">CONTINUE</button>
-      <button id="playersBackBtn" class="text-btn" type="button">BACK</button>
+    <div id="playerCountSection" class="setup-section" style="display:none;">
+      <label class="section-label" for="playerCountSelect">
+        HOW MANY PLAYERS / TEAMS?
+      </label>
+      <select id="playerCountSelect" class="swipe-category-select">
+        <option value="2">2 PLAYERS / TEAMS</option>
+        <option value="3">3 PLAYERS / TEAMS</option>
+        <option value="4">4 PLAYERS / TEAMS</option>
+        <option value="5">5 PLAYERS / TEAMS</option>
+        <option value="6">6 PLAYERS / TEAMS</option>
+        <option value="7">7 PLAYERS / TEAMS</option>
+        <option value="8">8 PLAYERS / TEAMS</option>
+        <option value="9">9 PLAYERS / TEAMS</option>
+        <option value="10">10 PLAYERS / TEAMS</option>
+        <option value="11">11 PLAYERS / TEAMS</option>
+        <option value="12">12 PLAYERS / TEAMS</option>
+      </select>
     </div>
-  </section>
+
+    <div class="setup-section">
+      <div class="player-list-heading">
+        <label class="section-label">NAME YOUR PLAYERS / TEAMS</label>
+        <span id="playerCount" class="player-count">1 PLAYER</span>
+      </div>
+
+      <div id="playerSetupList" class="player-setup-list"></div>
+    </div>
+  </div>
+
+  <div class="screen-actions">
+    <button id="playersContinueBtn" class="primary-btn" type="button">CONTINUE</button>
+    <button id="playersBackBtn" class="text-btn" type="button">BACK</button>
+  </div>
+</section>
 
   <!-- GAME OPTIONS -->
   <section id="screenOptions" class="screen">
