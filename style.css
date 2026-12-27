@@ -3525,3 +3525,113 @@ select option {
     transition: none;
   }
 }
+
+/* =====================================
+   BET ON IT — GAME SHOW LEADERBOARD
+===================================== */
+
+#scoreboard {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid rgba(255, 216, 77, 0.22);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #202947, #11172d);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+}
+
+#scoreboard h2,
+#scoreboard h3 {
+  color: var(--yellow);
+  text-align: center;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+}
+
+/* Individual player rows */
+#scoreboard .score-row,
+#scoreboard .scoreboard-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 66px;
+  margin-bottom: 10px;
+  padding: 12px 15px;
+  border: 1px solid rgba(164, 171, 196, 0.15);
+  border-radius: 13px;
+  background: linear-gradient(110deg, #293453, #19213a);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+#scoreboard .score-row:hover,
+#scoreboard .scoreboard-row:hover {
+  transform: translateX(3px);
+  border-color: rgba(255, 216, 77, 0.4);
+}
+
+/* Player names */
+#scoreboard .player-name {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+/* Scores */
+#scoreboard .player-score,
+#scoreboard .score-value {
+  color: var(--yellow);
+  font-size: 22px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+/* First place */
+#scoreboard .first-place,
+#scoreboard .rank-1 {
+  border: 1px solid rgba(255, 216, 77, 0.65);
+  background: linear-gradient(110deg, #55451d, #292640);
+  box-shadow: 0 0 18px rgba(255, 216, 77, 0.12);
+}
+
+/* Second place */
+#scoreboard .second-place,
+#scoreboard .rank-2 {
+  border-color: rgba(210, 220, 235, 0.5);
+  background: linear-gradient(110deg, #3a4355, #20283c);
+}
+
+/* Third place */
+#scoreboard .third-place,
+#scoreboard .rank-3 {
+  border-color: rgba(196, 125, 85, 0.5);
+  background: linear-gradient(110deg, #49352f, #252338);
+}
+
+/* Small screens */
+@media (max-width: 420px) {
+  #scoreboard {
+    padding: 14px;
+  }
+
+  #scoreboard .score-row,
+  #scoreboard .scoreboard-row {
+    min-height: 58px;
+    padding: 10px;
+  }
+
+  #scoreboard .player-name {
+    font-size: 13px;
+  }
+
+  #scoreboard .player-score,
+  #scoreboard .score-value {
+    font-size: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #scoreboard .score-row,
+  #scoreboard .scoreboard-row {
+    transition: none;
+  }
+}
