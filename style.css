@@ -3237,3 +3237,72 @@ select option {
 .challenge-live-layout #timerMessage {
   display: none !important;
 }
+
+/* =====================================
+   LIVE CHALLENGE — FINAL ALIGNMENT
+===================================== */
+
+/* Hide the branding and round number, keep SCORES */
+#screenPlay.challenge-live-layout .game-header-left {
+  display: none !important;
+}
+
+#screenPlay.challenge-live-layout .game-header {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 0;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+/* Remove decorative card rows */
+.challenge-live-layout #activeCard .card-topline,
+.challenge-live-layout #activeCard .card-bottomline {
+  display: none !important;
+}
+
+/* Centre the category text vertically and horizontally */
+.challenge-live-layout #activeCard {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 16px;
+}
+
+.challenge-live-layout #activeCard .card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 5px;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+.challenge-live-layout #categoryBadge {
+  margin: 0 0 5px;
+  text-align: center;
+}
+
+.challenge-live-layout #categoryDisplay {
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Keep card text comfortably centred on small screens */
+@media (max-width: 420px) {
+  .challenge-live-layout #activeCard {
+    padding: 8px 12px;
+  }
+
+  .challenge-live-layout #categoryDisplay {
+    font-size: 19px;
+  }
+}
