@@ -3078,8 +3078,25 @@ if (playerCountSelect &&
   bindClick("playAgainBtn", playAgain);
   bindClick("backToHomeBtn", backToHome);
 
-  bindClick("modalConfirmBtn", confirmModal);
-  bindClick("modalCancelBtn", closeModal);
+  const gameModal = getElement("gameModal");
+
+if (gameModal && !gameModal.dataset.actionsBound) {
+  gameModal.addEventListener("click", event => {
+    const button = event.target.closest("#modalConfirmBtn, #modalCancelBtn");
+
+    if (!button) return;
+
+    event.preventDefault();
+
+    if (button.id === "modalConfirmBtn") {
+      confirmModal();
+    } else {
+      closeModal();
+    }
+  });
+
+  gameModal.dataset.actionsBound = "true";
+}
 
   bindClick("toggleMusicBtn", () => {
     musicEnabled = !musicEnabled;
