@@ -420,15 +420,11 @@ let challengeCardJudged = false;
    PLAYER CREATION
    ========================================================= */
 
-function createPlayer(name, avatarIndex) {
-  return {
-    name,
-    avatar: AVATARS[avatarIndex % AVATARS.length],
-    score: 0
-  };
+function createPlayer(name) {
+  return { name, score: 0 };
 }
 
-players = [createPlayer("Player 1", 0)];
+players = [createPlayer("Player 1")];
 
 /* =========================================================
    DOM HELPERS
@@ -612,66 +608,40 @@ function confirmModal() {
    PLAYER SETUP
    ========================================================= */
 
+/* =========================================================
+   PLAYER SETUP
+   ========================================================= */
+
 function setGameMode(mode) {
   gameMode = mode === "group" ? "group" : "solo";
 
   getElement("modeSoloBtn")?.classList.toggle("selected", gameMode === "solo");
   getElement("modeGroupBtn")?.classList.toggle("selected", gameMode === "group");
 
+  const countSection = getElement("playerCountSection");
+  if (countSection) {
+    countSection.style.display = gameMode === "group" ? "" : "none";
+  }
+
   if (gameMode === "solo") {
-    if (players.length > 1) players = [players[0]];
-    if (players.length === 0) players.push(createPlayer("Player 1", 0));
-  } else if (players.length < 2) {
-    players.push(createPlayer("Player 2", 1));
+    players = [players[0] || createPlayer("Player 1")];
+  } else {
+    while (players.length < 2) {
+      players.push(createPlayer("Player " + (players.length + 1)));
+    }
   }
 
   renderPlayerSetup();
 }
 
-function addPlayer() {
-  const input = getElement("playerNameInput");
-  if (!input) return;
+function setPlayerCount(count) {
+  const total = Math.max(2, Math.min(12, Number(count) || 2));
 
-  const name = input.value.trim();
-
-  if (!name) {
-    showToast("ENTER A PLAYER OR TEAM NAME");
-    input.focus();
-    return;
+  while (players.length < total) {
+    players.push(createPlayer("Player " + (players.length + 1)));
   }
 
-  if (gameMode === "solo") {
-    showToast("SWITCH TO PLAYERS / TEAMS TO ADD MORE");
-    return;
-  }
-
-  if (players.length >= 12) {
-    showToast("MAXIMUM 12 PLAYERS OR TEAMS");
-    return;
-  }
-
-  if (players.some(player => player.name.toLowerCase() === name.toLowerCase())) {
-    showToast("THAT NAME IS ALREADY IN THE LINE-UP");
-    return;
-  }
-
-  players.push(createPlayer(name, selectedAvatarIdx));
-  input.value = "";
-
-  selectedAvatarIdx = (selectedAvatarIdx + 1) % AVATARS.length;
-
-  updateAvatarPreview();
-  renderPlayerSetup();
-  playSound("select");
-}
-
-function removePlayer(index) {
-  if (players.length <= 1) {
-    showToast("YOU NEED AT LEAST ONE PLAYER");
-    return;
-  }
-
-  players.splice(index, 1);
+  players = players.slice(0, total);
   renderPlayerSetup();
 }
 
@@ -685,44 +655,45 @@ function renderPlayerSetup() {
     const row = document.createElement("div");
     row.className = "player-setup-item";
 
-    const avatar = document.createElement("img");
-    avatar.src = player.avatar;
-    avatar.alt = "";
+    const label = document.createElement("label");
+    label.className = "player-setup-name";
+    label.textContent = gameMode === "group"
+      ? "PLAYER / TEAM " + (index + 1)
+      : "YOUR NAME";
 
-    const name = document.createElement("span");
-    name.className = "player-setup-name";
-    name.textContent = player.name;
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "player-name-field";
+    input.maxLength = 20;
+    input.value = player.name;
+    input.placeholder = "Enter a name...";
+    input.setAttribute("aria-label", label.textContent);
 
-    const remove = document.createElement("button");
-    remove.type = "button";
-    remove.className = "remove-player-btn";
-    remove.textContent = "×";
-    remove.setAttribute("aria-label", "Remove " + player.name);
-    remove.disabled = players.length <= 1 || gameMode === "solo";
-    remove.addEventListener("click", () => removePlayer(index));
+    input.addEventListener("input", () => {
+      player.name = input.value;
+    });
 
-    row.append(avatar, name, remove);
+    label.appendChild(input);
+    row.appendChild(label);
     list.appendChild(row);
   });
 
   setText(
     "playerCount",
-    players.length + (players.length === 1 ? " PLAYER" : " PLAYERS")
+    players.length + (players.length === 1 ? " PLAYER" : " PLAYERS / TEAMS")
   );
+
+  const countSelect = getElement("playerCountSelect");
+  if (countSelect && gameMode === "group") {
+    countSelect.value = String(players.length);
+  }
 }
 
-function updateAvatarPreview() {
-  const image = getElement("selectedAvatar");
-  if (image) image.src = AVATARS[selectedAvatarIdx];
-}
-
-function changeAvatar(direction) {
-  selectedAvatarIdx =
-    (selectedAvatarIdx + direction + AVATARS.length) % AVATARS.length;
-
-  updateAvatarPreview();
-}
-
+// Compatibility with old event bindings until they are cleaned up.
+function addPlayer() {}
+function removePlayer() {}
+function updateAvatarPreview() {}
+function changeAvatar() {}
 
 /* =========================================================
    SIMPLE CLASSIC CATEGORY SETUP
