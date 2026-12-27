@@ -1347,6 +1347,7 @@ function startChallenge(playerIndex) {
    getElement("screenPlay")
   ?.querySelector(".game-content")
   ?.classList.add("challenge-live-layout");
+   getElement("screenPlay")?.classList.add("challenge-live-layout");
 
   stopClassicTimer();
   timeLeft = duration;
@@ -1402,6 +1403,7 @@ function showRoundScoreEntry() {
    getElement("screenPlay")
   ?.querySelector(".game-content")
   ?.classList.remove("challenge-live-layout");
+   getElement("screenPlay")?.classList.remove("challenge-live-layout");
   stopClassicTimer();
    setButtonDisabled("finishRoundBtn", true);
 
