@@ -1533,14 +1533,16 @@ function startTimer() {
     }
 
     if (timeLeft <= 0) {
-  stopClassicTimer();
-  updateTimerDisplay();
+      stopClassicTimer();
+      updateTimerDisplay();
 
-  setText("timerMessage", "TIME'S UP!");
-  setButtonDisabled("startTimerBtn", true);
-  setButtonDisabled("pauseTimerBtn", true);
+      setText("timerMessage", "TIME'S UP!");
+      setButtonDisabled("startTimerBtn", true);
+      setButtonDisabled("pauseTimerBtn", true);
 
-  showRoundScoreEntry();
+      showRoundScoreEntry();
+    }
+  }, 200);
 }
 
 function stopClassicTimerInterval() {
