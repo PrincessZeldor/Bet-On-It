@@ -1376,6 +1376,7 @@ function startChallenge(playerIndex) {
 
   setButtonDisabled("startTimerBtn", false);
   setButtonDisabled("pauseTimerBtn", true);
+   setButtonDisabled("finishRoundBtn", false);
 
   getElement("timerDisplay")?.classList.remove(
     "timer-warning",
@@ -1396,6 +1397,7 @@ function showRoundScoreEntry() {
 
   challengeActive = false;
   stopClassicTimer();
+   setButtonDisabled("finishRoundBtn", true);
 
   hideElement("challengePanel");
   hideElement("challengeResultControls");
