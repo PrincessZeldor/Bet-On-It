@@ -1736,76 +1736,79 @@ function backToHome() {
    SWIPE MODE — SCREEN SETUP
    ========================================================= */
 
+
 function createSwipeModeScreen() {
   let screen = firstElement("screenSwipe", "screenSwipeMode");
 
-  if (screen) {
-    screen.id = "screenSwipe";
-  } else {
+  if (!screen) {
     screen = document.createElement("section");
     screen.id = "screenSwipe";
-    screen.className = "screen";
-
-    screen.innerHTML = `
-      <div class="swipe-mode-shell">
-        <button id="swipeHomeBtn" class="secondary-btn" type="button">← MAIN MENU</button>
-
-        <div class="swipe-mode-header">
-          <h1>SWIPE MODE</h1>
-          <p class="swipe-mode-intro">REVEAL IT. KEEP IT. OR THROW IT AWAY.</p>
-        </div>
-
-        <div class="swipe-category-picker">
-          <label for="swipeThemeSelect">CHOOSE YOUR CATEGORIES</label>
-          <select id="swipeThemeSelect" class="swipe-category-select"></select>
-        </div>
-
-        <div class="swipe-timer-panel">
-          <div class="swipe-timer-label">CHALLENGE TIMER</div>
-          <div class="swipe-duration-options">
-            <button type="button" class="swipe-duration-btn selected" data-swipe-duration="30">30 SEC</button>
-            <button type="button" class="swipe-duration-btn" data-swipe-duration="45">45 SEC</button>
-            <button type="button" class="swipe-duration-btn" data-swipe-duration="60">60 SEC</button>
-          </div>
-          <div id="swipeTimerDisplay" class="swipe-timer-display">30</div>
-          <div class="swipe-timer-controls">
-            <button id="swipeStartTimerBtn" class="primary-btn" type="button">START</button>
-            <button id="swipePauseTimerBtn" class="secondary-btn" type="button" disabled>PAUSE</button>
-            <button id="swipeResetTimerBtn" class="secondary-btn" type="button">RESET</button>
-          </div>
-          <div id="swipeTimerMessage" class="swipe-timer-message">READY WHEN YOU ARE</div>
-        </div>
-
-        <div id="swipeCardCounter" class="swipe-card-counter">CARDS REMAINING</div>
-
-        <div id="swipeActiveCard" class="swipe-card" role="button" tabindex="0">
-          <div id="swipeCardTheme" class="swipe-card-theme">BET ON IT!</div>
-          <div id="swipeCardContent" class="swipe-card-content">TAP TO REVEAL</div>
-          <div id="swipeCardHint" class="swipe-card-hint">SWIPE LEFT TO DISCARD · RIGHT TO KEEP</div>
-        </div>
-
-        <div id="swipeActionButtons" class="swipe-action-buttons">
-          <button id="swipeDiscardBtn" class="secondary-btn swipe-discard-btn" type="button">✕ DISCARD</button>
-          <button id="swipeNextBtn" class="success-btn swipe-next-btn" type="button">✓ KEEP / NEXT</button>
-        </div>
-
-        <button id="swipeRevealBtn" class="primary-btn swipe-reveal-btn" type="button">REVEAL CATEGORY</button>
-
-        <div id="swipeDeckFinished" class="swipe-deck-finished">
-          <h2>YOU'VE SEEN THEM ALL!</h2>
-          <p>Want to shuffle the deck and start again?</p>
-          <button id="swipeRestartBtn" class="primary-btn swipe-next-btn" type="button">SHUFFLE AND RESTART</button>
-        </div>
-      </div>
-    `;
-
     (document.querySelector(".app-shell") || document.body)
       .appendChild(screen);
   }
 
+  screen.id = "screenSwipe";
+  screen.classList.add("screen");
+
+  // Always rebuild the screen so old HTML cannot leave
+  // the JavaScript looking for missing button and card IDs.
+  screen.innerHTML = `
+    <div class="swipe-mode-shell">
+      <button id="swipeHomeBtn" class="secondary-btn" type="button">← MAIN MENU</button>
+
+      <div class="swipe-mode-header">
+        <h1>SWIPE MODE</h1>
+        <p class="swipe-mode-intro">REVEAL IT. KEEP IT. OR THROW IT AWAY.</p>
+      </div>
+
+      <div class="swipe-category-picker">
+        <label for="swipeThemeSelect">CHOOSE YOUR CATEGORIES</label>
+        <select id="swipeThemeSelect" class="swipe-category-select"></select>
+      </div>
+
+      <div class="swipe-timer-panel">
+        <div class="swipe-timer-label">CHALLENGE TIMER</div>
+        <div class="swipe-duration-options">
+          <button type="button" class="swipe-duration-btn selected" data-swipe-duration="30">30 SEC</button>
+          <button type="button" class="swipe-duration-btn" data-swipe-duration="45">45 SEC</button>
+          <button type="button" class="swipe-duration-btn" data-swipe-duration="60">60 SEC</button>
+        </div>
+        <div id="swipeTimerDisplay" class="swipe-timer-display">30</div>
+        <div class="swipe-timer-controls">
+          <button id="swipeStartTimerBtn" class="primary-btn" type="button">START</button>
+          <button id="swipePauseTimerBtn" class="secondary-btn" type="button" disabled>PAUSE</button>
+          <button id="swipeResetTimerBtn" class="secondary-btn" type="button">RESET</button>
+        </div>
+        <div id="swipeTimerMessage" class="swipe-timer-message">READY WHEN YOU ARE</div>
+      </div>
+
+      <div id="swipeCardCounter" class="swipe-card-counter">CARDS REMAINING</div>
+
+      <div id="swipeActiveCard" class="swipe-card" role="button" tabindex="0">
+        <div id="swipeCardTheme" class="swipe-card-theme">BET ON IT!</div>
+        <div id="swipeCardContent" class="swipe-card-content">TAP TO REVEAL</div>
+        <div id="swipeCardHint" class="swipe-card-hint">SWIPE LEFT TO DISCARD · RIGHT TO KEEP</div>
+      </div>
+
+      <div id="swipeActionButtons" class="swipe-action-buttons">
+        <button id="swipeDiscardBtn" class="secondary-btn swipe-discard-btn" type="button">✕ DISCARD</button>
+        <button id="swipeNextBtn" class="success-btn swipe-next-btn" type="button">✓ KEEP / NEXT</button>
+      </div>
+
+      <button id="swipeRevealBtn" class="primary-btn swipe-reveal-btn" type="button">REVEAL CATEGORY</button>
+
+      <div id="swipeDeckFinished" class="swipe-deck-finished">
+        <h2>YOU'VE SEEN THEM ALL!</h2>
+        <p>Want to shuffle the deck and start again?</p>
+        <button id="swipeRestartBtn" class="primary-btn swipe-next-btn" type="button">SHUFFLE AND RESTART</button>
+      </div>
+    </div>
+  `;
+
   populateSwipeThemeSelect();
   bindSwipeEvents();
 }
+
 
 function populateSwipeThemeSelect() {
   const select = firstElement(
