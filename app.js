@@ -1726,6 +1726,11 @@ function renderScoreboard() {
 
     const item = document.createElement("div");
     item.className = "score-player";
+     item.style.setProperty("--row-order", position);
+
+if (player.originalIndex === selectedPlayerIndex) {
+  item.classList.add("score-just-updated");
+}
 
     if (topScore > 0 && player.score === topScore) {
       item.classList.add("score-leader");
