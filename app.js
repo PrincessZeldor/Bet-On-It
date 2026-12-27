@@ -1992,7 +1992,6 @@ function animateSwipeCard(direction) {
 
   const card = getElement("swipeActiveCard");
 
-  // Prevent double taps or repeated swipes skipping cards.
   if (card?.dataset.swiping === "true") return;
 
   if (!card) {
@@ -2003,7 +2002,6 @@ function animateSwipeCard(direction) {
   card.dataset.swiping = "true";
   card.classList.remove("is-discarding", "is-keeping");
 
-  // Restart the animation cleanly.
   void card.offsetWidth;
 
   card.classList.add(
@@ -2012,7 +2010,6 @@ function animateSwipeCard(direction) {
 
   playSound(direction === "left" ? "discard" : "keep");
 
-  // Deal the next card only after the exit animation finishes.
   setTimeout(() => {
     delete card.dataset.swiping;
 
@@ -2028,15 +2025,6 @@ function swipeDiscard() {
 
 function swipeNext() {
   animateSwipeCard("right");
-}
-
-  if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
-
-  getElement("swipeActiveCard")
-    ?.classList.add("is-keeping");
-
-  playSound("keep");
-  swipeDealNextCard();
 }
 
 function showSwipeDeckFinished() {
