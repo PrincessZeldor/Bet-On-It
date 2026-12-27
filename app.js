@@ -2760,12 +2760,17 @@ function bindChallengeCardsEvents() {
    MODE SELECTION
    ========================================================= */
 
+
 function bindModeSelection() {
   document.querySelectorAll("[data-game-mode]").forEach(button => {
     if (button.dataset.gameBound === "true") return;
 
     button.addEventListener("click", () => {
       const mode = button.dataset.gameMode;
+
+      document.querySelectorAll("[data-game-mode]").forEach(option => {
+        option.classList.toggle("selected", option === button);
+      });
 
       playSound("select");
 
@@ -2785,6 +2790,7 @@ function bindModeSelection() {
     button.dataset.gameBound = "true";
   });
 }
+
 
 /* =========================================================
    GLOBAL TIMER CLEANUP
