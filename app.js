@@ -740,11 +740,20 @@ function createAdvancedOptions() {
     return;
   }
 
-  const oldThemeSection = optionsPanel.querySelector(".category-theme-grid")
-    ?.closest(".setup-section");
+    // Hide the older category controls so only the advanced
+  // category selector is displayed.
+  const legacyCategorySections = [
+    getElement("themeSelectionGrid")?.closest(".setup-section"),
+    getElement("categoryBrowser")?.closest(".setup-section"),
+    getElement("selectionSummary")
+  ];
 
-  if (oldThemeSection) oldThemeSection.style.display = "none";
-
+  legacyCategorySections.forEach(section => {
+    if (section) {
+      section.style.display = "none";
+    }
+  });
+   
   const panel = document.createElement("div");
   panel.id = "advancedOptionsPanel";
   panel.className = "setup-section advanced-options-panel";
