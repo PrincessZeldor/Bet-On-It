@@ -1798,6 +1798,7 @@ function finishGame() {
     (a, b) => b.score - a.score
   );
 
+
   const winner = sortedPlayers[0];
 
   if (!winner) {
@@ -1824,6 +1825,32 @@ function finishGame() {
 
   showScreen("screenCelebration");
   playSound("victory");
+}
+
+function playAgain() {
+  closeModal();
+  stopAllTimers();
+  beginGame();
+}
+
+function backToHome() {
+  stopAllTimers();
+  stopMusic();
+  closeModal();
+  closeScoreboard();
+
+  biddingActive = false;
+  challengeActive = false;
+  activePlayMode = "classic";
+
+  resetRoundState();
+
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
+  hideElement("scoreboardPanel");
+
+  showScreen("screenWelcome");
 }
 
 
