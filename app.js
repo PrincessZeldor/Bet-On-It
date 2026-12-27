@@ -1589,7 +1589,7 @@ function renderScoreboard() {
     score.className = "score-value";
     score.textContent = player.score;
 
-    item.append(rank, avatar, name, score);
+    item.append(rank, name, score);
     grid.appendChild(item);
   });
 }
@@ -1655,10 +1655,6 @@ function openCelebration() {
       const rank = document.createElement("span");
       rank.className = "final-rank";
       rank.textContent = index + 1;
-
-      const avatar = document.createElement("img");
-      avatar.src = player.avatar;
-      avatar.alt = "";
 
       const name = document.createElement("span");
       name.className = "final-player-name";
