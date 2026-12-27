@@ -1581,10 +1581,6 @@ function renderScoreboard() {
     rank.className = "score-rank";
     rank.textContent = position + 1;
 
-    const avatar = document.createElement("img");
-    avatar.src = player.avatar;
-    avatar.alt = "";
-
     const name = document.createElement("span");
     name.className = "score-name";
     name.textContent = player.name;
@@ -1672,7 +1668,7 @@ function openCelebration() {
       score.className = "final-player-score";
       score.textContent = player.score + " PTS";
 
-      row.append(rank, avatar, name, score);
+      row.append(rank, name, score);
       list.appendChild(row);
     });
   }
