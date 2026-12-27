@@ -2998,24 +2998,23 @@ select option {
   }
 }
 
+/* 
 /* =====================================
    BET ON IT — COMPACT LIVE CHALLENGE
+   CORRECTED HTML SELECTORS
 ===================================== */
 
 .game-content.challenge-live-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-areas:
-    "card"
-    "timer";
-  gap: 10px;
-  animation: liveLayoutEnter 0.45s ease both;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: liveLayoutEnter 0.4s ease both;
 }
 
 @keyframes liveLayoutEnter {
   from {
-    opacity: 0.75;
-    transform: translateY(12px);
+    opacity: 0;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -3023,91 +3022,70 @@ select option {
   }
 }
 
+/* CATEGORY CARD AT THE TOP */
+
 .challenge-live-layout .card-area {
-  grid-area: card;
-  margin: 4px 0 0;
+  width: 100%;
+  margin: 0;
 }
 
-.challenge-live-layout .card-hint,
-.challenge-live-layout .card-controls {
-  display: none !important;
-}
-
-/* Shrink the selected card into a compact header */
-.challenge-live-layout .card-stack-container {
-  height: 125px;
-  min-height: 125px;
+.challenge-live-layout #cardStackContainer {
+  width: 100%;
   max-width: 100%;
-  perspective: none;
+  height: 120px;
+  min-height: 120px;
+  margin: 0 auto;
 }
 
-.challenge-live-layout .card-shadow {
-  inset: 3px 5px;
-  border-radius: 12px;
+.challenge-live-layout #activeCard {
+  width: 100%;
+  height: 110px;
+  min-height: 110px;
+  padding: 9px 16px;
+  border-radius: 13px;
 }
 
-.challenge-live-layout .card-shadow-middle {
-  inset: 2px 3px;
-}
-
-.challenge-live-layout .game-card {
-  min-height: 115px;
-  height: 115px;
-  padding: 9px 15px;
-  border-radius: 12px;
-  box-shadow: 0 4px 0 #080a15;
-}
-
-.challenge-live-layout .card-topline {
-  font-size: 10px;
-}
-
-.challenge-live-layout .card-content {
-  gap: 3px;
+.challenge-live-layout #activeCard .card-content {
+  gap: 2px;
 }
 
 .challenge-live-layout #categoryBadge {
-  margin-bottom: 2px;
-  font-size: 9px;
+  margin: 0;
+  font-size: 10px;
 }
 
 .challenge-live-layout #categoryDisplay {
-  margin: 0;
-  font-size: clamp(17px, 4vw, 23px);
+  margin: 2px 0;
+  font-size: clamp(19px, 5vw, 25px);
   line-height: 1.15;
 }
 
 .challenge-live-layout #cardInstruction {
-  margin: 2px 0 0;
+  margin: 2px 0;
   font-size: 10px;
 }
 
-.challenge-live-layout .card-bottomline {
-  font-size: 8px;
+.challenge-live-layout #cardHint,
+.challenge-live-layout .card-controls {
+  display: none !important;
 }
 
-/* Timer becomes the main event */
+/* CHALLENGE PANEL */
+
 .challenge-live-layout #challengePanel {
-  grid-area: timer;
+  width: 100%;
+  box-sizing: border-box;
   margin: 0;
-  padding: 16px 14px 20px;
-  border: 1px solid rgba(255, 216, 77, 0.3);
+  padding: 17px 14px 20px;
   border-radius: 20px;
-  background:
-    radial-gradient(
-      circle at 50% 35%,
-      rgba(255, 216, 77, 0.12),
-      transparent 55%
-    ),
-    linear-gradient(145deg, #252e50, #11172d);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
-  animation: timerStageEnter 0.55s 0.08s ease both;
+  text-align: center;
+  animation: timerStageEnter 0.45s ease both;
 }
 
 @keyframes timerStageEnter {
   from {
     opacity: 0;
-    transform: translateY(18px) scale(0.97);
+    transform: translateY(12px) scale(0.98);
   }
   to {
     opacity: 1;
@@ -3115,94 +3093,115 @@ select option {
   }
 }
 
+/* PLAYER NAME AND INSTRUCTIONS */
+
 .challenge-live-layout .challenge-heading {
-  margin-bottom: 8px;
+  margin: 0;
+  text-align: center;
 }
 
 .challenge-live-layout .challenge-heading .eyebrow {
-  margin-bottom: 4px;
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
 }
 
 .challenge-live-layout #challengePlayerName {
-  margin: 3px 0;
-  font-size: clamp(20px, 5vw, 26px);
+  margin: 4px 0;
+  font-size: clamp(21px, 5vw, 27px);
+  line-height: 1.2;
 }
 
 .challenge-live-layout #challengeInstruction {
-  margin: 3px 0;
-  font-size: 11px;
+  margin: 5px 0;
+  font-size: 12px;
+  line-height: 1.4;
 }
 
-/* Large, unmistakable countdown */
+/* TIMER — MAIN FOCUS */
+
 .challenge-live-layout #timerDisplay {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(190px, 55vw, 230px);
-  height: clamp(190px, 55vw, 230px);
-  margin: 14px auto 8px;
+  width: clamp(185px, 52vw, 225px);
+  height: clamp(185px, 52vw, 225px);
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  margin: 15px auto 7px;
   border: 5px solid var(--yellow);
   border-radius: 50%;
-  background: radial-gradient(circle, #303b63, #151b33 72%);
-  color: var(--yellow);
-  font-size: clamp(70px, 19vw, 94px);
+  font-size: clamp(68px, 18vw, 90px);
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 22px rgba(255, 216, 77, 0.4);
-  box-shadow:
-    0 0 0 8px rgba(255, 216, 77, 0.07),
-    0 0 35px rgba(255, 216, 77, 0.2),
-    inset 0 0 25px rgba(255, 216, 77, 0.1);
 }
 
+/* TIMER LABEL */
+
 .challenge-live-layout .timer-label {
+  margin: 5px 0 10px;
   font-size: 10px;
   letter-spacing: 2px;
+  text-align: center;
 }
+
+/* BUTTONS */
 
 .challenge-live-layout .timer-controls {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 9px;
+  width: 100%;
   max-width: 390px;
-  margin: 18px auto 0;
+  margin: 15px auto 0;
 }
 
 .challenge-live-layout #startTimerBtn {
   grid-column: 1 / -1;
   min-height: 52px;
-  font-size: 15px;
 }
 
 .challenge-live-layout #pauseTimerBtn,
 .challenge-live-layout #finishRoundBtn {
-  min-height: 43px;
+  min-height: 44px;
+  margin: 0;
+  font-size: 12px;
 }
 
 .challenge-live-layout #timerMessage {
   margin: 10px 0 0;
-  font-weight: 800;
+  text-align: center;
+  font-size: 12px;
 }
 
+/* SMALL PHONES */
+
 @media (max-width: 380px) {
-  .challenge-live-layout .card-stack-container {
-    height: 112px;
-    min-height: 112px;
+  .challenge-live-layout #cardStackContainer {
+    height: 108px;
+    min-height: 108px;
   }
 
-  .challenge-live-layout .game-card {
-    height: 105px;
-    min-height: 105px;
+  .challenge-live-layout #activeCard {
+    height: 100px;
+    min-height: 100px;
     padding: 7px 10px;
   }
 
   .challenge-live-layout #timerDisplay {
-    width: 180px;
-    height: 180px;
-    font-size: 72px;
+    width: 175px;
+    height: 175px;
+    font-size: 68px;
+  }
+
+  .challenge-live-layout #challengePanel {
+    padding: 14px 10px 16px;
   }
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   .game-content.challenge-live-layout,
