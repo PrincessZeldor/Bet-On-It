@@ -1385,6 +1385,95 @@ function startChallenge(playerIndex) {
   updateClassicDiscardButton();
   playSound("challenge");
 }
+
+function showRoundScoreEntry() {
+  const player = players[selectedPlayerIndex];
+
+  if (!player) {
+    showToast("PLAYER NOT FOUND");
+    return;
+  }
+
+  challengeActive = false;
+  stopClassicTimer();
+
+  hideElement("challengePanel");
+  hideElement("challengeResultControls");
+  hideElement("playerTurnPanel");
+
+  let panel = getElement("roundScorePanel");
+
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "roundScorePanel";
+    panel.className = "setup-section";
+
+    const challengePanel = getElement("challengePanel");
+
+    if (challengePanel) {
+      challengePanel.parentNode.insertBefore(
+        panel,
+        challengePanel.nextSibling
+      );
+    } else {
+      getElement("cardStackContainer")?.parentNode.appendChild(panel);
+    }
+  }
+
+  panel.innerHTML = `
+    <h2>ROUND COMPLETE!</h2>
+    <p id="roundScorePlayer"></p>
+    <label for="roundScoreInput">ENTER POINTS EARNED</label>
+    <input
+      id="roundScoreInput"
+      type="number"
+      min="0"
+      step="1"
+      value="0"
+    >
+    <button id="saveRoundScoreBtn" class="primary-btn">
+      SAVE SCORE
+    </button>
+  `;
+
+  setText("roundScorePlayer", player.name.toUpperCase());
+
+  panel.style.display = "";
+
+  getElement("saveRoundScoreBtn").addEventListener("click", () => {
+    const input = getElement("roundScoreInput");
+    const score = Number(input.value);
+
+    if (!Number.isInteger(score) || score < 0) {
+      showToast("ENTER A VALID SCORE");
+      return;
+    }
+
+    player.score = (Number(player.score) || 0) + score;
+
+    if (typeof renderScoreboard === "function") {
+      renderScoreboard();
+    }
+
+    panel.innerHTML = `
+      <h2>SCORE SAVED!</h2>
+      <p>${player.name} earned ${score} points.</p>
+      <button id="continueNextRoundBtn" class="primary-btn">
+        NEXT ROUND
+      </button>
+    `;
+
+    getElement("continueNextRoundBtn").addEventListener("click", () => {
+      panel.style.display = "none";
+      selectedPlayerIndex = -1;
+      nextRound();
+    });
+
+    playSound("select");
+  });
+
+  playSound("timeUp");
+}
 /* =========================================================
    CLASSIC TIMER
    ========================================================= */
@@ -1442,16 +1531,14 @@ function startTimer() {
     }
 
     if (timeLeft <= 0) {
-      stopClassicTimer();
-      updateTimerDisplay();
+  stopClassicTimer();
+  updateTimerDisplay();
 
-      setText("timerMessage", "TIME'S UP! JUDGE THE CHALLENGE!");
-      setButtonDisabled("startTimerBtn", true);
-      setButtonDisabled("pauseTimerBtn", true);
+  setText("timerMessage", "TIME'S UP!");
+  setButtonDisabled("startTimerBtn", true);
+  setButtonDisabled("pauseTimerBtn", true);
 
-      playSound("timeUp");
-    }
-  }, 200);
+  showRoundScoreEntry();
 }
 
 function stopClassicTimerInterval() {
