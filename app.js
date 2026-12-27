@@ -3027,6 +3027,19 @@ if (playerCountSelect &&
 
   bindClick("startTimerBtn", startTimer);
   bindClick("pauseTimerBtn", pauseTimer);
+  bindClick("finishRoundBtn", () => {
+  if (!challengeActive) return;
+
+  stopClassicTimer();
+  updateTimerDisplay();
+
+  setText("timerMessage", "ROUND FINISHED!");
+  setButtonDisabled("startTimerBtn", true);
+  setButtonDisabled("pauseTimerBtn", true);
+  setButtonDisabled("finishRoundBtn", true);
+
+  showRoundScoreEntry();
+});
 
   bindClick("challengeSuccessBtn", () => {
     judgeChallenge(true);
@@ -3089,19 +3102,7 @@ if (playerCountSelect &&
     document.body.dataset.escapeBound = "true";
   }
 }
-bindClick("finishRoundBtn", () => {
-  if (!challengeActive) return;
 
-  stopClassicTimer();
-  updateTimerDisplay();
-
-  setText("timerMessage", "ROUND FINISHED!");
-  setButtonDisabled("startTimerBtn", true);
-  setButtonDisabled("pauseTimerBtn", true);
-  setButtonDisabled("finishRoundBtn", true);
-
-  showRoundScoreEntry();
-});
 /* =========================================================
    INITIALISE
    ========================================================= */
