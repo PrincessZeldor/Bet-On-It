@@ -752,8 +752,7 @@ function createAdvancedOptions() {
     if (section) {
       section.style.display = "none";
     }
-  });
-   
+  }); 
   const panel = document.createElement("div");
   panel.id = "advancedOptionsPanel";
   panel.className = "setup-section advanced-options-panel";
