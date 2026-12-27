@@ -2131,6 +2131,7 @@ h3 {
   margin-top: 17px;
 }
 
+
 /* ---------- TOAST MESSAGE ---------- */
 
 .toast-message,
@@ -2152,15 +2153,10 @@ h3 {
   font-size: 12px;
   font-weight: 700;
   text-align: center;
-   .toast-message,
-#toastMessage {
-  display: none;
-.toast-message.show,
-#toastMessage.show {
-  display: block;
 }
-   /* Hide the toast until a message is shown */
-#toastMessage {
+
+/* Hide toast until a message is shown */
+#toastMessage:not(.show) {
   display: none !important;
 }
 
