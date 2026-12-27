@@ -1762,6 +1762,56 @@ if (player.originalIndex === selectedPlayerIndex) {
   });
 }
 
+function toggleScoreboard() {
+  const panel = getElement("scoreboardPanel");
+  if (!panel) return;
+
+  const isOpen = panel.style.display !== "none";
+  panel.style.display = isOpen ? "none" : "block";
+
+  if (!isOpen) renderScoreboard();
+}
+
+function closeScoreboard() {
+  hideElement("scoreboardPanel");
+}
+
+function finishGame() {
+  stopAllTimers();
+  stopMusic();
+
+  const sortedPlayers = [...players].sort(
+    (a, b) => b.score - a.score
+  );
+
+  const winner = sortedPlayers[0];
+
+  if (!winner) {
+    showToast("NO PLAYERS TO DISPLAY");
+    return;
+  }
+
+  setText("winnerName", winner.name);
+  setText("winnerScore", winner.score + " POINTS");
+
+  const standings = getElement("finalStandingsList");
+
+  if (standings) {
+    standings.innerHTML = "";
+
+    sortedPlayers.forEach((player, index) => {
+      const row = document.createElement("div");
+      row.textContent =
+        (index + 1) + ". " + player.name + " — " +
+        player.score + " POINTS";
+      standings.appendChild(row);
+    });
+  }
+
+  showScreen("screenCelebration");
+  playSound("victory");
+}
+
 
 /* =========================================================
    SWIPE MODE — SCREEN SETUP
