@@ -3126,6 +3126,9 @@ function initialiseGame() {
   if (initialiseGame.hasRun) return;
   initialiseGame.hasRun = true;
 
+  // Ensure no confirmation popup is visible when the game opens.
+  closeModal();
+
   renderPlayerSetup();
   updateAvatarPreview();
   updateAudioButtons();
