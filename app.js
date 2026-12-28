@@ -2037,7 +2037,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "MARKET BAG",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Pear, bread, milk, beans",
     "memory": true
   },
@@ -2045,7 +2045,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "PAINT BOX",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Red, blue, gold, green, pink",
     "memory": true
   },
@@ -2053,7 +2053,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ON THE ROAD",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Bus, van, bike, tram, train",
     "memory": true
   },
@@ -2061,7 +2061,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "KITTEN TRAIL",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Tail, paw, ear, nose, whiskers",
     "memory": true
   },
@@ -2069,7 +2069,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "CAFÉ ORDER",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Tea, cake, juice, toast, jam",
     "memory": true
   },
@@ -2077,7 +2077,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "LOST PROPERTY",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Hat, scarf, keys, phone, glove",
     "memory": true
   },
@@ -2085,7 +2085,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "DEEP SEA",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Crab, seal, squid, whale, shark",
     "memory": true
   },
@@ -2093,7 +2093,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "SECRET CODE",
     "difficulty": "Easy",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Seven, two, nine, four, six, one",
     "memory": true
   },
@@ -2101,7 +2101,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "HOLIDAY",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Sun, plane, pool, towel, book, sand",
     "memory": true
   },
@@ -2109,7 +2109,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "DRUM KIT",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Clap, tap, tap, clap, snap, clap",
     "memory": true
   },
@@ -2117,7 +2117,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "PACKING LIST",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Map, tent, torch, rope, mug, boots",
     "memory": true
   },
@@ -2125,7 +2125,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "WEATHER VANE",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "East, north, west, north, south, east",
     "memory": true
   },
@@ -2133,7 +2133,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ZOO RUN",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Panda, snake, tiger, owl, frog, goat",
     "memory": true
   },
@@ -2141,7 +2141,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TOY BOX",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Kite, doll, brick, car, ball, bear",
     "memory": true
   },
@@ -2149,7 +2149,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "GARDEN PATH",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Rose, leaf, bee, pond, seed, gate, tree",
     "memory": true
   },
@@ -2157,7 +2157,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TIME MACHINE",
     "difficulty": "Medium",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "March, June, May, July, April, August, January",
     "memory": true
   },
@@ -2165,7 +2165,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ACROSS TOWN",
     "difficulty": "Hard",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Shop, park, bank, pub, school, bridge, station",
     "memory": true
   },
@@ -2173,7 +2173,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "MIX UP",
     "difficulty": "Hard",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Star, five, ice, fork, blue, drum, cake",
     "memory": true
   },
@@ -2181,7 +2181,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ODD NUMBERS",
     "difficulty": "Hard",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Nine, three, five, one, seven, three, nine, five",
     "memory": true
   },
@@ -2189,7 +2189,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ANIMAL PARADE",
     "difficulty": "Hard",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Dog, bat, hen, fox, cat, ant, pig, rat",
     "memory": true
   },
@@ -2197,7 +2197,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "POSTCODE",
     "difficulty": "Hard",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "K, four, P, two, B, eight, J, six",
     "memory": true
   },
@@ -2205,7 +2205,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "WORD CHAIN",
     "difficulty": "Hard",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Moon, nail, lamp, pie, egg, gum, milk, key, yak",
     "memory": true
   },
@@ -2213,7 +2213,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "RAINBOW REMIX",
     "difficulty": "Extreme",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Blue, red, pink, gold, red, green, pink, blue, gold",
     "memory": true
   },
@@ -2221,7 +2221,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TICKET NUMBER",
     "difficulty": "Extreme",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Six, one, nine, zero, two, seven, five, zero, three, eight",
     "memory": true
   },
@@ -2229,7 +2229,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TEN TINY THINGS",
     "difficulty": "Extreme",
-    "instruction": "Study before Start. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
     "task": "Pin, pea, coin, seed, bead, nail, ring, crumb, ant, dot",
     "memory": true
   },
@@ -3045,7 +3045,7 @@ function partyArt(mode) {
 }
 const partyModes=[
   ["classic","Classic","1–12 players","Outbid your friends. Prove you can deliver."],
-  ["swipe","Swipe","1–12 players","Quickfire or pass-the-phone Multiplayer."],
+  ["swipe","Swipe","1–12 players","Quickfire, Multiplayer or Hit the Number."],
   ["challenge","Challenges","1–12 players","Act, perform and take turns under pressure."]
 ];
 function partyMarkup(){
@@ -3066,7 +3066,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v2.2.1</div>
+  <div class="party-version">BET ON IT! · v2.3.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3126,10 +3126,10 @@ function partyPanelOpen(which){
   setText("partyHeading",{guide:"How to play",settings:"Settings",library:"Card library"}[which]);
   if(which==="library")partyLibrary();
   if(which==="guide"){
-    content.innerHTML=`<h3>Classic</h3><p>Quick Start defaults to first to 5. Choose 5, 10, 20 or Endless in either setup. Tied leaders play a 15-second tiebreak each. Custom Game lets you set names, avatars, themes and timing.</p><p>Pick a difficulty. Bid aloud on how many answers you can give. The highest bidder takes the phone or hands it to a judge. Select their name, enter the winning bid and press BET ON IT! The timer starts after 3, 2, 1. Tap each distinct answer. A hit earns 2 points and a miss costs 1. Beat the bid by five for one extra point. Specials can change the stakes. Custom Game also offers manual scoring.</p>
+    content.innerHTML=`<h3>Classic</h3><p>Quick Start defaults to first to 35. Choose 20, 35, 50 or Endless in either setup. Tied leaders play a 15-second tiebreak each. Custom Game lets you set names, avatars, themes and timing.</p><p>Pick a difficulty. Bid aloud on how many answers you can give. The highest bidder takes the phone or hands it to a judge. Select their name, enter the winning bid and press BET ON IT! The timer starts after 3, 2, 1. Tap each distinct answer. A hit earns 2, 3, 4 or 5 points from Easy to Extreme and a miss costs 1. Beat the bid by five for one extra point. Specials can change the stakes. Custom Game also offers manual scoring.</p>
       <p>Try it with animals. If you bid eight, can you name eight different animals before time runs out?</p>
-      <h3>Swipe</h3><p>Choose Quickfire to play straight away, or Multiplayer for 2–12 people. Pass the phone to the named player and press I’m ready. Swipe either way to move on. Undo restores the previous turn. Each card starts a fresh timer. Both modes are endless with no automatic scoring.</p>
-      <h3>Challenges</h3><p>Pass the phone to the named player. Press I’m ready. Read the task and start the timer. Completed earns one point. Either result passes play to the next person.</p>
+      <h3>Swipe</h3><p>Choose Quickfire to play straight away, or choose Multiplayer or Hit the Number for 2–12 people. Hit the Number gives you a random target before you see the category. Pass the phone to the named player and press I’m ready for a three-second countdown. Swipe either way to move on. Undo restores the previous turn. Each card starts a fresh timer. Both modes are endless with no automatic scoring.</p>
+      <h3>Challenges</h3><p>Pass the phone to the named player. Press I’m ready. After three seconds the task and timer start together. Completed earns one point. Either result passes play to the next person.</p>
       <h3>Special cards</h3><p>In Classic and Swipe a surprise rule can appear. Follow the banner for that turn. In solo play set your own target.</p>`;
   }
   if(which==="settings"){
@@ -3399,16 +3399,6 @@ function installCallout(){
   document.body.appendChild(dialog);
   dialog.addEventListener("cancel",e=>{e.preventDefault();cancelCallout();});
   bindClick("stopCallout",cancelCallout);
-  const rules=getElement("screenRules");
-  if(rules)rules.innerHTML=`
-    <div class="screen-heading"><span class="eyebrow">HOW TO PLAY</span><h1>CLASSIC</h1></div>
-    <div class="bid-guide">
-    <h3>01 · Bid aloud</h3><p>Choose a difficulty. How many different answers can you give before time runs out? Take turns raising the bid until nobody goes higher. Solo players set their own target.</p>
-    <h3>02 · Call their bluff</h3><p>Pick the winning player and enter their bid. A special card may change the rules. Follow its banner first.</p>
-    <h3>03 · BET ON IT!</h3><p>Give the phone to the judge. Press the gold button for a three-second countdown. Count each valid answer once.</p>
-    <h3>04 · Score the round</h3><p>Tap each valid answer. Undo mistakes or correct the result before moving on. Hit +2, miss −1. Keep going for five extra answers to earn +1. Double Down hits earn 4. High Stakes misses cost 2. The banner explains exceptions. Custom Game also offers manual entry.</p><h3>05 · Win the game</h3><p>Reach or pass 5, 10 or 20 points, or choose Endless and finish whenever you like. Tied leaders get 15 seconds each. Most answers wins. Only players still tied for first go again.</p></div>
-    <div class="screen-actions"><button type="button" id="rulesContinueBtn" class="primary-btn">CHOOSE GAME →</button>
-    <button type="button" id="rulesBackBtn" class="text-btn">← BACK</button></div>`;
 }
 
 function bidTerms(n){
@@ -3576,14 +3566,17 @@ let manualClassic=false;
 let liveRound=null;
 function automaticClassic(){return Boolean(quickClassicSnapshot)||!manualClassic;}
 
-function roundAward(target,count,id,forbidden=false){
+function difficultyPoints(level){
+  return ({Easy:2,Medium:3,Hard:4,Extreme:5})[level]??2;
+}
+function roundAward(target,count,id,forbidden=false,level=currentCard?.difficulty){
   if(id==="ban" && forbidden)return {points:0,reason:"FORBIDDEN WORD",hit:false};
   if(count<target){
     const points=id==="stakes"?-2:["reverse","lock"].includes(id)?0:-1;
     return {points,reason:(target-count===1?"ONE":target-count)+" SHORT!",hit:false};
   }
   const bonus=count>=target+5;
-  return {points:(id==="double"?4:2)+(bonus?1:0),reason:bonus?"BONUS EARNED!":"TARGET HIT!",hit:true};
+  return {points:difficultyPoints(level)*(id==="double"?2:1)+(bonus?1:0),reason:bonus?"BONUS EARNED!":"TARGET HIT!",hit:true};
 }
 function signedScore(n){return (n>0?"+":"")+n;}
 function stakesLine(id){
@@ -3605,7 +3598,7 @@ function bindScoring(){
   const field=getElement("classicScoring");
   field.value=manualClassic?"manual":"auto";
   function refresh(){
-    setText("scoringHint",manualClassic?"Enter your own points. Special cards still apply their original rules.":"Tap each valid answer. Hit +2, miss −1, five extra +1. Special rules appear before play.");
+    setText("scoringHint",manualClassic?"Enter your own points. Special cards still apply their original rules.":"Tap each valid answer. Easy +2, Medium +3, Hard +4, Extreme +5, miss −1, five extra +1. Special rules appear before play.");
   }
   field.onchange=()=>{manualClassic=field.value==="manual";refresh();};
   refresh();
@@ -3619,7 +3612,7 @@ function clearLiveRound(){
 function setupLiveRound(){
   clearLiveRound();
   if(!automaticClassic()||!promisedAnswers)return;
-  const round=liveRound={target:promisedAnswers,count:0,id:classicSpecial?.id,forbidden:false,
+  const round=liveRound={level:currentCard.difficulty,target:promisedAnswers,count:0,id:classicSpecial?.id,forbidden:false,
     player:players[selectedPlayerIndex],base:players[selectedPlayerIndex].score,closed:false};
   const panel=getElement("challengePanel");
   let judge=getElement("answerJudge");
@@ -3704,7 +3697,7 @@ function settleRound(panel){
     if(liveRound!==r||!r.closed)return;
     r.count=Math.max(0,r.count+delta);
     if(toggle)r.forbidden=!r.forbidden;
-    const result=roundAward(r.target,r.count,r.id,r.forbidden);
+    const result=roundAward(r.target,r.count,r.id,r.forbidden,r.level);
     r.player.score=r.base+result.points;
     setText("resultOutcome",result.reason);
     setText("resultAnswers",r.count+" valid · Target "+r.target);
@@ -3762,10 +3755,10 @@ const scoringCSS=`
 
 "use strict";
 // Classic match length is independent of the round timer.
-let quickGoal=5, customGoal=10, matchGoal=0;
+let quickGoal=35, customGoal=35, matchGoal=0;
 let matchEnded=false, endingEarly=false, reviewingWin=false;
 let tieRun=null;
-const matchLengths=[[5,"Quick"],[10,"Party"],[20,"Championship"],[0,"Endless"]];
+const matchLengths=[[20,"Quick"],[35,"Party"],[50,"Championship"],[0,"Endless"]];
 function goalLabel(n){return n?"First to "+n:"Endless";}
 function lengthChoice(mode){
   const n=mode==="quick"?quickGoal:customGoal;
@@ -3851,7 +3844,7 @@ function bidMatchHint(index){
   const needed=matchGoal-players[index].score;
   if(needed<=0)return "";
   if(!automaticClassic())return needed+" points to win";
-  const hit=classicSpecial?.id==="double"?4:2;
+  const hit=difficultyPoints(currentCard?.difficulty)*(classicSpecial?.id==="double"?2:1);
   if(needed<=hit)return "MATCH POINT · Hit the target to win";
   if(needed===hit+1)return "MATCH POINT · Beat the bid by five to win";
   return needed+" points to win";
@@ -4521,12 +4514,12 @@ function pausePage(action){
 const rulesData=[
   ["classic","Classic","Choose your card","Pick a difficulty and read the category.",
    "Bid aloud","Say how many different answers you can name. Select the highest bidder and enter their bid.",
-   "Beat the clock","Count valid answers. Hit the target for 2 points or miss for −1. Five extra answers earn a bonus point.","Choose players"],
-  ["swipe","Swipe","Choose how to play","Quickfire starts instantly. In Multiplayer, pass the phone in order and press I’m ready.",
-   "Race the clock","Each card starts a fresh timer. Change the duration to restart it or end it early.",
+   "Beat the clock","Easy +2 · Medium +3 · Hard +4 · Extreme +5. Miss for −1. Five extra answers earn +1. First to 35 by default.","Choose players"],
+  ["swipe","Swipe","Choose how to play","Quickfire starts instantly. In group modes, pass the phone and press I’m ready for a 3-second countdown.",
+   "Race the clock","Each card starts a fresh timer. In Hit the Number, give the target number of different answers.",
    "Swipe either way","Move on at any time. Undo restores the previous turn. Play until you leave.","Quickfire"],
-  ["challenge","Challenge","Pass the phone","Give it to the named player. Press I’m ready to see the task.",
-   "Take the challenge","Agree what counts, choose a time and press Start.",
+  ["challenge","Challenge","Pass the phone","Give it to the named player. Press I’m ready for a 3-second countdown.",
+   "Take the challenge","Pick a time before you’re ready. The task and timer start together. Memory lists disappear after six seconds.",
    "Record the result","Completed earns one point. A miss earns zero. Take turns in order until the deck ends.","Set up players"]
 ];
 function installPolish(){
@@ -4545,7 +4538,7 @@ function installPolish(){
       ${[0,2,4].map(n=>`<div class="bo-step"><b>0${n/2+1}</b><div><strong>${steps[n]}</strong>${steps[n+1]}</div></div>`).join("")}
       ${classic?"<p>Special cards can change the rules. Custom games also offer manual scoring.</p>":deckOptions(mode)}
       <button type="button" class="primary-btn" id="${id}ContinueBtn">${steps[6]}${mode==="swipe"?"<small>Start now · No setup</small>":""}</button>
-      ${mode==="swipe"?'<button type="button" id="swipeMultiplayer">Multiplayer<small>2–12 players · Pass the phone</small></button>':""}
+      ${mode==="swipe"?'<button type="button" id="swipeMultiplayer">Multiplayer<small>2–12 players · Pass the phone</small></button><button type="button" id="swipeNumber">Hit the Number<small>2–12 players · Random target before each card</small></button>':""}
       <button type="button" class="text-btn" id="${id}BackBtn">Back</button>`;
     if(!classic)bindDeckOptions(mode);
   }
@@ -4606,13 +4599,24 @@ body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenT
 :is(#screenChallengeCards,#screenSwipe) #handover{margin:clamp(22px,7svh,70px) auto;padding:28px 18px;background:radial-gradient(ellipse at top,#423974,transparent 62%),var(--bo-panel);border:1px solid #937bd3;border-radius:24px;box-shadow:0 7px 0 -2px #302958,0 14px 0 -5px #1f2042}
 #screenPlayers.swipe-setup .mode-options{display:block}
 #screenPlayers.swipe-setup .mode-options::before{content:"Swipe · Multiplayer";display:block;text-align:center;color:#73defe;background:#182b4c;border:1px solid #4778a9;border-radius:14px;padding:14px;font:900 16px Arial;text-transform:uppercase}
-#screenSwipeRules #swipeMultiplayer{margin-top:14px;border:1px solid #70dcff;background:linear-gradient(125deg,#184474,#19284c);color:#e6f8ff}
+#screenSwipeRules :is(#swipeMultiplayer,#swipeNumber){margin-top:14px;border:1px solid #70dcff;background:linear-gradient(125deg,#184474,#19284c);color:#e6f8ff}
 #screenSwipeRules button small{display:block;margin-top:4px;font:600 13px Arial;text-transform:none;letter-spacing:0}
 #screenSwipe #handover{background:radial-gradient(ellipse at top,#204f83,transparent 65%),var(--bo-panel);border-color:#54bce6;box-shadow:0 7px 0 -2px #223962,0 14px 0 -5px #142545}
 #screenSwipe #swipeOwner{margin:0 auto 12px;text-align:center;overflow-wrap:anywhere;color:var(--accent);font:900 17px Arial}
 #screenSwipe #swipeOwner:empty,#screenPlayers.swipe-setup :is(#modeSoloBtn,#modeGroupBtn){display:none!important}
 #screenSwipe .bo-nav #swipeTitle{font-size:clamp(12px,3.6vw,17px)}
 #screenSwipe #undoCard:disabled{opacity:.48}
+#screenSwipeRules #swipeNumber{background:linear-gradient(125deg,#133e44,#183048);border-color:#60e8ba;color:#acffdf}
+#screenPlayers.swipe-setup.number-setup .mode-options::before{content:"Swipe · Hit the Number"}
+#passBeat:not(:empty){color:#ffda56;font:italic 1000 clamp(60px,12svh,96px)/1 Arial;margin:10px auto}
+#passTarget:not(:empty){padding:12px 16px;margin:12px auto 18px;background:#10253e;border-radius:14px;border:1px solid #71ebcb;color:#80fbd4;font:900 23px Arial;text-transform:uppercase}
+#screenSwipe #passDuration,#handover:has(#passBeat:not(:empty)) :is(#passReady,#passDuration){display:none}
+#screenPlay #cardHint:has(+ #classicCardPicker:not(:empty)){margin:clamp(26px,calc(29svh - 90px),210px) auto 20px;font-size:clamp(16px,4.5vw,22px);color:white;text-align:center}
+#screenPlay #cardHint:has(+ .four-levels:not(:empty)){margin-top:clamp(16px,calc(18svh - 72px),120px)}
+#screenPlay #classicCardPicker{margin-inline:auto;align-items:stretch}
+#screenPlay #classicCardPicker .classic-choice-card span:first-child{font:900 clamp(14px,4.2vw,20px) Arial;letter-spacing:0}
+#screenPlay #classicCardPicker .classic-choice-card span:last-child{font-size:clamp(12px,3.6vw,16px)}
+#screenPlay #classicCardPicker .classic-choice-card strong{font-size:clamp(40px,12vw,66px)}
 #passAvatar{width:104px;height:104px;object-fit:contain;background:#182344;border-radius:50%;border:2px solid var(--accent);margin:14px auto}
 #passNext{margin:24px 0 0;overflow-wrap:anywhere;font-size:12px;letter-spacing:.4px;text-transform:none}
 #passNext:empty{display:none}
@@ -4629,6 +4633,79 @@ body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenT
 @keyframes boNudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 @media(max-height:700px){#screenSwipe #swipeActiveCard{min-height:245px;margin:12px 0 19px}.bo-step{padding:10px;margin:7px auto;font-size:14px}}
 `;
+
+"use strict";
+// A target is a playability estimate, not a count of all possible answers.
+// These caps apply even on the longest clock.
+const promptLimits = new Map([
+  ["US states",10],["World capitals",9],["Countries",12],["European cities",10],
+  ["Famous inventors",5],["TV detectives",5],["Actions a referee or umpire takes",5],
+  ["Things in a superhero costume",5],["Things that measure time",5],
+  ["Sports or games with a net",5],["Instruments you blow into",6],
+  ["Named planets, moons, asteroids or comets",6],["Pairs of anagrams",3],
+  ["Words with two pairs of double letters",2],["Best Picture winners",4],
+  ["Five-syllable words beginning with a vowel",2],["Pairs of homophones",5],
+  ["Fruit",12],["Vegetables",12],["Sports",12],["Phone apps",12]
+]);
+function numberRange(card,seconds){
+  const [low,high]={Easy:[4,9],Medium:[3,7],Hard:[2,5],Extreme:[1,3]}[card.difficulty];
+  const text=card.category;
+  const constraint=/paired with|exactly|syllable|rhym|describe|in order|two different|both a|without using|[0-9]s .* with/i.test(text)?3:
+    /beginning with|starting with|ending in|pairs of|containing|winners|famous|excuses|reasons|involving|in the title/i.test(text)?5:12;
+  const max=Math.min(promptLimits.get(text)??constraint,high+(seconds===60?2:seconds===45?1:0));
+  return [Math.min(low,max-1),max];
+}
+function drawNumber(card,seconds){
+  const [min,max]=numberRange(card,seconds);
+  return min+Math.floor(Math.random()*(max-min+1));
+}
+
+// Keep the prompt off screen until the third beat finishes.
+let readyRun=null;
+function cancelReady(){
+  if(!readyRun)return;
+  clearTimeout(readyRun.timeout);
+  readyRun=null;
+  getElement("passReady").disabled=false;
+  setText("passReady","I’m ready");
+  setText("passBeat","");
+}
+function startReady(){
+  if(readyRun || pauseState || getElement("handover").hidden)return;
+  const swipe=activePlayMode==="swipe";
+  if(swipe?!awaitingSwipePlayer:activePlayMode!=="challenge"||challengeFinished)return;
+  const run=readyRun={};
+  window.scrollTo(0,0);
+  getElement("passReady").disabled=true;
+  setText("passReady","Get ready");
+  function beat(n){
+    if(readyRun!==run)return;
+    if(pauseState){pauseState.advance=()=>beat(n);return;}
+    if(n){
+      setText("passBeat",String(n));
+      playSound("tick");
+      run.timeout=setTimeout(()=>beat(n-1),1000);
+      return;
+    }
+    cancelReady();
+    if(swipe)return showSwipeFace();
+    window.scrollTo(0,0);
+    getElement("handover").hidden=true;
+    getElement("ccGame").hidden=false;
+    showChallengeCard();
+    startChallengeModeTimer();
+    feedback("reveal","ccTitle");
+  }
+  beat(3);
+}
+function updateMemoryTask(){
+  if(!challengeCurrentCard?.memory)return;
+  const study=challengeModeTimeLeft>challengeModeDuration-6;
+  if(getElement("ccCheck").hidden!==study){
+    getElement("ccCheck").hidden=study;
+    setText("ccTask",study?challengeCurrentCard.task:"Recite the list from memory. Checking ends the timer.");
+  }
+}
 
 "use strict";
 // BET ON IT! — deck filters and game engine
@@ -5601,7 +5678,7 @@ function dealCard() {
       "classic-choice-card choice-" + card.difficulty.toLowerCase();
 
     const brand = document.createElement("span");
-    brand.textContent = "BET ON IT!";
+    brand.textContent = automaticClassic() ? "+"+difficultyPoints(card.difficulty)+" PTS" : "BET ON IT!";
 
     const star = document.createElement("strong");
     star.textContent = "★";
@@ -6203,7 +6280,7 @@ function createSwipeModeScreen() {
         #screenOptions #classicThemeButtons .classic-theme-btn {border-left:4px solid var(--pack);white-space:normal;overflow-wrap:anywhere}
         #screenOptions #classicThemeButtons .classic-theme-btn:first-child {grid-column:1/-1}
         #screenPlay .classic-card-picker.four-levels {grid-template-columns:repeat(2,minmax(0,1fr))}
-        #screenPlay .four-levels .classic-choice-card {min-height:118px;padding:10px;height:auto;gap:6px}
+        #screenPlay .four-levels .classic-choice-card {min-height:clamp(135px,21svh,192px);padding:12px;height:auto;gap:6px}
         #screenPlay .choice-extreme {--choice-accent:#cd94ff;animation-delay:.4s}
         #qLevel[data-level="Extreme"] {color:#cd94ff}
         #screenSwipe {overflow-x:clip;padding:0 4px 22px}
@@ -6273,15 +6350,18 @@ let swipeExit=null;
 let previousSwipe=null;
 let hintSeen=false;
 const hintKey="betonit.swiped.v1";
+let numberMode=false, swipeTarget=0;
 let swipeMultiplayer=false;
 let swipeTurn=0;
 let awaitingSwipePlayer=false;
-function startSwipeMode(multiplayer=false) {
+function startSwipeMode(multiplayer=false,number=false) {
+  numberMode=number;
+  swipeTarget=0;
   if(multiplayer && players.length<2)return setGameMode("group");
   swipeMultiplayer=multiplayer;
   swipeTurn=0;
   awaitingSwipePlayer=false;
-  setText("swipeTitle",multiplayer?"Multiplayer":"Quickfire");
+  setText("swipeTitle",number?"Hit the Number":multiplayer?"Multiplayer":"Quickfire");
   getElement("handover").hidden=true;
   stopAllTimers();
   activePlayMode="swipe";
@@ -6299,14 +6379,15 @@ function startSwipeMode(multiplayer=false) {
 
 function swipeDealNextCard(undo=false) {
   if(activePlayMode!=="swipe" || (awaitingSwipePlayer && !undo))return;
+  if(undo && previousSwipe)cancelReady();
   const face=getElement("swipeActiveCard");
   if(face.dataset.swiping || face.classList.contains("is-dragging"))return;
-  const state=()=>({card:swipeCurrentCard,special:swipeSpecial});
+  const state=()=>({card:swipeCurrentCard,special:swipeSpecial,target:swipeTarget});
   if(undo){
     if(!previousSwipe)return;
     if(swipeMultiplayer)swipeTurn--;
     swipeDeck.push(state());
-    ({card:swipeCurrentCard,special:swipeSpecial}=previousSwipe);
+    ({card:swipeCurrentCard,special:swipeSpecial,target:swipeTarget}=previousSwipe);
     previousSwipe=null;
   }else{
     if(!swipeDeck.length){
@@ -6318,7 +6399,8 @@ function swipeDealNextCard(undo=false) {
     if(swipeMultiplayer && previousSwipe)swipeTurn++;
     const next=swipeDeck.pop();
     swipeCurrentCard=next.card;
-    swipeSpecial="special" in next?next.special:rollSpecial(true);
+    swipeTarget=numberMode?(next.target??drawNumber(swipeCurrentCard,swipeDuration)):0;
+    swipeSpecial=numberMode?null:"special" in next?next.special:rollSpecial(true);
   }
   setButtonDisabled("undoCard",!previousSwipe);
   if(swipeMultiplayer){
@@ -6335,6 +6417,7 @@ function showSwipeFace(){
   awaitingSwipePlayer=false;
   getElement("handover").hidden=true;
   getElement("swipeActionButtons").hidden=false;
+  window.scrollTo(0,0);
   setText("swipeOwner",swipeMultiplayer?"Your turn · "+players[swipeTurn%players.length].name:"");
   getElement("swipeHint").hidden=hintSeen;
   swipeTurnComplete=false;
@@ -6344,7 +6427,7 @@ function showSwipeFace(){
   });
 
   offerRating("swipeRating",swipeCurrentCard);
-  setHTML("swipeSpecial",specialBanner(swipeSpecial,true));
+  setHTML("swipeSpecial",numberMode?'<div class="special-banner"><strong>NAME '+swipeTarget+(swipeTarget===1?' ANSWER':' DIFFERENT ANSWERS')+'</strong></div>':specialBanner(swipeSpecial,true));
   setText("swipeCardTheme",swipeCurrentCard.icon+" "+swipeCurrentCard.theme.toUpperCase());
   getElement("swipeCardTheme").style.color=swipeCurrentCard.colour;
   setText("qLevel", swipeCurrentCard.difficulty.toUpperCase());
@@ -6701,7 +6784,12 @@ function createChallengeCardsScreen() {
     <header class="bo-nav"><button type="button" id="challengeHomeBtn">Home</button><strong>Challenge</strong><small id="ccRound"></small></header>
     <section id="handover" hidden>
       <p id="passLabel">Pass the phone to</p><img id="passAvatar" alt="">
-      <h2 id="passName" aria-live="polite"></h2><button aria-describedby="passName" type="button" id="passReady" class="primary-btn">I'm ready</button>
+      <h2 id="passName" aria-live="polite"></h2>
+      <div class="cc-grid" id="passDuration" role="group" aria-label="Challenge duration">
+        ${[30,45,60].map(n => '<button class="secondary-btn" type="button" id="ccSec'+n+'">'+n+' SEC</button>').join("")}
+      </div>
+      <div id="passTarget"></div><div id="passBeat" role="status"></div>
+      <button aria-describedby="passName passTarget" type="button" id="passReady" class="primary-btn">I'm ready</button>
       <p id="passNext"></p>
     </section>
 
@@ -6710,9 +6798,6 @@ function createChallengeCardsScreen() {
         <img id="ccAvatar" alt="">
         <strong><small>YOUR TURN</small><span id="ccPlayer"></span></strong>
         <b id="ccScore"></b>
-      </div>
-      <div class="cc-grid" role="group" aria-label="Challenge duration">
-        ${[30,45,60].map(n => '<button class="secondary-btn" type="button" id="ccSec'+n+'">'+n+' SEC</button>').join("")}
       </div>
       <article class="cc-card" id="ccCard">
         <div class="cc-row"><span class="cc-label" id="ccCounter"></span><span id="ccLevel"></span></div>
@@ -6743,7 +6828,7 @@ function createChallengeCardsScreen() {
       <button type="button" class="text-btn" id="ccChange">CHANGE PLAYERS</button>
     </div>`;
   bindClick("ccCheck",()=>{
-    if(!challengeCurrentCard?.memory || challengeCardJudged) return;
+    if(!challengeCurrentCard?.memory || challengeCardJudged || getElement("ccCheck").hidden) return;
     stopChallengeModeTimer();
     challengeModeTimeLeft=0;
     paintChallengeClock("CHECK YOUR ANSWER");
@@ -6753,31 +6838,18 @@ function createChallengeCardsScreen() {
   });
   bindClick("ccStart",startChallengeModeTimer);
   bindClick("ccPause",pauseChallengeModeTimer);
-  bindClick("ccReset",resetChallengeModeTimer);
+  bindClick("ccReset",()=>{resetChallengeModeTimer();startChallengeModeTimer();});
   bindClick("ccYes",()=>judgeChallengeCard(true));
   bindClick("ccNo",()=>judgeChallengeCard(false));
   bindClick("ccAgain",startChallengeCardsMode);
   bindClick("ccChange",()=>{showScreen("screenPlayers");renderPlayerSetup();});
   for (const n of [30,45,60]) bindClick("ccSec"+n,()=>{
-    if (challengeCardJudged || challengeModeRunning) return;
+    if(activePlayMode!=="challenge" || readyRun || getElement("handover").hidden)return;
     challengeModeDuration=n;
-    resetChallengeModeTimer();
+    syncPassDuration();
   });
   bindClick("challengeHomeBtn",()=>challengeFinished?backToHome():openPause());
-  bindClick("passReady",()=>{
-    if(pauseState)return;
-    if(activePlayMode==="swipe"){
-      if(awaitingSwipePlayer)showSwipeFace();
-      return;
-    }
-    if(activePlayMode!=="challenge")return;
-    if(getElement("handover").hidden || challengeFinished)return;
-    getElement("handover").hidden=true;
-    getElement("ccGame").hidden=false;
-    showChallengeCard();
-    feedback("reveal","ccTitle");
-  });
-
+  bindClick("passReady",startReady);
 }
 
 function startChallengeCardsMode() {
@@ -6811,6 +6883,7 @@ function handOver(){
   const i=challengeCardIndex%players.length;
   getElement("ccGame").hidden=true;
   setText("ccRound","Round "+(1+Math.floor(challengeCardIndex/players.length)));
+  syncPassDuration();
   showHandover("ccGame",i,challengeCardIndex+1<challengeDeck.length);
 }
 
@@ -6824,6 +6897,7 @@ function showHandover(beforeId,i,hasNext){
   getElement("passAvatar").src=player.avatar;
   setText("passLabel",players.length>1?"Pass the phone to…":"Your turn");
   setText("passName",player.name);
+  setText("passTarget",beforeId==="swipeActionButtons" && numberMode?"Name "+swipeTarget+(swipeTarget===1?" thing":" things"):"");
   setText("passNext",players.length>1 && hasNext?"Next up · "+players[(i+1)%players.length].name:"");
   window.scrollTo(0,0);
   getElement("passReady").focus({preventScroll:true});
@@ -6865,9 +6939,12 @@ function syncChallengeControls() {
   setButtonDisabled("ccPause",locked || !challengeModeRunning);
   setText("ccStart",challengeModeTimeLeft>0 && challengeModeTimeLeft<challengeModeDuration && !challengeModeRunning?"RESUME":"START");
   for (const id of ["ccReset","ccYes","ccNo"]) setButtonDisabled(id,locked);
+}
+
+function syncPassDuration(){
   for (const n of [30,45,60]) {
     const b=getElement("ccSec"+n);
-    b.disabled=locked || challengeModeRunning;
+    b.disabled=false;
     b.classList.toggle("selected",challengeModeDuration===n);
     b.setAttribute("aria-pressed",String(challengeModeDuration===n));
   }
@@ -6894,10 +6971,7 @@ function stopChallengeModeTimer() {
 
 function startChallengeModeTimer() {
   if (!challengeCurrentCard || activePlayMode!=="challenge" || challengeFinished || challengeModeRunning || challengeCardJudged || challengeModeTimeLeft<=0) return;
-  if(challengeCurrentCard.memory) {
-    setText("ccTask","Recite the list from memory. Checking ends the timer.");
-    getElement("ccCheck").hidden=false;
-  }
+  updateMemoryTask();
   challengeModeRunning=true;
   challengeModeDeadline=Date.now()+challengeModeTimeLeft*1000;
     refreshMusic();
@@ -6910,6 +6984,7 @@ function startChallengeModeTimer() {
     const before=Math.ceil(challengeModeTimeLeft);
     refreshMusic();
     challengeModeTimeLeft=Math.max(0,(challengeModeDeadline-Date.now())/1000);
+    updateMemoryTask();
     paintChallengeClock();
     if (!challengeModeTimeLeft) {
       stopChallengeModeTimer();
@@ -6958,6 +7033,7 @@ function judgeChallengeCard(success) {
 }
 
 function finishChallengeCardsMode() {
+  cancelReady();
   if (challengeFinished || activePlayMode!=="challenge") return;
   if(challengeCurrentCard && challengeCardJudged && challengeCardIndex<challengeDeck.length)challengeCardIndex++;
   challengeFinished=true;
@@ -7034,6 +7110,7 @@ function bindModeSelection() {
    ========================================================= */
 
 function stopAllTimers() {
+  cancelReady();
   cancelCallout();
   stopClassicTimer();
   stopSwipeTimer();
@@ -7054,11 +7131,15 @@ function bindEvents() {
   bindClick("rulesBackBtn", () => showScreen("screenClassicStart"));
 
   bindClick("swipeRulesContinueBtn",()=>startSwipeMode());
-  bindClick("swipeMultiplayer",()=>{
+  bindClick("swipeMultiplayer",()=>setupSwipePlayers(false));
+  bindClick("swipeNumber",()=>setupSwipePlayers(true));
+  function setupSwipePlayers(number){
+    numberMode=number;
+    getElement("screenPlayers").classList.toggle("number-setup",number);
     activePlayMode="swipe";
     setGameMode("group");
     showScreen("screenPlayers");
-  });
+  }
 
 bindClick("swipeRulesBackBtn", () => {
   showScreen("screenWelcome");
@@ -7101,7 +7182,7 @@ bindClick("modeGroupBtn", () => setGameMode("group"));
     players.forEach((player,i)=>{player.name=player.name.trim() || "Player "+(i+1);});
     savePartyPrefs();
     if (activePlayMode === "challenge") return startChallengeCardsMode();
-    if (activePlayMode === "swipe") return startSwipeMode(true);
+    if (activePlayMode === "swipe") return startSwipeMode(true,numberMode);
     showScreen("screenOptions");
     createAdvancedOptions();
   });
@@ -7376,7 +7457,7 @@ if (document.readyState === "loading") {
   color:#e4ebff;background:#202e54;border:1px solid #576fa6;min-height:44px;box-shadow:none;
 }
 #screenPlay .classic-choice-card {background:var(--face);border:1px solid var(--choice-accent);border-radius:17px;
-  box-shadow:0 6px 0 -2px #27365f;min-height:clamp(148px,23svh,208px);padding:15px 4px}
+  box-shadow:0 6px 0 -2px #27365f;min-height:clamp(170px,28svh,245px);padding:15px 4px}
 #screenPlay .choice-medium {--choice-accent:#ffba67}
 #screenPlay .choice-hard {--choice-accent:#ff8799}
 #screenPlay .classic-choice-card strong {color:var(--choice-accent);text-shadow:0 0 18px #ffffff25}
