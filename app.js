@@ -2974,7 +2974,7 @@ bindClick("challengeRulesBackBtn", () => {
 });
 
 
-    bindClick("modeSoloBtn", () => setGameMode("solo"));
+      bindClick("modeSoloBtn", () => setGameMode("solo"));
   bindClick("modeGroupBtn", () => setGameMode("group"));
 
   document.querySelectorAll(".player-count-btn").forEach(button => {
