@@ -3147,7 +3147,7 @@ function savePartyPrefs(){
   try {
     localStorage.setItem(partyPrefsKey,JSON.stringify({
       musicEnabled,sfxEnabled,musicVolume,rememberGroup,hapticOn,motionOn,
-      names:rememberGroup?(quickClassicSnapshot?.players||beatSavedPlayers?.players||players).map(p=>p.name.trim().slice(0,20)):[]
+      names:rememberGroup?(beatSavedPlayers?.players||players).map(p=>p.name.trim().slice(0,20)):[]
     }));
   } catch { /* Private browsing can disable device storage. */ }
 }
@@ -3247,7 +3247,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.5.1</div>
+  <div class="party-version">BET ON IT! · v3.6.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3316,8 +3316,8 @@ function partyPanelOpen(which){
       <p id="deviceNote"></p>
       <button id="testCue" type="button">Test feedback</button>
       <label>Remember players on this device <input type="checkbox" id="partyNames"></label>
-      <p>Names are saved locally when you continue from player setup. Switch this off to erase the saved names and keep the current group for this session.</p>
-      <p>Choose adult themes and Extreme difficulty inside each game.</p>${vaultMarkup()}`;
+      <p>Names are saved locally when you start a game with names. Switch this off to erase the saved names and keep the current group for this session.</p>
+      <p>Classic includes optional 18+ packs in Customise. Beat the Bet and Quickfire also offer Extreme cards.</p>${vaultMarkup()}`;
     connectVault();
     syncPartyAudio();
     getElement("partyMusic").onchange=e=>{musicEnabled=e.target.checked;restoredAudio=null;applyPartyAudio(true);savePartyPrefs();};
@@ -3430,71 +3430,194 @@ const partyCSS=`
 `;
 
 "use strict";
-
-// Phase 2. Quick games own a temporary roster and settings until exit.
-let quickClassicSnapshot=null;
-let quickClassicCount=4;
-function startQuickClassic(){
-  if(quickClassicSnapshot) return;
-  quickClassicSnapshot={players,gameMode,duration,selectedThemes,selectedIndividualCategories,
-    classicChance,settings:deckSettings.classic};
+let classicDraft;
+const classicPages=["Count","Names","Choice","Deck","Wild"];
+const classicTitles=["How many players?","Who’s playing?","Choose your game","Pick categories","Wild challenges?"];
+function classicSetupMarkup(){
+  const preset=(id,icon,title,detail)=>`<button type="button" class="cp-preset" id="${id}"><i aria-hidden="true">${icon}</i><span><strong>${title}</strong><small>${detail}</small></span><b aria-hidden="true">›</b></button>`;
+  const tiles=packs=>packs.map(p=>`<button type="button" class="cp-pack" id="cpPack${THEMES.indexOf(p)}" aria-pressed="false" style="--tile:${p.colour}"><i aria-hidden="true">${p.icon}</i><span>${p.name}</span></button>`).join("");
+  return `<nav class="start-nav"><button type="button" id="classicMenu">← Home</button><button type="button" id="classicGuide">How to play</button></nav>
+    <header><small id="cpStep"></small><h1 id="cpTitle" tabindex="-1"></h1></header>
+    <section class="setup-surface" id="cpCount">
+      <p>Count each person or team once.</p>
+      <div id="classicCountBox" role="group" aria-label="Number of players">${Array.from({length:11},(_,i)=>'<button type="button" id="cpN'+(i+2)+'">'+(i+2)+'</button>').join("")}</div>
+      <button class="go-play" type="button" id="cpToNames">Next →</button>
+    </section>
+    <section class="setup-surface" id="cpNames" hidden>
+      <p>Go left around the group. Player 1 hosts first. Tap an avatar to change it.</p>
+      <div id="cpRoster"></div><button class="go-play" type="button" id="cpToChoice">Next · Choose game →</button>
+    </section>
+    <section class="setup-surface" id="cpChoice" hidden>
+      <p class="cp-facts">Party · First to 20 · 30 seconds<br>Automatic scoring · Easy to Hard</p>
+      <div id="cpPresets">
+      ${preset("cpStandard","★","Standard","Start with all 15 regular categories. No 18+ or Wild cards.")}
+      ${preset("cpWithWild","⚡","Standard with Wild cards","Same 15 categories, plus surprise challenges. No 18+.")}
+      ${preset("cpCustom","✦","Customise game","Pick categories, optional 18+ packs and Wild challenges.")}
+      </div>
+    </section>
+    <section class="setup-surface" id="cpDeck" hidden>
+      <div id="cpTools">
+        <button id="cpAdult" type="button" aria-pressed="false">Show 18+ categories · Off</button>
+        <p>Tap one or more categories. Tap again to remove.</p>
+        <div class="cp-row"><button type="button" id="cpAll">Add all</button><button type="button" id="cpClear">Clear</button></div>
+      </div>
+      <div id="cpAdultGroup" hidden><h3>18+ only</h3><div class="cp-grid">${tiles(ADULT)}</div></div>
+      <div id="cpRegular" class="cp-grid">${tiles(CATEGORIES)}</div>
+      <div id="cpContinue"><span role="status" id="cpTotal"></span><button type="button" class="go-play" id="cpToWild">Next →</button></div>
+    </section>
+    <section class="setup-surface" id="cpWild" hidden>
+      <p id="cpSummary" class="cp-facts"></p>
+      <p>After round one, the host may get a surprise task instead of a bid. They can take it or pass.</p>
+      <div class="cp-row" id="cpSwitch" role="group" aria-label="Wild challenges"><button type="button" id="cpOff">Off</button><button type="button" id="cpOn">On · 10%</button></div>
+      <button class="go-play" type="button" id="cpStart">Start Classic</button>
+    </section>`;
+}
+function openClassicPage(page,initial=false){
+  classicDraft.page=page;
+  classicPages.forEach((id,i)=>getElement("cp"+id).hidden=i!==page);
+  setText("classicMenu",page?"← Back":"← Home");
+  setText("cpStep","Classic · "+["Players","Names","Play","Custom 1 of 2","Custom 2 of 2"][page]);
+  setText("cpTitle",classicTitles[page]);
+  if(page===1)renderPlayerSetup("cpRoster",classicDraft.people.slice(0,classicDraft.count));
+  if(page===3)paintPacks();
+  if(page===4){
+    const n=classicDraft.packs.size,adult=ADULT.some(p=>classicDraft.packs.has(p.name));
+    setText("cpSummary",n+(n===1?" category":" categories")+(adult?" · Includes 18+":"")+" · First to 20 · 30 sec");
+    chooseWild(classicDraft.wild);
+  }
+  if(!initial){
+    showScreen("screenClassicStart");
+    if(!lesson?.on)getElement("cpTitle").focus?.({preventScroll:true});
+  }
+}
+function resetClassicSetup(){
+  classicDraft={people:players.map(p=>({...p})),count:4,packs:new Set(),adult:false,wild:false};
+  pickCount(players.length>=2?players.length:4);
+  openClassicPage(0,true);
+}
+function pickCount(n){
+  classicDraft.count=n;
+  while(classicDraft.people.length<n){
+    const i=classicDraft.people.length;
+    classicDraft.people.push({...createPlayer("Player "+(i+1)),avatar:AVATARS[i%AVATARS.length]});
+  }
+  for(let i=2;i<=12;i++)getElement("cpN"+i).setAttribute("aria-pressed",String(n===i));
+  setText("cpToNames","Name "+n+" players →");
+}
+function paintPacks(){
+  const {packs,adult}=classicDraft;
+  getElement("cpAdultGroup").hidden=!adult;
+  getElement("cpAdult").setAttribute("aria-pressed",String(adult));
+  setText("cpAdult","Show 18+ categories · "+(adult?"On":"Off"));
+  THEMES.forEach((p,i)=>getElement("cpPack"+i).setAttribute("aria-pressed",String(packs.has(p.name))));
+  setText("cpTotal",packs.size?packs.size+" selected":"Pick at least one");
+  getElement("cpToWild").disabled=!packs.size;
+  getElement("cpClear").disabled=!packs.size;
+  getElement("cpAll").disabled=packs.size===(adult?THEMES:CATEGORIES).length;
+}
+function chooseWild(on){
+  classicDraft.wild=on;
+  getElement("cpOff").setAttribute("aria-pressed",String(!on));
+  getElement("cpOn").setAttribute("aria-pressed",String(on));
+}
+function launchClassic(custom,wild){
+  if(!setupRun||setupRun.mode!=="classic"||classicDraft.page!==(custom?4:2))return;
+  const draft=classicDraft;
+  const allowed=custom&&draft.adult?THEMES:CATEGORIES;
+  const chosen=allowed.filter(p=>!custom||draft.packs.has(p.name));
+  if(!chosen.length)return openClassicPage(3);
+  players=draft.people.slice(0,draft.count).map((p,i)=>({...p,name:p.name.trim()||"Player "+(i+1)}));
   gameMode="group";
-  players=Array.from({length:quickClassicCount},(_,i)=>({
-    ...createPlayer("Player "+(i+1)),avatar:AVATARS[i%AVATARS.length]
-  }));
-  selectedThemes=["ALL"];
-  selectedIndividualCategories=[];
-  deckSettings.classic={adult:false,extreme:false};
-  classicChance=25;
+  deckSettings.classic={adult:chosen.some(p=>ADULT.includes(p)),extreme:false};
+  selectedThemes=chosen.map(p=>p.name);
+  manualClassic=false;
+  frequency.classic=wild?10:0;
   duration=30;
+  customGoal=20;
+  classicChance=25;
+  savePartyPrefs();
   beginGame();
 }
-
-function restoreCustomClassic(){
-  if(!quickClassicSnapshot) return;
-  const saved=quickClassicSnapshot;
-  quickClassicSnapshot=null;
-  players=saved.players;
-  gameMode=saved.gameMode;
-  duration=saved.duration;
-  selectedThemes=saved.selectedThemes;
-  selectedIndividualCategories=saved.selectedIndividualCategories;
-  classicChance=saved.classicChance;
-  deckSettings.classic=saved.settings;
-  timeLeft=duration;
-}
-
-function paintQuickCount(n){
-  if(!Number.isInteger(n)||n<2||n>12)return;
-  quickClassicCount=n;
-  connectGoal("quick");
-  getElement("classicCount").value=String(n);
-  setText("quickLaunch","Start Classic");
-}
-
 function installClassicStart(){
   const style=document.createElement("style");
   style.textContent=classicStartCSS;
   document.head.appendChild(style);
-  connectWild("quick");
-  paintQuickCount(players.length>=2?players.length:quickClassicCount);
   if(players.length>=2)getElement("beatCount").value=String(players.length);
   updateSetupSummary("challenge");
-  bindClick("classicMenu",()=>showScreen("screenWelcome"));
-  bindClick("quickLaunch",startQuickClassic);
-  bindClick("customLaunch",()=>customPlayers("classic"));
+  bindClick("classicMenu",()=>classicDraft.page?openClassicPage(classicDraft.page-1):showScreen("screenWelcome"));
+  for(let n=2;n<=12;n++)bindClick("cpN"+n,()=>{
+    pickCount(n);
+    if(lesson?.step?.target===getElement("classicCountBox"))nextSetupStep();
+  });
+  getElement("cpRoster").addEventListener("focusin",()=>{
+    const step=lesson?.step;
+    if(step?.target===getElement("cpRoster")&&lesson.on&&!step.released)step.read.onclick();
+  });
+  bindClick("cpToNames",()=>openClassicPage(1));
+  bindClick("cpToChoice",()=>openClassicPage(2));
+  bindClick("cpStandard",()=>launchClassic(false,false));
+  bindClick("cpWithWild",()=>launchClassic(false,true));
+  bindClick("cpCustom",()=>openClassicPage(3));
+  bindClick("cpAdult",()=>{
+    classicDraft.adult=!classicDraft.adult;
+    if(!classicDraft.adult)ADULT.forEach(p=>classicDraft.packs.delete(p.name));
+    paintPacks();
+  });
+  bindClick("cpAll",()=>{
+    (classicDraft.adult?THEMES:CATEGORIES).forEach(p=>classicDraft.packs.add(p.name));
+    paintPacks();
+  });
+  bindClick("cpClear",()=>{classicDraft.packs.clear();paintPacks();});
+  THEMES.forEach((p,i)=>bindClick("cpPack"+i,()=>{
+    const {packs}=classicDraft;
+    if(packs.has(p.name))packs.delete(p.name);else packs.add(p.name);
+    paintPacks();
+  }));
+  bindClick("cpToWild",()=>{if(classicDraft.packs.size)openClassicPage(4);});
+  for(const on of [false,true])bindClick(on?"cpOn":"cpOff",()=>{
+    chooseWild(on);
+    if(lesson?.step?.target===getElement("cpSwitch"))nextSetupStep();
+  });
+  bindClick("cpStart",()=>launchClassic(true,classicDraft.wild));
 }
-
-function bindCustomTimer(){
-  const timer=getElement("customSeconds");
-  timer.value=String(duration);
-  timer.addEventListener("change",()=>selectDuration(timer.value));
-}
-
 const classicStartCSS=`
-#screenPlayers .cycle-avatar {background:none;position:relative;border:0;padding:0;flex:none}
-#screenPlayers .cycle-avatar:after {content:"↻";position:absolute;right:-4px;bottom:-4px;border-radius:50%;background:#ffda50;color:#141c37;width:20px;font:bold 16px/20px Arial}
-#screenOptions #customSeconds {width:100%;padding:12px;background:#142143;color:white;border:1px solid #566fa8;border-radius:12px;margin-bottom:18px;font:bold 16px Arial}
+:is(#screenPlayers,#cpRoster) .cycle-avatar{background:none;position:relative;border:0;padding:0;flex:none}
+:is(#screenPlayers,#cpRoster) .cycle-avatar:after{content:"↻";position:absolute;right:-4px;bottom:-4px;border-radius:50%;background:#ffda50;color:#141c37;width:20px;font:bold 16px/20px Arial}
+#screenClassicStart [hidden]{display:none!important}
+#screenClassicStart .setup-surface{text-align:left;overflow:visible}
+#screenClassicStart .setup-surface p{color:#e5edff;font:600 15px/1.4 Arial;margin:0 0 14px;letter-spacing:0;text-transform:none;text-align:center}
+#screenClassicStart .setup-surface button:not(.cycle-avatar):not(.go-play){background:#172649;border:2px solid #536898;color:white;min-height:48px;min-width:0;margin:0;padding:10px 6px;font:800 16px/1.25 Arial;overflow-wrap:anywhere}
+#screenClassicStart .setup-surface button[aria-pressed=true]{background:#ffda56!important;color:#101831!important;border-color:#fff1b1!important;box-shadow:0 3px #986b18}
+#screenClassicStart .setup-surface button:disabled{opacity:.45}
+#screenClassicStart .setup-surface .go-play{width:100%;margin-top:18px}
+#classicCountBox{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#screenClassicStart #classicCountBox button{font-size:21px}
+#cpRoster{display:grid;gap:10px}
+#cpRoster .player-setup-item{display:flex;align-items:center;gap:14px;margin:0;padding:8px}
+#cpRoster .player-setup-name{margin:0;flex:1;min-width:0;font-size:12px;color:#dce5ff}
+#cpRoster .player-name-field{width:100%;min-width:0;min-height:44px;margin-top:4px;padding:8px;font:700 16px Arial;background:#0d1937;border:1px solid #657eb9;border-radius:10px;color:#fff}
+#cpRoster .player-setup-avatar{width:45px;height:45px;object-fit:contain}
+#cpPresets{display:grid;gap:14px}
+#screenClassicStart #cpPresets button{--paint:var(--pp-panel)!important;display:grid;align-items:center;grid-template-columns:38px minmax(0,1fr) 12px;gap:9px;text-align:left;padding:15px 10px;text-transform:none!important;letter-spacing:0!important;background:linear-gradient(112deg,#303e69,#15203f);border-color:var(--tone);--tone:#ffda56}
+#screenClassicStart #cpPresets button:nth-child(2){--tone:#8cebb7}
+#screenClassicStart #cpPresets button:last-child{--tone:#97ccff}
+#cpPresets :is(i,b){color:var(--tone);font:900 25px Arial;text-align:center}
+#cpPresets strong{font:900 18px/1.16 Arial;color:var(--tone)}
+#cpPresets small{display:block;color:#eef3ff;font:500 15px/1.35 Arial;margin-top:5px;text-shadow:none}
+.cp-row,.cp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+#screenClassicStart #cpTools #cpAdult{display:block;width:100%;margin-bottom:14px}
+#screenClassicStart .cp-grid button{display:grid;justify-items:center;align-content:center;gap:7px;position:relative;font:800 14px/1.15 Arial!important;text-transform:none!important;letter-spacing:0!important;min-height:110px;--paint:var(--pp-panel)}
+#screenClassicStart .cp-grid button[aria-pressed=true]::after{content:"✓";position:absolute;right:6px;top:6px;background:#132244;color:white;border-radius:50%;width:22px;font:900 15px/22px Arial;text-align:center}
+#screenClassicStart .cp-grid i{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;background:var(--tile);box-shadow:inset 0 -4px #0002,0 3px #080c2755;font:26px/1 Arial;text-shadow:none}
+.pixel-party #screenClassicStart .cp-grid i{border:2px solid #080e31;border-radius:6px}
+#cpAdultGroup h3{text-align:center;color:#ffcb82}
+#cpContinue{display:flex;gap:10px;justify-content:space-between;align-items:center;position:sticky;bottom:max(6px,env(safe-area-inset-bottom));background:#0f1938;padding:10px;border-radius:14px;border:1px solid #6079ab;z-index:3;font:700 14px Arial;color:white}
+#screenClassicStart #cpContinue .go-play{margin:0;width:48%;min-height:44px}
+#screenClassicStart #cpTitle{font-size:clamp(24px,7vw,36px)}
+#screenClassicStart #cpTitle:focus{outline:none}
+#screenClassicStart #cpPresets button:active,#screenClassicStart .cp-grid button:active{transform:translateY(2px)}
+@media(min-width:420px){.cp-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){#screenClassicStart #cpPresets button{grid-template-columns:24px minmax(0,1fr) 10px;padding:12px 6px;gap:5px}}
 `;
 
 "use strict";
@@ -3690,7 +3813,7 @@ const calloutCSS=`
 // Phase 4 • one ledger entry per Classic turn, including judge corrections.
 let manualClassic=false;
 let liveRound=null;
-function automaticClassic(){return Boolean(quickClassicSnapshot)||!manualClassic;}
+function automaticClassic(){return !manualClassic;}
 
 function difficultyPoints(level){
   return ({Easy:2,Medium:3,Hard:4,Extreme:5})[level]??2;
@@ -3714,20 +3837,6 @@ function installScoring(){
   const style=document.createElement("style");
   style.textContent=scoringCSS;
   document.head.appendChild(style);
-}
-function scoringOptions(){
-  return `<label class="section-label" for="classicScoring">SCORING</label>
-    <select id="classicScoring"><option value="auto">Automatic · Live counter</option><option value="manual">Manual · Enter points after play</option></select>
-    <p class="option-description" id="scoringHint"></p>`;
-}
-function bindScoring(){
-  const field=getElement("classicScoring");
-  field.value=manualClassic?"manual":"auto";
-  function refresh(){
-    setText("scoringHint",manualClassic?"Enter your own points. Special cards still apply their original rules.":"Tap each valid answer. Easy +2, Medium +3, Hard +4, Extreme +5. Miss −1 on Easy/Medium or −2 on Hard/Extreme, five extra +1. Special rules appear before play.");
-  }
-  field.onchange=()=>{manualClassic=field.value==="manual";refresh();};
-  refresh();
 }
 function clearLiveRound(){
   liveRound=null;
@@ -3882,32 +3991,10 @@ const scoringCSS=`
 
 "use strict";
 // Classic match length is independent of the round timer.
-let quickGoal=20,customGoal=20,matchGoal=0;
+let customGoal=20,matchGoal=0;
 let matchEnded=false,endingEarly=false,reviewingWin=false;
 let tieRun=null;
-const lengthIndex={quick:1,custom:1};
-const lengthLabels=["Quick","Party","Championship","Endless"];
-function goalsFor(n){
-  return [...(n<=2?[15,25,40]:n<=4?[12,20,35]:n<=6?[10,15,25]:n<=8?[8,12,20]:[7,10,15]),0];
-}
 function goalLabel(n){return n?"First to "+n:"Endless";}
-function lengthChoice(mode){
-  return '<div class="goal-choice" id="'+mode+'GoalBox"><label for="'+mode+'Goal">Winning score</label><select id="'+mode+'Goal"></select></div>';
-}
-function connectGoal(mode){
-  const field=getElement(mode+"Goal");
-  const goals=goalsFor(mode==="quick"?quickClassicCount:players.length);
-  field.innerHTML=goals.map((v,i)=>'<option value="'+v+'">'+lengthLabels[i]+' · '+goalLabel(v)+'</option>').join("");
-  field.value=String(goals[lengthIndex[mode]]);
-  field.onchange=()=>{
-    const n=Number(field.value);
-    if(!goals.includes(n))return;
-    lengthIndex[mode]=goals.indexOf(n);
-    if(mode==="quick")quickGoal=n;
-    else customGoal=n;
-  };
-  field.onchange();
-}
 function installMatch(){
   const style=document.createElement("style");
   style.textContent=matchCSS;
@@ -3956,7 +4043,7 @@ function resetMatch(){
   recapTurns.clear();
   clearTie();
   matchEnded=endingEarly=reviewingWin=false;
-  matchGoal=quickClassicSnapshot?quickGoal:customGoal;
+  matchGoal=customGoal;
   showElement("finishGameBtn");
   hideElement("reviewWin");
 }
@@ -4905,7 +4992,7 @@ function restoreBeatPlayers(){
 // the turn also owns its score, end condition and next player.
 let wildClassic=false, wildPool=[], beatPool=[], beatTurn=null;
 let beatRounds=5, beatSeconds=30;
-const frequency={classic:10,quick:10,challenge:10};
+const frequency={classic:0,challenge:10};
 function wildOptions(mode){
   return `<label for="${mode}Wild">Wild challenges</label>
   <select id="${mode}Wild"><option value="0">Off</option><option value="10" selected>Occasional · 10%</option><option value="20">Frequent · 20%</option></select>`;
@@ -5043,7 +5130,7 @@ function startChallengeCardsMode(){
   prepareBeatTurn();
 }
 function tryClassicWild(){
-  if(Math.random()*100>=frequency[quickClassicSnapshot?"quick":"classic"])return false;
+  if(Math.random()*100>=frequency.classic)return false;
   handedRound=roundNum; // The Wild offer already names this host.
   wildClassic=true;
   challengeFinished=false;
@@ -5280,7 +5367,8 @@ function spotRegion(step){
   const el=getElement;
   const group=(...ids)=>ids.map(el);
   if(step.reading)return group("cardStackContainer");
-  if(step.stage==="setup"&&step.target.id==="playerSetupList")return [step.target.firstElementChild||step.target];
+  if(step.stage==="setup"&&step.target.id==="cpRegular")return Array.from(step.target.children).slice(0,2);
+  if(step.stage==="setup"&&["playerSetupList","cpRoster"].includes(step.target.id))return [step.target.firstElementChild||step.target];
   switch(step.stage){
     case "choose":return group("playerTurnChoices");
     case "special":return step.target.querySelector("#specialValue")?
@@ -5556,7 +5644,7 @@ function teach(stage,anchor,title,tip){
   };
   toggle.onclick=()=>{
     if(lesson?.step!==step)return;
-    if(stage==="setup"&&!lesson.on){
+    if(stage==="setup"&&(!lesson.on||step.released)){
       lesson.on=true;
       return guideSetupPage();
     }
@@ -5641,14 +5729,16 @@ function teachNext(){
 // The examples describe normal cards. Live special rules take priority.
 const ruleBook={
   classic:[
+    ["Set up your group","Choose 2–12 players or teams. Add names in seating order going left, or keep the numbered names.","Player 1 will host the first round."],
+    ["Pick how to play","Standard uses all 15 regular categories. Standard with Wild cards adds surprise tasks. Both exclude 18+ cards.","Customise lets you mix categories and choose whether Wild challenges can appear. Only show 18+ packs if everyone is an adult."],
     ["Pass the phone left","Player 1 hosts the first round. The host picks a difficulty and reads the card aloud. Pass the phone left after each round.","The host can bid too."],
     ["Make a bid","Say how many different answers you can give before time runs out. A bid is a promise to reach that number.","For “Animals”, Jo bids 4 and Sam bids 6. Sam must name at least 6 animals."],
     ["Start the attempt","Tap the highest bidder, enter their number and tap Bet On It. After the countdown, the bidder answers aloud.","If the host wins the bid, give someone else the phone to count."],
-    ["Count each answer once","Tap the counter for each different correct answer. Repeats don’t count. Use Undo for a mistake.","With manual scoring, count aloud and enter the points yourself."],
-    ["Reach the bid","With automatic scoring, a successful bidder earns points based on the card. Only the bidder scores.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Give 5 more answers than promised for 1 bonus point."],
-    ["Miss the bid","Fall short and you lose 1 point on Easy or Medium, or 2 points on Hard or Extreme.","On Medium, a bid of 6 earns 3 points for 6 correct answers. Give only 5 and you lose 1 point."],
-    ["Watch for twists","Special cards change a rule for one round. Read the pop-up before bidding. A Wild challenge replaces bidding if you accept it.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
-    ["Win the game","Be first to reach the chosen score. If leaders tie when the game ends, they play a tiebreaker.","Endless has no target score. Use Home to end the game when you’re ready."]
+    ["Count each answer once","Tap the counter for each different correct answer. Repeats don’t count. Use Undo for a mistake.","The game adds or subtracts points automatically."],
+    ["Reach the bid","Only the bidder scores. Match the bid or beat it to earn the points shown on the card.","Easy earns 2 points, Medium 3 and Hard 4. Give 5 more answers than promised for 1 bonus point."],
+    ["Miss the bid","Fall short and you lose 1 point on Easy or Medium, or 2 points on Hard.","On Medium, a bid of 6 earns 3 points for 6 correct answers. Give only 5 and you lose 1 point."],
+    ["Watch for twists","Special cards change a rule for one round. Read the pop-up before bidding. With Wilds on, the host has a 1 in 10 chance of a task each round after the first.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
+    ["Win the game","Be first to reach 20 points. If leaders tie when the game ends, they play a tiebreaker.","Party rounds last 30 seconds unless a special card changes the clock."]
   ],
   challenge:[
     ["See your target","Pass the phone to the player named on screen. You’ll see how many different answers you need and how much time you have. The topic stays hidden.","For example, you might need to name 5 things in 30 seconds."],
@@ -5706,7 +5796,7 @@ function paintRule(){
   setText("ruleExample",example);
   setHTML("ruleTrack",rules.map((_,i)=>'<i class="'+(i<=index?'lit':'')+'"></i>').join(""));
   setText("ruleExit",origin==="first"?"← Home":"Close");
-  setText("ruleNext",last?(origin==="menu"?"Got it · Done":"Got it · Set up game →"):"Got it · Next rule →");
+  setText("ruleNext",last?(origin!=="first"?"Got it · Done":"Got it · Set up game →"):"Got it · Next rule →");
   getElement("rulePrev").disabled=index===0;
   getElement("ruleNext").focus?.({preventScroll:true});
   ruleDialog.scrollTop=0;
@@ -5845,21 +5935,20 @@ const helpCSS=`
 const setupPages={classic:"screenClassicStart",challenge:"screenChallengeRules",swipe:"screenSwipeRules"};
 let setupRun=null;
 function countPicker(mode){
-  const classic=mode==="classic",id=classic?"classicCount":"beatCount";
-  const counts=Array.from({length:classic?11:12},(_,i)=>i+(classic?2:1));
+  const id="beatCount";
+  const counts=Array.from({length:12},(_,i)=>i+1);
   return `<div class="setup-field" id="${mode}CountBox"><label for="${id}">Who's playing?</label>
     <select id="${id}">${counts.map(n=>'<option value="'+n+'" '+(n===4?'selected':'')+'>'+(n===1?"Solo":n+" players")+'</option>').join("")}</select></div>`;
 }
 function setupMarkup(mode){
-  const classic=mode==="classic",swipe=mode==="swipe";
-  const home=classic?"classicMenu":mode+"RulesBackBtn";
+  if(mode==="classic")return classicSetupMarkup();
+  const swipe=mode==="swipe";
+  const home=mode+"RulesBackBtn";
   const title=partyModes.find(row=>row[0]===mode)[1];
-  const fields=classic?countPicker(mode)+lengthChoice("quick")+`
-    <details class="party-options"><summary>Optional challenges</summary>${wildOptions("quick")}</details>`:
-    swipe?`<p>Read a card and call out answers. Start the timer only if you want one.</p>
+  const fields=swipe?`<p>Read a card and call out answers. Start the timer only if you want one.</p>
     <details><summary>Choose your cards</summary>${deckOptions("swipe")}</details>`:
     countPicker(mode)+beatOptions();
-  const launch=classic?"quickLaunch":swipe?"swipeRulesContinueBtn":"beatQuick";
+  const launch=swipe?"swipeRulesContinueBtn":"beatQuick";
   return `<nav class="start-nav"><button type="button" id="${home}">← Home</button>
     <button type="button" id="${mode}Guide">How to play</button></nav>
     <header><small>BET ON IT!</small><h1>${title}</h1></header>
@@ -5868,14 +5957,12 @@ function setupMarkup(mode){
       <p class="setup-note" id="${mode}Summary"></p>
       <div id="${mode}Actions">
         <button type="button" class="go-play" id="${launch}">Start ${title}</button>
-        ${swipe?"":'<button type="button" class="go-custom" id="'+(classic?"customLaunch":"challengeRulesContinueBtn")+'">'+(classic?"Names, teams & game options":"Add names or teams")+' →</button>'}
+        ${swipe?"":'<button type="button" class="go-custom" id="challengeRulesContinueBtn">Add names or teams →</button>'}
       </div>
     </section>`;
 }
 function updateSetupSummary(mode){
-  if(mode==="classic"){
-    setText("classicSummary","30 seconds per round · Automatic scoring");
-  }else if(mode==="challenge"){
+  if(mode==="challenge"){
     const n=Number(getElement("beatCount").value)||4;
     const rounds=Number(getElement("beatRounds").value);
     const seconds=Number(getElement("beatSeconds").value)||30;
@@ -5895,7 +5982,8 @@ function installSetup(){
     screen.classList.add("screen","mode-setup");
     screen.innerHTML=setupMarkup(mode);
     bindClick(mode+"Guide",()=>openRules(mode,"review"));
-    if(mode!=="classic")bindDeckOptions(mode);
+    if(mode==="classic")continue;
+    bindDeckOptions(mode);
     if(mode==="challenge"){
       connectWild(mode);
       bindClick("beatQuick",()=>{
@@ -5908,31 +5996,22 @@ function installSetup(){
     }
     screen.addEventListener("change",e=>{
       const key=e.target.id;
-      if(key==="classicCount")paintQuickCount(Number(e.target.value));
+
       updateSetupSummary(mode);
       if(lesson?.step?.field===key)nextSetupStep();
     });
     updateSetupSummary(mode);
   }
-  getElement("screenOptions")?.addEventListener("change",event=>{
-    if(event.target.id==="customGoal"&&lesson?.step?.field==="customGoal")nextSetupStep();
-  });
   installClassicStart();
 }
 function syncPlayerCount(){
-  if(activePlayMode==="classic"){
-    paintQuickCount(players.length);
-    getElement("quickWild").value=String(frequency.classic);
-    frequency.quick=frequency.classic;
-  }else{
     getElement("beatCount").value=String(players.length);
     updateSetupSummary("challenge");
-  }
 }
 function enterSetup(mode){
   setupRun={mode,active:false};
   // Bring a saved custom roster into setup without replacing it with quick names.
-  if(players.length>=2 && mode==="classic")paintQuickCount(players.length);
+  if(mode==="classic")resetClassicSetup();
   if(players.length>=2 && mode==="challenge"){
     getElement("beatCount").value=String(players.length);
     updateSetupSummary("challenge");
@@ -5948,12 +6027,14 @@ function startSetupGuide(){
   guideSetupPage();
 }
 function setupSteps(page){
-  const classic=activePlayMode==="classic";
   switch(page){
     case "screenClassicStart":return [
-      ["classicCountBox","How many players?","Count everyone, including yourself. Each team counts as one player.","classicCount"],
-      ["quickGoalBox","Pick a winning score","The first player to reach this score wins. Party is a good first game.","quickGoal"],
-      ["classicActions","Ready to play?","Start with numbered players or add names and change the settings."]];
+      [["classicCountBox","Count everyone","Tap the number of people or teams, including yourself."],["cpToNames","Add names","Continue with the number shown."]],
+      [["cpRoster","Who goes first?","Enter names going left around the group. Keep the numbered names if you like."],["cpToChoice","Choose your game","Your names stay in this order."]],
+      [["cpPresets","Choose one","Standard and Standard with Wild cards start immediately. Customise lets you pick categories first."]],
+      [["cpTools","Build your deck","Show 18+ packs only for an adult group. Add all includes every visible pack."],["cpRegular","Pick your favourites","Tap tiles to include or remove them. Pick at least one, then tap Next."]],
+      [["cpSwitch","Add Wild challenges?","On gives the host a 1 in 10 chance of a task after round one. Off keeps bidding every round."],["cpStart","Ready to play?","Tap Start Classic. The game counts points for you."]]
+    ][classicDraft.page];
     case "screenChallengeRules":return [
       ["challengeCountBox","Who’s playing?","Choose Solo or count everyone in the group.","beatCount"],
       ["beatLength","Turns per player","Choose how many turns each person gets. Three each makes a short game.","beatRounds"],
@@ -5962,13 +6043,8 @@ function setupSteps(page){
       ["swipeActions","Start when you’re ready","Your first card appears straight away. The timer waits for you."]];
     case "screenPlayers":return [
       ...(gameMode==="group"?[["playerCountSection","Check the group size","Count each person or team once."]]:[]),
-      ["playerSetupList","Enter names or keep the defaults",classic?"List players in order going left. Player 1 hosts first.":"The phone passes in the order shown."],
-      ["playersContinueBtn",classic?"Choose game options":"Start playing",classic?"Continue to check the winning score.":"The first player will see the opening bet."]];
-    case "screenOptions":return [
-      ["customGoalBox","Check the winning score","Choose how many points it takes to win. Endless has no score limit.","customGoal"],
-      ["advancedOptionsPanel","Optional settings","Open a section to change the timer, scoring, cards or surprises."],
-      ["optionsContinueBtn","Check your game","Review your choices before you start."]];
-    case "screenConfirm":return [["beginGameBtn","Ready for round one?","Check your choices above. Tap Start Game when you’re ready."]];
+      ["playerSetupList","Enter names or keep the defaults","The phone passes in the order shown."],
+      ["playersContinueBtn","Start playing","The first player will see the opening bet."]];
     default:return [];
   }
 }
@@ -5990,6 +6066,17 @@ function showSetupStep(){
   step.more=index<steps.length-1;
   step.read.textContent=field?"Keep selection →":"Next →";
   step.read.onclick=()=>{if(lesson?.step===step)nextSetupStep();};
+  if(["cpRoster","cpRegular"].includes(anchor)){
+    step.more=true;
+    step.read.textContent=anchor==="cpRoster"?"Enter names":"Pick categories";
+    step.read.onclick=()=>{
+      if(lesson?.step!==step)return;
+      stopSpot(step);
+      step.released=true;
+      step.toggle.textContent="Show setup guide";
+      step.toggle.setAttribute("aria-expanded","false");
+    };
+  }
   paintSpot(step);
 }
 function nextSetupStep(){
@@ -5998,15 +6085,10 @@ function nextSetupStep(){
   showSetupStep();
 }
 function customPlayers(mode){
-  const classic=mode==="classic";
-  const n=classic?quickClassicCount:Number(getElement("beatCount").value)||4;
+  const n=Number(getElement("beatCount").value)||4;
   activePlayMode=mode;
   setGameMode(n===1?"solo":"group");
   if(n>1)setPlayerCount(n);
-  if(classic){
-    lengthIndex.custom=lengthIndex.quick;
-    frequency.classic=frequency.quick;
-  }
   showScreen("screenPlayers");
 }
 const setupCSS=`
@@ -6099,7 +6181,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 3.5.1. Activate five times for themes">BET ON IT! · v3.5.1</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 3.6.0. Activate five times for themes">BET ON IT! · v3.6.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -6247,10 +6329,6 @@ function bindDeckOptions(mode) {
     box.checked=flags[key];
     box.addEventListener("change",()=>{
       flags[key]=box.checked;
-      if(mode==="classic") {
-        if(!packsFor(mode).some(p=>p.name===selectedThemes[0])) selectedThemes=["ALL"];
-        renderAdvancedOptions();
-      }
       updateDeckCount(mode);
     });
   }
@@ -6276,7 +6354,7 @@ let activePlayMode = "classic";
 
 let duration = 30;
 let selectedThemes = ["ALL"];
-let selectedIndividualCategories = [];
+
 
 let deck = [];
 let currentCard = null;
@@ -6403,17 +6481,14 @@ function showScreen(screenId) {
   if(notice?.open)notice.close();
   if(screenId==="screenWelcome"){
     setupRun=null;
-    restoreBeatPlayers();restoreCustomClassic();
+    restoreBeatPlayers();classicDraft=null;
   }
   if(["screenPlay","screenSwipe","screenChallengeCards"].includes(screenId))setupRun=null;
   const target = getElement(screenId);
 
   if (target) {
     target.classList.add("active");
-    if(screenId==="screenPlayers"){
-      target.classList.toggle("classic-setup",activePlayMode==="classic");
-      setText("playersContinueBtn",activePlayMode==="classic"?"Game options →":"Start Beat the Bet →");
-    }
+    if(screenId==="screenPlayers")setText("playersContinueBtn","Start Beat the Bet →");
     musicScreen=screenId;
     syncWake();
     refreshMusic();
@@ -6573,13 +6648,13 @@ function setPlayerCount(count) {
   renderPlayerSetup();
 }
 
-function renderPlayerSetup() {
-  const list = getElement("playerSetupList");
+function renderPlayerSetup(id="playerSetupList",roster=players) {
+  const list = getElement(id);
   if (!list) return;
 
   list.innerHTML = "";
 
-  players.forEach((player, index) => {
+  roster.forEach((player, index) => {
     const row = document.createElement("div");
     row.className = "player-setup-item";
      player.avatar = player.avatar || AVATARS[index % AVATARS.length];
@@ -6602,7 +6677,7 @@ row.appendChild(cycle);
 
     const label = document.createElement("label");
     label.className = "player-setup-name";
-    label.textContent = gameMode === "group"
+    label.textContent = id==="cpRoster"||gameMode === "group"
       ? "PLAYER / TEAM " + (index + 1)
       : "YOUR NAME";
 
@@ -6612,6 +6687,9 @@ row.appendChild(cycle);
     input.maxLength = 20;
     input.value = player.name;
     input.placeholder = "Enter a name...";
+    if(id==="cpRoster")input.addEventListener("focus",()=>{
+      if(input.value==="Player "+(index+1))input.select();
+    });
     input.setAttribute("aria-label", label.textContent);
 
     input.addEventListener("input", () => {
@@ -6623,6 +6701,7 @@ row.appendChild(cycle);
     list.appendChild(row);
   });
 
+  if(id==="cpRoster")return;
   setText(
     "playerCount",
     players.length + (players.length === 1 ? " PLAYER" : " PLAYERS / TEAMS")
@@ -6766,202 +6845,10 @@ function specialPoints(raw, forbidden) {
   return classicSpecial?.id==="double"?raw*2:raw;
 }
 
-function createAdvancedOptions() {
-  const optionsPanel = getElement("screenOptions")
-    ?.querySelector(".options-panel");
-
-  if (!optionsPanel) return;
-
-  let panel = getElement("advancedOptionsPanel");
-
-  if (!panel) {
-    panel = document.createElement("div");
-    panel.id = "advancedOptionsPanel";
-    panel.className = "setup-section advanced-options-panel";
-    optionsPanel.insertBefore(panel, optionsPanel.firstChild);
-  }
-
-  optionsPanel.querySelectorAll(
-    ":scope > .setup-section, :scope > .selection-summary"
-  ).forEach(section => {
-    section.style.display = section === panel ? "" : "none";
-  });
-
-  panel.innerHTML = `
-    <div class="advanced-option-block">
-      ${lengthChoice("custom")}
-      <details><summary>Timer & scoring</summary>
-      ${scoringOptions()}
-      <label class="section-label" for="customSeconds">ROUND TIMER</label>
-      <select id="customSeconds">
-        ${[15,30,45,60,90].map(n=>'<option value="'+n+'">'+n+' seconds</option>').join("")}
-      </select>
-      </details><details><summary>Categories & difficulty</summary><label class="section-label">
-        CHOOSE YOUR CATEGORY THEME
-      </label>
-
-      <p class="option-description">
-        Choose a theme or shuffle them all.
-      </p>
-
-      ${deckOptions("classic")}
-      <div id="classicThemeButtons" class="classic-theme-grid"></div></details>
-    </div>
-    <div class="advanced-option-block">
-      <details class="party-options"><summary>Party extras</summary>${wildOptions("classic")}<label for="specialChance" class="section-label">SPECIAL CARDS</label>
-      <p class="option-description">Chance of a surprise rule on each reveal.</p>
-      <select id="specialChance">
-        ${[0,10,25,50,100].map(n=>'<option value="'+n+'" '+(n===classicChance?'selected':'')+'>'+(n?n+'%':'Off')+'</option>').join("")}
-      </select>
-      <details id="specialGuide"><summary>See special cards</summary>
-        ${specialCards.filter(s=>players.length>1 || !s.group).map(s=>specialBanner(s)).join("")}
-      </details></details>
-    </div>
-  `;
-
-  connectWild("classic");
-  connectGoal("custom");
-  bindScoring();
-  bindCustomTimer();
-  bindDeckOptions("classic");
-  getElement("specialChance").addEventListener("change",e=>{classicChance=Number(e.target.value);});
-  renderAdvancedOptions();
+function getFilteredCategories(){
+  const selected=new Set(selectedThemes);
+  return cardsFor("classic").filter(card=>selected.has("ALL")||selected.has(card.theme));
 }
-
-function renderAdvancedOptions() {
-  const grid = getElement("classicThemeButtons");
-  if (!grid) return;
-
-  grid.innerHTML = "";
-
-  updateDeckCount("classic");
-  [{name:"ALL",icon:"🎲",colour:"#ffd84d"},...packsFor("classic")].forEach(pack=>{
-    const theme=pack.name;
-    const button = document.createElement("button");
-
-    button.type = "button";
-    button.className = "classic-theme-btn";
-    button.textContent = pack.icon+" "+(theme==="ALL"?"All themes":theme);
-    button.style.setProperty("--pack",pack.colour);
-    button.setAttribute("aria-pressed",String(selectedThemes[0]===theme));
-    button.dataset.theme = theme;
-
-    button.classList.toggle(
-      "selected",
-      selectedThemes[0] === theme
-    );
-
-    button.addEventListener("click", () => {
-      selectedThemes = [theme];
-      selectedIndividualCategories = [];
-
-      renderAdvancedOptions();
-      playSound("select");
-    });
-
-    grid.appendChild(button);
-  });
-}
-
-function getFilteredCategories() {
-  return cardsFor("classic",selectedThemes[0]);
-}
-
-/* =========================================================
-   LEGACY OPTIONS SUPPORT
-   ========================================================= */
-
-function selectTheme(theme) {
-  selectedThemes=[packsFor("classic").some(p=>p.name===theme)?theme:"ALL"];
-
-  selectedIndividualCategories = [];
-
-  document.querySelectorAll(".theme-btn").forEach(button => {
-    button.classList.toggle(
-      "selected",
-      button.dataset.theme === theme
-    );
-  });
-
-  renderAdvancedOptions();
-}
-
-function selectDuration(seconds) {
-  const selected = Number(seconds);
-
-  if (![15, 30, 45, 60, 90].includes(selected)) return;
-
-  duration = selected;
-
-  document.querySelectorAll(".duration-btn").forEach(button => {
-    button.classList.toggle(
-      "selected",
-      Number(button.dataset.duration) === duration
-    );
-  });
-}
-
-/* =========================================================
-   CONFIRMATION
-   ========================================================= */
-
-function prepareConfirmation() {
-  if (players.length === 0) {
-    showToast("ADD AT LEAST ONE PLAYER");
-    return;
-  }
-
-  const available = getFilteredCategories();
-
-  if (available.length === 0) {
-    showToast("YOUR SELECTION HAS NO CARDS — CHANGE YOUR FILTERS");
-    return;
-  }
-
-  setText("beginGameBtn","Start Game");
-  setText("confirmMode", gameMode === "solo" ? "SOLO" : "PLAYERS / TEAMS");
-  setText("confirmPlayerCount", String(players.length));
-
-  const themeText = (selectedThemes[0]==="ALL"?"ALL "+packsFor("classic").length+" THEMES":selectedThemes[0])+
-    (deckSettings.classic.adult?" · 18+ ON":"");
-   
-  setText("confirmCategory", themeText.toUpperCase());
-
-  setText("confirmDifficulty", levelsFor("classic").join(" / ").toUpperCase()+" · SPECIALS "+(classicChance?classicChance+"%":"OFF"));
-
-  setText(
-    "confirmDuration",
-    duration + " SECONDS · " + (automaticClassic()?"AUTO":"MANUAL")+" · "+goalLabel(customGoal)
-  );
-
-    const list = getElement("confirmPlayerList");
-
-  if (list) {
-    list.innerHTML = "";
-
-    players.forEach(player => {
-      const item = document.createElement("div");
-      item.className = "confirm-player";
-
-      const avatar = document.createElement("img");
-      avatar.src = player.avatar;
-      avatar.alt = "";
-      avatar.className = "confirm-player-avatar";
-
-      const name = document.createElement("span");
-      name.textContent = player.name;
-
-      item.append(avatar, name);
-      list.appendChild(item);
-    });
-  }
-
-  showScreen("screenConfirm");
-}
-
-/* =========================================================
-   SHARED DECK HELPERS
-   ========================================================= */
 
 function shuffleArray(array) {
   const shuffled = [...array];
@@ -8549,48 +8436,12 @@ bindClick("modeGroupBtn", () => {setGameMode("group");guideSetupPage();});
 
     players.forEach((player,i)=>{player.name=player.name.trim() || "Player "+(i+1);});
     savePartyPrefs();
-    if (activePlayMode === "challenge") return startChallengeCardsMode();
-    if(players.length<2)return setGameMode("group");
-    createAdvancedOptions();
-    showScreen("screenOptions");
+    startChallengeCardsMode();
   });
 
   bindClick("playersBackBtn", () => {
     syncPlayerCount();
-    showScreen(activePlayMode === "challenge" ? "screenChallengeRules" : "screenClassicStart");
-  });
-
-  document.querySelectorAll(".theme-btn").forEach(button => {
-    if (button.dataset.gameBound === "true") return;
-
-    button.addEventListener("click", () => {
-      selectTheme(button.dataset.theme);
-    });
-
-    button.dataset.gameBound = "true";
-  });
-
-  document.querySelectorAll(".duration-btn").forEach(button => {
-    if (button.dataset.gameBound === "true") return;
-
-    button.addEventListener("click", () => {
-      selectDuration(button.dataset.duration);
-    });
-
-    button.dataset.gameBound = "true";
-  });
-
-  bindClick("optionsContinueBtn", prepareConfirmation);
-
-  bindClick("optionsBackBtn", () => {
-    lengthIndex.quick=lengthIndex.custom;
-    showScreen("screenPlayers");
-  });
-
-  bindClick("beginGameBtn", beginGame);
-
-  bindClick("confirmBackBtn", () => {
-    showScreen("screenOptions");
+    showScreen("screenChallengeRules");
   });
 
   bindClick("nextCardBtn", () => {
