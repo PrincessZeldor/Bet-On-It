@@ -2145,12 +2145,13 @@ function endSwipeTurn() {
     !swipeCardRevealed
   ) return;
 
-  stopSwipeTimer();
-  swipeTurnComplete = true;
-  setButtonDisabled("swipeEndTurnBtn", true);
   const card = getElement("swipeActiveCard");
 
   if (card?.dataset.swiping === "true") return;
+
+  stopSwipeTimer();
+  swipeTurnComplete = true;
+  setButtonDisabled("swipeEndTurnBtn", true);
 
   if (!card) {
     swipeDealNextCard();
@@ -2160,23 +2161,47 @@ function endSwipeTurn() {
   card.dataset.swiping = "true";
   card.classList.remove("is-discarding", "is-keeping");
 
+  const currentTransform =
+    card.style.transform || "translateX(0px) rotate(0deg)";
+
+  card.style.animation = "none";
+  card.style.transition = "none";
+  card.style.transform = currentTransform;
+
   void card.offsetWidth;
 
-  card.classList.add(
-    direction === "left" ? "is-discarding" : "is-keeping"
+  const currentX = Number(
+    currentTransform.match(/translateX\((-?[\d.]+)px\)/)?.[1] || 0
   );
+
+  const targetX =
+    direction === "left"
+      ? -(window.innerWidth + card.offsetWidth)
+      : window.innerWidth + card.offsetWidth;
+
+  card.style.transition =
+    "transform 350ms ease-in, opacity 350ms ease-in";
+
+  card.style.transform =
+    `translateX(${targetX}px) rotate(${direction === "left" ? -18 : 18}deg)`;
+
+  card.style.opacity = "0";
 
   playSound(direction === "left" ? "discard" : "keep");
 
   setTimeout(() => {
     delete card.dataset.swiping;
 
+    card.style.transition = "";
+    card.style.transform = "";
+    card.style.opacity = "";
+    card.style.animation = "";
+
     if (activePlayMode === "swipe") {
       swipeDealNextCard();
     }
   }, 350);
 }
-
 function swipeDiscard() {
   animateSwipeCard("left");
 }
@@ -2433,7 +2458,6 @@ function bindSwipeEvents() {
     swipePointerActive = true;
 
     card.setPointerCapture(event.pointerId);
-    card.style.transition = "none";
     card.classList.add("is-dragging");
   });
 
@@ -2443,8 +2467,6 @@ function bindSwipeEvents() {
     const deltaX = event.clientX - swipePointerStartX;
     const rotation = Math.max(-18, Math.min(18, deltaX / 12));
 
-    card.style.transform =
-      `translateX(${deltaX}px) rotate(${rotation}deg)`;
   });
 
   card.addEventListener("pointerup", event => {
