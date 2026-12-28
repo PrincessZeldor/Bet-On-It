@@ -1921,10 +1921,10 @@ function createSwipeModeScreen() {
         <div id="swipeCardHint" class="swipe-card-hint">SWIPE LEFT TO DISCARD · RIGHT TO KEEP</div>
       </div>
 
-      <div id="swipeActionButtons" class="swipe-action-buttons">
-        <button id="swipeDiscardBtn" class="secondary-btn swipe-discard-btn" type="button">✕ DISCARD</button>
-        <button id="swipeNextBtn" class="success-btn swipe-next-btn" type="button">✓ KEEP / NEXT</button>
-      </div>
+  <div class="swipe-card-instruction">
+  <span>SWIPE LEFT OR RIGHT</span>
+  <small>Move on when your challenge is complete</small>
+</div>
 
       <button id="swipeRevealBtn" class="primary-btn swipe-reveal-btn" type="button">REVEAL CATEGORY</button>
 
@@ -2368,11 +2368,8 @@ function suppressNextSwipeClick() {
 /* =========================================================
    SWIPE MODE — EVENT BINDING
    ========================================================= */
-
 function bindSwipeEvents() {
   bindClick("swipeRevealBtn", swipeRevealCard);
-  bindClick("swipeDiscardBtn", swipeDiscard);
-  bindClick("swipeNextBtn", swipeNext);
   bindClick("swipeRestartBtn", restartSwipeDeck);
 
   bindClick("swipeHomeBtn", () => {
@@ -2383,19 +2380,6 @@ function bindSwipeEvents() {
   });
 
   bindClick("swipeEndTurnBtn", endSwipeTurn);
-
-  const themeSelect = firstElement(
-    "swipeThemeSelect",
-    "swipeCategorySelect"
-  );
-
-  if (themeSelect && themeSelect.dataset.gameBound !== "true") {
-    themeSelect.addEventListener("change", event => {
-      changeSwipeTheme(event.target.value);
-    });
-
-    themeSelect.dataset.gameBound = "true";
-  }
 
   document.querySelectorAll(".swipe-duration-btn").forEach(button => {
     if (button.dataset.gameBound === "true") return;
@@ -2446,13 +2430,10 @@ function bindSwipeEvents() {
       Math.abs(deltaX) <= Math.abs(deltaY)
     ) return;
 
-    suppressNextSwipeClick();
+    if (!swipeTurnComplete) return;
 
-    if (deltaX < 0) {
-      swipeDiscard();
-    } else {
-      swipeNext();
-    }
+    suppressNextSwipeClick();
+    animateSwipeCard(deltaX < 0 ? "left" : "right");
   });
 
   card.addEventListener("pointercancel", () => {
@@ -2465,18 +2446,18 @@ function bindSwipeEvents() {
       swipeRevealCard();
     }
 
-    if (event.key === "ArrowLeft") {
+    if (
+      event.key === "ArrowLeft" ||
+      event.key === "ArrowRight"
+    ) {
       event.preventDefault();
-      swipeDiscard();
-    }
 
-    if (event.key === "ArrowRight") {
-      event.preventDefault();
-      swipeNext();
+      if (swipeTurnComplete) {
+        swipeNext();
+      }
     }
   });
 }
-
 /* =========================================================
    CHALLENGE CARDS — SCREEN SETUP
    ========================================================= */
