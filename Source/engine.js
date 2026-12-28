@@ -227,7 +227,8 @@ function showScreen(screenId) {
 
   if (target) {
     target.classList.add("active");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
+    if (screenId==="screenWelcome") syncPartyAudio();
   } else {
     console.warn("BET ON IT!: screen not found:", screenId);
   }
@@ -293,6 +294,7 @@ function startMusic() {
 }
 
 function updateAudioButtons() {
+  syncPartyAudio();
   const musicButton = getElement("toggleMusicBtn");
   const sfxButton = getElement("toggleSfxBtn");
 
@@ -2926,6 +2928,7 @@ bindClick("modeGroupBtn", () => setGameMode("group"));
       return;
     }
 
+    savePartyPrefs();
     if (activePlayMode === "challenge") return startChallengeCardsMode();
     showScreen("screenOptions");
     createAdvancedOptions();
@@ -3063,14 +3066,18 @@ if (gameModal && !gameModal.dataset.actionsBound) {
     }
 
     window.Sound?.setMusic?.(musicEnabled);
+    restoredAudio=null;
     updateAudioButtons();
+    savePartyPrefs();
   });
 
   bindClick("toggleSfxBtn", () => {
     sfxEnabled = !sfxEnabled;
 
     window.Sound?.setSfx?.(sfxEnabled);
+    restoredAudio=null;
     updateAudioButtons();
+    savePartyPrefs();
   });
 
   if (!document.body.dataset.escapeBound) {
@@ -3093,6 +3100,7 @@ function initialiseGame() {
   if (initialiseGame.hasRun) return;
   initialiseGame.hasRun = true;
 
+  installPartyHome();
   // Ensure no confirmation popup is visible when the game opens.
   closeModal();
 
@@ -3107,6 +3115,9 @@ function initialiseGame() {
 
   bindModeSelection();
   setupChallengeRules();
+  for(const id of ["rulesBackBtn","swipeRulesBackBtn","challengeRulesBackBtn","playersBackBtn","optionsBackBtn","confirmBackBtn"]){
+    setText(id,"← BACK");
+  }
   installSwipeOptions();
   bindEvents();
 
