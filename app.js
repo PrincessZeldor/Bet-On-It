@@ -3299,3 +3299,209 @@ if (document.readyState === "loading") {
 } else {
   initialiseGame();
 }
+
+
+/* BET ON IT! — Classic presentation. No game state or controls are replaced. */
+;(() => {
+  function installClassicStyle() {
+    if (document.getElementById("classicQuickfireStyle")) return;
+    const style = document.createElement("style");
+    style.id = "classicQuickfireStyle";
+    style.textContent = `
+:is(#screenWelcome,#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenPlay,#screenCelebration) {
+  --ink:#10152c;
+  --gold:#ffd84d;
+  --soft:#c5d1ef;
+  --line:#435786;
+  --surface:linear-gradient(145deg,#202e54,#131b36);
+  --face:radial-gradient(ellipse at 50% 0%,#364984,transparent 72%),linear-gradient(140deg,#1b274b,#10152c);
+  --depth:0 7px 0 -2px #28355c,0 13px 0 -5px #17203e,0 16px 25px #07092466;
+  width:100%;max-width:500px;margin-inline:auto;padding-bottom:22px;
+}
+:is(#screenWelcome,#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenPlay,#screenCelebration) button {
+  border-radius:13px;min-width:0;overflow-wrap:anywhere;font-weight:900;
+}
+:is(#screenWelcome,#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenPlay,#screenCelebration) :is(button,input):focus-visible {
+  outline:3px solid #83dcff;outline-offset:2px;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-heading,.classic-rules-hero) {
+  background:var(--face);border:1px solid #657bb3;border-radius:21px;
+  box-shadow:var(--depth);padding:18px 12px;margin:8px 0 23px;text-align:center;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-heading,.classic-rules-hero) h1,
+#screenPlay :is(#roundScorePanel,#roundResultPanel) h2 {
+  font:italic 1000 clamp(23px,6.6vw,32px)/1.06 Arial;color:white;letter-spacing:-.8px;
+  text-transform:uppercase;text-shadow:none;margin:5px 0;text-wrap:balance;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-heading,.classic-rules-hero) h1::before,
+#screenPlay #roundScorePanel h2::before {content:"// ";color:var(--gold)}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.eyebrow,.classic-rules-eyebrow,.section-label,.winner-label) {
+  color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:900;
+}
+:is(#screenPlayers,#screenOptions,#screenConfirm,#screenPlay) :is(.setup-panel,.options-panel,.confirmation-panel,.bidding-panel,#challengePanel,#roundScorePanel,#roundResultPanel,#scoreboardPanel) {
+  border:1px solid var(--line);border-radius:20px;background:var(--surface);
+  padding:clamp(11px,3.6vw,18px);box-shadow:0 8px 22px #07092444;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-actions,.celebration-actions) {gap:10px;margin-top:18px}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-actions,.celebration-actions) .primary-btn,
+#screenPlay :is(#startTimerBtn,#nextCardBtn,#saveRoundScoreBtn,#continueNextRoundBtn,#placeBidBtn,#continueRoundBtn) {
+  min-height:50px;background:var(--gold);color:var(--ink);border:1px solid #ffeb95;
+  box-shadow:0 4px 0 #98701b;font-size:14px;letter-spacing:.4px;border-radius:13px;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) .screen-actions .text-btn {
+  color:var(--soft);min-height:44px;margin:0 auto;
+}
+/* Menu and rules */
+#screenWelcome .welcome-content {padding:6px 0 18px}
+#screenWelcome .main-logo {max-height:clamp(112px,21svh,180px);object-fit:contain}
+#screenWelcome .welcome-tagline {color:var(--gold);box-shadow:none;margin:6px auto;letter-spacing:1.5px}
+#screenWelcome .welcome-description {margin:10px auto 16px;font-size:14px;color:var(--soft);line-height:1.45}
+#screenWelcome .game-mode-options {gap:13px;margin:16px 0}
+#screenWelcome .game-mode-option {
+  min-height:88px;padding:14px;gap:13px;border-radius:19px;background:var(--face);
+  border:1px solid #576d9f;box-shadow:0 5px 0 -1px #202c4c;
+}
+#screenWelcome .game-mode-option:is(.selected,:hover,:focus-visible) {border-color:var(--gold);box-shadow:0 5px 0 -1px #746138}
+#screenWelcome .game-mode-icon {background:#111a36;border:1px solid #5871ac;border-radius:14px}
+#screenWelcome .game-mode-info strong {color:white;font-size:clamp(16px,4.6vw,21px);font-style:italic}
+#screenWelcome .game-mode-info span,#screenRules .classic-rule-tile p,#screenRules .rule-content p {
+  font-size:13px;color:var(--soft);line-height:1.45;
+}
+#screenRules :is(.classic-rule-tile,.rule-card) {border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:13px}
+#screenRules :is(.classic-rule-number,.rule-number) {border-radius:10px;background:var(--gold);color:var(--ink)}
+#screenRules :is(.classic-rule-tile,.rule-content) h3 {color:white;font-size:14px}
+#screenRules :is(.classic-golden-rule,.rules-note) {background:linear-gradient(115deg,#403726,#1b203b);border:1px solid #977834;border-radius:16px}
+/* Setup, themes and confirmation */
+#screenPlayers :is(.mode-btn,.player-count-btn),#screenOptions .classic-theme-btn,
+#screenConfirm .confirmation-item,#screenPlay .player-turn-choices button {
+  background:#141e3b;border:1px solid var(--line);color:#e4ebff;box-shadow:none;border-radius:13px;
+  min-height:44px;font-size:13px;
+}
+#screenPlayers .mode-btn {min-height:76px}
+#screenOptions .classic-theme-btn {min-height:54px}
+#screenPlayers :is(.mode-btn,.player-count-btn).selected,#screenOptions .classic-theme-btn.selected,
+#screenPlay .player-turn-choices button:is(:hover,:focus-visible) {
+  color:var(--gold);border-color:var(--gold);background:#373142;box-shadow:inset 0 0 0 1px #ffd84d44;
+}
+#screenPlayers #playerSetupList .player-setup-item,#screenConfirm .confirm-player {
+  border-radius:14px;border:1px solid #405583;background:#121b34;padding:9px;overflow-wrap:anywhere;font-size:14px;
+}
+#screenPlayers #playerSetupList .player-name-field {font-size:16px;min-height:44px;background:#0d152c;border-radius:10px}
+#screenPlayers #playerSetupList .player-setup-avatar,#screenConfirm .confirm-player-avatar {
+  border-radius:12px;background:#293e70;border:1px solid #526ba4;object-fit:contain;
+}
+#screenConfirm .confirmation-players {border-radius:16px;background:var(--face);border-color:#576fa6}
+#screenConfirm .confirmation-label {color:var(--soft);font-size:10px}
+#screenConfirm .confirmation-item > strong {font-size:14px;color:var(--gold)}
+/* Draw, bid and play */
+#screenPlay .game-header {background:#131c36;border:1px solid var(--line);border-radius:16px;padding:10px;gap:8px}
+#screenPlay #roundDisplay {font:bold italic 15px Arial;color:var(--gold)}
+#screenPlay :is(#showScoreboardBtn,#skipCardBtn,#pauseTimerBtn,#passBidBtn,.player-turn-btn) {
+  color:#e4ebff;background:#202e54;border:1px solid #576fa6;min-height:44px;box-shadow:none;
+}
+#screenPlay .classic-choice-card {background:var(--face);border:1px solid var(--choice-accent);border-radius:17px;
+  box-shadow:0 6px 0 -2px #27365f;min-height:clamp(148px,23svh,208px);padding:15px 4px}
+#screenPlay .choice-medium {--choice-accent:#ffba67}
+#screenPlay .choice-hard {--choice-accent:#ff8799}
+#screenPlay .classic-choice-card strong {color:var(--choice-accent);text-shadow:0 0 18px #ffffff25}
+#screenPlay .classic-choice-card span:last-child {font-size:clamp(10px,2.8vw,13px);letter-spacing:.4px}
+#screenPlay #cardStackContainer {height:auto;margin-bottom:18px}
+#screenPlay #activeCard {
+  height:auto;min-height:clamp(235px,35svh,350px);padding:18px;border:1px solid #657bb3;
+  background:var(--face);border-radius:24px;box-shadow:var(--depth);text-align:center;
+}
+#screenPlay .card-shadow {border-radius:22px}
+#screenPlay #categoryDisplay {
+  color:white;font:900 clamp(24px,7vw,36px)/1.12 Arial;letter-spacing:-.7px;
+  text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;text-shadow:none;
+}
+#screenPlay #categoryBadge {
+  color:var(--level-color,var(--gold));background:#10152ccc;border:1px solid currentColor;
+  font:bold 11px/1.35 Arial;letter-spacing:1px;max-width:100%;padding:6px 11px;border-radius:22px;
+}
+#screenPlay :is(#cardInstruction,#cardHint,#bidStatus,#currentBidText) {color:var(--soft);font-size:12px;overflow-wrap:anywhere}
+#screenPlay #wagerDisplay {color:var(--gold);font-variant-numeric:tabular-nums}
+#screenPlay .wager-adjust button {min-height:44px;min-width:44px;background:#15213e;border:1px solid #637cb3;color:var(--gold)}
+#screenPlay .player-turn-choices button {overflow-wrap:anywhere;padding:12px}
+#screenPlay.challenge-live-layout #cardStackContainer {height:auto;min-height:116px;margin-bottom:7px}
+#screenPlay.challenge-live-layout #activeCard {min-height:116px;height:auto;padding:14px}
+#screenPlay.challenge-live-layout #categoryDisplay {font-size:clamp(20px,5.7vw,28px)}
+#screenPlay #challengePanel {background:var(--face);border-color:#657bb3;box-shadow:var(--depth);margin-bottom:18px}
+#screenPlay #challengePlayerName {color:white;font-size:clamp(20px,6vw,28px);overflow-wrap:anywhere}
+#screenPlay #timerDisplay {
+  display:block;width:100%;height:auto;min-height:0;max-width:none;min-width:0;margin:12px auto 6px;padding:0 0 19px;
+  position:relative;background:none;border:none;border-radius:0;box-shadow:none;text-shadow:none;
+  color:var(--clock-color,var(--gold));font:900 clamp(46px,12vw,66px)/1 Arial;
+  font-variant-numeric:tabular-nums;text-align:center;animation:none;
+}
+#screenPlay #timerDisplay::before,#screenPlay #timerDisplay::after {
+  content:"";position:absolute;bottom:0;left:0;width:100%;height:9px;border-radius:10px;background:#394260;pointer-events:none;
+}
+#screenPlay #timerDisplay::after {background:currentColor;transform-origin:left;transform:scaleX(var(--fraction,1));transition:transform .18s linear}
+#screenPlay #timerDisplay[data-reset]::after {transition:none}
+#screenPlay #finishRoundBtn:enabled {background:#ff8495;color:#21162c;border-color:#ffafbb;box-shadow:none}
+#screenPlay :is(#challengeSuccessBtn,#challengeFailedBtn) {min-height:48px}
+/* Round results, standings and winner */
+#screenPlay :is(#roundScorePanel,#roundResultPanel) {background:var(--face);text-align:center;overflow-wrap:anywhere}
+#screenPlay #roundScorePanel input {min-height:60px;margin:14px auto;border:1px solid var(--gold);box-shadow:none}
+#screenPlay #roundScorePanel .quick-score-btn {
+  min-height:44px;min-width:0;background:#141e3b;color:#70e8bc;border:1px solid #429f89;box-shadow:none;font-size:17px;
+}
+#screenPlay #roundScorePanel .score-total-display {background:#101a35;border:1px solid var(--line);margin:16px auto}
+#screenPlay #roundPointsChange.points-negative {color:#ff8799}
+#screenPlay #scoreboardPanel .score-player,#screenCelebration #finalStandingsList > * {
+  background:#141e3b;border:1px solid var(--line);border-radius:13px;min-height:46px;
+  padding:11px 13px;color:#f3f6ff;overflow-wrap:anywhere;font-size:14px;
+}
+#screenPlay #scoreboardPanel .score-name {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#screenPlay #scoreboardPanel .score-value {color:var(--gold);font-variant-numeric:tabular-nums}
+#screenPlay #scoreboardPanel .score-player.rank-1,#screenCelebration #finalStandingsList > :first-child {
+  border-color:var(--gold);background:linear-gradient(115deg,#413622,#232747);color:var(--gold);
+}
+#screenPlay #scoreboardPanel .score-player.rank-2,#screenCelebration #finalStandingsList > :nth-child(2) {border-color:#aabde0}
+#screenPlay #scoreboardPanel .score-player.rank-3,#screenCelebration #finalStandingsList > :nth-child(3) {border-color:#bc855c}
+#screenCelebration .winner-card {
+  padding:24px 16px;border-radius:24px;border:1px solid #ffd84d;
+  background:radial-gradient(ellipse at 50% 0%,#ffd84d2e,transparent 62%),var(--face);
+  box-shadow:var(--depth);margin:16px auto 26px;
+}
+#screenCelebration .winner-trophy {font-size:clamp(48px,15vw,72px);filter:drop-shadow(0 5px 12px #ffd84d44)}
+#screenCelebration #winnerName {color:white;font:italic 1000 clamp(28px,8vw,42px)/1.08 Arial;overflow-wrap:anywhere}
+#screenCelebration #winnerScore {color:var(--gold);font-size:23px}
+#screenCelebration .celebration-actions button {min-height:48px}
+@media(max-width:360px){
+  #screenPlayers .player-count-buttons {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #screenRules .classic-rules-grid {grid-template-columns:1fr}
+  #screenPlay .classic-card-picker {gap:6px}
+  #screenWelcome .game-mode-option {padding:10px;gap:8px}
+}
+    `;
+    document.head.appendChild(style);
+
+    // Mirror the existing readouts. The game remains the only source of time and difficulty.
+    function mirror(id, paint) {
+      const node = document.getElementById(id);
+      if (!node) return;
+      const refresh = () => paint(node, node.textContent.trim());
+      refresh();
+      new MutationObserver(refresh).observe(node, {childList:true, characterData:true, subtree:true});
+    }
+    mirror("categoryBadge", (node, text) => {
+      const level = text.split("·").pop().trim().toUpperCase();
+      const colour = {EASY:"#63edbd", MEDIUM:"#ffba67", HARD:"#ff8799"}[level];
+      node.style.setProperty("--level-color", colour || "#ffd84d");
+    });
+    mirror("timerDisplay", (node, text) => {
+      const seconds = Number(text);
+      if (!Number.isFinite(seconds) || duration <= 0) return;
+      node.toggleAttribute("data-reset", seconds >= duration);
+      node.style.setProperty("--fraction", String(Math.max(0, Math.min(1, seconds / duration))));
+      node.style.setProperty("--clock-color", seconds <= 5 ? "#ff6478" : seconds <= 10 ? "#ff9b45" : "#ffd84d");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installClassicStyle, {once:true});
+  } else {
+    installClassicStyle();
+  }
+})();
