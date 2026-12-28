@@ -422,7 +422,13 @@ let challengeCardJudged = false;
    ========================================================= */
 
 function createPlayer(name) {
-  return { name, score: 0 };
+  const avatarIndex = players.length % AVATARS.length;
+
+  return {
+    name,
+    score: 0,
+    avatar: AVATARS[avatarIndex]
+  };
 }
 
 players = [createPlayer("Player 1")];
@@ -669,6 +675,13 @@ function renderPlayerSetup() {
   players.forEach((player, index) => {
     const row = document.createElement("div");
     row.className = "player-setup-item";
+     player.avatar = player.avatar || AVATARS[index % AVATARS.length];
+
+const avatar = document.createElement("img");
+avatar.className = "player-setup-avatar";
+avatar.src = player.avatar;
+avatar.alt = "";
+row.appendChild(avatar);
 
     const label = document.createElement("label");
     label.className = "player-setup-name";
