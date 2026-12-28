@@ -391,6 +391,7 @@ let swipeDeck = [];
 let swipeCurrentCard = null;
 let swipeCardRevealed = false;
 let swipeCardCount = 0;
+let swipeTurnComplete = false;
 let swipeSelectedTheme = "ALL";
 let swipeDuration = 30;
 let swipeTimeLeft = 30;
@@ -1904,11 +1905,11 @@ function createSwipeModeScreen() {
           <button type="button" class="swipe-duration-btn" data-swipe-duration="60">60 SEC</button>
         </div>
         <div id="swipeTimerDisplay" class="swipe-timer-display">30</div>
-        <div class="swipe-timer-controls">
-          <button id="swipeStartTimerBtn" class="primary-btn" type="button">START</button>
-          <button id="swipePauseTimerBtn" class="secondary-btn" type="button" disabled>PAUSE</button>
-          <button id="swipeResetTimerBtn" class="secondary-btn" type="button">RESET</button>
-        </div>
+     <div class="swipe-timer-controls">
+  <button id="swipeEndTurnBtn" class="primary-btn" type="button" disabled>
+    END TURN
+  </button>
+</div>
         <div id="swipeTimerMessage" class="swipe-timer-message">READY WHEN YOU ARE</div>
       </div>
 
@@ -2042,9 +2043,12 @@ function swipeDealNextCard() {
     return;
   }
 
-  swipeCurrentCard = swipeDeck.pop();
-  swipeCardRevealed = false;
-  swipeCardCount++;
+swipeCurrentCard = swipeDeck.pop();
+swipeCardRevealed = false;
+swipeTurnComplete = false;
+swipeCardCount++;
+
+setButtonDisabled("swipeEndTurnBtn", true);
 
   setText("swipeCardTheme", "BET ON IT!");
   setText("swipeCardContent", "TAP TO REVEAL");
@@ -2116,12 +2120,30 @@ function swipeRevealCard() {
   card?.setAttribute("aria-label", swipeCurrentCard.category);
 
   playSound("cardFlip");
+startSwipeTimer();
+}
+function endSwipeTurn() {
+  if (
+    activePlayMode !== "swipe" ||
+    !swipeCardRevealed ||
+    swipeTurnComplete
+  ) return;
+
+  swipeTurnComplete = true;
+  stopSwipeTimer();
+
+  setButtonDisabled("swipeEndTurnBtn", true);
+  setText("swipeTimerMessage", "TURN COMPLETE — SWIPE TO CONTINUE");
+
+  playSound("select");
 }
 
-
 function animateSwipeCard(direction) {
-  if (activePlayMode !== "swipe" || !swipeCurrentCard) return;
-
+  if (
+  activePlayMode !== "swipe" ||
+  !swipeCurrentCard ||
+  !swipeTurnComplete
+) return;
   const card = getElement("swipeActiveCard");
 
   if (card?.dataset.swiping === "true") return;
@@ -2257,6 +2279,7 @@ function startSwipeTimer() {
   ) return;
 
   swipeTimerRunning = true;
+   setButtonDisabled("swipeEndTurnBtn", false);
   swipeTimerDeadline = Date.now() + swipeTimeLeft * 1000;
 
   setText("swipeTimerMessage", "GO! GO! GO!");
@@ -2291,16 +2314,16 @@ function startSwipeTimer() {
     }
 
     if (swipeTimeLeft <= 0) {
-      stopSwipeTimer();
-      updateSwipeTimerDisplay();
+  stopSwipeTimer();
+  swipeTurnComplete = true;
+  updateSwipeTimerDisplay();
 
-      setText("swipeTimerMessage", "TIME'S UP!");
+  setText("swipeTimerMessage", "TIME'S UP — SWIPE TO CONTINUE");
 
-      setButtonDisabled("swipeStartTimerBtn", true);
-      setButtonDisabled("swipePauseTimerBtn", true);
+  setButtonDisabled("swipeEndTurnBtn", true);
 
-      playSound("timeUp");
-    }
+  playSound("timeUp");
+}
   }, 200);
 }
 
@@ -2359,9 +2382,7 @@ function bindSwipeEvents() {
     showScreen("screenWelcome");
   });
 
-  bindClick("swipeStartTimerBtn", startSwipeTimer);
-  bindClick("swipePauseTimerBtn", pauseSwipeTimer);
-  bindClick("swipeResetTimerBtn", resetSwipeTimer);
+  bindClick("swipeEndTurnBtn", endSwipeTurn);
 
   const themeSelect = firstElement(
     "swipeThemeSelect",
