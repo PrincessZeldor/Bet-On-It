@@ -3243,7 +3243,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.4.0</div>
+  <div class="party-version">BET ON IT! · v3.4.1</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -4932,7 +4932,7 @@ function startChallengeCardsMode(){
   if(!players.length)return;
   stopAllTimers();
   activePlayMode="challenge";
-  resetTutorial();
+  resetTutorial("challenge");
   challengeFinished=wildClassic=false;
   beatRounds=Number(getElement("beatRounds").value);
   beatSeconds=Number(getElement("beatSeconds").value)||30;
@@ -5383,12 +5383,12 @@ body:has(dialog[open],#gameModal.show,#swipeActiveCard.is-dragging,#swipeActiveC
 `;
 
 "use strict";
-// A seat owns the tutorial, regardless of who wins the bid. There is no
-// stored preference. A rematch with exactly the same roster is a fresh game.
+// A seat owns the tutorial regardless of who wins the bid. A rematch
+// resets the seats while keeping the mode’s automatic guidance setting.
 let lesson=null;
-function resetTutorial(){
+function resetTutorial(mode){
   clearStep();
-  lesson={seen:new Set(),turn:null,seat:null,on:false,step:null};
+  lesson={automatic:helpFor(mode).tutorials,seen:new Set(),turn:null,seat:null,on:false,step:null};
 }
 function clearStep(){
   const step=lesson?.step;
@@ -5403,7 +5403,7 @@ function startLesson(turn,seat){
   clearStep();
   lesson.turn=turn;
   lesson.seat=seat;
-  lesson.on=!lesson.seen.has(seat);
+  lesson.on=lesson.automatic&&!lesson.seen.has(seat);
   lesson.seen.add(seat);
 }
 
@@ -5559,7 +5559,6 @@ const ruleBook={
     ["Swipe for the next card","Swipe left or right at any time. The next card appears with its timer reset and ready to start.","Undo returns to the previous card. Keep playing until you tap Home and quit."]
   ]
 };
-const readModes=new Set();
 let readingRules=null;
 function installRuleReader(){
   const style=document.createElement("style");
@@ -5618,7 +5617,6 @@ function leaveRules(finished){
   const {mode,origin}=readingRules;
   readingRules=null;
   ruleDialog.close();
-  if(finished)readModes.add(mode);
   if(origin==="first"){
     if(!finished)return showScreen("screenWelcome");
     startSetupGuide();
@@ -5647,6 +5645,93 @@ const readerCSS=`
 #ruleReader #rulePrev{width:100%;margin:4px 0 0}
 #rulePrev:disabled{visibility:hidden}
 #ruleReader button:focus-visible{outline:3px solid #80edff;outline-offset:3px}
+`;
+
+"use strict";
+// Confirmed preferences are per device and per mode. They don't contain
+// player details. If storage is blocked, keep this tab's choices in memory.
+const helpPrefs=new Map();
+const helpKey=mode=>"betonit.help.v1."+mode;
+let helpDialog,pendingMode=null;
+function helpFor(mode){
+  if(!helpPrefs.has(mode)){
+    let saved;
+    try{saved=JSON.parse(localStorage.getItem(helpKey(mode)));}catch{}
+    helpPrefs.set(mode,{rules:saved?.rules!==false,tutorials:saved?.tutorials!==false});
+  }
+  return helpPrefs.get(mode);
+}
+function installHelpChoice(){
+  const style=document.createElement("style");
+  style.textContent=helpCSS;
+  document.head.appendChild(style);
+  helpDialog=document.createElement("dialog");
+  helpDialog.id="modeHelp";
+  helpDialog.setAttribute("aria-labelledby","helpMode helpQuestion");
+  helpDialog.innerHTML=`<small id="helpMode"></small>
+    <h2 id="helpQuestion">How much help?</h2>
+    <label><span><strong id="helpRulesLabel">Rules</strong>
+      <span id="helpRulesHint">Read one rule at a time before setup.</span></span>
+      <input type="checkbox" role="switch" id="helpRules" aria-labelledby="helpRulesLabel" aria-describedby="helpRulesHint">
+      <b aria-hidden="true" id="helpRulesState"></b></label>
+    <label><span><strong id="helpTutorialsLabel">Tutorials</strong>
+      <span id="helpTutorialsHint"></span></span>
+      <input type="checkbox" role="switch" id="helpTutorials" aria-labelledby="helpTutorialsLabel" aria-describedby="helpTutorialsHint">
+      <b aria-hidden="true" id="helpTutorialsState"></b></label>
+    <button type="button" id="helpContinue"></button>
+    <button type="button" id="helpBack">← Back to menu</button>`;
+  document.body.appendChild(helpDialog);
+  for(const id of ["helpRules","helpTutorials"])getElement(id).onchange=paintHelpChoice;
+  bindClick("helpContinue",confirmHelp);
+  bindClick("helpBack",cancelHelp);
+  helpDialog.oncancel=e=>{e.preventDefault();cancelHelp();};
+}
+function chooseMode(mode){
+  if(pendingMode||!setupPages[mode])return;
+  pendingMode=mode;
+  const prefs=helpFor(mode);
+  setText("helpMode",partyModes.find(row=>row[0]===mode)[1]);
+  setText("helpTutorialsHint",mode==="swipe"?"Guide setup and the first card.":
+    mode==="classic"?"Guide setup and each host’s first round.":"Guide setup and each player’s first turn.");
+  getElement("helpRules").checked=prefs.rules;
+  getElement("helpTutorials").checked=prefs.tutorials;
+  paintHelpChoice();
+  helpDialog.showModal();
+  helpDialog.scrollTop=0;
+}
+function paintHelpChoice(){
+  for(const id of ["helpRules","helpTutorials"])setText(id+"State",getElement(id).checked?"On":"Off");
+  setText("helpContinue",getElement("helpRules").checked?"Read rules →":"Go to setup →");
+}
+function cancelHelp(){
+  pendingMode=null;
+  helpDialog.close();
+}
+function confirmHelp(){
+  if(!pendingMode)return;
+  const mode=pendingMode;
+  const prefs={rules:getElement("helpRules").checked,tutorials:getElement("helpTutorials").checked};
+  helpPrefs.set(mode,prefs);
+  try{localStorage.setItem(helpKey(mode),JSON.stringify(prefs));}catch{}
+  cancelHelp();
+  enterSetup(mode);
+}
+const helpCSS=`
+#modeHelp{box-sizing:border-box;margin:auto;width:min(92vw,420px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#213158,#10162f 75%);color:white;border:1px solid #6478a5;border-radius:24px;padding:clamp(16px,5vw,24px);text-align:center;box-shadow:0 20px 60px #030718a8;font:600 16px/1.4 Arial}
+#modeHelp::backdrop{background:#04071bca;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#modeHelp small{font:900 13px Arial;text-transform:uppercase;letter-spacing:2px;color:#ffda5b}
+#modeHelp h2{font:italic 900 clamp(25px,6vw,32px)/1.12 Arial;letter-spacing:-.5px;margin:6px 0 20px;color:white}
+#modeHelp label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:12px;align-items:center;margin:10px 0;background:#152241;border:1px solid #526993;border-radius:16px;cursor:pointer;padding:14px;text-align:left;text-transform:none;letter-spacing:normal}
+#modeHelp label strong{display:block;color:white;font:900 18px Arial;margin-bottom:4px}
+#modeHelp label span span{display:block;color:#d3e0ff;font:500 15px/1.35 Arial}
+#modeHelp input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}
+#modeHelp label b{display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;position:relative;height:36px;background:#394968;color:white;border-radius:30px;font:900 14px Arial;padding:0 9px}
+#modeHelp label b::before{content:"";position:absolute;left:5px;width:26px;height:26px;background:white;border-radius:50%;box-shadow:0 2px 4px #0003}
+#modeHelp input:checked+b{justify-content:flex-start;background:#6fe8bd;color:#0b2830}
+#modeHelp input:checked+b::before{left:auto;right:5px}
+#modeHelp button{display:block;width:100%;border:0;background:none;color:#d1dfff;min-height:44px;box-shadow:none;font:800 15px Arial;margin:8px auto 0;padding:9px;cursor:pointer}
+#modeHelp #helpContinue{background:#ffdc5b;border-radius:14px;color:#111b35;min-height:52px;box-shadow:0 4px #b17b27;margin-top:18px;font:900 17px Arial}
+#modeHelp button:focus-visible,#modeHelp input:focus-visible+b{outline:3px solid white;outline-offset:3px}
 `;
 
 "use strict";
@@ -5692,6 +5777,7 @@ function updateSetupSummary(mode){
   }else setText("swipeSummary","No scores · Play as long as you like");
 }
 function installSetup(){
+  installHelpChoice();
   ruleDialog=installRuleReader();
   for(const mode of Object.keys(setupPages)){
     let screen=getElement(setupPages[mode]);
@@ -5737,8 +5823,8 @@ function syncPlayerCount(){
     updateSetupSummary("challenge");
   }
 }
-function chooseMode(mode){
-  setupRun={active:false};
+function enterSetup(mode){
+  setupRun={mode,active:false};
   // Bring a saved custom roster into setup without replacing it with quick names.
   if(players.length>=2 && mode==="classic")paintQuickCount(players.length);
   if(players.length>=2 && mode==="challenge"){
@@ -5746,12 +5832,12 @@ function chooseMode(mode){
     updateSetupSummary("challenge");
   }
   showScreen(setupPages[mode]);
-  if(readModes.has(mode))startSetupGuide();
-  else openRules(mode,"first");
+  if(helpFor(mode).rules)openRules(mode,"first");
+  else startSetupGuide();
 }
 function startSetupGuide(){
-  resetTutorial();
-  lesson.on=true;
+  resetTutorial(setupRun.mode);
+  lesson.on=lesson.automatic;
   setupRun.active=true;
   guideSetupPage();
 }
@@ -6677,7 +6763,7 @@ function beginGame() {
   });
 
   wildClassic=false;wildPool=[];
-  resetTutorial();
+  resetTutorial("classic");
   resetMatch();
   roundNum = 1;
   handedRound=0;
@@ -7516,7 +7602,7 @@ function startSwipeMode(){
   previousSwipe=swipeCurrentCard=null;
   swipeDeck=[];
   try {hintSeen ||= localStorage.getItem(hintKey)==="1";} catch {}
-  resetTutorial();
+  resetTutorial("swipe");
   showScreen("screenSwipe");
   swipeDealNextCard();
 }
@@ -7984,7 +8070,7 @@ function createChallengeCardsScreen() {
     restoreBeatPlayers();
     setGameMode(players.length>1?"group":"solo");
     showScreen("screenPlayers");
-    setupRun={active:true};
+    setupRun={mode:"challenge",active:true};
     startSetupGuide();
   });
   bindClick("challengeHomeBtn",()=>challengeFinished?backToHome():openPause());
