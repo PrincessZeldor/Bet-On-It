@@ -3243,7 +3243,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.2.0</div>
+  <div class="party-version">BET ON IT! · v3.3.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3625,7 +3625,7 @@ function prepareCallout(index){
     const str=String(field.value).trim();
     return /^\d+$/.test(str)&&Number.isSafeInteger(Number(str))?Number(str):0;
   }
-  teach("bid","playerTurnPanel",fixed?"Check the winning bid":"Enter the bid","",true);
+  teach("bid","playerTurnPanel",fixed?"Check the winning bid":"Enter the bid","");
   function refresh(){
     minus.disabled=fixed||value()<=1;
     plus.disabled=fixed||value()>=Number.MAX_SAFE_INTEGER;
@@ -4991,7 +4991,7 @@ function offerTurn(){
   startLesson(wildClassic?roundNum:challengeCardIndex,t.i);
   teach("offer","passReady",wildClassic?"Take the challenge?":"Choose your bet",
     wildClassic?"Tap Take it to play after 3 seconds. Pass to pick a regular card instead.":
-    "Tap Accept to play, or Double down for "+(t.wild?"half the time":"a higher target")+" and twice the stakes. The card appears after 3 seconds.");
+    "Tap Accept or Double down. Your card appears after 3 seconds.");
   if(t.wild)announce("Wild challenge",t.card.type,(secret?"Only the player should see the screen. ":"")+t.card.instruction+(wildClassic?" Take it or pass.":" Double down for half the time."));
   else if(t.modifier)announce("Special card",t.modifier,{
     Lightning:"The clock is cut in half. Your target is already adjusted.",
@@ -5146,7 +5146,7 @@ function bindResultSwipe(){
 let notice, handedRound=0;
 function installGuide(){
   const css=document.createElement("style");
-  css.textContent=guideCSS+tutorialCSS;
+  css.textContent=guideCSS+tutorialCSS+spotlightCSS;
   document.head.appendChild(css);
   notice=document.createElement("dialog");
   notice.id="turnNotice";
@@ -5268,6 +5268,225 @@ body.party-still #turnNotice[open]{animation:none}
 `;
 
 "use strict";
+// The guide is a separate, fixed layer. No game element is moved, cloned,
+// resized or restyled. Measurements use the visual viewport on mobile.
+function spotBounds(nodes){
+  const boxes=nodes.filter(Boolean).map(n=>n.getBoundingClientRect())
+    .filter(b=>b.width>0&&b.height>0);
+  if(!boxes.length)return null;
+  const edge=(key,fn)=>fn(...boxes.map(box=>box[key]));
+  return {left:edge("left",Math.min),right:edge("right",Math.max),
+    top:edge("top",Math.min),bottom:edge("bottom",Math.max)};
+}
+function spotRegion(step){
+  const el=getElement;
+  const group=(...ids)=>ids.map(el);
+  if(step.reading)return group("cardStackContainer");
+  switch(step.stage){
+    case "choose":return group("playerTurnChoices");
+    case "special":return step.target.querySelector("#specialValue")?
+      group("specialQuestion","specialValue","specialSubmit"):group("specialQuestion","specialChoices");
+    case "bid":return [el("bidTarget").closest(".bid-step"),el("bidProblem"),step.ready&&el("callBid")];
+    case "live":return group("activeCard","challengePanel");
+    case "score":return group("roundScoreInput","saveRoundScoreBtn");
+    case "result":return [el("resultOutcome")||el("earnedPoints"),el("continueNextRoundBtn")];
+    case "offer":return group("passLabel","passName","passTarget","raiseBet");
+    case "judge":case "attempt":return group("ccCard","ccDecision");
+    case "quick":return group("swipeActiveCard","swipeStartTimerBtn","swipeEndTurnBtn");
+    default:return [step.target];
+  }
+}
+// On a short screen keep the most useful part of a tall group in view.
+// No sticky panel should cover the clock or the answer buttons.
+function spotCore(step){
+  const group=(...ids)=>ids.map(getElement);
+  if(step.reading)return group("categoryDisplay","cardInstruction");
+  switch(step.stage){
+    case "live":return group("timerDisplay",liveRound?"answerJudge":"finishRoundBtn");
+    case "offer":return group("passName","passTarget","raiseBet");
+    case "result":return group("resultPoints","continueNextRoundBtn");
+    case "judge":return group("ccDecision");
+    case "attempt":return group("ccPrompt","ccClock");
+    case "quick":return group("swipeCardContent","swipeEndTurnBtn");
+    default:return [];
+  }
+}
+function spotView(){
+  const v=window.visualViewport;
+  const left=v?.offsetLeft||0,top=v?.offsetTop||0;
+  const width=v?.width||window.innerWidth,height=v?.height||window.innerHeight;
+  return {left,top,width,height,right:left+width,bottom:top+height};
+}
+// Plan a non-overlapping placement. Scroll only on a new step. A manual
+// scroll always wins, even if it takes the entire spotlight off screen.
+function spotPlan(box,view,height,allowScroll){
+  const gap=16,margin=12;
+  const above=box.top-view.top,below=view.bottom-box.bottom;
+  const need=height+gap+margin;
+  let up=above>=need || (below<need&&above>below);
+  if(below>=need&&above>=need)up=above>below;
+  const span=box.bottom-box.top;
+  const fits=span+need+margin<=view.height;
+  let scroll=0;
+  if(allowScroll){
+    if(fits){
+      const min=view.top+(up?need:margin);
+      const max=view.bottom-(up?margin:need);
+      scroll=Math.min(0,box.top-min)||Math.max(0,box.bottom-max);
+    }else if(above<0||below<0)scroll=box.top-view.top-margin;
+  }
+  const y=up?box.top-height-gap:box.bottom+gap;
+  return {up,y,scroll,room:Math.max(above,below)-gap-margin};
+}
+function stopSpot(step){
+  step.dispose?.();
+  step.dispose=null;
+  step.layer.remove?.();
+}
+function mountSpot(step){
+  if(step.dispose||!window.requestAnimationFrame)return;
+  const {layer,shade,ring,coach}=step;
+  document.body.appendChild(layer);
+  let frame=0,auto=true,until=0;
+  const listeners=[];
+  let dragging=false;
+  function listen(target,event,handler,capture=false){
+    if(!target)return;
+    target.addEventListener(event,handler,{passive:true,capture});
+    listeners.push(()=>target.removeEventListener(event,handler,capture));
+  }
+  function schedule(){
+    if(!frame)frame=window.requestAnimationFrame(layout);
+  }
+  function align(){
+    auto=true;
+    until=performance.now()+680;
+    schedule();
+  }
+  function layout(){
+    frame=0;
+    if(lesson?.step!==step || !lesson.on)return;
+    const modal=notice?.open||pauseState||classicCallout||document.querySelector("#gameModal.show")||
+      (step.screen.id==="screenPlay" && getElement("scoreboardPanel")?.style.display==="block");
+    if(modal||dragging){layer.style.display="none";return;}
+    layer.style.display="";
+    const view=spotView();
+    const typing=document.activeElement?.matches("input,textarea");
+    const box=spotBounds(spotRegion(step))||spotBounds([step.target]);
+    if(!box){layer.style.display="none";return;}
+    const w=Math.min(370,view.width-24);
+    coach.style.width=w+"px";
+    coach.style.left=(view.left+(view.width-w)/2)+"px";
+    // When a phone keyboard is up, leave the field and all native controls accessible.
+    layer.classList.remove("compact","short-tip");
+    const brief=view.height<520||typing;
+    layer.classList.toggle("brief",brief);
+    let height=coach.offsetHeight;
+    const span=box.bottom-box.top;
+    if(span+height+40>view.height){
+      layer.classList.add("brief");
+      height=coach.offsetHeight;
+    }
+    const tall=span+height+40>view.height;
+    const core=tall?spotBounds(spotCore(step)):null;
+    const place=core||box;
+    let plan=spotPlan(place,view,height,auto&&!typing);
+    auto=false;
+    if(Math.abs(plan.scroll)>1){
+      window.scrollBy({top:plan.scroll,behavior:"instant"});
+      schedule();
+      return;
+    }
+    if(box.bottom<=view.top+4||box.top>=view.bottom-4){
+      layer.style.display="none";
+      return;
+    }
+    const x=Math.max(3,box.left-5),y=box.top-5;
+    const r=Math.min(window.innerWidth-3,box.right+5),b=box.bottom+5;
+    // Cut a hole through a single frosted sheet. The outline is independent
+    // of the masked layer so it cannot add a border to the actual control.
+    const path="polygon(0 0,100% 0,100% 100%,0 100%,0 0,"+
+      x+"px "+y+"px,"+x+"px "+b+"px,"+r+"px "+b+"px,"+r+"px "+y+"px,"+x+"px "+y+"px)";
+    shade.style.clipPath=path;
+    Object.assign(ring.style,{left:x+"px",top:y+"px",width:(r-x)+"px",height:(b-y)+"px"});
+    // If scrolling is clamped at the end of the page, try a shorter
+    // prompt. When even that won't fit, keep the controls clear.
+    if(plan.room<height){
+      layer.classList.add("brief");
+      height=coach.offsetHeight;
+      plan=spotPlan(place,view,height,false);
+    }
+    if(plan.room<height&&!step.reading){
+      layer.classList.add("short-tip");
+      height=coach.offsetHeight;
+      plan=spotPlan(place,view,height,false);
+    }
+    const compact=plan.room<height;
+    layer.classList.toggle("compact",compact);
+    coach.style.visibility=!compact||step.reading?"visible":"hidden";
+    coach.dataset.edge=plan.up?"bottom":"top";
+    coach.style.top=(compact?view.bottom-coach.offsetHeight-9:plan.y)+"px";
+    layer.style.visibility="visible";
+    if(performance.now()<until)schedule();
+  }
+  step.align=align;
+  step.dispose=()=>{
+    if(frame)window.cancelAnimationFrame(frame);
+    for(const off of listeners)off();
+    observer?.disconnect();
+    step.align=null;
+  };
+  const observer=window.ResizeObserver?new ResizeObserver(schedule):null;
+  for(const el of [step.screen,step.target,coach])observer?.observe(el);
+  listen(window,"scroll",schedule,true);
+  listen(window,"resize",align);
+  listen(window.visualViewport,"resize",align);
+  listen(window.visualViewport,"scroll",schedule);
+  listen(document,"focusin",schedule);
+  listen(document,"focusout",align);
+  listen(document,"pointerdown",e=>{
+    if(e.target.closest?.("#ccCard,#swipeActiveCard")){dragging=true;layer.style.display="none";}
+  },true);
+  const released=()=>{dragging=false;schedule();};
+  listen(document,"pointerup",released,true);
+  listen(document,"pointercancel",released,true);
+  listen(document,"animationend",schedule,true);
+  listen(document,"transitionend",schedule,true);
+  listen(document,"close",align,true);
+  listen(document,"keydown",e=>{
+    if(e.key==="Escape"&&!document.querySelector("dialog[open]")&&!e.defaultPrevented)step.toggle.onclick();
+  });
+  align();
+}
+const spotlightCSS=`
+#turnSpot{position:fixed;inset:0;z-index:900;visibility:hidden;pointer-events:none;overflow:hidden}
+#turnSpot .spot-shade{position:absolute;inset:0;background:rgba(4,8,25,.56);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+#turnSpot .spot-ring{position:absolute;box-sizing:border-box;border:2px solid #ffdf73;border-radius:18px;box-shadow:0 0 0 3px #ffdc541f,0 0 24px #ffce353d}
+#turnSpot .spot-tip{pointer-events:auto;box-sizing:border-box;position:absolute;background:linear-gradient(120deg,#243458,#131d39);border:1px solid #ffdc74;border-radius:17px;box-shadow:0 8px 32px #0307158c;padding:14px 44px 14px 16px;color:#fff;text-align:left;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;outline:none}
+#turnSpot .spot-tip::before{content:"";position:absolute;left:calc(50% - 6px);width:12px;height:12px;transform:rotate(45deg);background:#1c2949;border:solid #ffdc74}
+#turnSpot [data-edge=top]::before{top:-7px;border-width:1px 0 0 1px}
+#turnSpot [data-edge=bottom]::before{bottom:-7px;border-width:0 1px 1px 0}
+#turnSpot strong{display:block;font:900 18px/1.2 Arial;color:#ffde71}
+#turnSpot span{display:block;margin-top:4px;font:600 16px/1.32 Arial;color:#f3f6ff}
+#turnSpot button{pointer-events:auto;cursor:pointer;min-height:44px;height:auto;width:auto;border:0;box-shadow:none;margin:0;padding:0;font:800 15px Arial;text-transform:none;letter-spacing:normal}
+#turnSpot button:focus-visible{outline:3px solid white;outline-offset:2px}
+#turnSpot button.spot-close{position:absolute;top:0;right:0;width:44px;color:#e1e8ff;background:none;font:600 26px Arial}
+#turnSpot button.spot-read{padding:8px 18px;margin-top:10px;background:#ffda56;color:#111932;border-radius:12px}
+#turnSpot button[hidden]{display:none}
+#turnSpot.brief .spot-tip{padding:9px 42px 9px 12px}
+#turnSpot.brief strong{font-size:16px}
+#turnSpot.brief span{font-size:14px}
+#turnSpot.short-tip span{display:none}
+#turnSpot.short-tip .spot-tip{min-height:44px;display:flex;align-items:center}
+@supports not (clip-path:polygon(0 0,100% 0,0 100%)){#turnSpot .spot-shade{display:none}}
+#turnSpot.compact .spot-tip{padding:4px 44px 4px 8px;text-align:center}
+#turnSpot.compact .spot-tip::before,#turnSpot.compact .spot-text{display:none}
+#turnSpot.compact button.spot-read{margin:0}
+body:has(dialog[open],#gameModal.show,#swipeActiveCard.is-dragging,#swipeActiveCard[data-swiping]) #turnSpot{display:none}
+@media(prefers-reduced-transparency:reduce){#turnSpot .spot-shade{backdrop-filter:none;-webkit-backdrop-filter:none;background:#060920bf}}
+`;
+
+"use strict";
 // A seat owns the tutorial, regardless of who wins the bid. There is no
 // stored preference. A rematch with exactly the same roster is a fresh game.
 let lesson=null;
@@ -5279,7 +5498,7 @@ function clearStep(){
   const step=lesson?.step;
   if(!step)return;
   delete step.screen.dataset.lesson;
-  step.coach.remove?.();
+  stopSpot(step);
   step.toggle.remove?.();
   lesson.step=null;
 }
@@ -5291,86 +5510,103 @@ function startLesson(turn,seat){
   lesson.on=!lesson.seen.has(seat);
   lesson.seen.add(seat);
 }
-// Use the real controls. No imitation buttons, practice scores or Next taps.
-// Reopening help picks up at the active decision without replaying an action.
-function teach(stage,anchor,title,tip,card=false){
+
+// Always point at the real controls. Rendering a prompt never changes
+// the scoring, card markup, bid, player, countdown or timer.
+function teach(stage,anchor,title,tip){
   if(!lesson)return;
   const screen=getElement(musicScreen),target=getElement(anchor);
   if(!target||!screen)return;
   clearStep();
-  const coach=document.createElement("aside");
-  coach.className="turn-coach";
-  coach.setAttribute("role","status");
-  coach.setAttribute("aria-live","polite");
-  coach.setAttribute("aria-atomic","true");
+  const make=(tag,cls)=>{
+    const node=document.createElement(tag);
+    node.className=cls;
+    return node;
+  };
+  const layer=make("div","spot-layer");
+  layer.id="turnSpot";
+  const shade=make("div","spot-shade"),ring=make("div","spot-ring");
+  const coach=make("aside","spot-tip");
   coach.tabIndex=-1;
-  const label=document.createElement("small");
-  const who=lesson.seat==="quick"?"Quickfire":players[lesson.seat]?.name;
-  label.textContent=who+" · Turn guide";
-  const heading=document.createElement("strong");
-  heading.textContent=title;
-  const copy=document.createElement("span");
-  copy.textContent=tip;
-  coach.append(label,heading,copy);
-  if(card){
-    const subject=document.createElement("b");
-    subject.textContent=currentCard.category;
-    const rule=document.createElement("span");
-    rule.textContent=explain(currentCard);
-    const badge=document.createElement("small");
-    badge.textContent=currentCard.difficulty+" · "+roundSeconds(duration,classicSpecial)+" sec";
-    coach.dataset.difficulty=currentCard.difficulty;
-    coach.append(badge,subject,rule);
-  }
-  const toggle=document.createElement("button");
+  const text=make("div","spot-text");
+  text.setAttribute("role","status");
+  text.setAttribute("aria-atomic","true");
+  const heading=make("strong","spot-title"),copy=make("span","spot-copy");
+  text.append(heading,copy);
+  const close=make("button","spot-close");
+  close.type="button";
+  close.textContent="×";
+  close.setAttribute("aria-label","Hide tutorial for this turn");
+  const read=make("button","spot-read");
+  read.type="button";
+  read.textContent="I’ve read it →";
+  const toggle=make("button","turn-help");
   toggle.type="button";
-  toggle.className="turn-help";
-  const step=lesson.step={screen,target,stage,coach,toggle,heading,copy};
+  coach.append(text,read,close);
+  layer.append(shade,ring,coach);
+  const step=lesson.step={screen,target,stage,layer,shade,ring,coach,toggle,heading,copy,read,close,title,tip,reading:false};
+  close.onclick=()=>{if(lesson?.step===step&&lesson.on)toggle.onclick();};
+  read.onclick=()=>{
+    if(lesson?.step!==step||!step.reading)return;
+    step.reading=false;
+    paintSpot(step);
+    focusLesson();
+  };
   toggle.onclick=()=>{
     if(lesson?.step!==step)return;
     lesson.on=!lesson.on;
+    step.reading=false;
     renderLesson(true);
   };
   screen.appendChild(toggle);
   renderLesson(false);
 }
+function spotlightReading(){
+  const step=lesson?.step;
+  if(!step||!lesson.on)return;
+  step.reading=true;
+  paintSpot(step);
+}
+function paintSpot(step){
+  step.read.hidden=!step.reading;
+  step.heading.textContent=step.reading?"Read this card aloud":step.title;
+  step.copy.textContent=step.reading?
+    (players.length===1?"Think of a target.":classicSpecial?.group&&step.stage==="special"?
+      "Follow the special rule for this round.":"Ask “How many can you name?” Take bids out loud."):step.tip;
+  step.align?.();
+}
 function renderLesson(fromButton){
-  const {screen,target,stage,coach,toggle}=lesson.step;
+  const step=lesson.step;
+  const {screen,target,stage,toggle}=step;
   toggle.textContent=lesson.on?"Hide tutorial":"?  Show tutorial for this turn";
   toggle.setAttribute("aria-expanded",String(lesson.on));
   if(lesson.on){
     screen.dataset.lesson=stage;
-    target.before?.(coach);
+    paintSpot(step);
+    mountSpot(step);
     if(!notice?.open)focusLesson();
   }else{
     delete screen.dataset.lesson;
-    coach.remove?.();
-    if(fromButton)target.scrollIntoView?.({block:"center"});
+    stopSpot(step);
+    if(fromButton)target.scrollIntoView?.({block:"nearest"});
   }
 }
 function focusLesson(){
-  if(!lesson?.on||!lesson.step)return;
-  const {coach,screen}=lesson.step;
-  if(screen!==getElement(musicScreen))return;
-  const focus=lesson.step.stage==="quick"?lesson.step.target:coach;
-  focus.focus?.({preventScroll:true});
-  if(lesson.step.stage==="offer"){
-    getElement("handover").scrollIntoView?.({block:"nearest"});
-    return;
-  }
-  const box=coach.getBoundingClientRect?.();
-  if(box&&(box.top<0||box.bottom>window.innerHeight*.45))
-    coach.scrollIntoView({block:"start",behavior:"instant"});
+  const step=lesson?.step;
+  if(!lesson?.on||!step||step.screen!==getElement(musicScreen))return;
+  step.align?.();
+  if(step.stage==="quick")step.target.focus?.({preventScroll:true});
 }
 function teachBid(index,ready){
   const step=lesson?.step;
   if(step?.stage!=="bid"||step.ready===ready)return;
   step.ready=ready;
   const solo=players.length===1;
-  step.heading.textContent=ready?"Start the countdown":solo?"Choose a target":"Enter "+players[index].name+"’s bid";
+  step.title=ready?"Start the countdown":solo?"Choose a target":"Enter "+players[index].name+"’s bid";
   const count=automaticClassic()?(solo?"Tap once for each answer. ":classicHost()===players[index]?
     "Hand the phone to someone else to count. ":"Keep the phone to count. "):"Keep count aloud. ";
-  step.copy.textContent=ready?count+"Tap Bet On It when ready.": "Type how many answers "+(solo?"you promise.":"they promised.")+" Use + or − to adjust.";
+  step.tip=ready?count+"Tap Bet On It.": "Type how many answers "+(solo?"you promise.":"they promised.");
+  if(!step.reading)paintSpot(step);
 }
 function teachChallenge(done=false){
   const t=beatTurn;
@@ -5378,39 +5614,16 @@ function teachChallenge(done=false){
   const title=done?"How did it go?":t.wild?"Do the challenge":"Name "+t.target+" before time runs out";
   const tip=done?"Tap Success if you did it or Failed if you missed.":t.card.memory?
     "Study the list for 6 seconds. Recite it, then tap Check List.":t.card.secret?
-    "Hide the screen. When the group guesses, tap Success.":"When you finish, tap Success or Failed below the card.";
+    "Hide the screen. When the group guesses, tap Success.":"Tap Success or Failed when done.";
   teach(done?"judge":"attempt",done?"ccDecision":"ccCard",title,tip);
 }
 function teachQuick(){
   teach("quick","swipeActiveCard",swipeTurnComplete?"Next card":swipeTimerRunning?"Call out your answers":"Read the card aloud",
     swipeTurnComplete?"Swipe left or right to keep playing.":swipeTimerRunning?
-    "Tap End Timer to stop early or swipe for a new card.":"Tap Start Timer if you want a clock. Swipe either way for the next card.");
+    "Tap End Timer to stop early or swipe for a new card.":"Start Timer is optional. Swipe either way for a new card.");
 }
 const tutorialCSS=`
-/* Keep the guide in the document flow, clear of the phone keyboard and swipe gestures. */
-body .screen .turn-coach{display:block;box-sizing:border-box;width:100%;max-width:600px;margin:10px auto 14px;padding:14px 16px;text-align:left;letter-spacing:0;color:white;text-transform:none;border:1px solid #ffda6877;border-left:5px solid #ffda62;border-radius:16px;background:linear-gradient(115deg,#293456,#151e3d);outline:none;scroll-margin-top:10px;overflow-wrap:anywhere;grid-column:1/-1}
-body .screen .turn-coach small{display:block;font:800 12px/1.3 Arial;letter-spacing:1px;text-transform:uppercase;color:#ffdc69}
-body .screen .turn-coach strong{display:block;font:900 clamp(19px,5vw,24px)/1.16 Arial;margin:5px 0;color:white}
-body .screen .turn-coach span{display:block;color:#e0e9ff;font:500 16px/1.32 Arial}
-body .screen .turn-coach small:nth-of-type(2){margin-top:10px;border-top:1px solid #ffffff30;padding-top:9px;color:var(--rim,#ffdc69)}
-body .screen .turn-coach b{display:block;font:900 18px/1.25 Arial;color:white;margin:4px 0 3px}
 body .screen button.turn-help{display:block;box-sizing:border-box;min-height:44px;width:fit-content;max-width:100%;margin:14px auto max(8px,env(safe-area-inset-bottom));padding:8px 14px;font:700 14px/1.3 Arial;text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;background:none;color:#c1d1ff;border:none;box-shadow:none;cursor:pointer;grid-column:1/-1}
-body #screenPlay[data-lesson] :is(#cardHint,#judgeTip,#matchProgress,#bidMatch,.panel-heading),
-body #screenPlay[data-lesson]:not([data-lesson=live]) #cardStackContainer,
-body #screenPlay[data-lesson=bid] #playerTurnPanel[data-bid-ready=false] #callBid,
-body #screenPlay[data-lesson=bid] .bid-review .bid-label:first-child,
-body #screenPlay[data-lesson=special] h2#specialQuestion,
-body #screenSwipe[data-lesson] :is(#swipeHint,#swipeTimerMessage),
-body #screenChallengeCards[data-lesson] :is(#passNext,#ccFeedback),
-body #screenChallengeCards[data-lesson=attempt] .cc-player{display:none!important}
-body #screenPlay[data-lesson=pick] .turn-coach{margin-top:clamp(16px,10svh,96px)}
-body #screenPlay[data-lesson=bid] #bidTarget[aria-invalid=true]{outline:2px solid #ff7184}
-body #screenPlay[data-lesson=live] #cardInstruction{display:none}
-body #screenPlay[data-lesson=live] .turn-coach,body #screenChallengeCards[data-lesson=attempt] .turn-coach{padding:9px 12px;margin:6px auto}
-body #screenChallengeCards[data-lesson=offer] #passAvatar{width:48px;height:48px}
-body #screenChallengeCards[data-lesson=offer] #handover{padding:12px}
-body #screenChallengeCards[data-lesson=judge] #ccPrompt{min-height:0;padding:8px 0}
-body #screenSwipe[data-lesson] #swipeActiveCard{margin-top:8px;min-height:225px}
 `;
 function teachNext(){
   teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+players[roundNum%players.length].name+".");
@@ -5906,7 +6119,7 @@ function specialSetup(panel) {
   function pick(prompt, exclude, done) {
     panel.innerHTML = specialBanner(s)+'<h2 id="specialQuestion"></h2><div class="player-turn-choices" id="specialChoices"></div>';
     setText("specialQuestion",prompt);
-    teach("special","playerTurnPanel",prompt,exclude<0?"Read the card aloud. Ask everyone how many they can name, then tap the winner.":"Tap one name below.",true);
+    teach("special","playerTurnPanel",prompt,exclude<0?"Ask for bids, then tap the highest bidder.":"Tap one name.");
     players.forEach((p,i)=>{
       if (i===exclude) return;
       const b=document.createElement("button");
@@ -5923,7 +6136,7 @@ function specialSetup(panel) {
       <input id="specialValue" autocomplete="off" ${word?'type="text" maxlength="30"':'type="number" inputmode="numeric" min="1" step="1"'}>
       <button type="button" class="primary-btn" id="specialSubmit">LOCK IN</button>`;
     setText("specialQuestion",prompt);
-    teach("special","playerTurnPanel",prompt,word?"Type the word they must avoid, then tap Lock In.":"Read the card aloud. Type one number, then tap Lock In. You cannot change it.",true);
+    teach("special","playerTurnPanel",prompt,word?"Type the word they must avoid, then tap Lock In.":"Enter one number, then tap Lock In.");
     const input=getElement("specialValue");
     const button=getElement("specialSubmit");
     button.addEventListener("click",()=>{
@@ -6383,7 +6596,7 @@ function dealCard() {
 
   if(getElement("cardHint"))picker.before?.(getElement("cardHint"));
   passClassic();
-  teach("pick","classicCardPicker","Tap one difficulty",players.length===1?"Choose a level, then set your own target.":automaticClassic()?"Harder cards earn more points. Everyone can bid, including you.":"The card you pick sets the topic for this round.");
+  teach("pick","classicCardPicker","Tap one difficulty",players.length===1?"Choose a level, then set your own target.":automaticClassic()?"A harder card earns more points.":"The card you pick sets the topic for this round.");
 
   choices.forEach(card => {
     const button = document.createElement("button");
@@ -6434,6 +6647,7 @@ function dealCard() {
 
       hideElement("biddingPanel");
       startPlayerSelection();
+      spotlightReading();
       showSpecial(classicSpecial);
       updateClassicDiscardButton();
       feedback(classicSpecial?"special":"reveal","categoryDisplay");
@@ -6505,7 +6719,7 @@ function startPlayerSelection() {
   `;
 
   if(players.length===1) return prepareCallout(0);
-  teach("choose","playerTurnPanel","Read this aloud", "Ask “How many can you name?” Everyone bids out loud. Tap whoever offers the most.",true);
+  teach("choose","playerTurnPanel","Who bid highest?", "Tap the name of the person who offered the most.");
   const choices = getElement("playerTurnChoices");
 
   players.forEach((player, index) => {
@@ -6657,7 +6871,7 @@ function showRoundScoreEntry() {
   panel.style.display = "";
 
   setText("scoreNote",[promisedAnswers?"Target · "+promisedAnswers:"",specialNote].filter(Boolean).join(" · "));
-  teach("score","roundScorePanel",specialTarget?"Enter the number of valid answers":"Enter the points earned","Use the number box or the + buttons, then tap Save Score.");
+  teach("score","roundScorePanel",specialTarget?"Enter the number of valid answers":"Enter the points earned","Type the score, then tap Save Score.");
   const scoreInput = getElement("roundScoreInput");
 
 panel.querySelectorAll(".quick-score-btn").forEach(button => {
@@ -6747,7 +6961,7 @@ function startTimer() {
     timeLeft <= 0
   ) return;
 
-  teach("live","challengePanel",liveRound?"Count each answer":"Keep count aloud",liveRound?"Tap the big counter once per different, valid answer. Use Undo for mistakes.":"Count different answers. Enter the score when time runs out.");
+  teach("live","challengePanel",liveRound?"Count each answer":"Keep count aloud",liveRound?"Tap the counter once per valid answer.":"Count different answers. Enter the score when time runs out.");
   timerRunning = true;
   timerDeadline = Date.now() + timeLeft * 1000;
     refreshMusic();
@@ -6921,6 +7135,7 @@ function toggleScoreboard() {
   panel.style.display = isOpen ? "none" : "block";
 
   if (!isOpen) renderScoreboard();
+  lesson?.step?.align?.();
 }
 
 function closeScoreboard() {
