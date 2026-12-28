@@ -25,7 +25,7 @@ const CATEGORIES = [
         "Places to eat on holiday",
         "Things on a campsite",
         "Islands",
-        "Reasons flights get delayed"
+        "Things you’d pack for a penguin"
       ],
       "Medium": [
         "African countries",
@@ -47,7 +47,7 @@ const CATEGORIES = [
         "Major ports",
         "Cities in Germany",
         "Island nations",
-        "Countries in North, Central or South America"
+        "Bad places to lose a flip-flop"
       ],
       "Hard": [
         "Landlocked countries",
@@ -64,14 +64,14 @@ const CATEGORIES = [
         "Countries with two official languages or more",
         "Capital cities beginning with B, M or S",
         "Islands in the Pacific",
-        "Countries crossed by the equator or either tropic"
+        "Cities you can spell without an A"
       ],
       "Extreme": [
         "Capitals paired with their rivers",
         "Countries with their currency and capital",
         "Countries ending in A paired with a neighbour",
         "Countries and their flag colours, without looking",
-        "Mountain peaks paired with their countries"
+        "Invent a country and a law that would get you banned"
       ]
     }
   },
@@ -100,7 +100,7 @@ const CATEGORIES = [
         "Things in a superhero costume",
         "Film genres",
         "TV game shows",
-        "Famous screen couples"
+        "Things a superhero wears"
       ],
       "Medium": [
         "Films starring Tom Hanks",
@@ -122,7 +122,7 @@ const CATEGORIES = [
         "Films featuring time travel",
         "Films named after a character",
         "Movie monsters",
-        "Shows set in workplaces"
+        "Bad hiding places in a horror film"
       ],
       "Hard": [
         "Films with numbers in their titles",
@@ -139,14 +139,14 @@ const CATEGORIES = [
         "Foreign-language films",
         "Films set on islands",
         "Actors who voiced animated animals",
-        "Films with colours in their titles"
+        "Films with a number in the title"
       ],
       "Extreme": [
         "Best Picture winners",
         "Directors paired with two of their films",
         "Films paired with their original novelists",
         "Actors paired with two characters they played",
-        "TV shows paired with their composers"
+        "Films paired with a complaint from the villain"
       ]
     }
   },
@@ -175,7 +175,7 @@ const CATEGORIES = [
         "Things at a festival",
         "Artists from America",
         "Music video locations",
-        "Songs you hear at weddings"
+        "Things you could use as a drum"
       ],
       "Medium": [
         "Artists with one-word names",
@@ -197,7 +197,7 @@ const CATEGORIES = [
         "Songs with animals in their titles",
         "Famous drummers",
         "Artists who also act",
-        "Boy bands"
+        "Songs you should never play at a wedding"
       ],
       "Hard": [
         "Debut albums paired with the artist",
@@ -214,14 +214,14 @@ const CATEGORIES = [
         "Bands with siblings",
         "Songs with food in the title",
         "Music producers",
-        "Songs over six minutes long"
+        "Bands with an animal in their name"
       ],
       "Extreme": [
         "Albums paired with their opening tracks",
         "Cover songs paired with both artists",
         "Artists paired with their real full names",
         "Eurovision winners paired with countries",
-        "Operas paired with composers"
+        "Invent a festival and two acts that fit its theme"
       ]
     }
   },
@@ -250,7 +250,7 @@ const CATEGORIES = [
         "Sports or games with a net",
         "Things fans shout",
         "Sports played indoors",
-        "Sports injuries"
+        "Things a goalkeeper could catch"
       ],
       "Medium": [
         "England footballers",
@@ -272,7 +272,7 @@ const CATEGORIES = [
         "Boxers",
         "Sports with judges",
         "Sports that use a stick or bat",
-        "Formula One drivers"
+        "Excuses for missing an open goal"
       ],
       "Hard": [
         "Wimbledon singles champions",
@@ -289,14 +289,14 @@ const CATEGORIES = [
         "Footballers who played in three countries",
         "Tour de France winners",
         "NFL teams paired with cities",
-        "World heavyweight champions"
+        "Sports where the winner is judged on style"
       ],
       "Extreme": [
         "Olympic champions paired with their events",
         "Football stadiums paired with home teams",
         "Formula One champions paired with title years",
         "Football clubs paired with nicknames and cities",
-        "Grand Slam champions paired with a winning year"
+        "Invent a sport and explain how to get sent off"
       ]
     }
   },
@@ -325,7 +325,7 @@ const CATEGORIES = [
         "Foods served hot",
         "Red foods",
         "Things on a barbecue",
-        "Foods you peel"
+        "Things you’d dip in chocolate"
       ],
       "Medium": [
         "Foods beginning with C",
@@ -347,7 +347,7 @@ const CATEGORIES = [
         "Cooking techniques",
         "Types of beans",
         "Things you can pickle",
-        "Foods that are naturally purple"
+        "Pizza toppings that would start an argument"
       ],
       "Hard": [
         "Fermented foods",
@@ -364,14 +364,14 @@ const CATEGORIES = [
         "Types of chilli",
         "Middle Eastern dishes",
         "Foods ending in E",
-        "Spices paired with a dish"
+        "Meals you could make using only tins"
       ],
       "Extreme": [
         "National dishes paired with countries",
         "Cheeses paired with their country of origin",
         "Pasta shapes described and named",
         "Dishes paired with three vegetables in each",
-        "Desserts with their country of origin"
+        "Invent a disgusting ice cream and give it a posh name"
       ]
     }
   },
@@ -400,7 +400,7 @@ const CATEGORIES = [
         "Objects with magnets",
         "Things you might find on a spaceship",
         "Things that spin",
-        "Materials used to build houses"
+        "Things that make a bang"
       ],
       "Medium": [
         "Chemical elements",
@@ -422,7 +422,7 @@ const CATEGORIES = [
         "Famous explorers",
         "Human muscles",
         "Things that orbit the Sun",
-        "Events of the 20th century"
+        "Things an alien might mistake for food"
       ],
       "Hard": [
         "Elements that are metals",
@@ -439,14 +439,14 @@ const CATEGORIES = [
         "Geological periods or epochs",
         "Named planets, moons, asteroids or comets",
         "Ancient wonders and monuments",
-        "Names of stars in the night sky"
+        "Things that work differently in space"
       ],
       "Extreme": [
         "Elements paired with chemical symbols",
         "Historic events paired with exact years",
         "Scientists paired with discoveries",
         "SI units paired with what they measure",
-        "Inventions paired with inventors"
+        "Explain a household gadget in five words"
       ]
     }
   },
@@ -475,7 +475,7 @@ const CATEGORIES = [
         "Things you can juggle",
         "Things that drip",
         "Things you can wave",
-        "Things you can sit on"
+        "Things a giant could use as a spoon"
       ],
       "Medium": [
         "Things you hope aren't in your bed",
@@ -497,7 +497,7 @@ const CATEGORIES = [
         "Odd items to take up a mountain",
         "Things a penguin might order",
         "Sounds that would wake a dragon",
-        "Things that could ruin a wedding"
+        "Terrible names for a pet spider"
       ],
       "Hard": [
         "Jobs a snowman couldn't do",
@@ -514,14 +514,14 @@ const CATEGORIES = [
         "Products nobody wants inflatable",
         "Things a wizard might need a refund for",
         "Things that could double as a drum and a seat",
-        "Terrible slogans for a zoo"
+        "Things a ghost would complain about"
       ],
       "Extreme": [
         "Things to say at both a funeral and a job interview",
         "New sports involving a spoon and a hat",
         "Fish-themed names for hair salons",
         "Things a fridge and a teacher might both say",
-        "Apologies that rhyme with the thing you broke"
+        "Apologise for a disaster in exactly four words"
       ]
     }
   },
@@ -550,7 +550,7 @@ const CATEGORIES = [
         "Things you clean",
         "Things in a toolbox",
         "Things in a street",
-        "Reasons to be late"
+        "Things a robot vacuum would swallow"
       ],
       "Medium": [
         "Things people forget to charge",
@@ -572,7 +572,7 @@ const CATEGORIES = [
         "Things you can recycle",
         "Things on a noticeboard",
         "Things you do while on hold",
-        "Things in a shed"
+        "Reasons to pretend you’re asleep"
       ],
       "Hard": [
         "Household objects with springs",
@@ -589,14 +589,14 @@ const CATEGORIES = [
         "Things people own but never use",
         "Objects with both glass and metal",
         "Things that are shared in a block of flats",
-        "Items you can mend with tape"
+        "Reasons your neighbour is dressed as a wizard"
       ],
       "Extreme": [
         "Household objects with exactly two syllables",
         "Things in a hallway beginning with S",
         "Describe chores without using any word ending in G",
         "Things with a lid and a printed date",
-        "Things with buttons that fit in a pocket"
+        "Blame a kitchen appliance for being late in six words"
       ]
     }
   },
@@ -625,7 +625,7 @@ const CATEGORIES = [
         "Things people review",
         "Online games",
         "Things to photograph for a profile",
-        "Things that ruin a video call"
+        "Things you take photos of"
       ],
       "Medium": [
         "Internet slang",
@@ -647,7 +647,7 @@ const CATEGORIES = [
         "Things people argue about online",
         "Types of clickbait",
         "Places with terrible Wi-Fi",
-        "Things people put in their bio"
+        "Texts you’d hate to send to your boss"
       ],
       "Hard": [
         "Internet abbreviations with meanings",
@@ -664,14 +664,14 @@ const CATEGORIES = [
         "Browser names",
         "Things that could get a post removed",
         "Popular online catchphrases",
-        "Celebrity podcasts"
+        "New names for a family group chat after a scandal"
       ],
       "Extreme": [
         "Memes the group can identify from your description",
         "Apps paired with their parent companies",
         "Internet trends paired with their breakout year",
         "Podcast titles paired with hosts",
-        "Films the group guesses from three emoji names"
+        "Pitch an app nobody needs in exactly five words"
       ]
     }
   },
@@ -700,7 +700,7 @@ const CATEGORIES = [
         "Board games",
         "Things on a school trip",
         "Things grandparents say",
-        "Things you built as a child"
+        "Things you traded at school"
       ],
       "Medium": [
         "Things people did before smartphones",
@@ -722,7 +722,7 @@ const CATEGORIES = [
         "Things at a seaside arcade",
         "Characters from children’s books",
         "Things you did on a family road trip",
-        "Children's TV presenters"
+        "Playground rules adults would hate"
       ],
       "Hard": [
         "1980s bands",
@@ -739,14 +739,14 @@ const CATEGORIES = [
         "Things from an old computer room",
         "Fads from before the internet",
         "Game shows from the 1990s",
-        "Celebrities who started as child actors"
+        "Things kids today might struggle to use"
       ],
       "Extreme": [
         "Toys paired with the decade they launched",
         "Pre-2000 TV shows paired with their presenters",
         "1990s hit singles paired with artists",
         "Old consoles paired with launch titles",
-        "Childhood books paired with authors"
+        "Explain an old gadget without saying what it does"
       ]
     }
   },
@@ -775,7 +775,7 @@ const CATEGORIES = [
         "Animal noises",
         "Animals with spots",
         "Animals with claws",
-        "Animals with four legs"
+        "Animals you could fit in a shoebox"
       ],
       "Medium": [
         "African animals",
@@ -797,7 +797,7 @@ const CATEGORIES = [
         "Types of shark",
         "Dog breeds",
         "Animals living in deserts",
-        "Animals that climb trees"
+        "Animals you’d hate to share a lift with"
       ],
       "Hard": [
         "Flightless birds",
@@ -814,14 +814,14 @@ const CATEGORIES = [
         "Animals found in the Arctic",
         "Insects paired with a food they eat",
         "Animals with place names in their names",
-        "National animals"
+        "Animals that can travel on land and in water"
       ],
       "Extreme": [
         "Animals with exactly five letters",
         "Animals paired with collective nouns",
         "Animals paired with the names of their young",
         "Animals with two different vowels and no A",
-        "Trees paired with the fruit or nuts they produce"
+        "Match an animal to a job and explain your choice"
       ]
     }
   },
@@ -850,7 +850,7 @@ const CATEGORIES = [
         "Things you can customise in a game",
         "Enemies in a platform game",
         "Places in an adventure game",
-        "Games with animals"
+        "Things you collect in a video game"
       ],
       "Medium": [
         "Nintendo games",
@@ -872,7 +872,7 @@ const CATEGORIES = [
         "Games with split-screen play",
         "Game series with at least three entries",
         "Games with character creation",
-        "Games with boss battles"
+        "Useless rewards for beating a boss"
       ],
       "Hard": [
         "Games released before 2000",
@@ -889,14 +889,14 @@ const CATEGORIES = [
         "Games with multiple endings",
         "Games with a colour in the title",
         "Games with level editors",
-        "Console accessories"
+        "Games where you can build a home"
       ],
       "Extreme": [
         "Games paired with their developers",
         "Games paired with their first release year",
         "Final bosses paired with game titles",
         "Game characters paired with voice actors",
-        "Game franchises paired with three instalments"
+        "Invent a final boss and its embarrassing weakness"
       ]
     }
   },
@@ -925,7 +925,7 @@ const CATEGORIES = [
         "Things people buy on impulse",
         "Things people insure",
         "Things you could buy with £5",
-        "Reasons to ask for a refund"
+        "Things you can buy for a pound"
       ],
       "Medium": [
         "Designer labels",
@@ -947,7 +947,7 @@ const CATEGORIES = [
         "Types of business on a high street",
         "Things sold at auction",
         "Ways shops tempt you to spend",
-        "Things that cost more at airports"
+        "Bad excuses for returning a sofa"
       ],
       "Hard": [
         "Companies named after places",
@@ -964,14 +964,14 @@ const CATEGORIES = [
         "Companies more than a century old",
         "Famous business rivalries",
         "Businesses with loyalty schemes",
-        "Products named after inventors"
+        "Things to sell to a millionaire who has everything"
       ],
       "Extreme": [
         "Brands paired with founders",
         "Companies paired with headquarters cities",
         "Brands paired with their country of origin",
         "Car manufacturers paired with two models",
-        "Retailers paired with their own-label ranges"
+        "Give a useless object a luxury name and a price"
       ]
     }
   },
@@ -1000,7 +1000,7 @@ const CATEGORIES = [
         "Words with three letters",
         "Words you see on signs",
         "Words ending in Y",
-        "Words for movement"
+        "Words that mean big"
       ],
       "Medium": [
         "Words starting with SH",
@@ -1022,7 +1022,7 @@ const CATEGORIES = [
         "Words containing PH",
         "Words beginning with UN",
         "Words describing how food tastes",
-        "Words ending in FUL"
+        "Words that rhyme with cake"
       ],
       "Hard": [
         "Words with four syllables",
@@ -1039,14 +1039,14 @@ const CATEGORIES = [
         "Words containing CH that sound like K or SH",
         "Words ending in MENT",
         "Six-letter words starting with C",
-        "Pairs of anagrams"
+        "Words you can spell using the letters in BREAKFAST"
       ],
       "Extreme": [
         "Words with Y as their only vowel",
         "Five-syllable words beginning with a vowel",
         "Words ending in OLOGY with their meanings",
         "Seven-letter words with no repeated letters",
-        "Pairs of words that become new words when reversed"
+        "Make a four-word headline using just one initial"
       ]
     }
   },
@@ -1075,7 +1075,7 @@ const CATEGORIES = [
         "People to invite to dinner",
         "Things to do with an empty box",
         "Things to teach an alien",
-        "Things you would ban for a day"
+        "Things to take to the moon"
       ],
       "Medium": [
         "Rules for a new country",
@@ -1097,7 +1097,7 @@ const CATEGORIES = [
         "Things to swap with a stranger",
         "Events for a pet talent show",
         "Things to sell on the Moon",
-        "Reasons to hire a dragon"
+        "Things a snowman would buy in summer"
       ],
       "Hard": [
         "Useless superpowers",
@@ -1114,14 +1114,14 @@ const CATEGORIES = [
         "Names for a band of ghosts",
         "Ways to cross a river without getting wet",
         "Games to play in zero gravity",
-        "Invent new meanings for familiar abbreviations"
+        "Birthday gifts that would get you uninvited"
       ],
       "Extreme": [
         "Two-word horror stories",
         "Superpowers paired with inconvenient side effects",
         "Rhyming names for imaginary countries",
         "New inventions combining two kitchen utensils",
-        "Six-word excuses for missing your own birthday"
+        "Invent a superhero and a problem they can’t solve"
       ]
     }
   }
@@ -1154,7 +1154,7 @@ const ADULT = [
         "Things people say in a nightclub queue",
         "Party decorations",
         "Things people do at karaoke",
-        "Reasons to stay in"
+        "Things you lose on a night out"
       ],
       "Medium": [
         "Things people text after midnight",
@@ -1176,7 +1176,7 @@ const ADULT = [
         "Ways to ruin a pub quiz",
         "Things you hope aren't on camera",
         "Things a stag party might wear",
-        "Reasons to switch pubs"
+        "Reasons a DJ might refuse your request"
       ],
       "Hard": [
         "Pub names involving animals",
@@ -1193,14 +1193,14 @@ const ADULT = [
         "Ways to ruin a toast in five words",
         "Things a bartender could write in a memoir",
         "Signs your date owns the pub",
-        "Things you'd hate to find in a punch bowl"
+        "Names for pubs run by exes"
       ],
       "Extreme": [
         "Cocktails paired with three ingredients",
         "Pub names that sound like medical complaints",
         "Things said at both a nightclub and a library",
         "Rhyming excuses for missing last orders",
-        "Bad decisions as cocktail names, with two ingredients"
+        "Invent a cocktail named after a bad decision and list two ingredients"
       ]
     }
   },
@@ -1229,7 +1229,7 @@ const ADULT = [
         "Things couples do on holiday",
         "Annoying habits in bed",
         "Things people brag about",
-        "Reasons for a breakup"
+        "Signs a date is going badly"
       ],
       "Medium": [
         "Things never to say to the in-laws",
@@ -1251,7 +1251,7 @@ const ADULT = [
         "Things a terrible wingman says",
         "Ways to make a proposal uncomfortable",
         "Reasons to fake a phone call",
-        "Signs your date is a cheapskate"
+        "Things you shouldn’t bring on a first date"
       ],
       "Hard": [
         "Things that sound romantic but feel threatening",
@@ -1268,14 +1268,14 @@ const ADULT = [
         "Reasons to leave before the starters arrive",
         "Things a terrible relationship coach might advise",
         "Uncomfortable honeymoon discoveries",
-        "Things to say when you've forgotten their name"
+        "Excuses for forgetting your own wedding"
       ],
       "Extreme": [
         "Breakup lines involving a kitchen appliance",
         "Dating bios in exactly four words",
         "Lines for a first date and a house viewing",
         "Marriage vows with a built-in loophole",
-        "Chat-up lines that double as tech support"
+        "Write a five-word dating bio for a villain"
       ]
     }
   },
@@ -1304,7 +1304,7 @@ const ADULT = [
         "Things that make a bad impression",
         "Reasons to close the curtains",
         "Things you shouldn't put in a work email",
-        "Things you would hate to leave in a hotel room"
+        "Things you hide when visitors arrive"
       ],
       "Medium": [
         "Things that sound rude but aren't",
@@ -1326,7 +1326,7 @@ const ADULT = [
         "Tattoos that age badly",
         "Things not to say at a nudist beach",
         "Things that ruin a sexy voice note",
-        "Embarrassing things to have delivered to work"
+        "Things a smart speaker should never repeat"
       ],
       "Hard": [
         "Things to say in bed and at the gym",
@@ -1343,14 +1343,14 @@ const ADULT = [
         "Things to whisper to ruin a romantic moment",
         "Inappropriate names for a yoga pose",
         "Unsexy safe words with three syllables",
-        "Things to leave out of an honest autobiography"
+        "Terrible first lines for a best man’s speech"
       ],
       "Extreme": [
         "Double entendres involving fruit",
         "Lines for both the bedroom and an MOT test",
         "Innuendos involving garden tools",
         "Three-word phrases that ruin pillow talk",
-        "Saucy stage names using a colour and an object"
+        "Confess an embarrassing secret in exactly six words"
       ]
     }
   },
@@ -1379,7 +1379,7 @@ const ADULT = [
         "Things people hide in cupboards",
         "Things you could spend all Sunday doing",
         "Things people exaggerate",
-        "Things you buy at a petrol station"
+        "Snacks you hide from everyone"
       ],
       "Medium": [
         "Things adults still do like kids",
@@ -1401,7 +1401,7 @@ const ADULT = [
         "Things you leave until a partner gets home",
         "Things you say you bought for someone else",
         "Things people do to win at board games",
-        "Things people pretend they didn't hear"
+        "Excuses for watching one more episode"
       ],
       "Hard": [
         "Things you could blame on the dog",
@@ -1418,14 +1418,14 @@ const ADULT = [
         "Things people secretly rank their friends on",
         "Things you'd hate your bank statement to say aloud",
         "Things people pretend are self-care",
-        "Things people do to avoid sharing snacks"
+        "Things you would do for the last biscuit"
       ],
       "Extreme": [
         "Guilty pleasures disguised as job titles",
         "Embarrassing hobbies described in corporate jargon",
         "Fake health benefits of your favourite junk foods",
         "Excuses for buying two of something useless",
-        "Rhyming names for a secret fan club"
+        "Describe a guilty pleasure like a job on your CV"
       ]
     }
   },
@@ -1454,7 +1454,7 @@ const ADULT = [
         "Things that ruin a séance",
         "Things to take to a haunted hotel",
         "Things to do on your last day on Earth",
-        "Things in a vampire's castle"
+        "Things a ghost might steal"
       ],
       "Medium": [
         "Bad songs for a funeral",
@@ -1476,7 +1476,7 @@ const ADULT = [
         "Things a demon would take on holiday",
         "Jobs that would be easier as a ghost",
         "Things you'd sell your soul for",
-        "Reasons the devil might quit"
+        "Reasons to fire a guardian angel"
       ],
       "Hard": [
         "Expenses a ghost could claim, with a reason",
@@ -1493,14 +1493,14 @@ const ADULT = [
         "Reasons to demand a refund from a medium",
         "Places a ghost would hate to be trapped",
         "Ways to upset a haunted doll",
-        "Awkward questions for your guardian angel"
+        "Reviews of terrible trips to the underworld"
       ],
       "Extreme": [
         "Epitaphs that sound like restaurant reviews",
         "Job adverts for the underworld in five words",
         "Lines for both a funeral and a roast dinner",
         "Rhyming slogans for haunted businesses",
-        "Last words that sound like terrible pickup lines"
+        "Write a four-word warning for a haunted object"
       ]
     }
   }
@@ -1684,360 +1684,410 @@ const CHALLENGES = [
     "task": "React to the same birthday gift at ages five, thirty and ninety. Never name the gift."
   },
   {
-    "type": "🎤 Performance",
-    "title": "LOCAL NEWS",
+    "type": "📣 Sell it",
+    "title": "SOCKS FOR SNAKES",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Read three imaginary headlines in a newsreader voice."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "CATWALK",
+    "type": "📣 Sell it",
+    "title": "A CHOCOLATE TEAPOT",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Strike four distinct poses and give each a name."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "SALES PITCH",
+    "type": "📣 Sell it",
+    "title": "AN INVISIBLE UMBRELLA",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Sell a sock with three invented benefits."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "DRUM SOLO",
+    "type": "📣 Sell it",
+    "title": "A PILLOW FOR A POTATO",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Tap four beats. Repeat the same pattern three times without a pause."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "SPORTS DESK",
+    "type": "📣 Sell it",
+    "title": "A TINY HAT FOR A THUMB",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Commentate on pouring tea for ten seconds without stopping."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "NATURE SHOW",
+    "type": "📣 Sell it",
+    "title": "A WATERPROOF TOWEL",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Describe a chair as a wild animal. Mention its diet and habitat."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "AWARDS NIGHT",
+    "type": "📣 Sell it",
+    "title": "A DOORBELL FOR A TENT",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Give an acceptance speech thanking four kitchen objects."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "ROBOT VOICE",
+    "type": "📣 Sell it",
+    "title": "A TOOTHBRUSH FOR A SHARK",
     "difficulty": "Easy",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Introduce yourself in five robotic sentences."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give it a brand name and one ridiculous benefit."
   },
   {
-    "type": "🎤 Performance",
-    "title": "BEAT BOX",
+    "type": "📣 Sell it",
+    "title": "A SILENT ALARM CLOCK",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Make a bass, snare and cymbal sound. Repeat the sequence four times."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "BIG TRAILER",
+    "type": "📣 Sell it",
+    "title": "AN INFLATABLE FRIDGE",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Announce a film about toast. Include a title, villain and release date."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "RADIO HOST",
+    "type": "📣 Sell it",
+    "title": "A TREADMILL FOR SNAILS",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Introduce three invented bands and their imaginary singles."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "SHOE ADVERT",
+    "type": "📣 Sell it",
+    "title": "A HELMET FOR A BANANA",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Pitch a shoe with an invented brand, slogan and celebrity endorsement."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "TINY OPERA",
+    "type": "📣 Sell it",
+    "title": "A SOFA MADE OF JELLY",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Sing an original two-line complaint about the weather. Make the lines rhyme."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "AUCTIONEER",
+    "type": "📣 Sell it",
+    "title": "A ZIP FOR A MOUTH",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Auction a spoon. Call out six rising bids and close the sale."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "STAND-UP",
+    "type": "📣 Sell it",
+    "title": "A SUIT FOR A GHOST",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Tell two original jokes about breakfast with a punchline each."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "POET",
+    "type": "📣 Sell it",
+    "title": "AN AUTOGRAPH FROM A PIGEON",
     "difficulty": "Medium",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Make up four lines about a bus. Lines two and four must rhyme."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a price, two uses and a slogan."
   },
   {
-    "type": "🎤 Performance",
-    "title": "SOUND EFFECTS",
+    "type": "📣 Sell it",
+    "title": "A PARACHUTE FOR TOAST",
     "difficulty": "Hard",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Tell a story about a storm with five different sound effects."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point."
   },
   {
-    "type": "🎤 Performance",
-    "title": "FASHION CRITIC",
+    "type": "📣 Sell it",
+    "title": "A FRIDGE THAT GIVES ADVICE",
     "difficulty": "Hard",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Review three imaginary hats using a different accent or voice for each."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point."
   },
   {
-    "type": "🎤 Performance",
-    "title": "COOKING SHOW",
+    "type": "📣 Sell it",
+    "title": "A TENT FOR THE MOON",
     "difficulty": "Hard",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Explain a three-step recipe as a sports commentator. Include a foul."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point."
   },
   {
-    "type": "🎤 Performance",
-    "title": "PUPPET SHOW",
+    "type": "📣 Sell it",
+    "title": "A HOT TUB FOR A SNOWMAN",
     "difficulty": "Hard",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Make your hands argue for six alternating lines using two voices."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point."
   },
   {
-    "type": "🎤 Performance",
-    "title": "NEWS FLASH",
+    "type": "📣 Sell it",
+    "title": "A MICROWAVE THAT SINGS",
     "difficulty": "Hard",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Deliver weather, sport and breaking news in ten seconds each or less."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point."
   },
   {
-    "type": "🎤 Performance",
-    "title": "BUSY DAY",
+    "type": "📣 Sell it",
+    "title": "A JEALOUS MIRROR",
     "difficulty": "Hard",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Tell your day in six sentences that all start with the same letter."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point."
   },
   {
-    "type": "🎤 Performance",
-    "title": "GENRE SWITCH",
+    "type": "📣 Sell it",
+    "title": "A TIME MACHINE STUCK ON MONDAY",
     "difficulty": "Extreme",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Tell the same two-line story as horror, romance and comedy."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character."
   },
   {
-    "type": "🎤 Performance",
-    "title": "ALPHABET HOST",
+    "type": "📣 Sell it",
+    "title": "A LIE DETECTOR FOR PETS",
     "difficulty": "Extreme",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Introduce six imaginary guests with matching first and last initials from A to F."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character."
   },
   {
-    "type": "🎤 Performance",
-    "title": "FINAL ENCORE",
+    "type": "📣 Sell it",
+    "title": "A HAUNTED VENDING MACHINE",
     "difficulty": "Extreme",
-    "instruction": "Perform every part of the prompt before time runs out.",
-    "task": "Improvise two rhyming pairs. Include a town, an animal and a number."
+    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
+    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character."
   },
   {
-    "type": "🤸 Physical",
-    "title": "JAZZ HANDS",
+    "type": "🔊 Sound check",
+    "title": "A DOG BARKING AT A DOORBELL",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Open and close both hands together ten times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "CLOCK FACE",
+    "type": "🔊 Sound check",
+    "title": "A STEAM TRAIN LEAVING",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Point to twelve, three, six and nine on an imaginary clock twice."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "MIRROR",
+    "type": "🔊 Sound check",
+    "title": "A CAR THAT WON’T START",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Draw five matching circles in the air with both hands."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "MARCH",
+    "type": "🔊 Sound check",
+    "title": "POPCORN POPPING",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Tap alternate knees twenty times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "TINY WAVE",
+    "type": "🔊 Sound check",
+    "title": "A STORM WITH THUNDER",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Ripple your fingers from thumb to little finger five times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "CLAP TRAP",
+    "type": "🔊 Sound check",
+    "title": "A CAT DEMANDING BREAKFAST",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Clap twice then tap each shoulder once. Repeat four times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "AIR LETTERS",
+    "type": "🔊 Sound check",
+    "title": "A BALLOON LOSING AIR",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Trace your first name twice in the air with your non-writing hand."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "THUMB WALK",
+    "type": "🔊 Sound check",
+    "title": "AN ALARM CLOCK WAKING A SNORER",
     "difficulty": "Easy",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Touch your thumb to each fingertip and back three times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "SLOW MOTION",
+    "type": "🔊 Sound check",
+    "title": "A RACE CAR SKIDDING",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Mime lifting a heavy box for ten seconds without stopping."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "SHOULDER SHUFFLE",
+    "type": "🔊 Sound check",
+    "title": "A BABY REFUSING DINNER",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Raise alternate shoulders twelve times, keeping hands still."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "FINGER GATES",
+    "type": "🔊 Sound check",
+    "title": "A SHEEP ON A MOTORBIKE",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Swap one open hand and one fist ten times simultaneously."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "CHAIR DANCE",
+    "type": "🔊 Sound check",
+    "title": "A ROBOT RUNNING OUT OF POWER",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Make a four-move seated dance and perform it twice identically."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "AIR SHAPES",
+    "type": "🔊 Sound check",
+    "title": "A KETTLE BOILING OVER",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Draw a triangle, square, circle and star in the air with each hand."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "REVERSE MARCH",
+    "type": "🔊 Sound check",
+    "title": "A DUCK IN A BUBBLE BATH",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Tap left, right, right, left on your knees five times without a slip."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "BALANCE ACT",
+    "type": "🔊 Sound check",
+    "title": "A CREAKY DOOR IN A HAUNTED HOUSE",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Balance paper or another light soft item on your head for ten seconds."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "CROSS OVER",
+    "type": "🔊 Sound check",
+    "title": "A DINOSAUR WITH HICCUPS",
     "difficulty": "Medium",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Touch opposite shoulders, then opposite knees. Repeat five times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "DRUM LESSON",
+    "type": "🔊 Sound check",
+    "title": "A PHONE BUZZING IN A BISCUIT TIN",
     "difficulty": "Hard",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Tap left twice and right three times for five clean cycles."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "THUMBS UP",
+    "type": "🔊 Sound check",
+    "title": "A VAMPIRE AT THE DENTIST",
     "difficulty": "Hard",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Point with one hand and give a thumbs up with the other. Swap eight times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "INVISIBLE PIANO",
+    "type": "🔊 Sound check",
+    "title": "A PIRATE ON A ROLLER COASTER",
     "difficulty": "Hard",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Tap fingers in order from little finger to thumb with both hands five times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "TWO JOBS",
+    "type": "🔊 Sound check",
+    "title": "AN ELEPHANT TRYING TO WHISPER",
     "difficulty": "Hard",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Pat your head and rub your tummy simultaneously for ten seconds."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "SWITCH SIDES",
+    "type": "🔊 Sound check",
+    "title": "A DJ FIGHTING A FLY",
     "difficulty": "Hard",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Draw clockwise circles with one hand and anticlockwise with the other for ten seconds."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "SILENT BEAT",
+    "type": "🔊 Sound check",
+    "title": "AN ORCHESTRA TUNING UP, THEN SNEEZING",
     "difficulty": "Hard",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Tap knees twice, clap, snap or mime a snap, then cross arms. Repeat five times."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "SPLIT SCREEN",
+    "type": "🔊 Sound check",
+    "title": "A GHOST TRYING TO WHISTLE",
     "difficulty": "Extreme",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Draw squares with one hand and circles with the other for ten seconds."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "CO-ORDINATION",
+    "type": "🔊 Sound check",
+    "title": "A CHICKEN LEARNING TO BEATBOX",
     "difficulty": "Extreme",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Tap left three times and right twice at the same time. Repeat for three cycles."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤸 Physical",
-    "title": "FINGER MATHS",
+    "type": "🔊 Sound check",
+    "title": "AN OPERA SINGER ON A TRAMPOLINE",
     "difficulty": "Extreme",
-    "instruction": "Finish every repetition. Seated versions count.",
-    "task": "Show one to five on one hand and five to one on the other simultaneously, then reverse twice."
+    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
+    "task": "Make the group hear this scene. They need the main character or object and what happens.",
+    "groupOnly": true,
+    "secret": true
   },
   {
     "type": "🧠 Memory",
     "title": "MARKET BAG",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Pear, bread, milk, beans",
     "memory": true
   },
@@ -2045,7 +2095,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "PAINT BOX",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Red, blue, gold, green, pink",
     "memory": true
   },
@@ -2053,7 +2103,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ON THE ROAD",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Bus, van, bike, tram, train",
     "memory": true
   },
@@ -2061,7 +2111,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "KITTEN TRAIL",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Tail, paw, ear, nose, whiskers",
     "memory": true
   },
@@ -2069,7 +2119,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "CAFÉ ORDER",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Tea, cake, juice, toast, jam",
     "memory": true
   },
@@ -2077,7 +2127,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "LOST PROPERTY",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Hat, scarf, keys, phone, glove",
     "memory": true
   },
@@ -2085,7 +2135,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "DEEP SEA",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Crab, seal, squid, whale, shark",
     "memory": true
   },
@@ -2093,7 +2143,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "SECRET CODE",
     "difficulty": "Easy",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Seven, two, nine, four, six, one",
     "memory": true
   },
@@ -2101,7 +2151,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "HOLIDAY",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Sun, plane, pool, towel, book, sand",
     "memory": true
   },
@@ -2109,7 +2159,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "DRUM KIT",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Clap, tap, tap, clap, snap, clap",
     "memory": true
   },
@@ -2117,7 +2167,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "PACKING LIST",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Map, tent, torch, rope, mug, boots",
     "memory": true
   },
@@ -2125,7 +2175,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "WEATHER VANE",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "East, north, west, north, south, east",
     "memory": true
   },
@@ -2133,7 +2183,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ZOO RUN",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Panda, snake, tiger, owl, frog, goat",
     "memory": true
   },
@@ -2141,7 +2191,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TOY BOX",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Kite, doll, brick, car, ball, bear",
     "memory": true
   },
@@ -2149,7 +2199,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "GARDEN PATH",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Rose, leaf, bee, pond, seed, gate, tree",
     "memory": true
   },
@@ -2157,7 +2207,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TIME MACHINE",
     "difficulty": "Medium",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "March, June, May, July, April, August, January",
     "memory": true
   },
@@ -2165,7 +2215,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ACROSS TOWN",
     "difficulty": "Hard",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Shop, park, bank, pub, school, bridge, station",
     "memory": true
   },
@@ -2173,7 +2223,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "MIX UP",
     "difficulty": "Hard",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Star, five, ice, fork, blue, drum, cake",
     "memory": true
   },
@@ -2181,7 +2231,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ODD NUMBERS",
     "difficulty": "Hard",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Nine, three, five, one, seven, three, nine, five",
     "memory": true
   },
@@ -2189,7 +2239,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "ANIMAL PARADE",
     "difficulty": "Hard",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Dog, bat, hen, fox, cat, ant, pig, rat",
     "memory": true
   },
@@ -2197,7 +2247,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "POSTCODE",
     "difficulty": "Hard",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "K, four, P, two, B, eight, J, six",
     "memory": true
   },
@@ -2205,7 +2255,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "WORD CHAIN",
     "difficulty": "Hard",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Moon, nail, lamp, pie, egg, gum, milk, key, yak",
     "memory": true
   },
@@ -2213,7 +2263,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "RAINBOW REMIX",
     "difficulty": "Extreme",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Blue, red, pink, gold, red, green, pink, blue, gold",
     "memory": true
   },
@@ -2221,7 +2271,7 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TICKET NUMBER",
     "difficulty": "Extreme",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Six, one, nine, zero, two, seven, five, zero, three, eight",
     "memory": true
   },
@@ -2229,559 +2279,684 @@ const CHALLENGES = [
     "type": "🧠 Memory",
     "title": "TEN TINY THINGS",
     "difficulty": "Extreme",
-    "instruction": "Study for six seconds. Recite the hidden list in order, with no omissions.",
+    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Pin, pea, coin, seed, bead, nail, ring, crumb, ant, dot",
     "memory": true
   },
   {
-    "type": "🗣️ Tongue Twisters",
-    "title": "BLUE BOOTS",
+    "type": "🤫 Missing words",
+    "title": "UMBRELLA",
     "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Blue boots bounce” 3 times in a row."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say rain, wet. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🗣️ Tongue Twisters",
-    "title": "BIG BUGS",
+    "type": "🤫 Missing words",
+    "title": "PIZZA",
     "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Big bugs bring buns” 3 times in a row."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say cheese, slice. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🗣️ Tongue Twisters",
-    "title": "GREEN GRAPES",
+    "type": "🤫 Missing words",
+    "title": "TOOTHBRUSH",
     "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Greta grabs green grapes” 3 times in a row."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say teeth, paste. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🗣️ Tongue Twisters",
-    "title": "TEDDY TIME",
+    "type": "🤫 Missing words",
+    "title": "BANANA",
     "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Ten tiny teddies tap” 3 times in a row."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say yellow, fruit. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🗣️ Tongue Twisters",
-    "title": "MOON MOUSE",
+    "type": "🤫 Missing words",
+    "title": "PENGUIN",
     "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Merry mice make music” 3 times in a row."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say bird, ice. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🗣️ Tongue Twisters",
-    "title": "FISH FINGERS",
-    "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Five fish flip fast” 3 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "PINK PEAS",
-    "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Penny picks pink peas” 3 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "COLD COCOA",
-    "difficulty": "Easy",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Cold cocoa cools quickly” 3 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "TOAST TIME",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Twelve tall toasters toast twice” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "SWEET SHOP",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Six sweet shops sell sherbet” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "CHEF'S CHOICE",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Cheerful chefs chop cheap cheese” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "SILVER SPOONS",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Seven silver spoons spin slowly” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "RAIN RACE",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Round red racing robots roll” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "GLOSSY GLASS",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Grace glues glossy green glass” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "POCKET PANDA",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Pocket pandas pack purple parcels” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "SHY SHEEP",
-    "difficulty": "Medium",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Shy sheep share shiny shoes” 4 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "TRICKY TRAIN",
-    "difficulty": "Hard",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Three tricky trains trade tracks” 5 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "FRESH FRUIT",
-    "difficulty": "Hard",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Fred fries fresh fruit fritters” 5 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "SKATE SCHOOL",
-    "difficulty": "Hard",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Six sleek skaters skip school” 5 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "LORRY LANE",
-    "difficulty": "Hard",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Little Larry loads long lilac lorries” 5 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "CLAM CLUB",
-    "difficulty": "Hard",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Clumsy Clive cleans cloudy clam shells” 5 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "SAUCE SWAP",
-    "difficulty": "Hard",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Six chefs switch sweet chilli sauces” 5 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "CLOCK SHOP",
-    "difficulty": "Extreme",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Ticking clocks click quickly in crowded kitchens” 6 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "CRISP CRUST",
-    "difficulty": "Extreme",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Chris crunches crisp crusts whilst crossing crooked streets” 6 times in a row."
-  },
-  {
-    "type": "🗣️ Tongue Twisters",
-    "title": "THISTLE THIEF",
-    "difficulty": "Extreme",
-    "instruction": "Each repetition must be clear. A slip resets the count.",
-    "task": "Say “Three thirsty thrushes threaded thirty thin thistles” 6 times in a row."
-  },
-  {
-    "type": "🤐 No Words",
-    "title": "MORNING ROUTINE",
-    "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Brush your teeth, rinse and smile."
-  },
-  {
-    "type": "🤐 No Words",
-    "title": "BIG CATCH",
-    "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Cast a fishing line, reel it in and measure the fish."
-  },
-  {
-    "type": "🤐 No Words",
-    "title": "SNOW DAY",
-    "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Roll two snowballs, stack them and add a carrot nose."
-  },
-  {
-    "type": "🤐 No Words",
+    "type": "🤫 Missing words",
     "title": "BIRTHDAY",
     "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Light candles, blow them out and cut a slice."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say cake, party. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "TAXI",
+    "type": "🤫 Missing words",
+    "title": "BICYCLE",
     "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Hail a cab, buckle up and pay."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say wheel, ride. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "PANCAKES",
+    "type": "🤫 Missing words",
+    "title": "CASTLE",
     "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Whisk batter, pour it out and flip a pancake."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say king, queen. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "PHONE CALL",
-    "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Dial a number, listen and hang up in shock."
-  },
-  {
-    "type": "🤐 No Words",
-    "title": "PHOTOGRAPHER",
-    "difficulty": "Easy",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Adjust a lens, take a photo and admire it."
-  },
-  {
-    "type": "🤐 No Words",
-    "title": "BOWLING",
+    "type": "🤫 Missing words",
+    "title": "KARAOKE",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Pick a ball, roll it and celebrate a strike."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say sing, song, microphone. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "PRESENT",
+    "type": "🤫 Missing words",
+    "title": "POPCORN",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Wrap a box, tie a bow, then open it and look disappointed."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say cinema, butter, film. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "RAIN DANCE",
+    "type": "🤫 Missing words",
+    "title": "SUITCASE",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Feel raindrops, pull on boots, jump in puddles with your fingers and dry off."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say holiday, luggage, clothes. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "WINDOW CLEANER",
+    "type": "🤫 Missing words",
+    "title": "MERMAID",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Climb an imaginary ladder with your hands, spray, wipe and spot a missed patch."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say fish, sea, tail. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "CINEMA TRIP",
+    "type": "🤫 Missing words",
+    "title": "SNEEZE",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Buy a ticket, find a seat, eat popcorn and jump at a scare."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say nose, bless, cold. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "CAMPING",
+    "type": "🤫 Missing words",
+    "title": "PILLOW",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Pitch a tent, build a fire, toast a marshmallow and swat a fly."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say bed, head, sleep. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "BIG SHOP",
+    "type": "🤫 Missing words",
+    "title": "VOLCANO",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Push a trolley, pick fruit, scan it and drop a bag."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say lava, mountain, erupt. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "BAKERY",
+    "type": "🤫 Missing words",
+    "title": "TELESCOPE",
     "difficulty": "Medium",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Roll dough, cut shapes, bake biscuits and burn your fingers on an imaginary tray."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say stars, space, see. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "ZOO KEEPER",
+    "type": "🤫 Missing words",
+    "title": "ROUNDABOUT",
     "difficulty": "Hard",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Unlock a cage, feed a lion, lose the key and wave for help."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say car, circle, road, drive. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "INVISIBLE WALL",
+    "type": "🤫 Missing words",
+    "title": "VENTRILOQUIST",
     "difficulty": "Hard",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Find a wall, trace its edges, spot a door and walk through it with your fingers."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say puppet, voice, mouth, dummy. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "DOG WALKER",
+    "type": "🤫 Missing words",
+    "title": "PASSWORD",
     "difficulty": "Hard",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Fit a lead, get pulled, chase a squirrel and untangle the lead."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say login, secret, computer, forget. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "UNDERWATER",
+    "type": "🤫 Missing words",
+    "title": "REHEARSAL",
     "difficulty": "Hard",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Fit goggles, swim with your arms, see a shark and hide in a cave."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say practice, show, play, actor. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "STRING PUPPET",
+    "type": "🤫 Missing words",
+    "title": "ESCALATOR",
     "difficulty": "Hard",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Move one wrist, then both elbows, then your head as if pulled by strings. Drop all three."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say stairs, steps, moving, shopping. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "ROBOT REPAIR",
+    "type": "🤫 Missing words",
+    "title": "DÉJÀ VU",
     "difficulty": "Hard",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Break down, open your control panel, swap a battery, restart and malfunction again."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say again, before, French, feeling, happened. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "THIEF",
+    "type": "🤫 Missing words",
+    "title": "PROCRASTINATION",
     "difficulty": "Extreme",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Tiptoe with your fingers, crack a safe, grab a diamond, hear an alarm and escape."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say delay, later, time, avoid, tomorrow. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "TRAIN JOURNEY",
+    "type": "🤫 Missing words",
+    "title": "AUTOCORRECT",
     "difficulty": "Extreme",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Buy a ticket, miss a train, catch another, fall asleep and wake up at the wrong stop."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say phone, spelling, text, mistake, typing. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "🤐 No Words",
-    "title": "TINY DRAMA",
+    "type": "🤫 Missing words",
+    "title": "GRAVITY",
     "difficulty": "Extreme",
-    "instruction": "Mime all actions in order. Any speech or sound effect ends the attempt.",
-    "task": "Use two fingers as rivals. Have them race, collide, argue, make up and cross the line together."
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "task": "Do not say fall, down, earth, force, apple. One slip ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "SILLY FACE",
+    "type": "🎬 Silent scenes",
+    "title": "WALKING A DOG THAT DRAGS YOU",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Pull three silly faces.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "OPERA CAT",
+    "type": "🎬 Silent scenes",
+    "title": "EATING BURNING HOT PIZZA",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Meow like an opera singer.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "UNHAPPY POTATO",
+    "type": "🎬 Silent scenes",
+    "title": "BRUSHING YOUR TEETH WITH SOAP",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Complain about being turned into chips as a potato.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "BABY BOSS",
+    "type": "🎬 Silent scenes",
+    "title": "OPENING A SHAKEN FIZZY DRINK",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Fire someone in a baby voice.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "PIGEON WALK",
+    "type": "🎬 Silent scenes",
+    "title": "PUTTING ON SHOES THAT ARE TOO SMALL",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Imitate a pigeon trying to look important.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "SLOW SNEEZE",
+    "type": "🎬 Silent scenes",
+    "title": "CATCHING A HUGE FISH",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Mime the longest sneeze imaginable.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "MAGIC MIRROR",
+    "type": "🎬 Silent scenes",
+    "title": "FLYING A KITE IN A STORM",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Give your reflection a ridiculous compliment.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "CHICKEN NEWS",
+    "type": "🎬 Silent scenes",
+    "title": "HOLDING A BABY WHO STARTS CRYING",
     "difficulty": "Easy",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Report breaking news using only chicken noises.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "BAD BARBER",
+    "type": "🎬 Silent scenes",
+    "title": "A BARBER CUTTING OFF TOO MUCH HAIR",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Explain why you gave a customer one eyebrow.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "SQUEAKY VILLAIN",
+    "type": "🎬 Silent scenes",
+    "title": "A CHEF CHASING A LOBSTER",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Threaten to steal the world's biscuits in a squeaky voice.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "ANGRY SOCK",
+    "type": "🎬 Silent scenes",
+    "title": "A ROBOT LEARNING BALLET",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Tell a washing machine why you want your partner back.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "DATING PROFILE",
+    "type": "🎬 Silent scenes",
+    "title": "A PIRATE FINDING AN EMPTY CHEST",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Read out a dating profile for a confused garden gnome.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "TOILET AWARD",
+    "type": "🎬 Silent scenes",
+    "title": "A VAMPIRE APPLYING SUN CREAM",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Thank the academy for naming you best toilet roll.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "BAD TOUR",
+    "type": "🎬 Silent scenes",
+    "title": "A WAITER DROPPING A BIRTHDAY CAKE",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Give a dramatic guided tour of your elbow.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "COURT CASE",
+    "type": "🎬 Silent scenes",
+    "title": "A SPY HIDING BEHIND A TINY TREE",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Defend a banana accused of making someone slip.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "GHOST INTERVIEW",
+    "type": "🎬 Silent scenes",
+    "title": "A LIFEGUARD RESCUING A RUBBER DUCK",
     "difficulty": "Medium",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Interview a ghost who is terrified of people. Play both parts.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "ROYAL BURP",
+    "type": "🎬 Silent scenes",
+    "title": "A MAGICIAN LOSING A RABBIT",
     "difficulty": "Hard",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Issue a royal apology for a burp without mentioning the burp.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "TRAFFIC JAM",
+    "type": "🎬 Silent scenes",
+    "title": "A DRUMMER FIGHTING A MOSQUITO",
     "difficulty": "Hard",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Act out two snails arguing about speeding.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "WEATHER FAIL",
+    "type": "🎬 Silent scenes",
+    "title": "A GOALKEEPER SAVING A WATERMELON",
     "difficulty": "Hard",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Give a serious weather forecast about flying trousers.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "SHOE FUNERAL",
+    "type": "🎬 Silent scenes",
+    "title": "A GHOST AFRAID OF THE DARK",
     "difficulty": "Hard",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Deliver a heartfelt farewell to one smelly trainer.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "ALIEN HANDBOOK",
+    "type": "🎬 Silent scenes",
+    "title": "AN ASTRONAUT TRYING TO EAT SOUP",
     "difficulty": "Hard",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Explain how to use a fork as an alien who thinks it is a comb.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "CHEESE ROMANCE",
+    "type": "🎬 Silent scenes",
+    "title": "A DENTIST WORKING ON A CROCODILE",
     "difficulty": "Hard",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Propose to a block of cheese using two dairy puns.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "BAD TRANSLATOR",
+    "type": "🎬 Silent scenes",
+    "title": "A SUPERHERO IRONING A CAPE",
     "difficulty": "Extreme",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Translate your own nonsense speech twice with a straight face.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "SILENT STAND-UP",
+    "type": "🎬 Silent scenes",
+    "title": "A WIZARD RETURNING A FAULTY WAND",
     "difficulty": "Extreme",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Use just your hands and eyebrows to mime a disastrous haircut.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
   },
   {
-    "type": "😂 Make Me Laugh",
-    "title": "NO GIGGLES",
+    "type": "🎬 Silent scenes",
+    "title": "A DETECTIVE QUESTIONING A MIRROR",
     "difficulty": "Extreme",
-    "instruction": "Get at least one other player to laugh before time runs out. No touching.",
-    "task": "Sell an invisible toilet using a posh voice without laughing yourself.",
-    "groupOnly": true
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "GIRAFFE",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "SNOWMAN",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "PANCAKE",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "RABBIT",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "RAINBOW",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "FOOTBALL",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "SPIDER",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "POPSTAR",
+    "difficulty": "Easy",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "ASTRONAUT",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "BACKPACK",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "MERMAID COSTUME",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "WASHING MACHINE",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "ROLLER SKATES",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "SANDCASTLE",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "FIRE ENGINE",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "TOFFEE APPLE",
+    "difficulty": "Medium",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "SURPRISE PARTY",
+    "difficulty": "Hard",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "VENDING MACHINE",
+    "difficulty": "Hard",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "ESCAPE ROOM",
+    "difficulty": "Hard",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "HAUNTED HOTEL",
+    "difficulty": "Hard",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "TALENT SHOW",
+    "difficulty": "Hard",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "UNDERCOVER DETECTIVE",
+    "difficulty": "Hard",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "TIME TRAVEL",
+    "difficulty": "Extreme",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "REALITY TELEVISION",
+    "difficulty": "Extreme",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
+  },
+  {
+    "type": "💬 Tiny clues",
+    "title": "ARTIFICIAL INTELLIGENCE",
+    "difficulty": "Extreme",
+    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "groupOnly": true,
+    "secret": true
   },
   {
     "type": "🎯 Under Pressure",
@@ -3068,7 +3243,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.0.0</div>
+  <div class="party-version">BET ON IT! · v3.1.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3094,7 +3269,7 @@ function partyLibrary(){
       const row=document.createElement("article"),title=document.createElement("small");
       title.textContent=(c.type||c.theme)+" · "+c.difficulty;
       title.style.color=LEVEL_COLOURS[c.difficulty];
-      row.append(title,c.task?c.title+" — "+c.instruction+" "+c.task:c.category);
+      row.append(title,c.task?c.title+" — "+c.instruction+" "+c.task:c.category+" — "+explain(c));
       row.appendChild(ratingPicker(c));
       list.appendChild(row);
       shown++;
@@ -3128,7 +3303,7 @@ function partyPanelOpen(which){
   setText("partyHeading",{guide:"How to play",settings:"Settings",library:"Card library"}[which]);
   if(which==="library")partyLibrary();
   if(which==="guide"){
-    content.innerHTML=`<h3>Classic</h3><p>Pick a difficulty. Bid aloud on how many different answers you can name. Select the highest bidder, enter the bid and tap Bet On It. A judge counts valid answers.</p>
+    content.innerHTML=`<h3>Classic</h3><p>Sit in player order. Player 1 passes left to Player 2 for the first round. The phone moves left each round. Pick a difficulty. Bid aloud on how many different answers you can name. Select the highest bidder, enter the bid and tap Bet On It. A judge counts valid answers.</p>
       <p>Easy +2, Medium +3, Hard +4, Extreme +5. A miss costs 1 on Easy or Medium and 2 on Hard or Extreme. Five extra answers earn +1. Specials can change the stakes. The winning score scales with group size. Tied leaders play sudden death.</p>
       <h3>Beat the Bet</h3><p>Pass the phone. Accept for +2 or −1, or take a tougher bet for +4 or −2. The countdown reveals the category. Count distinct answers aloud. Swipe right for success or left for failure. Highest score after equal turns wins. Tied players share the win.</p>
       <h3>Quickfire</h3><p>Play freely. Start the timer only if you want it. Swipe either way to move on. Undo brings back the last card.</p>
@@ -3306,7 +3481,7 @@ function classicStartMarkup(){
   <header><small>BET ON IT!</small><h1>CLASSIC</h1></header>
   <section class="quick-setup" aria-labelledby="quickTitle">
     <h2 id="quickTitle"><span aria-hidden="true">ϟ</span> Quick Start</h2>
-    <p>Choose how many are playing. We'll handle names and avatars.</p>
+    <p>Player 1 starts with the phone. Number everyone in order to the left.</p>
     <div class="quick-counts" role="group" aria-label="Number of players">
       ${Array.from({length:11},(_,j)=>'<button type="button" id="quickCount'+(j+2)+'" aria-label="'+((j+2)+' players')+'">'+(j+2)+'</button>').join("")}
     </div>
@@ -3423,7 +3598,7 @@ function prepareCallout(index){
       <div class="bid-label">${fixed?"BID LOCKED":players.length===1?"SOLO TARGET":"CHALLENGER"} · ${roundSeconds(duration,classicSpecial)} SEC</div>
       <h2 id="bidName"></h2><p id="bidMatch" role="status"></p><p id="bidRule"></p>
       ${automaticClassic()?'<p class="bid-label">'+stakesLine(s)+'</p>':""}
-      <label for="bidTarget">How many answers?</label>
+      <label for="bidTarget">${fixed?"Check the winning bid":"Enter the winning bid"}</label>
       <div class="bid-step">
         <button type="button" id="bidDown" aria-label="Decrease target">−</button>
         <input id="bidTarget" type="text" inputmode="numeric" autocomplete="off" placeholder="0" aria-describedby="bidProblem">
@@ -3431,10 +3606,12 @@ function prepareCallout(index){
       </div>
       <p id="bidProblem" role="alert"></p>
       <button id="callBid" type="button">BET ON IT!</button>
-      <small>Starts a 3-second countdown</small>
+      <small id="judgeTip"></small>
       ${editable?'<button type="button" id="editBidPlayer">← Change player</button>':""}
     </div>`;
   setText("bidName",players[index].name);
+  const judge=classicHost()===players[index]?"Give the phone to another player to count. ":"Keep the phone to count. ";
+  setText("judgeTip",(automaticClassic()?judge:"")+"Tap Bet On It to start the countdown.");
   const hint=bidMatchHint(index);
   setText("bidMatch",hint);
   if(hint.startsWith("MATCH POINT"))feedback("match","bidMatch");
@@ -3451,6 +3628,7 @@ function prepareCallout(index){
   function refresh(){
     minus.disabled=fixed||value()<=1;
     plus.disabled=fixed||value()>=Number.MAX_SAFE_INTEGER;
+    panel.dataset.bidReady=String(value()>0);
     field.setAttribute("aria-invalid","false");
     setText("bidProblem","");
   }
@@ -3669,7 +3847,7 @@ function paintJudge(){
   btn.classList.toggle("judge-hit",ahead>=0 && !r.forbidden);
   setButtonDisabled("undoAnswer",!r.count);
   setText("answerCount",r.count+" / "+r.target);
-  setText("answerCaption",timerRunning?"+1 VALID ANSWER":"PAUSED");
+  setText("answerCaption",timerRunning?"Tap once per valid answer":"PAUSED");
   getElement("answerFill").style.transform="scaleX("+Math.min(1,r.count/r.target)+")";
   let message=ahead<0?(-ahead)+" to go":ahead<5?"Target hit! "+(5-ahead)+" more for +1":"Bonus earned! +1";
   if(r.id==="ban"){
@@ -4498,7 +4676,7 @@ function pausePage(action){
 }
 
 const rulesData=[
-  ["classic","Classic","Choose your card","Pick a difficulty and read the category.",
+  ["classic","Classic","Choose your card","Sit in player order. Pass left each round. The new host picks a difficulty and reads the card.",
    "Bid aloud","Say how many different answers you can name. Select the highest bidder and enter their bid.",
    "Beat the clock","Earn 2, 3, 4 or 5 points from Easy to Extreme. Miss for −1 or −2 on Hard and Extreme. Five extra answers earn +1.","Choose players"],
   ["swipe","Quickfire","Read the card","The category appears straight away. Play together or take turns.",
@@ -4750,9 +4928,7 @@ function beatOptions(){
 }
 function drawWild(mode){
   if(!wildPool.length){
-    // Laugh prompts depend on another player's reaction. Keep those in
-    // the library and use tasks with observable completion criteria here.
-    wildPool=shuffleArray(CHALLENGE_CARDS.filter(c=>!c.type.includes("Make Me Laugh") &&
+    wildPool=shuffleArray(CHALLENGE_CARDS.filter(c=>
       (!c.groupOnly||players.length>1) && (deckSettings[mode].extreme||c.difficulty!=="Extreme")));
   }
   return wildPool.pop();
@@ -4795,7 +4971,8 @@ function offerTurn(){
   const next=players[(t.i+1)%players.length];
   setText("passNext",wildClassic?"Pass to play a normal round":p.score+" pts"+(players.length>1&&(!beatRounds||challengeCardIndex+1<beatRounds*players.length)?" · Next up · "+next.name:""));
   const rules={Lightning:"Lightning · Short clock","Tag Team":"Tag Team · Alternate with a helper",Sabotage:"Sabotage · Group bans one word before accepting"};
-  setText("offerRule",wildClassic?t.card.type+" · "+t.card.title:t.wild?t.card.type:rules[t.modifier]||"");
+  const secret=t.wild&&t.card.secret;
+  setText("offerRule",t.wild?t.card.type+(secret?" · Keep the screen facing you":wildClassic?" · "+t.card.title:""):rules[t.modifier]||"");
   setText("passTarget",t.wild?"Wild challenge · "+challengeModeDuration+"s":"Name "+t.base+" in "+challengeModeDuration+"s");
   setText("passReady",wildClassic?"Take it · +3 / −1":"Accept · +2 / −1");
   setText("raiseBet",wildClassic?"Pass":(t.wild?"Double down · Half time":"Double down · Name "+t.raised)+" · +4 / −2");
@@ -4804,6 +4981,12 @@ function offerTurn(){
   if(!pauseState)playSound("select");
   window.scrollTo(0,0);
   getElement("passReady").focus({preventScroll:true});
+  if(t.wild)announce("Wild challenge",t.card.type,(secret?"Only the player should see the screen. ":"")+t.card.instruction+(wildClassic?" Take it or pass.":" Double down for half the time."));
+  else if(t.modifier)announce("Special card",t.modifier,{
+    Lightning:"The clock is cut in half. Your target is already adjusted.",
+    "Tag Team":"Pick a helper and take turns giving answers. Only you score.",
+    Sabotage:"Ask the group to ban a word before you accept. Say it and you lose the bet."
+  }[t.modifier]);
 }
 function commitBet(double){
   if(!beatTurn||readyRun||pauseState||challengeFinished||getElement("handover").hidden)return;
@@ -4825,10 +5008,11 @@ function showChallengeCard(){
   setText("ccCounter",t.wild?"WILD CHALLENGE":c.icon+" "+c.theme);
   setText("ccLevel",c.difficulty.toUpperCase());
   getElement("ccLevel").style.color=LEVEL_COLOURS[c.difficulty];
-  setText("ccType",t.wild?c.type:"NAME "+t.target);
+  setText("ccType",(t.double?"DOUBLE DOWN · ":"")+(t.wild?c.type:"NAME "+t.target));
   setText("ccTitle",c.title||c.category);
   setText("ccRule",t.wild?c.instruction:t.modifier==="Sabotage"?"Avoid the banned word or lose the bet.":t.modifier==="Tag Team"?"Alternate answers with your helper.":t.modifier||"Different answers only");
-  setText("ccTask",c.task||"");
+  setText("ccTask",t.wild?c.task:explain(c));
+  colourCard("ccCard",c);
   setText("ccFeedback",(wildClassic?"+3 / −1":t.double?"+4 / −2":"+2 / −1")+" · Swipe left to fail or right to pass");
   const card=getElement("ccCard");
   card.style.transition="none";
@@ -4940,6 +5124,131 @@ function bindResultSwipe(){
   });
   for(const name of ["lostpointercapture","pointercancel"])face.addEventListener(name,e=>{if(e.pointerId===drag?.id)cancel();});
 }
+
+"use strict";
+// One reusable blocking card. It never opens over a running attempt.
+let notice, handedRound=0;
+function installGuide(){
+  const css=document.createElement("style");
+  css.textContent=guideCSS;
+  document.head.appendChild(css);
+  notice=document.createElement("dialog");
+  notice.id="turnNotice";
+  notice.setAttribute("aria-labelledby","noticeTitle");
+  notice.setAttribute("aria-describedby","noticeBody");
+  notice.innerHTML=`<small id="noticeLabel"></small><h2 id="noticeTitle"></h2>
+    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button>`;
+  document.body.appendChild(notice);
+  notice.oncancel=e=>e.preventDefault();
+  bindClick("noticeOK",()=>notice.close());
+}
+function announce(label,title,detail,button="Got it"){
+  if(!notice?.showModal || notice.open)return;
+  notice.dataset.kind=button==="I've got the phone"?"pass":"special";
+  setText("noticeLabel",label);
+  setText("noticeTitle",title);
+  setText("noticeBody",detail);
+  setText("noticeOK",button);
+  notice.showModal();
+  notice.scrollTop=0;
+}
+function classicHost(){
+  return players[roundNum%players.length];
+}
+function passClassic(){
+  const host=classicHost();
+  setText("cardHint",host.name+" · Pick one difficulty");
+  if(players.length<2||handedRound===roundNum)return;
+  handedRound=roundNum;
+  window.scrollTo(0,0);
+  announce("Round "+roundNum+" · Pass the phone left",host.name,
+    "You’re running this round. Pick a difficulty, read the card aloud and ask everyone to bid. You can bid too.",
+    "I've got the phone");
+}
+function specialText(s,swipe){
+  if(swipe)return s.swipe||s.rule;
+  if(s.id==="stakes"&&automaticClassic())return "Hit your bid to score. Miss it and lose 2 points.";
+  if(s.id==="double"&&automaticClassic())return "Double the points for a hit. The five-extra bonus stays at +1.";
+  if(s.id==="lock"&&players.length===1)return "Set one target. You can’t change it once it’s locked.";
+  return s.rule;
+}
+function showSpecial(s,swipe=false){
+  if(s)announce("Special card",s.name,specialText(s,swipe));
+}
+function colourCard(id,card){
+  const face=getElement(id);
+  if(face)face.dataset.difficulty=card.difficulty;
+}
+const specificHelp={
+  "Words that rhyme with cat, dog or fish":"Pick any one of the three sounds for each answer.",
+  "TV shows paired with their composers":"Give the show and the person who wrote its theme music.",
+  "Films paired with a complaint from the villain":"Name a film, then give a complaint in the villain’s voice.",
+  "Invent a festival and two acts that fit its theme":"Each festival needs a name and two different performers.",
+  "Explain a household gadget in five words":"Name the gadget, then use exactly five words to describe its job.",
+  "Invent a country and a law that would get you banned":"Give a made-up country and one thing it forbids.",
+  "Invent a sport and explain how to get sent off":"Give a new sport and a rule that would get you thrown out.",
+  "Words you can spell using the letters in BREAKFAST":"Use each letter once per word, except A, which appears twice.",
+  "Make a four-word headline using just one initial":"All four words must start with the same letter.",
+  "Invent a cocktail named after a bad decision and list two ingredients":"Each answer needs a name and two ingredients.",
+  "Invent a final boss and its embarrassing weakness":"Name a new villain and one silly way to beat them.",
+  "Pairs of homophones":"Give two words that sound alike but have different meanings.",
+  "Pairs of anagrams":"Rearrange the same letters to make a second word.",
+  "Things that work differently in space":"Name an object and say what would change.",
+  "Match an animal to a job and explain your choice":"Give an animal, a job and one reason they fit.",
+  "Describe a guilty pleasure like a job on your CV":"Give each habit a very serious job description.",
+  "Invent a superhero and a problem they can’t solve":"Each answer needs a hero and one impossible problem."
+};
+function explain(card){
+  const q=card.category;
+  if(specificHelp[q])return specificHelp[q];
+  if(/paired with|and their |pairs of|with their |and what they|with a named/i.test(q))return "Give both parts together. Each complete pair counts once.";
+  if(/syllable/i.test(q))return "Say the word aloud. Count the beats to check it fits.";
+  if(/rhyme|rhyming/i.test(q))return "Go by the sound at the end of each word.";
+  if(/letters|beginning|starting with|ending in|spelled|containing/i.test(q))return "Say a different word each time. Spell it out if someone asks.";
+  if(/exactly|in (four|five|six) words|[a-z]+-word/i.test(q))return "Count the words aloud. Only answers of the right length count.";
+  if(/both a|both the|double as|two situations/i.test(q))return "Say one line that works in both situations.";
+  if(/invent|make up|imaginary|made-up|new names|slogans|superpowers|horror stories/i.test(q))return "Make up a fresh idea each time. Read it out loud.";
+  if(/things to say|things .*say|excuses|lines |texts |questions |apolog|blame |warning|confess|write /i.test(q))return "Say each line as if you were really there.";
+  if(/reasons|ways to|why /i.test(q))return "Give a different reason or idea each time. Short answers count.";
+  if(/things |items |things$|places /i.test(q))return "Picture the scene. Name one thing at a time, with no repeats.";
+  if(/^(songs|albums|films|books|games|shows|podcasts|TV shows)\b/i.test(q))return "Give a different title each time. No repeats.";
+  if(/artists|singers|actors|directors|celebrities|people|athletes/i.test(q))return "Name a different person for each answer.";
+  return "Name one example at a time. Each different answer counts once.";
+}
+const guideCSS=`
+#turnNotice{box-sizing:border-box;margin:auto;width:min(91vw,410px);max-height:90svh;overflow:auto;padding:26px 20px;border:2px solid #ffdb69;border-radius:24px;background:radial-gradient(circle at 50% 0%,#674331,transparent 72%),#171d38;text-align:center;color:white;box-shadow:0 16px 80px #0009}
+#turnNotice::backdrop{background:#05091cde;backdrop-filter:blur(6px)}
+#turnNotice[data-kind=pass]{border-color:#8fdfff;background:radial-gradient(circle at top,#254f80,transparent 74%),#141b36}
+#turnNotice small{font:900 13px Arial;text-transform:uppercase;letter-spacing:1.4px;color:#ffe081}
+#turnNotice h2{font:italic 1000 clamp(26px,8vw,42px)/1.05 Arial;margin:16px auto;color:white;overflow-wrap:anywhere;text-transform:uppercase}
+#turnNotice p{font:600 18px/1.4 Arial;text-wrap:balance;color:#f2f5ff;margin:16px auto 22px}
+#turnNotice button{background:#ffdc58;color:#111b35;font:900 17px Arial;min-height:54px;padding:12px;border:0;border-radius:14px;width:100%;text-transform:uppercase}
+#turnNotice button:focus-visible{outline:3px solid white;outline-offset:4px}
+[data-difficulty=Easy],.classic-choice-card.choice-easy{--shade:#135147;--rim:#68edb8}
+[data-difficulty=Medium],.classic-choice-card.choice-medium{--shade:#644222;--rim:#ffbf77}
+[data-difficulty=Hard],.classic-choice-card.choice-hard{--shade:#642739;--rim:#ff8799}
+[data-difficulty=Extreme],.classic-choice-card.choice-extreme{--shade:#472a78;--rim:#d8a8ff}
+body #screenPlay #activeCard[data-difficulty],body #screenPlay #classicCardPicker button.classic-choice-card,body #screenSwipe #swipeActiveCard[data-difficulty],body #screenChallengeCards #ccCard[data-difficulty]{
+ background:radial-gradient(ellipse at 50% 0%,var(--shade),transparent 104%),linear-gradient(150deg,#202a4c,#101831);border:2px solid var(--rim)}
+body #screenPlay #cardInstruction,#screenSwipe #quickHelp,#screenChallengeCards #ccRule{display:block;font:600 clamp(14px,3.9vw,17px)/1.35 Arial;color:#edf4ff;text-transform:none;letter-spacing:0;text-align:center;margin:8px auto;text-wrap:balance;overflow-wrap:anywhere}
+#screenSwipe #quickHelp{margin:0 auto 14px}
+body #screenPlay #playerTurnPanel .special-banner,body #screenPlay #liveSpecial .special-banner,body #screenSwipe #swipeSpecial .special-banner,#screenChallengeCards #offerRule:not(:empty){border:2px solid #ffdc61;background:#372345;color:#fff4cf;border-radius:14px;padding:12px;text-align:center;font:700 16px/1.35 Arial}
+#screenPlay #playerTurnPanel .special-banner strong,#screenSwipe #swipeSpecial strong{font-size:20px}
+body .screen :is(#playerTurnChoices,#specialChoices):not(:empty),body .screen :is(#specialValue,#bidTarget,#addAnswer,#callBid,#passReady,#continueNextRoundBtn,#swipeStartTimerBtn,#ccCheck,#specialSubmit,#saveRoundScoreBtn):enabled:not([hidden]){outline:2px solid #ffdf7d;outline-offset:3px;border-radius:13px}
+body .screen :is(#playerTurnChoices,#specialChoices):not(:empty){padding:7px;margin:10px 0}
+body .screen #playerTurnPanel:has(#bidTarget[aria-invalid=true]) #bidTarget{outline-color:#ff7184}
+#screenPlay #playerTurnPanel[data-bid-ready="false"] #callBid,#screenPlay #playerTurnPanel[data-bid-ready="true"] #bidTarget{outline:none}
+body .screen #bidTarget[readonly]{outline:none}
+body #screenPlay #specialQuestion{font:800 18px/1.35 Arial;color:white;text-align:center;display:block}
+body .screen #ccCard #ccType{font-size:16px;color:#ffe17e}
+body #screenChallengeCards #offerRule:empty{display:none}
+#screenChallengeCards #passNext{line-height:1.4}
+#screenChallengeCards #ccCard #ccTask{font-size:17px;line-height:1.35}
+#screenPlay #cardHint{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){#turnNotice[open]{animation:noticeIn .2s ease-out}}
+@keyframes noticeIn{from{transform:translateY(12px) scale(.96);opacity:.3}}
+body.party-still #turnNotice[open]{animation:none}
+`;
 
 "use strict";
 // BET ON IT! — deck filters and game engine
@@ -5143,6 +5452,7 @@ function showScreen(screenId) {
     screen.classList.remove("active");
   });
 
+  if(notice?.open)notice.close();
   if(screenId==="screenWelcome"){restoreBeatPlayers();restoreCustomClassic();}
   const target = getElement(screenId);
 
@@ -5384,14 +5694,14 @@ function categoryKey(card) {
 
 // Special cards modify one reveal. Keep base timer settings intact.
 const specialCards = [
-  {id:"fast", name:"⚡ QUICKFIRE", rule:"Half the usual time. Go for speed!"},
+  {id:"fast", name:"⚡ HALF TIME", rule:"Half the usual time. Go for speed!"},
   {id:"double", name:"×2 DOUBLE DOWN", rule:"Every point you earn counts twice.",
     swipe:"Count each valid answer twice. Can you reach 20 points?"},
   {id:"reverse", name:"↶ REVERSE", group:true, rule:"One bid each. Lowest bidder plays. First tied bid wins.",
     swipe:"Pass the turn in the opposite direction. The previous player takes this card."},
   {id:"team", name:"★ TAG TEAM", group:true, rule:"Pick a helper. Alternate answers. Only the lead player scores.",
     swipe:"Pick a partner and take turns giving answers. No repeats."},
-  {id:"stakes", name:"−1 HIGH STAKES", rule:"Call your target first. Miss it and lose one point.",
+  {id:"stakes", name:"HIGH STAKES", rule:"Call your target first. Miss it and lose one point.",
     swipe:"Call a target. Miss it and lose one point from your running tally. Keep score aloud."},
   {id:"lock", name:"◆ LOCKED IN", rule:"One bid each. Highest bidder plays. First tied bid wins.",
     swipe:"Say your target before starting. No changes once you commit!"},
@@ -5419,14 +5729,13 @@ function roundSeconds(base, special) {
 
 function specialBanner(s, swipe=false) {
   if (!s) return "";
-  const rule = !swipe && automaticClassic() && s.id==="stakes" ? "Miss your bid and lose two points." : swipe ? (s.swipe || s.rule) : s.id==="lock" && players.length===1
-    ? "Set one target. Once locked in, you cannot change it." : s.rule;
+  const rule=specialText(s,swipe);
   return `<div class="special-banner" role="status"><strong>${s.name}</strong>${rule}</div>`;
 }
 
 function specialSetup(panel) {
   const s = classicSpecial;
-  const chooser = (roundNum-1)%players.length;
+  const chooser = roundNum%players.length;
   function pick(prompt, exclude, done) {
     panel.innerHTML = specialBanner(s)+'<h2 id="specialQuestion"></h2><div class="player-turn-choices" id="specialChoices"></div>';
     setText("specialQuestion",prompt);
@@ -5771,6 +6080,7 @@ function beginGame() {
   wildClassic=false;wildPool=[];wildSeat=0;
   resetMatch();
   roundNum = 1;
+  handedRound=0;
   timeLeft = duration;
   currentCard = null;
   cardRevealed = false;
@@ -5902,7 +6212,7 @@ function dealCard() {
   hideElement("skipCardBtn");
 
   if(getElement("cardHint"))picker.before?.(getElement("cardHint"));
-  setText("cardHint", "Choose a card");
+  passClassic();
 
   choices.forEach(card => {
     const button = document.createElement("button");
@@ -5940,7 +6250,8 @@ function dealCard() {
         card.difficulty.toUpperCase()
       );
       setText("categoryDisplay", card.category);
-      setText("cardInstruction", "HOW MANY CAN YOU NAME?");
+      setText("cardInstruction",explain(card));
+      colourCard("activeCard",card);
       setText("cardHint", "");
 
       const activeCard = getElement("activeCard");
@@ -5951,7 +6262,8 @@ function dealCard() {
       }
 
       hideElement("biddingPanel");
-startPlayerSelection();
+      startPlayerSelection();
+      showSpecial(classicSpecial);
       updateClassicDiscardButton();
       feedback(classicSpecial?"special":"reveal","categoryDisplay");
     });
@@ -6015,8 +6327,8 @@ function startPlayerSelection() {
   panel.innerHTML = `
     ${specialBanner(classicSpecial)}
     <div class="panel-heading">
-      <span class="eyebrow">BID ALOUD · ${roundSeconds(duration,classicSpecial)} SEC</span>
-      <h2>WHO BID HIGHEST?</h2>
+      <span class="eyebrow">How many can you name? Bid aloud · ${roundSeconds(duration,classicSpecial)} SEC</span>
+      <h2>Tap the highest bidder</h2>
     </div>
     <div id="playerTurnChoices" class="player-turn-choices"></div>
   `;
@@ -6079,7 +6391,7 @@ function startChallenge(playerIndex) {
 
   setText(
     "cardInstruction",
-    challenger.name.toUpperCase() + " IS PLAYING!"
+    explain(currentCard)
   );
 
   hideElement("playerTurnPanel");
@@ -6560,6 +6872,7 @@ function createSwipeModeScreen() {
         <div id="swipeActiveCard" class="swipe-card is-revealed" role="group" tabindex="0">
           <div class="q-row"><span id="swipeCardTheme"></span><span id="qLevel"></span></div>
           <div id="swipeCardContent" aria-live="polite"></div>
+          <p id="quickHelp"></p>
           <div id="swipeSpecial"></div>
           <div id="qClock">
             <div class="q-row"><small>TIME REMAINING</small><span id="swipeTimerDisplay" role="timer"></span></div>
@@ -6638,6 +6951,8 @@ function swipeDealNextCard(undo=false) {
   setText("qLevel", swipeCurrentCard.difficulty.toUpperCase());
   getElement("qLevel").dataset.level = swipeCurrentCard.difficulty;
   setText("swipeCardContent", swipeCurrentCard.category);
+  colourCard("swipeActiveCard",swipeCurrentCard);
+  setText("quickHelp",explain(swipeCurrentCard));
 
   const card = getElement("swipeActiveCard");
 
@@ -6647,6 +6962,7 @@ function swipeDealNextCard(undo=false) {
   feedback(swipeSpecial?"special":"reveal","swipeCardContent");
 
   card?.focus({ preventScroll: true });
+  if(!undo)showSpecial(swipeSpecial,true);
 }
 function endSwipeTurn() {
   if (
@@ -6659,7 +6975,7 @@ function endSwipeTurn() {
   stopSwipeTimer();
 
   setButtonDisabled("swipeEndTurnBtn", true);
-  setText("swipeTimerMessage", "Turn complete");
+  setText("swipeTimerMessage", "Swipe for the next card");
 
   playSound("select");
 }
@@ -6767,7 +7083,7 @@ function resetSwipeTimer() {
   swipeTurnComplete=false;
   setButtonDisabled("swipeStartTimerBtn",false);
   setButtonDisabled("swipeEndTurnBtn",true);
-  setText("swipeTimerMessage","");
+  setText("swipeTimerMessage","Timer optional · Swipe for a new card");
 }
 
 function startSwipeTimer() {
@@ -7071,7 +7387,7 @@ function resetChallengeModeTimer() {
   if (challengeCardJudged || challengeFinished) return;
   stopChallengeModeTimer();
   getElement("ccCheck").hidden=true;
-  setText("ccTask",challengeCurrentCard.task);
+  setText("ccTask",challengeCurrentCard.task||explain(challengeCurrentCard));
   challengeModeTimeLeft=challengeModeDuration;
     refreshMusic();
   paintChallengeClock("READY WHEN YOU ARE");
@@ -7411,6 +7727,7 @@ function initialiseGame() {
 
   bindModeSelection();
   installPolish();
+  installGuide();
   for(const id of ["rulesBackBtn","swipeRulesBackBtn","challengeRulesBackBtn","playersBackBtn","optionsBackBtn","confirmBackBtn"]){
     setText(id,"← BACK");
   }
