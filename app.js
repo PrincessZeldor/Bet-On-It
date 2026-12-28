@@ -2413,32 +2413,69 @@ function bindSwipeEvents() {
     }
   });
 
+  
   card.addEventListener("pointerdown", event => {
     if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (!swipeCardRevealed) return;
 
     swipePointerStartX = event.clientX;
     swipePointerStartY = event.clientY;
     swipePointerActive = true;
+
+    card.setPointerCapture(event.pointerId);
+    card.style.transition = "none";
+    card.classList.add("is-dragging");
+  });
+
+  card.addEventListener("pointermove", event => {
+    if (!swipePointerActive || !swipeCardRevealed) return;
+
+    const deltaX = event.clientX - swipePointerStartX;
+    const rotation = Math.max(-18, Math.min(18, deltaX / 12));
+
+    card.style.transform =
+      `translateX(${deltaX}px) rotate(${rotation}deg)`;
   });
 
   card.addEventListener("pointerup", event => {
     if (!swipePointerActive) return;
 
     swipePointerActive = false;
+    card.classList.remove("is-dragging");
 
     const deltaX = event.clientX - swipePointerStartX;
     const deltaY = event.clientY - swipePointerStartY;
 
     if (
-      Math.abs(deltaX) < 55 ||
+      Math.abs(deltaX) < 100 ||
       Math.abs(deltaX) <= Math.abs(deltaY)
-    ) return;
-     
-animateSwipeCard(deltaX < 0 ? "left" : "right");
+    ) {
+      card.style.transition = "transform 220ms ease";
+      card.style.transform = "";
+
+      setTimeout(() => {
+        card.style.transition = "";
+      }, 230);
+
+      return;
+    }
+
+    suppressNextSwipeClick();
+    card.style.transition = "";
+    card.style.transform = "";
+
+    animateSwipeCard(deltaX < 0 ? "left" : "right");
   });
 
   card.addEventListener("pointercancel", () => {
     swipePointerActive = false;
+    card.classList.remove("is-dragging");
+    card.style.transition = "transform 220ms ease";
+    card.style.transform = "";
+
+    setTimeout(() => {
+      card.style.transition = "";
+    }, 230);
   });
 
   card.addEventListener("keydown", event => {
