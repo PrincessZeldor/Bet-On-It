@@ -1,0 +1,3346 @@
+"use strict";
+// BET ON IT! — deck filters and game engine
+const DIFFICULTIES = ["Easy","Medium","Hard","Extreme"];
+const LEVEL_COLOURS = {Easy:"#63edbd", Medium:"#ffba67", Hard:"#ff8799", Extreme:"#cd94ff"};
+const ALL_CATEGORIES = {};
+const THEMES = [...CATEGORIES,...ADULT];
+for (const pack of THEMES) {
+  ALL_CATEGORIES[pack.name] = DIFFICULTIES.flatMap(difficulty =>
+    pack.cards[difficulty].map(category=>({category,theme:pack.name,difficulty,icon:pack.icon,colour:pack.colour}))
+  );
+}
+const TOTAL_CATEGORY_CARDS = Object.values(ALL_CATEGORIES).flat().length;
+const CHALLENGE_CARDS = CHALLENGES;
+const deckSettings = {
+  classic:{adult:false,extreme:false},
+  swipe:{adult:false,extreme:false},
+  challenge:{extreme:false,full:false}
+};
+function packsFor(mode) {
+  return deckSettings[mode].adult ? THEMES : CATEGORIES;
+}
+function levelsFor(mode) {
+  return deckSettings[mode].extreme ? DIFFICULTIES : DIFFICULTIES.slice(0,3);
+}
+function cardsFor(mode,theme="ALL") {
+  return packsFor(mode).filter(p=>theme==="ALL" || p.name===theme)
+    .flatMap(p=>ALL_CATEGORIES[p.name]).filter(c=>deckSettings[mode].extreme || c.difficulty!=="Extreme");
+}
+function deckOptions(mode) {
+  const flags=deckSettings[mode];
+  const toggle=(key,label)=>`<label><input type="checkbox" id="${mode}Deck${key}" ${flags[key]?"checked":""}> ${label}</label>`;
+  return `<div class="deck-options">
+    ${toggle("extreme","Include Extreme")}
+    ${mode==="challenge"?toggle("full","Full deck instead of up to 20 cards"):toggle("adult","18+ only · Include five adult themes")}
+    <small id="${mode}DeckCount" role="status"></small>
+    ${mode==="challenge"?"":'<small>Count each different answer once. For creative prompts, agree what counts before starting.</small>'}
+    </div>`;
+}
+function updateDeckCount(mode) {
+  if(mode==="challenge") {
+    setText("challengeDeckCount","Equal turns · Solo excludes Make Me Laugh");
+    return;
+  }
+  const count=mode==="classic"?getFilteredCategories().length:cardsFor(mode).length;
+  setText(mode+"DeckCount", count+" cards · "+levelsFor(mode).join(" / "));
+}
+function bindDeckOptions(mode) {
+  const flags=deckSettings[mode];
+  for(const key of Object.keys(flags)) {
+    const box=getElement(mode+"Deck"+key);
+    if(!box) continue;
+    box.checked=flags[key];
+    box.addEventListener("change",()=>{
+      flags[key]=box.checked;
+      if(mode==="classic") {
+        if(!packsFor(mode).some(p=>p.name===selectedThemes[0])) selectedThemes=["ALL"];
+        renderAdvancedOptions();
+      }
+      updateDeckCount(mode);
+    });
+  }
+  updateDeckCount(mode);
+}
+function installSwipeOptions() {
+  const rules=getElement("screenSwipeRules");
+  if(!rules || !rules.insertAdjacentHTML) return;
+  const last=rules.lastElementChild;
+  const html=deckOptions("swipe");
+  if(last && last.contains(getElement("swipeRulesContinueBtn"))) last.insertAdjacentHTML("beforebegin",html);
+  else rules.insertAdjacentHTML("afterbegin",html);
+  bindDeckOptions("swipe");
+}
+
+const AVATARS = [
+  "assets/1798242549536.png",
+  "assets/1798242554060.png",
+  "assets/1798242595102.png",
+  "assets/1798242603893.png",
+  "assets/1798242610268.png",
+  "assets/1798242616107.png"
+];
+
+/* =========================================================
+   GAME STATE
+   ========================================================= */
+
+let players = [];
+let gameMode = "solo";
+let activePlayMode = "classic";
+
+let duration = 30;
+let selectedThemes = ["ALL"];
+let selectedIndividualCategories = [];
+
+let deck = [];
+let currentCard = null;
+let roundNum = 1;
+
+let wager = 1;
+let timeLeft = 30;
+let timerInterval = null;
+let timerRunning = false;
+let timerDeadline = 0;
+
+let selectedAvatarIdx = 0;
+
+let currentBidderIndex = 0;
+let highestBidderIndex = -1;
+let selectedPlayerIndex = -1;
+let highestBid = 0;
+let eligibleBidders = [];
+
+let biddingActive = false;
+let challengeActive = false;
+let cardRevealed = false;
+
+let modalConfirmAction = null;
+let toastTimeout = null;
+
+let musicEnabled = true;
+let sfxEnabled = true;
+
+/* Swipe state */
+
+let swipeDeck = [];
+let swipeCurrentCard = null;
+let swipeCardRevealed = false;
+let swipeCardCount = 0;
+let swipeTurnComplete = false;
+let swipeSelectedTheme = "ALL";
+let swipeDuration = 30;
+let swipeTimeLeft = 30;
+let swipeTimerInterval = null;
+let swipeTimerRunning = false;
+let swipeTimerDeadline = 0;
+let swipePointerStartX = 0;
+let swipePointerStartY = 0;
+let swipePointerActive = false;
+let suppressSwipeClick = false;
+let suppressSwipeClickTimeout = null;
+
+/* Challenge Cards state */
+
+let challengeDeck = [];
+let challengeCurrentCard = null;
+let challengeCardIndex = 0;
+let challengeModeDuration = 45;
+let challengeModeTimeLeft = 45;
+let challengeModeTimer = null;
+let challengeModeRunning = false;
+let challengeModeDeadline = 0;
+let challengeModeScore = 0;
+let challengeModePlayerIndex = 0;
+let challengeCardJudged = false;
+
+/* =========================================================
+   PLAYER CREATION
+   ========================================================= */
+
+function createPlayer(name) {
+  const avatarIndex = players.length % AVATARS.length;
+
+  return {
+    name,
+    score: 0,
+    avatar: AVATARS[avatarIndex]
+  };
+}
+
+players = [createPlayer("Player 1")];
+
+/* =========================================================
+   DOM HELPERS
+   ========================================================= */
+
+function getElement(id) {
+  return document.getElementById(id);
+}
+
+function firstElement(...ids) {
+  for (const id of ids) {
+    const element = getElement(id);
+    if (element) return element;
+  }
+  return null;
+}
+
+function showElement(id) {
+  const element = getElement(id);
+  if (element) element.style.display = "";
+}
+
+function hideElement(id) {
+  const element = getElement(id);
+  if (element) element.style.display = "none";
+}
+
+function setText(id, value) {
+  const element = getElement(id);
+  if (element) element.textContent = value;
+}
+
+function setHTML(id, value) {
+  const element = getElement(id);
+  if (element) element.innerHTML = value;
+}
+
+function setButtonDisabled(id, disabled) {
+  const button = getElement(id);
+  if (button) button.disabled = Boolean(disabled);
+}
+
+function bindClick(id, handler) {
+  const element = getElement(id);
+  if (!element || element.dataset.gameBound === "true") return;
+
+  element.addEventListener("click", handler);
+  element.dataset.gameBound = "true";
+}
+
+function showScreen(screenId) {
+  document.querySelectorAll(".screen").forEach(screen => {
+    screen.classList.remove("active");
+  });
+
+  const target = getElement(screenId);
+
+  if (target) {
+    target.classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else {
+    console.warn("BET ON IT!: screen not found:", screenId);
+  }
+
+  updateClassicDiscardButton();
+}
+
+/* =========================================================
+   SOUND
+   ========================================================= */
+
+function playSound(name) {
+  if (!sfxEnabled) return;
+
+  try {
+    if (!window.Sound) return;
+
+    const soundMap = {
+      select: "click",
+      card: "cardFlip",
+      cardFlip: "cardFlip",
+      discard: "cardDiscard",
+      keep: "cardAccept",
+      bid: "bid",
+      pass: "pass",
+      challenge: "raiseBid",
+      timerStart: "startGame",
+      tick: "timerTick",
+      timeUp: "timerEnd",
+      pause: "click",
+      success: "success",
+      fail: "failure",
+      victory: "celebration",
+      start: "startGame"
+    };
+
+    const method = soundMap[name] || name;
+
+    if (typeof window.Sound[method] === "function") {
+      window.Sound[method]();
+    }
+  } catch (error) {
+    console.warn("Sound playback unavailable:", error);
+  }
+}
+
+function stopMusic() {
+  try {
+    window.Sound?.stopMusic();
+  } catch (error) {
+    console.warn("Music stop unavailable:", error);
+  }
+}
+
+function startMusic() {
+  if (!musicEnabled) return;
+
+  try {
+    window.Sound?.startMusic();
+  } catch (error) {
+    console.warn("Music playback unavailable:", error);
+  }
+}
+
+function updateAudioButtons() {
+  const musicButton = getElement("toggleMusicBtn");
+  const sfxButton = getElement("toggleSfxBtn");
+
+  if (musicButton) {
+    musicButton.textContent = musicEnabled ? "♫ MUSIC: ON" : "♫ MUSIC: OFF";
+    musicButton.classList.toggle("audio-off", !musicEnabled);
+  }
+
+  if (sfxButton) {
+    sfxButton.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
+    sfxButton.classList.toggle("audio-off", !sfxEnabled);
+  }
+}
+
+/* =========================================================
+   TOAST AND MODAL
+   ========================================================= */
+
+function showToast(message) {
+  const toast = getElement("toastMessage");
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add("show");
+
+  clearTimeout(toastTimeout);
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.remove("show");
+  }, 2400);
+}
+
+
+function openModal(title, message, confirmText, action, icon = "!") {
+  setText("modalTitle", title);
+  setText("modalMessage", message);
+  setText("modalConfirmBtn", confirmText || "CONFIRM");
+  setText("modalIcon", icon);
+
+  modalConfirmAction = typeof action === "function" ? action : null;
+
+  const confirmButton = getElement("modalConfirmBtn");
+  const cancelButton = getElement("modalCancelBtn");
+
+  if (confirmButton) {
+    confirmButton.onclick = confirmModal;
+  }
+
+  if (cancelButton) {
+    cancelButton.onclick = closeModal;
+  }
+
+  getElement("gameModal")?.classList.add("show");
+}
+
+
+function closeModal() {
+  getElement("gameModal")?.classList.remove("show");
+  modalConfirmAction = null;
+}
+
+function confirmModal() {
+  const action = modalConfirmAction;
+  closeModal();
+
+  if (action) action();
+}
+
+/* =========================================================
+   PLAYER SETUP
+   ========================================================= */
+
+/* =========================================================
+   PLAYER SETUP
+   ========================================================= */
+
+function setGameMode(mode) {
+  gameMode = mode === "group" ? "group" : "solo";
+
+  getElement("modeSoloBtn")?.classList.toggle("selected", gameMode === "solo");
+  getElement("modeGroupBtn")?.classList.toggle("selected", gameMode === "group");
+
+  const countSection = getElement("playerCountSection");
+  if (countSection) {
+    countSection.style.display = gameMode === "group" ? "" : "none";
+  }
+
+  if (gameMode === "solo") {
+    players = [players[0] || createPlayer("Player 1")];
+  } else {
+    while (players.length < 2) {
+      players.push(createPlayer("Player " + (players.length + 1)));
+    }
+  }
+
+  renderPlayerSetup();
+}
+
+function setPlayerCount(count) {
+  const total = Math.max(2, Math.min(12, Number(count) || 2));
+
+  while (players.length < total) {
+    players.push(createPlayer("Player " + (players.length + 1)));
+  }
+
+  players = players.slice(0, total);
+  renderPlayerSetup();
+}
+
+function renderPlayerSetup() {
+  const list = getElement("playerSetupList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  players.forEach((player, index) => {
+    const row = document.createElement("div");
+    row.className = "player-setup-item";
+     player.avatar = player.avatar || AVATARS[index % AVATARS.length];
+
+const avatar = document.createElement("img");
+avatar.className = "player-setup-avatar";
+avatar.src = player.avatar;
+avatar.alt = "";
+row.appendChild(avatar);
+
+    const label = document.createElement("label");
+    label.className = "player-setup-name";
+    label.textContent = gameMode === "group"
+      ? "PLAYER / TEAM " + (index + 1)
+      : "YOUR NAME";
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "player-name-field";
+    input.maxLength = 20;
+    input.value = player.name;
+    input.placeholder = "Enter a name...";
+    input.setAttribute("aria-label", label.textContent);
+
+    input.addEventListener("input", () => {
+      player.name = input.value;
+    });
+
+    label.appendChild(input);
+    row.appendChild(label);
+    list.appendChild(row);
+  });
+
+  setText(
+    "playerCount",
+    players.length + (players.length === 1 ? " PLAYER" : " PLAYERS / TEAMS")
+  );
+
+    document.querySelectorAll(".player-count-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.playerCount) === players.length
+    );
+  });
+}
+
+// Compatibility with old event bindings until they are cleaned up.
+function addPlayer() {}
+function removePlayer() {}
+function updateAvatarPreview() {}
+function changeAvatar() {}
+
+/* =========================================================
+   SIMPLE CLASSIC CATEGORY SETUP
+   ========================================================= */
+
+function categoryKey(card) {
+  return card.theme + "::" + card.category;
+}
+
+
+// Special cards modify one reveal. Keep base timer settings intact.
+const specialCards = [
+  {id:"fast", name:"⚡ QUICKFIRE", rule:"Half the usual time. Go for speed!"},
+  {id:"double", name:"×2 DOUBLE DOWN", rule:"Every point you earn counts twice.",
+    swipe:"Count each valid answer twice. Can you reach 20 points?"},
+  {id:"reverse", name:"↶ REVERSE", group:true, rule:"One bid each. Lowest bidder plays. First tied bid wins.",
+    swipe:"Pass the turn in the opposite direction. The previous player takes this card."},
+  {id:"team", name:"★ TAG TEAM", group:true, rule:"Pick a helper. Alternate answers. Only the lead player scores.",
+    swipe:"Pick a partner and take turns giving answers. No repeats."},
+  {id:"stakes", name:"−1 HIGH STAKES", rule:"Call your target first. Miss it and lose one point.",
+    swipe:"Call a target. Miss it and lose one point from your running tally. Keep score aloud."},
+  {id:"lock", name:"◆ LOCKED IN", rule:"One bid each. Highest bidder plays. First tied bid wins.",
+    swipe:"Say your target before starting. No changes once you commit!"},
+  {id:"ban", name:"⊘ SABOTAGE", group:true, rule:"Opponents ban one word. Say it and score zero.",
+    swipe:"Someone picks a forbidden word. Say it and your turn is over."},
+  {id:"king", name:"♛ KINGMAKER", group:true, rule:"Choose another player to take this card.",
+    swipe:"Choose anyone else to take this card. Hand them the phone."}
+];
+let classicChance = 25;
+let classicSpecial = null;
+let swipeSpecial = null;
+let specialBidPending=false;
+let specialTarget = 0;
+let specialNote = "";
+
+function rollSpecial(swipe) {
+  if (Math.random()*100 >= (swipe ? 25 : classicChance)) return null;
+  const pool = specialCards.filter(s => swipe || players.length > 1 || !s.group);
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+
+function roundSeconds(base, special) {
+  return special?.id === "fast" ? Math.ceil(base/2) : base;
+}
+
+function specialBanner(s, swipe=false) {
+  if (!s) return "";
+  const rule = swipe ? (s.swipe || s.rule) : s.id==="lock" && players.length===1
+    ? "Set one target. Once locked in, you cannot change it." : s.rule;
+  return `<div class="special-banner" role="status"><strong>${s.name}</strong>${rule}</div>`;
+}
+
+function specialSetup(panel) {
+  const s = classicSpecial;
+  const chooser = (roundNum-1)%players.length;
+  function pick(prompt, exclude, done) {
+    panel.innerHTML = specialBanner(s)+'<h2 id="specialQuestion"></h2><div class="player-turn-choices" id="specialChoices"></div>';
+    setText("specialQuestion",prompt);
+    players.forEach((p,i)=>{
+      if (i===exclude) return;
+      const b=document.createElement("button");
+      b.type="button";
+      b.className="primary-btn player-turn-btn";
+      b.textContent=p.name;
+      b.addEventListener("click",()=>done(i));
+      getElement("specialChoices").appendChild(b);
+    });
+  }
+  function ask(prompt, word, done) {
+    panel.innerHTML = specialBanner(s)+`
+      <label class="section-label" for="specialValue" id="specialQuestion"></label>
+      <input id="specialValue" autocomplete="off" ${word?'type="text" maxlength="30"':'type="number" inputmode="numeric" min="1" step="1"'}>
+      <button type="button" class="primary-btn" id="specialSubmit">LOCK IN</button>`;
+    setText("specialQuestion",prompt);
+    const input=getElement("specialValue");
+    const button=getElement("specialSubmit");
+    button.addEventListener("click",()=>{
+      if(button.disabled) return;
+      const value=input.value.trim();
+      if (word ? !value : !Number.isSafeInteger(Number(value)) || Number(value)<1) {
+        showToast(word?"ENTER A FORBIDDEN WORD":"ENTER A POSITIVE WHOLE NUMBER");
+        return;
+      }
+      button.disabled=true;
+      done(word?value:Number(value));
+    });
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter"){e.preventDefault();button.click();}
+    });
+  }
+  if (s.id==="king") {
+    pick(players[chooser].name+", who takes the card?",chooser,startChallenge);
+  } else if (s.id==="reverse" || s.id==="lock") {
+    let winner=-1, best=0;
+    function bid(i) {
+      ask(players[i].name+" — enter your only bid",false,n=>{
+        if(winner<0 || (s.id==="reverse"?n<best:n>best)){winner=i;best=n;}
+        specialBidPending=i+1<players.length;
+        updateClassicDiscardButton();
+        if(specialBidPending) return bid(i+1);
+        specialTarget=best;
+        specialNote="Target "+best+" · Miss it and score zero";
+        startChallenge(winner);
+      });
+    }
+    bid(0);
+  } else {
+    pick("Who is playing this round?",-1,i=>{
+      if(s.id==="team") {
+        pick(players[i].name+", choose your helper",i,j=>{
+          specialNote="Helper · "+players[j].name+" · Alternate answers";
+          startChallenge(i);
+        });
+      } else if(s.id==="ban") {
+        ask("Opponents, choose a forbidden word",true,word=>{
+          specialNote="Forbidden · "+word;
+          startChallenge(i);
+        });
+      } else {
+        ask(players[i].name+", set your target",false,n=>{
+          specialTarget=n;
+          specialNote="Target "+n+" · Miss it and lose 1 point";
+          startChallenge(i);
+        });
+      }
+    });
+  }
+}
+
+function specialPoints(raw, forbidden) {
+  if (classicSpecial?.id==="ban" && forbidden) return 0;
+  if (raw<specialTarget) return classicSpecial?.id==="stakes"?-1:0;
+  return classicSpecial?.id==="double"?raw*2:raw;
+}
+
+function createAdvancedOptions() {
+  const optionsPanel = getElement("screenOptions")
+    ?.querySelector(".options-panel");
+
+  if (!optionsPanel) return;
+
+  let panel = getElement("advancedOptionsPanel");
+
+  if (!panel) {
+    panel = document.createElement("div");
+    panel.id = "advancedOptionsPanel";
+    panel.className = "setup-section advanced-options-panel";
+    optionsPanel.insertBefore(panel, optionsPanel.firstChild);
+  }
+
+  optionsPanel.querySelectorAll(
+    ":scope > .setup-section, :scope > .selection-summary"
+  ).forEach(section => {
+    section.style.display = section === panel ? "" : "none";
+  });
+
+  panel.innerHTML = `
+    <div class="advanced-option-block">
+      <label class="section-label">
+        CHOOSE YOUR CATEGORY THEME
+      </label>
+
+      <p class="option-description">
+        Choose a theme or shuffle them all.
+      </p>
+
+      ${deckOptions("classic")}
+      <div id="classicThemeButtons" class="classic-theme-grid"></div>
+    </div>
+    <div class="advanced-option-block">
+      <label for="specialChance" class="section-label">SPECIAL CARDS</label>
+      <p class="option-description">Chance of a surprise rule on each reveal. Solo uses individual challenges only.</p>
+      <select id="specialChance">
+        ${[0,10,25,50,100].map(n=>'<option value="'+n+'" '+(n===classicChance?'selected':'')+'>'+(n?n+'%':'Off')+'</option>').join("")}
+      </select>
+      <details id="specialGuide"><summary>See special cards</summary>
+        ${specialCards.filter(s=>players.length>1 || !s.group).map(s=>specialBanner(s)).join("")}
+      </details>
+    </div>
+  `;
+
+  bindDeckOptions("classic");
+  getElement("specialChance").addEventListener("change",e=>{classicChance=Number(e.target.value);});
+  renderAdvancedOptions();
+}
+
+function renderAdvancedOptions() {
+  const grid = getElement("classicThemeButtons");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+
+  updateDeckCount("classic");
+  [{name:"ALL",icon:"🎲",colour:"#ffd84d"},...packsFor("classic")].forEach(pack=>{
+    const theme=pack.name;
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "classic-theme-btn";
+    button.textContent = pack.icon+" "+(theme==="ALL"?"All themes":theme);
+    button.style.setProperty("--pack",pack.colour);
+    button.setAttribute("aria-pressed",String(selectedThemes[0]===theme));
+    button.dataset.theme = theme;
+
+    button.classList.toggle(
+      "selected",
+      selectedThemes[0] === theme
+    );
+
+    button.addEventListener("click", () => {
+      selectedThemes = [theme];
+      selectedIndividualCategories = [];
+
+      renderAdvancedOptions();
+      playSound("select");
+    });
+
+    grid.appendChild(button);
+  });
+}
+
+function getFilteredCategories() {
+  return cardsFor("classic",selectedThemes[0]);
+}
+
+/* =========================================================
+   LEGACY OPTIONS SUPPORT
+   ========================================================= */
+
+function selectTheme(theme) {
+  selectedThemes=[packsFor("classic").some(p=>p.name===theme)?theme:"ALL"];
+
+  selectedIndividualCategories = [];
+
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      button.dataset.theme === theme
+    );
+  });
+
+  renderAdvancedOptions();
+}
+
+function selectDuration(seconds) {
+  const selected = Number(seconds);
+
+  if (![15, 30, 45, 60, 90].includes(selected)) return;
+
+  duration = selected;
+
+  document.querySelectorAll(".duration-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.duration) === duration
+    );
+  });
+}
+
+/* =========================================================
+   CONFIRMATION
+   ========================================================= */
+
+function prepareConfirmation() {
+  if (players.length === 0) {
+    showToast("ADD AT LEAST ONE PLAYER");
+    return;
+  }
+
+  const available = getFilteredCategories();
+
+  if (available.length === 0) {
+    showToast("YOUR SELECTION HAS NO CARDS — CHANGE YOUR FILTERS");
+    return;
+  }
+
+  setText("confirmMode", gameMode === "solo" ? "SOLO" : "PLAYERS / TEAMS");
+  setText("confirmPlayerCount", String(players.length));
+
+  const themeText = (selectedThemes[0]==="ALL"?"ALL "+packsFor("classic").length+" THEMES":selectedThemes[0])+
+    (deckSettings.classic.adult?" · 18+ ON":"");
+   
+  setText("confirmCategory", themeText.toUpperCase());
+
+  setText("confirmDifficulty", levelsFor("classic").join(" / ").toUpperCase()+" · SPECIALS "+(classicChance?classicChance+"%":"OFF"));
+
+  setText(
+    "confirmDuration",
+    duration + " SECONDS"
+  );
+
+    const list = getElement("confirmPlayerList");
+
+  if (list) {
+    list.innerHTML = "";
+
+    players.forEach(player => {
+      const item = document.createElement("div");
+      item.className = "confirm-player";
+
+      const avatar = document.createElement("img");
+      avatar.src = player.avatar;
+      avatar.alt = "";
+      avatar.className = "confirm-player-avatar";
+
+      const name = document.createElement("span");
+      name.textContent = player.name;
+
+      item.append(avatar, name);
+      list.appendChild(item);
+    });
+  }
+
+  showScreen("screenConfirm");
+}
+
+/* =========================================================
+   SHARED DECK HELPERS
+   ========================================================= */
+
+function shuffleArray(array) {
+  const shuffled = [...array];
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
+  return shuffled;
+}
+
+function getAvailableCategories(theme = "ALL") {
+  return cardsFor(activePlayMode==="swipe"?"swipe":"classic",theme);
+}
+
+function buildDeck() {
+  deck = shuffleArray(getFilteredCategories());
+}
+
+function drawCategory() {
+  if (deck.length === 0) {
+    buildDeck();
+    showToast("CATEGORY DECK SHUFFLED!");
+  }
+
+  return deck.pop() || null;
+}
+
+/* =========================================================
+   CLASSIC MODE
+   ========================================================= */
+
+function updateClassicDiscardButton() {
+  const button = getElement("skipCardBtn");
+  if (!button) return;
+
+  const gameStarted =
+    activePlayMode === "classic" &&
+    getElement("screenPlay")?.classList.contains("active");
+
+  button.style.display = gameStarted ? "" : "none";
+
+  const locked = specialBidPending || challengeActive || (biddingActive && highestBid > 0);
+  button.disabled = !gameStarted || locked;
+
+  button.setAttribute("aria-disabled", String(!gameStarted || locked));
+  button.title = locked
+    ? "Finish the current bid or challenge before discarding"
+    : "Discard this category and draw another";
+}
+
+function beginGame() {
+  if (players.length === 0) {
+    showToast("ADD A PLAYER FIRST");
+    return;
+  }
+
+  if (getFilteredCategories().length === 0) {
+    showToast("SELECT AT LEAST ONE CATEGORY");
+    return;
+  }
+
+  stopAllTimers();
+  stopMusic();
+
+  activePlayMode = "classic";
+
+  players.forEach(player => {
+    player.score = 0;
+  });
+
+  roundNum = 1;
+  wager = 1;
+  timeLeft = duration;
+  currentCard = null;
+  cardRevealed = false;
+
+  resetRoundState();
+buildDeck();
+
+hideElement("classicCardPicker");
+showElement("cardStackContainer");
+
+  hideElement("scoreboardPanel");
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
+
+  setText("roundDisplay", "ROUND " + roundNum);
+  setText("categoryBadge", "CATEGORY");
+  setText("categoryDisplay", "READY?");
+  setText("cardInstruction", "REVEAL YOUR CATEGORY TO BEGIN");
+  setText("cardHint", "REVEAL YOUR NEXT CATEGORY");
+
+  showElement("nextCardBtn");
+  setText("nextCardBtn", "DRAW CARDS");
+
+  renderScoreboard();
+  showScreen("screenPlay");
+
+  startMusic();
+  playSound("start");
+}
+
+function resetRoundState() {
+  specialBidPending=false;
+  classicSpecial=null;
+  specialTarget=0;
+  specialNote="";
+  hideElement("playerTurnPanel");
+  hideElement("roundScorePanel");
+  getElement("screenPlay")?.classList.remove("challenge-live-layout");
+  getElement("screenPlay")?.querySelector(".game-content")?.classList.remove("challenge-live-layout");
+  stopClassicTimer();
+
+  wager = 1;
+  timeLeft = duration;
+
+  currentBidderIndex = 0;
+  highestBidderIndex = -1;
+  highestBid = 0;
+  eligibleBidders = [];
+
+  biddingActive = false;
+  challengeActive = false;
+  timerRunning = false;
+
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
+
+  setText("wagerDisplay", "1");
+  setText("currentBidText", "NO BID YET");
+  setText("bidStatus", "WAITING TO START BIDDING");
+  setText("timerDisplay", String(duration));
+  setText("timerMessage", "GET READY!");
+
+  getElement("timerDisplay")?.classList.remove(
+    "timer-warning",
+    "timer-finished"
+  );
+
+  setButtonDisabled("startTimerBtn", false);
+  setButtonDisabled("pauseTimerBtn", true);
+
+  showElement("nextCardBtn");
+  updateClassicDiscardButton();
+}
+
+function dealCard() {
+  if (activePlayMode !== "classic") return;
+
+  if (biddingActive || challengeActive) {
+    showToast("FINISH THE CURRENT ROUND FIRST");
+    return;
+  }
+
+  resetRoundState();
+  currentCard = null;
+  cardRevealed = false;
+
+  const choices = levelsFor("classic").map(difficulty => {
+    let index = deck.findIndex(
+      card => card.difficulty === difficulty
+    );
+
+    if (index === -1) {
+      const fresh = shuffleArray(
+        getFilteredCategories().filter(
+          card => card.difficulty === difficulty
+        )
+      );
+      deck.push(...fresh);
+      index = deck.findIndex(
+        card => card.difficulty === difficulty
+      );
+    }
+
+    return index === -1 ? null : deck[index];
+  });
+
+  if (choices.some(card => !card)) {
+    showToast("NOT ENOUGH CARDS IN THIS THEME");
+    return;
+  }
+
+  const stack = getElement("cardStackContainer");
+  if (!stack) return;
+
+  let picker = getElement("classicCardPicker");
+
+  if (!picker) {
+    picker = document.createElement("div");
+    picker.id = "classicCardPicker";
+    picker.className = "classic-card-picker";
+    stack.parentNode.insertBefore(picker, stack);
+  }
+
+  picker.classList.toggle("four-levels",choices.length===4);
+  picker.innerHTML = "";
+  picker.style.display = "";
+
+  hideElement("cardStackContainer");
+  hideElement("nextCardBtn");
+  hideElement("skipCardBtn");
+
+  setText("cardHint", "CHOOSE ONE CARD");
+
+  choices.forEach(card => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className =
+      "classic-choice-card choice-" + card.difficulty.toLowerCase();
+
+    const brand = document.createElement("span");
+    brand.textContent = "BET ON IT!";
+
+    const star = document.createElement("strong");
+    star.textContent = "★";
+
+    const level = document.createElement("span");
+    level.textContent = card.difficulty.toUpperCase();
+
+    button.append(brand, star, level);
+
+    button.addEventListener("click", () => {
+      if (currentCard || biddingActive || challengeActive || !deck.includes(card)) return;
+
+      // Only the chosen difficulty spends a card.
+      deck.splice(deck.indexOf(card),1);
+      currentCard = card;
+      classicSpecial=rollSpecial(false);
+      cardRevealed = true;
+
+      picker.innerHTML = "";
+      picker.style.display = "none";
+      showElement("cardStackContainer");
+
+      setText(
+        "categoryBadge",
+        card.icon+" "+card.theme.toUpperCase() + " · " +
+        card.difficulty.toUpperCase()
+      );
+      setText("categoryDisplay", card.category);
+      setText("cardInstruction", "HOW MANY CAN YOU NAME?");
+      setText("cardHint", "PLACE YOUR BET!");
+
+      const activeCard = getElement("activeCard");
+      if (activeCard) {
+        activeCard.classList.remove("card-deal-animation");
+        void activeCard.offsetWidth;
+        activeCard.classList.add("card-deal-animation");
+      }
+
+      hideElement("biddingPanel");
+startPlayerSelection();
+      updateClassicDiscardButton();
+      playSound("card");
+    });
+
+    picker.appendChild(button);
+  });
+
+  playSound("card");
+}
+
+function skipCategory() {
+  if (activePlayMode !== "classic") return;
+
+  if (challengeActive) {
+    showToast("FINISH THE CURRENT CHALLENGE FIRST");
+    return;
+  }
+
+  if (specialBidPending || (biddingActive && highestBid > 0)) {
+    showToast("A BID HAS BEEN PLACED — FINISH THIS ROUND FIRST");
+    return;
+  }
+
+  biddingActive = false;
+  eligibleBidders = [];
+
+  hideElement("biddingPanel");
+  playSound("discard");
+  showToast("CARD DISCARDED!");
+
+  dealCard();
+}
+
+function discardCard() {
+  if (activePlayMode === "swipe") {
+    swipeDiscard();
+  } else {
+    skipCategory();
+  }
+}
+
+/* =========================================================
+   CLASSIC BIDDING
+   ========================================================= */
+
+function startPlayerSelection() {
+  biddingActive = false;
+  selectedPlayerIndex = -1;
+
+  hideElement("biddingPanel");
+
+  let panel = getElement("playerTurnPanel");
+
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "playerTurnPanel";
+    panel.className = "bidding-panel";
+
+    const challengePanel = getElement("challengePanel");
+
+    if (challengePanel) {
+      challengePanel.parentNode.insertBefore(panel, challengePanel);
+    } else {
+      getElement("cardStackContainer")?.parentNode.appendChild(panel);
+    }
+  }
+
+  panel.style.display="";
+  if (classicSpecial && !["fast","double"].includes(classicSpecial.id)) {
+    specialSetup(panel);
+    return;
+  }
+  panel.innerHTML = `
+    ${specialBanner(classicSpecial)}
+    <div class="panel-heading">
+      <span class="eyebrow">YOUR TURN</span>
+      <h2>WHO IS PLAYING THIS ROUND?</h2>
+    </div>
+    <div id="playerTurnChoices" class="player-turn-choices"></div>
+  `;
+
+  const choices = getElement("playerTurnChoices");
+
+  players.forEach((player, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "primary-btn player-turn-btn";
+    button.textContent = player.name;
+
+    button.addEventListener("click", () => {
+      if (selectedPlayerIndex !== -1 || challengeActive) return;
+
+      selectedPlayerIndex = index;
+      panel.style.display = "none";
+
+      startChallenge(index);
+    });
+
+    choices.appendChild(button);
+  });
+
+  panel.style.display = "";
+  playSound("select");
+}
+
+function updateBidDisplay() {
+  setText("wagerDisplay", String(wager));
+
+  if (highestBid > 0 && players[highestBidderIndex]) {
+    setText(
+      "currentBidText",
+      players[highestBidderIndex].name.toUpperCase() +
+      " IS CURRENTLY BIDDING " + highestBid
+    );
+  } else {
+    setText("currentBidText", "NO BID YET");
+  }
+}
+
+function changeWager(amount) {
+  if (!biddingActive) return;
+
+  const minimum = highestBid > 0 ? highestBid + 1 : 1;
+  wager = Math.max(minimum, wager + amount);
+
+  updateBidDisplay();
+}
+
+function placeBid() {
+  if (!biddingActive) return;
+
+  if (wager <= highestBid) {
+    showToast("YOUR BID MUST BE HIGHER THAN " + highestBid);
+    return;
+  }
+
+  highestBid = wager;
+  highestBidderIndex = currentBidderIndex;
+
+  playSound("bid");
+
+  if (players.length === 1) {
+    eligibleBidders = [];
+    finishBidding();
+    return;
+  }
+
+  eligibleBidders = players
+    .map((player, index) => index)
+    .filter(index => index !== highestBidderIndex);
+
+  currentBidderIndex = eligibleBidders[0];
+
+  updateBidDisplay();
+
+  setText(
+    "bidStatus",
+    players[currentBidderIndex].name + " — BEAT THE BID OR PASS"
+  );
+
+  setText(
+    "cardInstruction",
+    players[highestBidderIndex].name.toUpperCase() +
+    " HAS BID " + highestBid
+  );
+
+  updateClassicDiscardButton();
+}
+
+function passBid() {
+  if (!biddingActive) return;
+
+  eligibleBidders = eligibleBidders.filter(
+    index => index !== currentBidderIndex
+  );
+
+  playSound("pass");
+
+  if (eligibleBidders.length === 0) {
+    finishBidding();
+    return;
+  }
+
+  currentBidderIndex = eligibleBidders[0];
+  wager = highestBid > 0 ? highestBid + 1 : 1;
+
+  updateBidDisplay();
+
+  setText(
+    "bidStatus",
+    players[currentBidderIndex].name + " — YOUR TURN"
+  );
+}
+
+function finishBidding() {
+  if (!biddingActive) return;
+
+  biddingActive = false;
+
+  setButtonDisabled("placeBidBtn", true);
+  setButtonDisabled("passBidBtn", true);
+
+  if (highestBidderIndex === -1) {
+    setText("bidStatus", "EVERYONE PASSED!");
+    setText("cardInstruction", "NO CHALLENGE THIS ROUND");
+
+    hideElement("biddingPanel");
+    hideElement("challengePanel");
+    hideElement("roundResultPanel");
+
+    showElement("nextCardBtn");
+    setText("nextCardBtn", "NEXT CATEGORY");
+
+    updateClassicDiscardButton();
+    showToast("NO BIDS — CHOOSE YOUR NEXT CATEGORY");
+    return;
+  }
+
+  startChallenge();
+}
+
+function startChallenge(playerIndex) {
+  selectedPlayerIndex = playerIndex;
+  challengeActive = true;
+   getElement("screenPlay")
+  ?.querySelector(".game-content")
+  ?.classList.add("challenge-live-layout");
+   getElement("screenPlay")?.classList.add("challenge-live-layout");
+
+  stopClassicTimer();
+  timeLeft = roundSeconds(duration,classicSpecial);
+
+  const challenger = players[selectedPlayerIndex];
+
+  if (!challenger) {
+    challengeActive = false;
+    showToast("PLAYER NOT FOUND");
+    return;
+  }
+
+  setText("challengePlayerName", challenger.name.toUpperCase());
+  setText("challengeInstruction", "TAKE ON THE CATEGORY!");
+  let live=getElement("liveSpecial");
+  if (!live) {
+    live=document.createElement("div");
+    live.id="liveSpecial";
+    getElement("challengePanel").prepend(live);
+  }
+  live.innerHTML=classicSpecial?specialBanner(classicSpecial)+'<div id="specialNote"></div>':"";
+  setText("specialNote",specialNote);
+  live.style.display=classicSpecial?"":"none";
+
+  setText("timerDisplay", String(timeLeft));
+  setText("timerMessage", "GET READY!");
+
+  setText(
+    "cardInstruction",
+    challenger.name.toUpperCase() + " IS PLAYING!"
+  );
+
+  hideElement("playerTurnPanel");
+  hideElement("biddingPanel");
+  hideElement("nextCardBtn");
+  hideElement("challengeResultControls");
+
+  showElement("challengePanel");
+
+  setButtonDisabled("startTimerBtn", false);
+  setButtonDisabled("pauseTimerBtn", true);
+   setButtonDisabled("finishRoundBtn", false);
+
+  getElement("timerDisplay")?.classList.remove(
+    "timer-warning",
+    "timer-finished"
+  );
+
+  updateClassicDiscardButton();
+  playSound("challenge");
+}
+
+function showRoundScoreEntry() {
+  const player = players[selectedPlayerIndex];
+
+  if (!player) {
+    showToast("PLAYER NOT FOUND");
+    return;
+  }
+
+  challengeActive = false;
+   getElement("screenPlay")
+  ?.querySelector(".game-content")
+  ?.classList.remove("challenge-live-layout");
+   getElement("screenPlay")?.classList.remove("challenge-live-layout");
+  stopClassicTimer();
+   setButtonDisabled("finishRoundBtn", true);
+
+  hideElement("challengePanel");
+  hideElement("challengeResultControls");
+  hideElement("playerTurnPanel");
+
+  let panel = getElement("roundScorePanel");
+
+  if (!panel) {
+    panel = document.createElement("section");
+    panel.id = "roundScorePanel";
+    panel.className = "setup-section";
+
+    const challengePanel = getElement("challengePanel");
+
+    if (challengePanel) {
+      challengePanel.parentNode.insertBefore(
+        panel,
+        challengePanel.nextSibling
+      );
+    } else {
+      getElement("cardStackContainer")?.parentNode.appendChild(panel);
+    }
+  }
+
+  panel.innerHTML = `
+    <h2>ROUND COMPLETE!</h2>
+    <p id="roundScorePlayer"></p>
+    ${specialBanner(classicSpecial)}
+    <div id="scoreNote"></div>
+    ${classicSpecial?.id==="ban"?'<label><input type="checkbox" id="saidForbidden"> Forbidden word was said</label>':""}
+    <label for="roundScoreInput">${specialTarget?"ENTER VALID ANSWERS":classicSpecial?.id==="double"?"ENTER POINTS BEFORE DOUBLING":"ENTER POINTS EARNED"}</label>
+    <input
+      id="roundScoreInput"
+      type="number"
+      min="0"
+      step="1"
+      value="0"
+    >
+    <div class="quick-score-buttons">
+  <button type="button" class="quick-score-btn" data-points="1">+1</button>
+  <button type="button" class="quick-score-btn" data-points="5">+5</button>
+  <button type="button" class="quick-score-btn" data-points="10">+10</button>
+</div>
+    <button id="saveRoundScoreBtn" class="primary-btn">
+      SAVE SCORE
+    </button>
+  `;
+
+  setText("roundScorePlayer", player.name.toUpperCase());
+
+  panel.style.display = "";
+
+  setText("scoreNote",specialNote);
+  const scoreInput = getElement("roundScoreInput");
+
+panel.querySelectorAll(".quick-score-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const current = Number(scoreInput.value) || 0;
+    const addition = Number(button.dataset.points);
+
+    scoreInput.value = current + addition;
+  });
+});
+
+  getElement("saveRoundScoreBtn").addEventListener("click", () => {
+    const input = getElement("roundScoreInput");
+    const raw = Number(input.value);
+    const score = specialPoints(raw,getElement("saidForbidden")?.checked);
+    if (input.value==="" || !Number.isSafeInteger(raw) || raw < 0 || !Number.isSafeInteger(score)) {
+      showToast("ENTER A VALID SCORE");
+      return;
+    }
+
+    player.score = (Number(player.score) || 0) + score;
+
+    if (typeof renderScoreboard === "function") {
+      renderScoreboard();
+    }
+
+    const updatedTotal = Number(player.score) || 0;
+
+panel.innerHTML = `
+  <h2>SCORE SAVED!</h2>
+  <p id="earnedPoints"></p>
+  <div class="score-total-display">
+    <span>UPDATED TOTAL</span>
+    <strong>${updatedTotal}</strong>
+    <span>POINTS</span>
+  </div>
+  <button id="continueNextRoundBtn" class="primary-btn">
+    NEXT ROUND
+  </button>
+`;
+
+    setText("earnedPoints",player.name+" · "+(score>0?"+":"")+score+" points this round");
+    getElement("continueNextRoundBtn").addEventListener("click", () => {
+      panel.style.display = "none";
+      selectedPlayerIndex = -1;
+      nextRound();
+    });
+
+    playSound("select");
+  });
+
+  playSound("timeUp");
+}
+/* =========================================================
+   CLASSIC TIMER
+   ========================================================= */
+
+function updateTimerDisplay() {
+  setText("timerDisplay", String(timeLeft));
+
+  const timer = getElement("timerDisplay");
+  if (!timer) return;
+
+  timer.classList.toggle(
+    "timer-warning",
+    timeLeft <= 10 && timeLeft > 0
+  );
+
+  timer.classList.toggle("timer-finished", timeLeft <= 0);
+}
+
+function startTimer() {
+  if (
+    activePlayMode !== "classic" ||
+    !challengeActive ||
+    timerRunning ||
+    timeLeft <= 0
+  ) return;
+
+  timerRunning = true;
+  timerDeadline = Date.now() + timeLeft * 1000;
+
+  setText("timerMessage", "GO! GO! GO!");
+  setButtonDisabled("startTimerBtn", true);
+  setButtonDisabled("pauseTimerBtn", false);
+
+  playSound("timerStart");
+  stopClassicTimerInterval();
+
+  timerInterval = setInterval(() => {
+    if (!challengeActive || activePlayMode !== "classic") {
+      stopClassicTimer();
+      return;
+    }
+
+    const remaining = Math.max(
+      0,
+      Math.ceil((timerDeadline - Date.now()) / 1000)
+    );
+
+    if (remaining !== timeLeft) {
+      timeLeft = remaining;
+      updateTimerDisplay();
+
+      if (timeLeft <= 10 && timeLeft > 0) {
+        playSound("tick");
+      }
+    }
+
+    if (timeLeft <= 0) {
+      stopClassicTimer();
+      updateTimerDisplay();
+
+      setText("timerMessage", "TIME'S UP!");
+      setButtonDisabled("startTimerBtn", true);
+      setButtonDisabled("pauseTimerBtn", true);
+
+      showRoundScoreEntry();
+    }
+  }, 200);
+}
+
+function stopClassicTimerInterval() {
+  if (timerInterval !== null) {
+    clearInterval(timerInterval);
+    timerInterval = null;
+  }
+}
+
+function pauseTimer() {
+  if (!timerRunning) return;
+
+  timeLeft = Math.max(
+    0,
+    Math.ceil((timerDeadline - Date.now()) / 1000)
+  );
+
+  stopClassicTimer();
+
+  updateTimerDisplay();
+  setText("timerMessage", "TIMER PAUSED");
+
+  setButtonDisabled("startTimerBtn", timeLeft <= 0);
+  setButtonDisabled("pauseTimerBtn", true);
+
+  playSound("pause");
+}
+
+function stopClassicTimer() {
+  stopClassicTimerInterval();
+  timerRunning = false;
+  timerDeadline = 0;
+}
+
+function stopTimer() {
+  stopClassicTimer();
+}
+
+function toggleTimer() {
+  if (timerRunning) pauseTimer();
+  else startTimer();
+}
+
+/* =========================================================
+   CLASSIC CHALLENGE JUDGEMENT
+   ========================================================= */
+
+function judgeChallenge(success) {
+  if (!challengeActive) return;
+
+  stopClassicTimer();
+  challengeActive = false;
+
+  const challenger = players[highestBidderIndex];
+
+  if (!challenger) return;
+
+  const pointsChange = success ? highestBid : -highestBid;
+  challenger.score += pointsChange;
+
+  if (success) {
+    setText("roundResultIcon", "🏆");
+    setText("roundResultTitle", "CHALLENGE COMPLETE!");
+    setText(
+      "roundResultMessage",
+      challenger.name + " successfully completed the challenge!"
+    );
+    setText("roundPointsChange", "+" + pointsChange + " POINTS");
+    playSound("success");
+  } else {
+    setText("roundResultIcon", "💥");
+    setText("roundResultTitle", "CHALLENGE FAILED!");
+    setText(
+      "roundResultMessage",
+      challenger.name + " didn't complete the challenge."
+    );
+    setText("roundPointsChange", pointsChange + " POINTS");
+    playSound("fail");
+  }
+
+  const pointsElement = getElement("roundPointsChange");
+
+  pointsElement?.classList.toggle("points-positive", success);
+  pointsElement?.classList.toggle("points-negative", !success);
+
+  setText(
+    "timerMessage",
+    success ? "WELL PLAYED!" : "BETTER LUCK NEXT TIME!"
+  );
+
+  hideElement("challengePanel");
+  hideElement("biddingPanel");
+
+  showElement("roundResultPanel");
+  showElement("nextCardBtn");
+  setText("nextCardBtn", "NEXT CATEGORY");
+
+  updateClassicDiscardButton();
+  renderScoreboard();
+}
+
+function nextRound() {
+  if (biddingActive || challengeActive) {
+    showToast("FINISH THE CURRENT ROUND FIRST");
+    return;
+  }
+
+  roundNum++;
+  currentCard = null;
+  cardRevealed = false;
+
+  resetRoundState();
+  setText("roundDisplay", "ROUND " + roundNum);
+
+  dealCard();
+}
+
+/* =========================================================
+   SCOREBOARD AND END GAME
+   ========================================================= */
+
+
+function renderScoreboard() {
+  const grid = getElement("gamePlayerGrid");
+  if (!grid) return;
+
+  grid.innerHTML = "";
+
+  const sortedPlayers = players
+    .map((player, index) => ({
+      ...player,
+      originalIndex: index
+    }))
+    .sort((a, b) => b.score - a.score || a.originalIndex - b.originalIndex);
+
+  const topScore = sortedPlayers[0]?.score || 0;
+  let previousScore = null;
+  let currentRank = 0;
+
+  sortedPlayers.forEach((player, position) => {
+    if (topScore > 0) {
+      if (player.score !== previousScore) {
+        currentRank = position + 1;
+      }
+    } else {
+      currentRank = position + 1;
+    }
+
+    previousScore = player.score;
+
+    const item = document.createElement("div");
+    item.className = "score-player";
+     item.style.setProperty("--row-order", position);
+
+if (player.originalIndex === selectedPlayerIndex) {
+  item.classList.add("score-just-updated");
+}
+
+    if (topScore > 0 && player.score === topScore) {
+      item.classList.add("score-leader");
+    }
+
+    if (currentRank <= 3) {
+      item.classList.add("rank-" + currentRank);
+    }
+
+    const rank = document.createElement("span");
+    rank.className = "score-rank";
+
+    rank.textContent =
+      currentRank === 1 && topScore > 0 ? "🥇" :
+      currentRank === 2 && topScore > 0 ? "🥈" :
+      currentRank === 3 && topScore > 0 ? "🥉" :
+      String(currentRank);
+
+    const name = document.createElement("span");
+    name.className = "score-name";
+    name.textContent = player.name;
+
+    const score = document.createElement("strong");
+    score.className = "score-value";
+    score.textContent = player.score;
+
+    item.append(rank, name, score);
+    grid.appendChild(item);
+  });
+}
+
+function toggleScoreboard() {
+  const panel = getElement("scoreboardPanel");
+  if (!panel) return;
+
+  const isOpen = panel.style.display !== "none";
+  panel.style.display = isOpen ? "none" : "block";
+
+  if (!isOpen) renderScoreboard();
+}
+
+function closeScoreboard() {
+  hideElement("scoreboardPanel");
+}
+
+function finishGame() {
+  stopAllTimers();
+  stopMusic();
+
+  const sortedPlayers = [...players].sort(
+    (a, b) => b.score - a.score
+  );
+
+
+  const winner = sortedPlayers[0];
+
+  if (!winner) {
+    showToast("NO PLAYERS TO DISPLAY");
+    return;
+  }
+
+  setText("winnerName", winner.name);
+  setText("winnerScore", winner.score + " POINTS");
+
+  const standings = getElement("finalStandingsList");
+
+  if (standings) {
+    standings.innerHTML = "";
+
+    sortedPlayers.forEach((player, index) => {
+      const row = document.createElement("div");
+      row.textContent =
+        (index + 1) + ". " + player.name + " — " +
+        player.score + " POINTS";
+      standings.appendChild(row);
+    });
+  }
+
+  showScreen("screenCelebration");
+  playSound("victory");
+}
+
+function playAgain() {
+  closeModal();
+  stopAllTimers();
+  beginGame();
+}
+
+function backToHome() {
+  stopAllTimers();
+  stopMusic();
+  closeModal();
+  closeScoreboard();
+
+  biddingActive = false;
+  challengeActive = false;
+  activePlayMode = "classic";
+
+  resetRoundState();
+
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
+  hideElement("scoreboardPanel");
+
+  showScreen("screenWelcome");
+}
+
+
+/* =========================================================
+   SWIPE MODE — SCREEN SETUP
+   ========================================================= */
+
+
+function createSwipeModeScreen() {
+  let screen = firstElement("screenSwipe", "screenSwipeMode");
+
+  if (!screen) {
+    screen = document.createElement("section");
+    screen.id = "screenSwipe";
+    (document.querySelector(".app-shell") || document.body)
+      .appendChild(screen);
+  }
+
+  screen.id = "screenSwipe";
+  screen.classList.add("screen");
+
+  // Always rebuild the screen so old HTML cannot leave
+  // the JavaScript looking for missing button and card IDs.
+  screen.innerHTML = `
+    <div class="swipe-mode-shell">
+      <button id="swipeHomeBtn" class="secondary-btn" type="button">← MAIN MENU</button>
+
+      <style>
+        :is(#screenSwipe,#screenOptions,#screenPlay) .special-banner {
+          width:100%;box-sizing:border-box;margin:10px auto;padding:11px 13px;border-radius:14px;
+          border:1px solid #ffd84d99;background:linear-gradient(115deg,#443369,#242547);
+          text-align:center;color:#f8f1ff;font:600 14px/1.35 Arial;letter-spacing:0;text-transform:none;
+        }
+        .special-banner strong {display:block;color:#ffd84d;font:italic 1000 17px/1.3 Arial;margin-bottom:3px}
+        #specialValue,#specialChance {width:100%;box-sizing:border-box;padding:12px;border:1px solid #7186bf;border-radius:11px;color:white;background:#152043;font:bold 16px Arial;margin:10px 0}
+        #specialSubmit {width:100%}
+        #specialGuide summary {cursor:pointer;padding:9px;color:#ffd84d}
+        #specialNote,#scoreNote {font:700 15px Arial;color:#ffd84d;text-align:center;overflow-wrap:anywhere;margin:6px auto}
+        #specialNote:empty,#scoreNote:empty,#swipeSpecial:empty {display:none}
+        #screenPlay #roundScorePanel #saidForbidden {width:20px;height:20px;min-height:20px;vertical-align:middle}
+        @media(prefers-reduced-motion:no-preference){
+          #screenPlay .special-banner,#screenSwipe .special-banner {animation:specialPop .32s ease-out}
+        }
+        @keyframes specialPop {from{opacity:0;transform:scale(.86) rotate(-3deg)}70%{transform:scale(1.025)}}
+        .deck-options {margin:14px auto;padding:10px 14px;border-radius:16px;background:#141d39;border:1px solid #465881;text-align:left}
+        .deck-options label {display:flex;gap:10px;align-items:center;color:white;font:bold 14px/1.35 Arial;min-height:44px;cursor:pointer}
+        .deck-options label:first-child {color:#d5abff}
+        .deck-options input[type=checkbox] {width:21px;height:21px;min-height:0;margin:0;accent-color:#ffd84d;flex:none;appearance:auto}
+        .deck-options small {display:block;color:#bfd1ff;padding:6px 0;font:600 12px/1.4 Arial}
+        #screenOptions #classicThemeButtons .classic-theme-btn {border-left:4px solid var(--pack);white-space:normal;overflow-wrap:anywhere}
+        #screenOptions #classicThemeButtons .classic-theme-btn:first-child {grid-column:1/-1}
+        #screenPlay .classic-card-picker.four-levels {grid-template-columns:repeat(2,minmax(0,1fr))}
+        #screenPlay .four-levels .classic-choice-card {min-height:118px;padding:10px;height:auto;gap:6px}
+        #screenPlay .choice-extreme {--choice-accent:#cd94ff;animation-delay:.4s}
+        #qLevel[data-level="Extreme"] {color:#cd94ff}
+        #screenSwipe {overflow-x:clip;padding:0 4px 22px}
+        #screenSwipe .q-head, #screenSwipe .q-row {display:flex;align-items:center;justify-content:space-between;gap:10px}
+        #screenSwipe .q-head {margin:20px 0 14px}
+        #screenSwipe .q-head h1 {font:italic 1000 clamp(19px,5vw,26px)/1 Arial;margin:0;letter-spacing:-.7px}
+        #screenSwipe .q-head h1::before {content:"// ";color:#ffd84d}
+        #swipeCardCounter {font:bold 11px Arial;color:#c8d4fa;text-align:right}
+        #screenSwipe .q-times, #screenSwipe .q-controls {display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+        #screenSwipe .q-times button {background:#171e3b;border:1px solid #3e4c77;color:#c3cbe1;border-radius:12px;font:bold 13px Arial;min-height:44px}
+        #screenSwipe .q-times .selected {color:#ffd84d;border-color:#ffd84d;background:#373142;opacity:1}
+        #screenSwipe .q-controls {grid-template-columns:1fr 1fr}
+        #screenSwipe .q-controls button {min-height:52px;border-radius:13px;font-weight:900}
+        #screenSwipe #swipeEndTurnBtn:enabled {background:#ff7888;color:#20182b}
+        #screenSwipe #swipeActiveCard {
+          position:relative;overflow:hidden;margin:19px 0 24px;cursor:grab;
+          min-height:clamp(300px,43svh,440px);padding:clamp(15px,5vw,25px);
+          background:radial-gradient(ellipse at 50% 0%,#364984,transparent 72%),linear-gradient(140deg,#1b274b,#10152c);
+          border:1px solid #657bb3;border-radius:24px;touch-action:pan-y;
+          box-shadow:0 8px 0 -2px #28355c,0 15px 0 -5px #17203e,0 16px 25px #07092466;
+        }
+        #swipeActiveCard:focus-visible {outline:3px solid #ffd84d}
+        #swipeActiveCard.is-dragging {cursor:grabbing}
+        #screenSwipe #swipeCardTheme {font:bold 11px Arial;letter-spacing:1.3px;text-align:left;color:#ffd84d}
+        #qLevel {font:900 11px Arial;letter-spacing:1px;padding:6px 10px;border-radius:30px;background:#10152ccc;color:#dbe4ff;border:1px solid currentColor}
+        #qLevel[data-level="Easy"] {color:#63edbd}
+        #qLevel[data-level="Medium"] {color:#ffba67}
+        #qLevel[data-level="Hard"] {color:#ff8799}
+        #screenSwipe #swipeCardContent {display:grid;place-content:center;flex:1;padding:22px 0;text-align:center;font:900 clamp(25px,7.7vw,38px)/1.1 Arial;letter-spacing:-.8px;text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;color:white}
+        #swipeActiveCard:not(.is-revealed) #swipeCardContent::before {content:"?";margin:0 auto 15px;display:block;width:54px;line-height:68px;border-radius:10px;background:#ffd84d;color:#141b37;transform:rotate(9deg);box-shadow:-7px 5px #869cf7}
+        #swipeActiveCard.is-revealed #swipeCardContent {animation:qReveal .24s ease-out}
+        @keyframes qReveal {from{opacity:0;transform:scale(.92)}}
+        #qClock {color:#ffd84d;border-top:1px solid #ffffff24;padding-top:12px}
+        #qClock small {font:800 10px Arial;color:#bcc8e9;letter-spacing:1px}
+        #qClock #swipeTimerDisplay {font:900 28px Arial;font-variant-numeric:tabular-nums;color:inherit}
+        #qTrack {background:#394260;height:9px;border-radius:10px;overflow:hidden;margin-top:9px}
+        #qBar {height:100%;background:currentColor;transform-origin:left}
+        #screenSwipe #swipeTimerMessage {text-align:center;margin:16px auto;color:#cad5f4;font:bold 11px Arial;letter-spacing:1px}
+        #swipeActiveCard::after {content:attr(data-stamp);position:absolute;top:21%;left:50%;transform:translateX(-50%) rotate(-7deg);font:900 19px Arial;border:3px solid;border-radius:7px;padding:5px 10px;color:#66efb4;background:#101632;opacity:var(--stamp,0);pointer-events:none}
+        #swipeActiveCard[data-stamp="DISCARD"]::after {color:#ff8295;transform:translateX(-50%) rotate(7deg)}
+        @media(prefers-reduced-motion:reduce){#screenSwipe #swipeCardContent{animation:none}}
+      </style>
+      <header class="q-head"><h1>QUICKFIRE ROUND</h1><span id="swipeCardCounter"></span></header>
+      <div id="swipeActionButtons">
+        <div class="q-times" aria-label="Timer duration" role="group">
+          <button type="button" class="swipe-duration-btn" data-swipe-duration="30">30 SEC</button>
+          <button type="button" class="swipe-duration-btn" data-swipe-duration="45">45 SEC</button>
+          <button type="button" class="swipe-duration-btn" data-swipe-duration="60">60 SEC</button>
+        </div>
+        <div id="swipeActiveCard" class="swipe-card" role="button" tabindex="0">
+          <div class="q-row"><span id="swipeCardTheme"></span><span id="qLevel"></span></div>
+          <div id="swipeCardContent" aria-live="polite"></div>
+          <div id="swipeSpecial"></div>
+          <div id="qClock">
+            <div class="q-row"><small>TIME REMAINING</small><span id="swipeTimerDisplay" role="timer"></span></div>
+            <div id="qTrack"><div id="qBar"></div></div>
+          </div>
+        </div>
+        <div class="q-controls">
+          <button id="swipeStartTimerBtn" class="primary-btn" type="button" disabled>START TIMER</button>
+          <button id="swipeEndTurnBtn" class="secondary-btn" type="button" disabled>END TIMER</button>
+        </div>
+        <div id="swipeTimerMessage" role="status"></div>
+      </div>
+      <div id="swipeDeckFinished" class="swipe-deck-finished">
+        <h2>YOU'VE SEEN THEM ALL!</h2>
+        <p>Want to shuffle the deck and start again?</p>
+        <button id="swipeRestartBtn" class="primary-btn swipe-next-btn" type="button">SHUFFLE AND RESTART</button>
+      </div>
+    </div>
+  `;
+
+  bindSwipeEvents();
+}
+
+
+function populateSwipeThemeSelect() {
+  const select = firstElement(
+    "swipeThemeSelect",
+    "swipeCategorySelect"
+  );
+
+  if (!select) return;
+
+  const previous = select.value || swipeSelectedTheme;
+  select.innerHTML = "";
+
+  const all = document.createElement("option");
+  all.value = "ALL";
+  all.textContent = "ALL CATEGORIES";
+  select.appendChild(all);
+
+  packsFor("swipe").map(p=>p.name).forEach(theme => {
+    const option = document.createElement("option");
+    option.value = theme;
+    option.textContent = theme.toUpperCase();
+    select.appendChild(option);
+  });
+
+  select.value = ALL_CATEGORIES[previous] ? previous : "ALL";
+  swipeSelectedTheme = select.value;
+}
+
+/* =========================================================
+   SWIPE MODE — DECK AND CARDS
+   ========================================================= */
+function buildSwipeDeck() {
+  swipeSelectedTheme = "ALL";
+
+  swipeDeck = shuffleArray(cardsFor("swipe"));
+
+  swipeCurrentCard = null;
+  swipeCardRevealed = false;
+  swipeCardCount = 0;
+}
+function changeSwipeTheme(theme) {
+  if (theme !== "ALL" && !ALL_CATEGORIES[theme]) {
+    theme = "ALL";
+  }
+
+  stopSwipeTimer();
+  swipeSelectedTheme = theme;
+
+  const select = firstElement(
+    "swipeThemeSelect",
+    "swipeCategorySelect"
+  );
+
+  if (select) select.value = theme;
+
+  buildSwipeDeck();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  hideElement("swipeDeckFinished");
+
+  resetSwipeTimer();
+  swipeDealNextCard();
+  playSound("select");
+}
+
+function startSwipeMode() {
+  stopAllTimers();
+  stopMusic();
+
+  activePlayMode = "swipe";
+
+  createSwipeModeScreen();
+  buildSwipeDeck();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  hideElement("swipeDeckFinished");
+
+  resetSwipeTimer();
+  startMusic();
+
+  showScreen("screenSwipe");
+  swipeDealNextCard();
+
+  playSound("start");
+}
+
+function swipeDealNextCard() {
+  if (activePlayMode !== "swipe") return;
+  swipeSpecial=null;
+  setHTML("swipeSpecial","");
+
+  stopSwipeTimer();
+  resetSwipeTimer();
+
+  if (swipeDeck.length === 0) {
+    swipeCurrentCard = null;
+    showSwipeDeckFinished();
+    return;
+  }
+
+swipeCurrentCard = swipeDeck.pop();
+swipeCardRevealed = false;
+swipeTurnComplete = false;
+swipeCardCount++;
+
+  setButtonDisabled("swipeEndTurnBtn", true);
+  setButtonDisabled("swipeStartTimerBtn", true);
+  document.querySelectorAll("#screenSwipe .swipe-duration-btn").forEach(b => {
+    b.disabled = false;
+    b.classList.toggle("selected", Number(b.dataset.swipeDuration) === swipeDuration);
+  });
+
+  setText("swipeCardTheme", "BET ON IT!");
+  getElement("swipeCardTheme").style.color="";
+  setText("swipeCardContent", "Tap to reveal");
+  setText("qLevel", "?");
+  getElement("qLevel").dataset.level = "";
+  setText("swipeTimerMessage", "TAP THE CARD TO BEGIN");
+  const card = getElement("swipeActiveCard");
+
+  card.style.removeProperty("--stamp");
+  card.setAttribute("role", "button");
+  card?.classList.remove(
+    "is-revealed",
+    "is-discarding",
+    "is-keeping"
+  );
+
+  card?.setAttribute(
+    "aria-label",
+    "Tap to reveal category"
+  );
+
+  setText(
+    "swipeCardCounter",
+    swipeDeck.length +
+    (swipeDeck.length === 1 ? " CARD REMAINING" : " CARDS REMAINING")
+  );
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  hideElement("swipeDeckFinished");
+
+  if (card) {
+    card.classList.remove("card-deal-animation");
+    void card.offsetWidth;
+    card.classList.add("card-deal-animation");
+  }
+}
+
+function swipeRevealCard() {
+  if (
+    activePlayMode !== "swipe" ||
+    !swipeCurrentCard ||
+    swipeCardRevealed
+  ) return;
+
+  swipeCardRevealed = true;
+  swipeSpecial=rollSpecial(true);
+  setHTML("swipeSpecial",specialBanner(swipeSpecial,true));
+  resetSwipeTimer();
+
+  setText("swipeCardTheme",swipeCurrentCard.icon+" "+swipeCurrentCard.theme.toUpperCase());
+  getElement("swipeCardTheme").style.color=swipeCurrentCard.colour;
+  setText("qLevel", swipeCurrentCard.difficulty.toUpperCase());
+  getElement("qLevel").dataset.level = swipeCurrentCard.difficulty;
+  setText("swipeCardContent", swipeCurrentCard.category);
+  setText("swipeTimerMessage", "←  SWIPE EITHER WAY TO MOVE ON  →");
+  const card = getElement("swipeActiveCard");
+
+  card?.classList.add("is-revealed");
+  card.setAttribute("role", "group");
+  card.setAttribute("aria-label", swipeCurrentCard.category + ", " + swipeCurrentCard.difficulty + ". Swipe or use arrow keys for next card.");
+
+  playSound("cardFlip");
+  setButtonDisabled("swipeStartTimerBtn", false);
+  card?.focus({ preventScroll: true });
+}
+function endSwipeTurn() {
+  if (
+    activePlayMode !== "swipe" ||
+    !swipeCardRevealed ||
+    swipeTurnComplete
+  ) return;
+
+  swipeTurnComplete = true;
+  stopSwipeTimer();
+
+  setButtonDisabled("swipeEndTurnBtn", true);
+  setText("swipeTimerMessage", "TURN COMPLETE — SWIPE TO CONTINUE");
+
+  playSound("select");
+}
+
+  function animateSwipeCard(direction) {
+  if (
+    activePlayMode !== "swipe" ||
+    !swipeCurrentCard ||
+    !swipeCardRevealed
+  ) return;
+
+  const card = getElement("swipeActiveCard");
+
+  if (card?.dataset.swiping === "true") return;
+
+  stopSwipeTimer();
+  swipeTurnComplete = true;
+  setButtonDisabled("swipeEndTurnBtn", true);
+  setButtonDisabled("swipeStartTimerBtn", true);
+
+  if (!card) {
+    swipeDealNextCard();
+    return;
+  }
+
+  card.dataset.swiping = "true";
+  card.classList.remove("card-deal-animation", "is-discarding", "is-keeping");
+  // Commit the drag transform before transitioning from it.
+  card.style.transition = "none";
+  void card.offsetWidth;
+
+  const targetX =
+    direction === "left"
+      ? -(window.innerWidth + card.offsetWidth)
+      : window.innerWidth + card.offsetWidth;
+
+  card.style.transition =
+    "transform 350ms ease-in, opacity 350ms ease-in";
+
+  card.style.transform =
+    `translateX(${targetX}px) rotate(${direction === "left" ? -18 : 18}deg)`;
+
+  card.style.opacity = "0";
+
+  playSound(direction === "left" ? "discard" : "keep");
+
+  setTimeout(() => {
+    delete card.dataset.swiping;
+
+    card.style.transition = "none";
+    card.style.transform = "";
+    card.style.opacity = "";
+    void card.offsetWidth;
+    card.style.transition = "";
+
+    if (activePlayMode === "swipe" && card === getElement("swipeActiveCard")) {
+      swipeDealNextCard();
+    }
+  }, 350);
+}
+function swipeDiscard() {
+  animateSwipeCard("left");
+}
+
+function swipeNext() {
+  animateSwipeCard("right");
+}
+
+function showSwipeDeckFinished() {
+  stopSwipeTimer();
+  swipeCardRevealed = false;
+  setButtonDisabled("swipeStartTimerBtn", true);
+  setButtonDisabled("swipeEndTurnBtn", true);
+
+  hideElement("swipeActiveCard");
+  hideElement("swipeActionButtons");
+  showElement("swipeDeckFinished");
+
+  setText(
+    "swipeCardCounter",
+    "ALL " + swipeCardCount + " CARDS VIEWED"
+  );
+
+  playSound("success");
+}
+
+function restartSwipeDeck() {
+  stopSwipeTimer();
+  buildSwipeDeck();
+
+  showElement("swipeActiveCard");
+  showElement("swipeActionButtons");
+  hideElement("swipeDeckFinished");
+
+  resetSwipeTimer();
+  swipeDealNextCard();
+
+  playSound("select");
+}
+
+/* =========================================================
+   SWIPE TIMER
+   ========================================================= */
+
+function updateSwipeTimerDisplay() {
+  const seconds = swipeTimeLeft;
+  const pad = n => String(n).padStart(2, "0");
+  setText("swipeTimerDisplay", pad(Math.floor(seconds / 60)) + ":" + pad(seconds % 60));
+  const clock = getElement("qClock");
+  if (!clock) return;
+  clock.style.color = seconds <= 5 ? "#ff6478" : seconds <= 10 ? "#ff9b45" : "#ffd84d";
+  const bar = getElement("qBar");
+  bar.style.transition = swipeTimerRunning ? "transform 200ms linear" : "none";
+  const remaining = swipeTimerRunning ? (swipeTimerDeadline - Date.now()) / 1000 : seconds;
+  bar.style.transform = "scaleX(" + Math.max(0, Math.min(1, remaining / roundSeconds(swipeDuration,swipeSpecial))) + ")";
+}
+
+function selectSwipeDuration(seconds) {
+  if (swipeTimerRunning || getElement("swipeActiveCard")?.dataset.swiping) return;
+
+  swipeDuration = Number(seconds);
+
+  if (![30, 45, 60].includes(swipeDuration)) {
+    swipeDuration = 30;
+  }
+
+  document.querySelectorAll(".swipe-duration-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.swipeDuration) === swipeDuration
+    );
+  });
+
+  resetSwipeTimer();
+  playSound("select");
+}
+
+function resetSwipeTimer() {
+  stopSwipeTimer();
+
+  swipeTimeLeft = roundSeconds(swipeDuration,swipeSpecial);
+  updateSwipeTimerDisplay();
+
+  setText("swipeTimerMessage", swipeCardRevealed ? "READY WHEN YOU ARE" : "TAP THE CARD TO BEGIN");
+
+  setButtonDisabled("swipeStartTimerBtn", !swipeCardRevealed || swipeTurnComplete || !swipeCurrentCard);
+  setButtonDisabled("swipeEndTurnBtn", true);
+
+  getElement("swipeTimerDisplay")?.classList.remove(
+    "timer-warning",
+    "timer-finished"
+  );
+}
+
+function startSwipeTimer() {
+  if (
+    activePlayMode !== "swipe" ||
+    swipeTimerRunning || !swipeCardRevealed || swipeTurnComplete ||
+    !swipeCurrentCard ||
+    swipeTimeLeft <= 0
+  ) return;
+
+  swipeTimerRunning = true;
+   setButtonDisabled("swipeEndTurnBtn", false);
+  swipeTimerDeadline = Date.now() + swipeTimeLeft * 1000;
+
+  setText("swipeTimerMessage", "GO! GO! GO!");
+
+  setButtonDisabled("swipeStartTimerBtn", true);
+  document.querySelectorAll("#screenSwipe .swipe-duration-btn").forEach(b => b.disabled = true);
+
+  playSound("timerStart");
+
+  if (swipeTimerInterval !== null) {
+    clearInterval(swipeTimerInterval);
+  }
+
+  swipeTimerInterval = setInterval(() => {
+    if (activePlayMode !== "swipe" || !swipeCurrentCard) {
+      stopSwipeTimer();
+      return;
+    }
+
+    const remaining = Math.max(
+      0,
+      Math.ceil((swipeTimerDeadline - Date.now()) / 1000)
+    );
+
+    const changed = remaining !== swipeTimeLeft;
+    swipeTimeLeft = remaining;
+    updateSwipeTimerDisplay();
+    if (changed) {
+
+      if (swipeTimeLeft <= 10 && swipeTimeLeft > 0) {
+        playSound("tick");
+      }
+    }
+
+    if (swipeTimeLeft <= 0) {
+  stopSwipeTimer();
+  swipeTurnComplete = true;
+  updateSwipeTimerDisplay();
+
+  setText("swipeTimerMessage", "TIME'S UP — SWIPE TO CONTINUE");
+
+  setButtonDisabled("swipeEndTurnBtn", true);
+
+  playSound("timeUp");
+}
+  }, 200);
+}
+
+function pauseSwipeTimer() {
+  if (!swipeTimerRunning) return;
+
+  swipeTimeLeft = Math.max(
+    0,
+    Math.ceil((swipeTimerDeadline - Date.now()) / 1000)
+  );
+
+  stopSwipeTimer();
+
+  updateSwipeTimerDisplay();
+  setText("swipeTimerMessage", "TIMER PAUSED");
+
+  setButtonDisabled("swipeStartTimerBtn", swipeTimeLeft <= 0);
+  setButtonDisabled("swipePauseTimerBtn", true);
+
+  playSound("pause");
+}
+
+function stopSwipeTimer() {
+  if (swipeTimerInterval !== null) {
+    clearInterval(swipeTimerInterval);
+    swipeTimerInterval = null;
+  }
+
+  swipeTimerRunning = false;
+  swipeTimerDeadline = 0;
+}
+
+function suppressNextSwipeClick() {
+  suppressSwipeClick = true;
+  clearTimeout(suppressSwipeClickTimeout);
+
+  suppressSwipeClickTimeout = setTimeout(() => {
+    suppressSwipeClick = false;
+  }, 350);
+}
+
+/* =========================================================
+   SWIPE MODE — EVENT BINDING
+   ========================================================= */
+function bindSwipeEvents() {
+  bindClick("swipeStartTimerBtn", startSwipeTimer);
+  bindClick("swipeRestartBtn", restartSwipeDeck);
+
+  bindClick("swipeHomeBtn", () => {
+    stopSwipeTimer();
+    stopMusic();
+    activePlayMode = "classic";
+    showScreen("screenWelcome");
+  });
+
+  bindClick("swipeEndTurnBtn", endSwipeTurn);
+
+  document.querySelectorAll(".swipe-duration-btn").forEach(button => {
+    if (button.dataset.gameBound === "true") return;
+
+    button.addEventListener("click", () => {
+      selectSwipeDuration(button.dataset.swipeDuration);
+    });
+
+    button.dataset.gameBound = "true";
+  });
+
+  const card = getElement("swipeActiveCard");
+
+  if (!card || card.dataset.gameBound === "true") return;
+
+  card.dataset.gameBound = "true";
+   
+  card.addEventListener("animationend", event => {
+    if (
+      event.target === card &&
+      event.animationName === "swipeDealIn"
+    ) {
+      card.classList.remove("card-deal-animation");
+    }
+  });
+
+
+  card.addEventListener("click", () => {
+    if (!card.dataset.swiping && !swipeCardRevealed) swipeRevealCard();
+  });
+  let pointer = null;
+  card.style.userSelect = "none";
+  card.style.webkitUserSelect = "none";
+  card.addEventListener("pointerdown", event => {
+    if (event.pointerType === "mouse" && event.button !== 0) return;
+    if (!swipeCardRevealed || !swipeCurrentCard || pointer !== null || card.dataset.swiping) return;
+    pointer = event.pointerId;
+    card.classList.remove("card-deal-animation");
+    card.style.transition = "none";
+    swipePointerStartX = event.clientX;
+    swipePointerStartY = event.clientY;
+    swipePointerActive = true;
+
+    card.setPointerCapture(event.pointerId);
+    card.classList.add("is-dragging");
+  });
+
+  card.addEventListener("pointermove", event => {
+    if (event.pointerId !== pointer || !swipeCardRevealed) return;
+
+    const deltaX = event.clientX - swipePointerStartX;
+    const rotation = Math.max(-18, Math.min(18, deltaX / 12));
+    card.dataset.stamp = deltaX < 0 ? "DISCARD" : "KEEP";
+    card.style.setProperty("--stamp", Math.min(1, Math.abs(deltaX) / 100));
+    card.style.transform = `translateX(${deltaX}px) rotate(${rotation}deg)`;
+  });
+
+  card.addEventListener("pointerup", event => {
+    if (event.pointerId !== pointer) return;
+    pointer = null;
+    swipePointerActive = false;
+    card.classList.remove("is-dragging");
+
+    const deltaX = event.clientX - swipePointerStartX;
+    const deltaY = event.clientY - swipePointerStartY;
+
+    if (
+      Math.abs(deltaX) < 100 ||
+      Math.abs(deltaX) <= Math.abs(deltaY)
+    ) {
+      snapBack();
+      return;
+    }
+
+    animateSwipeCard(deltaX < 0 ? "left" : "right");
+  });
+
+  function snapBack() {
+    card.style.removeProperty("--stamp");
+    card.style.transition = "transform 220ms ease";
+    card.style.transform = "";
+  }
+
+  function cancelDrag(event) {
+    if (event.pointerId !== pointer) return;
+    pointer = null;
+    swipePointerActive = false;
+    card.classList.remove("is-dragging");
+    snapBack();
+  }
+
+  card.addEventListener("pointercancel", cancelDrag);
+  card.addEventListener("lostpointercapture", cancelDrag);
+  card.addEventListener("keydown", event => {
+    if (pointer !== null || event.repeat) return;
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      swipeRevealCard();
+      return;
+    }
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      animateSwipeCard(event.key === "ArrowLeft" ? "left" : "right");
+    }
+  });
+}
+/* =========================================================
+   CHALLENGE CARDS — SCREEN SETUP
+   ========================================================= */
+
+let challengeAdvance = null;
+let challengeFinished = false;
+
+function createChallengeCardsScreen() {
+  let screen = getElement("screenChallengeCards");
+  if (!screen) {
+    screen = document.createElement("section");
+    screen.id = "screenChallengeCards";
+    (document.querySelector(".app-shell") || document.body).appendChild(screen);
+  }
+  screen.classList.add("screen");
+  screen.innerHTML = `
+    <style>
+    :is(#screenChallengeRules,#screenChallengeCards) {
+      --face:radial-gradient(ellipse at 50% 0%,#364984,transparent 72%),linear-gradient(140deg,#1b274b,#10152c);
+      --depth:0 8px 0 -2px #28355c,0 15px 0 -5px #17203e,0 16px 25px #07092466;
+      max-width:470px;margin:0 auto;padding:4px 0 22px;color:white;overflow-wrap:anywhere;
+    }
+    :is(#screenChallengeRules,#screenChallengeCards) .cc-card {
+      border:1px solid #657bb3;border-radius:24px;background:var(--face);box-shadow:var(--depth);
+      padding:clamp(15px,5vw,24px);margin:15px 0 24px;text-align:center;
+    }
+    :is(#screenChallengeRules,#screenChallengeCards) button {min-height:46px;border-radius:13px;font-weight:900;font-size:12px;padding:9px}
+    :is(#screenChallengeRules,#screenChallengeCards) .cc-title {font:italic 1000 clamp(19px,5.6vw,28px)/1.1 Arial;margin:0;letter-spacing:-.7px}
+    :is(#screenChallengeRules,#screenChallengeCards) .cc-title::before {content:"// ";color:#ffd84d}
+    :is(#screenChallengeRules,#screenChallengeCards) .cc-label {font:bold 11px Arial;letter-spacing:1px;color:#ffd84d}
+    #screenChallengeRules .cc-step,#screenChallengeCards .cc-row {display:flex;align-items:center;gap:11px;text-align:left}
+    #screenChallengeRules .cc-step,#screenChallengeCards .cc-player {
+      padding:12px;margin:9px 0;background:#151f3d;border:1px solid #425684;border-radius:16px;color:#cbd6f3;font-size:14px;
+    }
+    #screenChallengeRules .cc-step b {color:#ffd84d;font:italic 1000 21px Arial}
+    #screenChallengeRules .cc-step strong {display:block;color:white;margin-bottom:3px}
+    #screenChallengeRules .primary-btn,#screenChallengeCards #ccAgain {width:100%;margin-top:12px;min-height:52px}
+    #screenChallengeCards .cc-row {justify-content:space-between}
+    #screenChallengeCards .cc-player img {width:43px;height:43px;object-fit:contain;border-radius:11px;background:#293e70}
+    #screenChallengeCards .cc-player strong {flex:1;min-width:0;color:white;font-size:16px}
+    #screenChallengeCards .cc-player small {display:block;font-size:10px;color:#afbfeb;letter-spacing:1px}
+    #screenChallengeCards .cc-player b {color:#ffd84d;font-size:15px}
+    #screenChallengeCards .cc-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}
+    #screenChallengeCards .cc-grid button {width:100%;min-width:0}
+    #screenChallengeCards .cc-grid .selected {color:#ffd84d;border-color:#ffd84d;background:#373142;opacity:1}
+    #screenChallengeCards .cc-judge {grid-template-columns:1fr 1fr}
+    #screenChallengeCards .cc-judge button {min-height:54px}
+    #ccLevel {border-radius:22px;padding:5px 10px;border:1px solid currentColor;background:#10152ccc;font:bold 11px Arial}
+    #ccPrompt {display:grid;align-content:center;min-height:clamp(145px,22svh,225px);padding:15px 0;gap:13px;text-wrap:balance}
+    #ccPrompt h2 {font:1000 clamp(24px,7.5vw,37px)/1.08 Arial;letter-spacing:-1px;margin:0}
+    #ccPrompt p {font:600 clamp(16px,4.6vw,21px)/1.35 Arial;color:#e0e8ff;margin:0}
+    #ccClock {border-top:1px solid #ffffff33;padding-top:11px}
+    #ccClock strong {font:bold 29px Arial;font-variant-numeric:tabular-nums}
+    #ccClock small {color:#c5d1ef;font:bold 11px Arial;letter-spacing:1px}
+    #ccTrack {height:9px;background:#394260;overflow:hidden;border-radius:12px;margin-top:9px}
+    #ccFill {height:100%;transform-origin:left;background:currentColor}
+    #ccFeedback {text-align:center;min-height:20px;margin:10px 0;color:#ffd84d;font-weight:800}
+    #ccResults .cc-player:first-child {border-color:#ffd84d}
+    #ccWinner {font:italic 1000 29px/1.1 Arial;margin:15px 0 5px}
+    #screenChallengeCards .cc-enter {animation:ccEnter .24s ease-out}
+    @keyframes ccEnter {from{transform:translateY(9px) scale(.98);opacity:0}}
+    </style>
+    <header class="cc-row">
+      <h1 class="cc-title">CHALLENGE CARDS</h1>
+      <button type="button" class="secondary-btn" id="challengeHomeBtn">← MENU</button>
+    </header>
+    <div id="ccGame">
+      <div class="cc-player cc-row" aria-live="polite">
+        <img id="ccAvatar" alt="">
+        <strong><small>YOUR TURN</small><span id="ccPlayer"></span></strong>
+        <b id="ccScore"></b>
+      </div>
+      <div class="cc-grid" role="group" aria-label="Challenge duration">
+        ${[30,45,60].map(n => '<button class="secondary-btn" type="button" id="ccSec'+n+'">'+n+' SEC</button>').join("")}
+      </div>
+      <article class="cc-card" id="ccCard">
+        <div class="cc-row"><span class="cc-label" id="ccCounter"></span><span id="ccLevel"></span></div>
+        <div id="ccPrompt" aria-live="polite"><span class="cc-label" id="ccType"></span><h2 id="ccTitle"></h2><small id="ccRule"></small><p id="ccTask"></p>
+          <button hidden id="ccCheck" type="button" class="secondary-btn">CHECK LIST</button></div>
+        <div id="ccClock">
+          <div class="cc-row"><small id="ccStatus"></small><strong id="ccTime" role="timer"></strong></div>
+          <div id="ccTrack"><div id="ccFill"></div></div>
+        </div>
+      </article>
+      <div class="cc-grid">
+        <button type="button" id="ccStart" class="primary-btn">START</button>
+        <button type="button" id="ccPause" class="secondary-btn">PAUSE</button>
+        <button type="button" id="ccReset" class="secondary-btn">RESET</button>
+      </div>
+      <div class="cc-grid cc-judge">
+        <button type="button" id="ccYes" class="success-btn">✓ COMPLETED</button>
+        <button type="button" id="ccNo" class="failed-btn">✕ NOT COMPLETED</button>
+      </div>
+      <div id="ccFeedback" role="status"></div>
+      <button type="button" id="ccFinish" class="text-btn">FINISH GAME</button>
+    </div>
+    <div id="ccResults" hidden>
+      <div class="cc-card"><span class="cc-label" id="ccResultLabel"></span><h2 id="ccWinner" tabindex="-1"></h2><p id="ccSummary"></p></div>
+      <h3 class="cc-label">FINAL STANDINGS</h3>
+      <div id="ccRanks"></div>
+      <button type="button" class="primary-btn" id="ccAgain">PLAY AGAIN</button>
+      <button type="button" class="text-btn" id="ccChange">CHANGE PLAYERS</button>
+    </div>`;
+  bindClick("ccCheck",()=>{
+    if(!challengeCurrentCard?.memory || challengeCardJudged) return;
+    stopChallengeModeTimer();
+    challengeModeTimeLeft=0;
+    paintChallengeClock("CHECK YOUR ANSWER");
+    syncChallengeControls();
+    getElement("ccCheck").hidden=true;
+    setText("ccTask",challengeCurrentCard.task);
+  });
+  bindClick("ccStart",startChallengeModeTimer);
+  bindClick("ccPause",pauseChallengeModeTimer);
+  bindClick("ccReset",resetChallengeModeTimer);
+  bindClick("ccYes",()=>judgeChallengeCard(true));
+  bindClick("ccNo",()=>judgeChallengeCard(false));
+  bindClick("ccAgain",startChallengeCardsMode);
+  bindClick("ccChange",()=>{showScreen("screenPlayers");renderPlayerSetup();});
+  for (const n of [30,45,60]) bindClick("ccSec"+n,()=>{
+    if (challengeCardJudged || challengeModeRunning) return;
+    challengeModeDuration=n;
+    resetChallengeModeTimer();
+  });
+  bindClick("ccFinish",()=>{
+    if (!challengeCardJudged) openModal("FINISH GAME?", "Show the scores so far? This attempt won't count.", "FINISH", finishChallengeCardsMode);
+  });
+  bindClick("challengeHomeBtn",()=>{
+    const leave=()=>{
+      clearTimeout(challengeAdvance);
+      stopChallengeModeTimer();
+      stopMusic();
+      activePlayMode="classic";
+      showScreen("screenWelcome");
+    };
+    if (challengeFinished) leave();
+    else if (!challengeCardJudged) openModal("LEAVE GAME?", "This will end the game without showing results.", "LEAVE",leave);
+  });
+}
+
+function setupChallengeRules() {
+  const rules=getElement("screenChallengeRules");
+  if (!rules) return;
+  rules.innerHTML=`
+    <header class="cc-card"><p class="cc-label">HOW TO PLAY</p><h1 class="cc-title">CHALLENGE CARDS</h1></header>
+    <div class="cc-step"><b>01</b><div><strong>Choose your players</strong>Play solo or take turns in the order you enter your names.</div></div>
+    <div class="cc-step"><b>02</b><div><strong>Read the task</strong>Agree what counts as a success. Pick 30, 45 or 60 seconds and press Start.</div></div>
+    <div class="cc-step"><b>03</b><div><strong>Judge the attempt</strong>Completed earns one point. Not Completed earns zero. You can judge early or when time runs out.</div></div>
+    <div class="cc-step"><b>04</b><div><strong>Pass it on</strong>The next player gets a new card automatically. Everyone gets equal turns in a full game. Highest score wins.</div></div>
+    ${deckOptions("challenge")}
+    <button type="button" id="challengeRulesContinueBtn" class="primary-btn">SET UP PLAYERS →</button>
+    <button type="button" id="challengeRulesBackBtn" class="text-btn">← BACK</button>`;
+  bindDeckOptions("challenge");
+}
+
+function startChallengeCardsMode() {
+  if (!players.length) return;
+  clearTimeout(challengeAdvance);
+  stopAllTimers();
+  stopMusic();
+  activePlayMode="challenge";
+  challengeFinished=false;
+  players.forEach((player,i)=>{
+    player.name=player.name.trim() || "Player "+(i+1);
+    player.score=0;
+  });
+  const eligible=CHALLENGE_CARDS.filter(c=>
+    (players.length>1 || !c.groupOnly) && (deckSettings.challenge.extreme || c.difficulty!=="Extreme"));
+  const count=deckSettings.challenge.full?eligible.length:Math.min(20,eligible.length);
+  challengeDeck=shuffleArray(eligible).slice(0,count-count%players.length);
+  challengeCardIndex=challengeModePlayerIndex=challengeModeScore=0;
+  getElement("ccResults").hidden=true;
+  getElement("ccGame").hidden=false;
+  showScreen("screenChallengeCards");
+  showChallengeCard();
+  startMusic();
+  playSound("start");
+}
+
+function showChallengeCard() {
+  challengeCurrentCard=challengeDeck[challengeCardIndex];
+  challengeCardJudged=false;
+  challengeModePlayerIndex=challengeCardIndex%players.length;
+  const player=players[challengeModePlayerIndex];
+  getElement("ccAvatar").src=player.avatar;
+  setText("ccPlayer",player.name);
+  setText("ccScore",player.score+" PTS");
+  setText("ccCounter","CARD "+(challengeCardIndex+1)+" / "+challengeDeck.length);
+  setText("ccLevel",challengeCurrentCard.difficulty.toUpperCase());
+  getElement("ccLevel").style.color=LEVEL_COLOURS[challengeCurrentCard.difficulty];
+  setText("ccType",challengeCurrentCard.type);
+  setText("ccRule",challengeCurrentCard.instruction);
+  setText("ccTitle",challengeCurrentCard.title);
+  setText("ccTask",challengeCurrentCard.task);
+  setText("ccFeedback","TURN "+(1+Math.floor(challengeCardIndex/players.length))+" OF "+challengeDeck.length/players.length+" EACH");
+  const card=getElement("ccCard");
+  card.classList.remove("cc-enter");
+  void card.offsetWidth;
+  card.classList.add("cc-enter");
+  resetChallengeModeTimer();
+}
+
+function paintChallengeClock(status) {
+  const s=Math.ceil(challengeModeTimeLeft);
+  setText("ccTime",String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0"));
+  getElement("ccClock").style.color=s<=5?"#ff6478":s<=10?"#ff9b45":"#ffd84d";
+  getElement("ccFill").style.transform="scaleX("+challengeModeTimeLeft/challengeModeDuration+")";
+  if (status) setText("ccStatus",status);
+}
+
+function syncChallengeControls() {
+  const locked=challengeCardJudged || challengeFinished;
+  setButtonDisabled("ccStart",locked || challengeModeRunning || challengeModeTimeLeft<=0);
+  setButtonDisabled("ccPause",locked || !challengeModeRunning);
+  setText("ccStart",challengeModeTimeLeft>0 && challengeModeTimeLeft<challengeModeDuration && !challengeModeRunning?"RESUME":"START");
+  for (const id of ["ccReset","ccYes","ccNo","ccFinish"]) setButtonDisabled(id,locked);
+  for (const n of [30,45,60]) {
+    const b=getElement("ccSec"+n);
+    b.disabled=locked || challengeModeRunning;
+    b.classList.toggle("selected",challengeModeDuration===n);
+    b.setAttribute("aria-pressed",String(challengeModeDuration===n));
+  }
+}
+
+function resetChallengeModeTimer() {
+  if (challengeCardJudged || challengeFinished) return;
+  stopChallengeModeTimer();
+  getElement("ccCheck").hidden=true;
+  setText("ccTask",challengeCurrentCard.task);
+  challengeModeTimeLeft=challengeModeDuration;
+  paintChallengeClock("READY WHEN YOU ARE");
+  syncChallengeControls();
+}
+
+function stopChallengeModeTimer() {
+  clearInterval(challengeModeTimer);
+  challengeModeTimer=null;
+  challengeModeRunning=false;
+  challengeModeDeadline=0;
+}
+
+function startChallengeModeTimer() {
+  if (activePlayMode!=="challenge" || challengeFinished || challengeModeRunning || challengeCardJudged || challengeModeTimeLeft<=0) return;
+  if(challengeCurrentCard.memory) {
+    setText("ccTask","Recite the list from memory. Checking ends the timer.");
+    getElement("ccCheck").hidden=false;
+  }
+  challengeModeRunning=true;
+  challengeModeDeadline=Date.now()+challengeModeTimeLeft*1000;
+  syncChallengeControls();
+  paintChallengeClock("TIME REMAINING");
+  playSound("timerStart");
+  challengeModeTimer=setInterval(()=>{
+    if (activePlayMode!=="challenge") return stopChallengeModeTimer();
+    const before=Math.ceil(challengeModeTimeLeft);
+    challengeModeTimeLeft=Math.max(0,(challengeModeDeadline-Date.now())/1000);
+    paintChallengeClock();
+    if (!challengeModeTimeLeft) {
+      stopChallengeModeTimer();
+      paintChallengeClock("TIME'S UP!");
+      syncChallengeControls();
+      playSound("timeUp");
+    } else if (before!==Math.ceil(challengeModeTimeLeft) && challengeModeTimeLeft<=10) playSound("tick");
+  },100);
+}
+
+function pauseChallengeModeTimer() {
+  if (!challengeModeRunning) return;
+  challengeModeTimeLeft=Math.max(0,(challengeModeDeadline-Date.now())/1000);
+  stopChallengeModeTimer();
+  paintChallengeClock(challengeModeTimeLeft?"PAUSED":"TIME'S UP!");
+  syncChallengeControls();
+  playSound(challengeModeTimeLeft?"pause":"timeUp");
+}
+
+function judgeChallengeCard(success) {
+  if (activePlayMode!=="challenge" || challengeFinished || !challengeCurrentCard || challengeCardJudged) return;
+  challengeCardJudged=true;
+  getElement("ccCheck").hidden=true;
+  stopChallengeModeTimer();
+  const player=players[challengeModePlayerIndex];
+  if (success) {
+    player.score++;
+    challengeModeScore++;
+  }
+  setText("ccScore",player.score+" PTS");
+  setText("ccFeedback",player.name+(success?"  +1 POINT":"  +0 POINTS"));
+  paintChallengeClock(success?"COMPLETED":"NOT COMPLETED");
+  playSound(success?"success":"fail");
+  syncChallengeControls();
+  challengeAdvance=setTimeout(()=>{
+    if (activePlayMode!=="challenge" || challengeFinished) return;
+    challengeCardIndex++;
+    if (challengeCardIndex===challengeDeck.length) return finishChallengeCardsMode();
+    showChallengeCard();
+    playSound("card");
+  },950);
+}
+
+function finishChallengeCardsMode() {
+  if (challengeFinished || activePlayMode!=="challenge") return;
+  challengeFinished=true;
+  clearTimeout(challengeAdvance);
+  stopChallengeModeTimer();
+  stopMusic();
+  getElement("ccGame").hidden=true;
+  getElement("ccResults").hidden=false;
+  const sorted=[...players].sort((a,b)=>b.score-a.score);
+  const leaders=sorted.filter(p=>p.score===sorted[0].score);
+  const solo=players.length===1;
+  const ranked=challengeCardIndex>0 && !solo;
+  setText("ccResultLabel",ranked?(leaders.length>1?"JOINT WINNERS":"WINNER"):solo?"SOLO RESULT":"GAME ENDED");
+  setText("ccWinner",ranked?leaders.map(p=>p.name).join(" & "):solo?players[0].name:"No cards judged");
+  setText("ccSummary",challengeModeScore+" of "+challengeCardIndex+" challenges completed");
+  const list=getElement("ccRanks");
+  list.replaceChildren();
+  sorted.forEach(player=>{
+    const row=document.createElement("div");
+    row.className="cc-player cc-row";
+    const avatar=document.createElement("img");
+    avatar.src=player.avatar;
+    avatar.alt="";
+    const name=document.createElement("strong");
+    name.textContent=player.name;
+    const points=document.createElement("b");
+    points.textContent=player.score+" PTS";
+    const rank=document.createElement("span");
+    rank.textContent="#"+(1+sorted.findIndex(p=>p.score===player.score));
+    row.append(rank,avatar,name,points);
+    list.appendChild(row);
+  });
+  getElement("ccWinner").focus();
+  if (challengeCardIndex) playSound("victory");
+}
+
+function bindModeSelection() {
+  document.querySelectorAll("[data-game-mode]").forEach(button => {
+    if (button.dataset.gameBound === "true") return;
+
+    button.addEventListener("click", () => {
+      const mode = button.dataset.gameMode;
+      activePlayMode = ["challenge","challenge-cards","challengeCards"].includes(mode) ? "challenge" : "classic";
+
+      document.querySelectorAll("[data-game-mode]").forEach(option => {
+        option.classList.toggle("selected", option === button);
+      });
+
+      playSound("select");
+
+      if (mode === "classic") {
+        showScreen("screenRules");
+      } else if (mode === "swipe") {
+        showScreen("screenSwipeRules");
+      } else if (
+        mode === "challenge" ||
+        mode === "challenge-cards" ||
+        mode === "challengeCards"
+      ) {
+        showScreen("screenChallengeRules");
+      }
+    });
+
+    button.dataset.gameBound = "true";
+  });
+}
+
+
+
+/* =========================================================
+   GLOBAL TIMER CLEANUP
+   ========================================================= */
+
+function stopAllTimers() {
+  stopClassicTimer();
+  stopSwipeTimer();
+  stopChallengeModeTimer();
+}
+
+/* =========================================================
+   QUIT AND RESTART
+   ========================================================= */
+
+function quitGame() {
+  openModal(
+    "QUIT GAME?",
+    "Are you sure you want to leave this game? Your current scores will be lost.",
+    "QUIT GAME",
+    backToHome,
+    "?"
+  );
+}
+
+/* =========================================================
+   MAIN EVENT LISTENERS
+   ========================================================= */
+
+function bindEvents() {
+
+  bindClick("rulesContinueBtn", () => {
+    showScreen("screenPlayers");
+    renderPlayerSetup();
+  });
+
+  bindClick("rulesBackBtn", () => {
+    showScreen("screenWelcome");
+  });
+
+   
+bindClick("swipeRulesContinueBtn", () => {
+  startSwipeMode();
+});
+
+bindClick("swipeRulesBackBtn", () => {
+  showScreen("screenWelcome");
+});
+
+bindClick("challengeRulesContinueBtn", () => {
+  activePlayMode = "challenge";
+  showScreen("screenPlayers");
+  renderPlayerSetup();
+});
+
+bindClick("challengeRulesBackBtn", () => {
+  activePlayMode = "classic";
+  showScreen("screenWelcome");
+});
+
+
+bindClick("modeSoloBtn", () => setGameMode("solo"));
+bindClick("modeGroupBtn", () => setGameMode("group"));
+
+  document.querySelectorAll(".player-count-btn").forEach(button => {
+    if (button.dataset.countBound === "true") return;
+
+    button.addEventListener("click", () => {
+      if (gameMode !== "group") return;
+
+      setPlayerCount(button.dataset.playerCount);
+      playSound("select");
+    });
+
+    button.dataset.countBound = "true";
+  });
+   
+  bindClick("addPlayerBtn", addPlayer);
+
+  const playerInput = getElement("playerNameInput");
+
+  if (playerInput && playerInput.dataset.gameBound !== "true") {
+    playerInput.addEventListener("keydown", event => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        addPlayer();
+      }
+    });
+
+    playerInput.dataset.gameBound = "true";
+  }
+
+  bindClick("avatarPrevBtn", () => changeAvatar(-1));
+  bindClick("avatarNextBtn", () => changeAvatar(1));
+
+  bindClick("playersContinueBtn", () => {
+    if (players.length === 0) {
+      showToast("ADD AT LEAST ONE PLAYER");
+      return;
+    }
+
+    if (activePlayMode === "challenge") return startChallengeCardsMode();
+    showScreen("screenOptions");
+    createAdvancedOptions();
+  });
+
+  bindClick("playersBackBtn", () => {
+    showScreen(activePlayMode === "challenge" ? "screenChallengeRules" : "screenRules");
+  });
+
+  document.querySelectorAll(".theme-btn").forEach(button => {
+    if (button.dataset.gameBound === "true") return;
+
+    button.addEventListener("click", () => {
+      selectTheme(button.dataset.theme);
+    });
+
+    button.dataset.gameBound = "true";
+  });
+
+  document.querySelectorAll(".duration-btn").forEach(button => {
+    if (button.dataset.gameBound === "true") return;
+
+    button.addEventListener("click", () => {
+      selectDuration(button.dataset.duration);
+    });
+
+    button.dataset.gameBound = "true";
+  });
+
+  bindClick("optionsContinueBtn", prepareConfirmation);
+
+  bindClick("optionsBackBtn", () => {
+    showScreen("screenPlayers");
+  });
+
+  bindClick("beginGameBtn", beginGame);
+
+  bindClick("confirmBackBtn", () => {
+    showScreen("screenOptions");
+  });
+
+  bindClick("nextCardBtn", () => {
+    if (activePlayMode !== "classic") return;
+
+    if (biddingActive || challengeActive) {
+      showToast("FINISH THE CURRENT ROUND FIRST");
+      return;
+    }
+
+    if (currentCard && !challengeActive && !biddingActive) {
+      nextRound();
+    } else {
+      dealCard();
+    }
+  });
+
+  bindClick("skipCardBtn", discardCard);
+
+  bindClick("wagerMinus", () => changeWager(-1));
+  bindClick("wagerPlus", () => changeWager(1));
+
+  bindClick("placeBidBtn", placeBid);
+  bindClick("passBidBtn", passBid);
+
+  bindClick("startTimerBtn", startTimer);
+  bindClick("pauseTimerBtn", pauseTimer);
+  bindClick("finishRoundBtn", () => {
+  if (!challengeActive) return;
+
+  stopClassicTimer();
+  updateTimerDisplay();
+
+  setText("timerMessage", "ROUND FINISHED!");
+  setButtonDisabled("startTimerBtn", true);
+  setButtonDisabled("pauseTimerBtn", true);
+  setButtonDisabled("finishRoundBtn", true);
+
+  showRoundScoreEntry();
+});
+
+  bindClick("challengeSuccessBtn", () => {
+    judgeChallenge(true);
+  });
+
+  bindClick("challengeFailedBtn", () => {
+    judgeChallenge(false);
+  });
+
+  bindClick("continueRoundBtn", nextRound);
+
+  bindClick("showScoreboardBtn", toggleScoreboard);
+  bindClick("closeScoreboardBtn", closeScoreboard);
+
+  bindClick("finishGameBtn", () => {
+    openModal(
+      "END THE GAME?",
+      "Are you ready to see the final scores and crown the winner?",
+      "END GAME",
+      finishGame,
+      "🏆"
+    );
+  });
+
+  bindClick("quitGameBtn", quitGame);
+  bindClick("playAgainBtn", playAgain);
+  bindClick("backToHomeBtn", backToHome);
+
+  const gameModal = getElement("gameModal");
+
+if (gameModal && !gameModal.dataset.actionsBound) {
+  gameModal.addEventListener("click", event => {
+    const button = event.target.closest("#modalConfirmBtn, #modalCancelBtn");
+
+    if (!button) return;
+
+    event.preventDefault();
+
+    if (button.id === "modalConfirmBtn") {
+      confirmModal();
+    } else {
+      closeModal();
+    }
+  });
+
+  gameModal.dataset.actionsBound = "true";
+}
+
+  bindClick("toggleMusicBtn", () => {
+    musicEnabled = !musicEnabled;
+
+    if (musicEnabled) {
+      startMusic();
+    } else {
+      stopMusic();
+    }
+
+    window.Sound?.setMusic?.(musicEnabled);
+    updateAudioButtons();
+  });
+
+  bindClick("toggleSfxBtn", () => {
+    sfxEnabled = !sfxEnabled;
+
+    window.Sound?.setSfx?.(sfxEnabled);
+    updateAudioButtons();
+  });
+
+  if (!document.body.dataset.escapeBound) {
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeModal();
+        closeScoreboard();
+      }
+    });
+
+    document.body.dataset.escapeBound = "true";
+  }
+}
+
+/* =========================================================
+   INITIALISE
+   ========================================================= */
+
+function initialiseGame() {
+  if (initialiseGame.hasRun) return;
+  initialiseGame.hasRun = true;
+
+  // Ensure no confirmation popup is visible when the game opens.
+  closeModal();
+
+  renderPlayerSetup();
+  updateAvatarPreview();
+  updateAudioButtons();
+
+  hideElement("biddingPanel");
+  hideElement("challengePanel");
+  hideElement("roundResultPanel");
+  hideElement("scoreboardPanel");
+
+  bindModeSelection();
+  setupChallengeRules();
+  installSwipeOptions();
+  bindEvents();
+
+  createSwipeModeScreen();
+  createChallengeCardsScreen();
+
+  showScreen("screenWelcome");
+
+  console.log(
+    "BET ON IT! ready. " +
+    TOTAL_CATEGORY_CARDS +
+    " category cards loaded across " +
+    Object.keys(ALL_CATEGORIES).length +
+    " themes."
+  );
+
+  if (TOTAL_CATEGORY_CARDS !== 1200) {
+    console.warn(
+      "Category library check: expected 1200 cards, found " +
+      TOTAL_CATEGORY_CARDS
+    );
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initialiseGame, {
+    once: true
+  });
+} else {
+  initialiseGame();
+}
+
+/* BET ON IT! — Classic presentation. No game state or controls are replaced. */
+;(() => {
+  function installClassicStyle() {
+    if (document.getElementById("classicQuickfireStyle")) return;
+    const style = document.createElement("style");
+    style.id = "classicQuickfireStyle";
+    style.textContent = `
+:is(#screenWelcome,#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenPlay,#screenCelebration) {
+  --ink:#10152c;
+  --gold:#ffd84d;
+  --soft:#c5d1ef;
+  --line:#435786;
+  --surface:linear-gradient(145deg,#202e54,#131b36);
+  --face:radial-gradient(ellipse at 50% 0%,#364984,transparent 72%),linear-gradient(140deg,#1b274b,#10152c);
+  --depth:0 7px 0 -2px #28355c,0 13px 0 -5px #17203e,0 16px 25px #07092466;
+  width:100%;max-width:500px;margin-inline:auto;padding-bottom:22px;
+}
+:is(#screenWelcome,#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenPlay,#screenCelebration) button {
+  border-radius:13px;min-width:0;overflow-wrap:anywhere;font-weight:900;
+}
+:is(#screenWelcome,#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenPlay,#screenCelebration) :is(button,input):focus-visible {
+  outline:3px solid #83dcff;outline-offset:2px;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-heading,.classic-rules-hero) {
+  background:var(--face);border:1px solid #657bb3;border-radius:21px;
+  box-shadow:var(--depth);padding:18px 12px;margin:8px 0 23px;text-align:center;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-heading,.classic-rules-hero) h1,
+#screenPlay :is(#roundScorePanel,#roundResultPanel) h2 {
+  font:italic 1000 clamp(23px,6.6vw,32px)/1.06 Arial;color:white;letter-spacing:-.8px;
+  text-transform:uppercase;text-shadow:none;margin:5px 0;text-wrap:balance;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-heading,.classic-rules-hero) h1::before,
+#screenPlay #roundScorePanel h2::before {content:"// ";color:var(--gold)}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.eyebrow,.classic-rules-eyebrow,.section-label,.winner-label) {
+  color:var(--gold);font-size:11px;letter-spacing:1.5px;font-weight:900;
+}
+:is(#screenPlayers,#screenOptions,#screenConfirm,#screenPlay) :is(.setup-panel,.options-panel,.confirmation-panel,.bidding-panel,#challengePanel,#roundScorePanel,#roundResultPanel,#scoreboardPanel) {
+  border:1px solid var(--line);border-radius:20px;background:var(--surface);
+  padding:clamp(11px,3.6vw,18px);box-shadow:0 8px 22px #07092444;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-actions,.celebration-actions) {gap:10px;margin-top:18px}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) :is(.screen-actions,.celebration-actions) .primary-btn,
+#screenPlay :is(#startTimerBtn,#nextCardBtn,#saveRoundScoreBtn,#continueNextRoundBtn,#placeBidBtn,#continueRoundBtn) {
+  min-height:50px;background:var(--gold);color:var(--ink);border:1px solid #ffeb95;
+  box-shadow:0 4px 0 #98701b;font-size:14px;letter-spacing:.4px;border-radius:13px;
+}
+:is(#screenRules,#screenPlayers,#screenOptions,#screenConfirm,#screenCelebration) .screen-actions .text-btn {
+  color:var(--soft);min-height:44px;margin:0 auto;
+}
+/* Menu and rules */
+#screenWelcome .welcome-content {padding:6px 0 18px}
+#screenWelcome .main-logo {max-height:clamp(112px,21svh,180px);object-fit:contain}
+#screenWelcome .welcome-tagline {color:var(--gold);box-shadow:none;margin:6px auto;letter-spacing:1.5px}
+#screenWelcome .welcome-description {margin:10px auto 16px;font-size:14px;color:var(--soft);line-height:1.45}
+#screenWelcome .game-mode-options {gap:13px;margin:16px 0}
+#screenWelcome .game-mode-option {
+  min-height:88px;padding:14px;gap:13px;border-radius:19px;background:var(--face);
+  border:1px solid #576d9f;box-shadow:0 5px 0 -1px #202c4c;
+}
+#screenWelcome .game-mode-option:is(.selected,:hover,:focus-visible) {border-color:var(--gold);box-shadow:0 5px 0 -1px #746138}
+#screenWelcome .game-mode-icon {background:#111a36;border:1px solid #5871ac;border-radius:14px}
+#screenWelcome .game-mode-info strong {color:white;font-size:clamp(16px,4.6vw,21px);font-style:italic}
+#screenWelcome .game-mode-info span,#screenRules .classic-rule-tile p,#screenRules .rule-content p {
+  font-size:13px;color:var(--soft);line-height:1.45;
+}
+#screenRules :is(.classic-rule-tile,.rule-card) {border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:13px}
+#screenRules :is(.classic-rule-number,.rule-number) {border-radius:10px;background:var(--gold);color:var(--ink)}
+#screenRules :is(.classic-rule-tile,.rule-content) h3 {color:white;font-size:14px}
+#screenRules :is(.classic-golden-rule,.rules-note) {background:linear-gradient(115deg,#403726,#1b203b);border:1px solid #977834;border-radius:16px}
+/* Setup, themes and confirmation */
+#screenPlayers :is(.mode-btn,.player-count-btn),#screenOptions .classic-theme-btn,
+#screenConfirm .confirmation-item,#screenPlay .player-turn-choices button {
+  background:#141e3b;border:1px solid var(--line);color:#e4ebff;box-shadow:none;border-radius:13px;
+  min-height:44px;font-size:13px;
+}
+#screenPlayers .mode-btn {min-height:76px}
+#screenOptions .classic-theme-btn {min-height:54px}
+#screenPlayers :is(.mode-btn,.player-count-btn).selected,#screenOptions .classic-theme-btn.selected,
+#screenPlay .player-turn-choices button:is(:hover,:focus-visible) {
+  color:var(--gold);border-color:var(--gold);background:#373142;box-shadow:inset 0 0 0 1px #ffd84d44;
+}
+#screenPlayers #playerSetupList .player-setup-item,#screenConfirm .confirm-player {
+  border-radius:14px;border:1px solid #405583;background:#121b34;padding:9px;overflow-wrap:anywhere;font-size:14px;
+}
+#screenPlayers #playerSetupList .player-name-field {font-size:16px;min-height:44px;background:#0d152c;border-radius:10px}
+#screenPlayers #playerSetupList .player-setup-avatar,#screenConfirm .confirm-player-avatar {
+  border-radius:12px;background:#293e70;border:1px solid #526ba4;object-fit:contain;
+}
+#screenConfirm .confirmation-players {border-radius:16px;background:var(--face);border-color:#576fa6}
+#screenConfirm .confirmation-label {color:var(--soft);font-size:10px}
+#screenConfirm .confirmation-item > strong {font-size:14px;color:var(--gold)}
+/* Draw, bid and play */
+#screenPlay .game-header {background:#131c36;border:1px solid var(--line);border-radius:16px;padding:10px;gap:8px}
+#screenPlay #roundDisplay {font:bold italic 15px Arial;color:var(--gold)}
+#screenPlay :is(#showScoreboardBtn,#skipCardBtn,#pauseTimerBtn,#passBidBtn,.player-turn-btn) {
+  color:#e4ebff;background:#202e54;border:1px solid #576fa6;min-height:44px;box-shadow:none;
+}
+#screenPlay .classic-choice-card {background:var(--face);border:1px solid var(--choice-accent);border-radius:17px;
+  box-shadow:0 6px 0 -2px #27365f;min-height:clamp(148px,23svh,208px);padding:15px 4px}
+#screenPlay .choice-medium {--choice-accent:#ffba67}
+#screenPlay .choice-hard {--choice-accent:#ff8799}
+#screenPlay .classic-choice-card strong {color:var(--choice-accent);text-shadow:0 0 18px #ffffff25}
+#screenPlay .classic-choice-card span:last-child {font-size:clamp(10px,2.8vw,13px);letter-spacing:.4px}
+#screenPlay #cardStackContainer {height:auto;margin-bottom:18px}
+#screenPlay #activeCard {
+  height:auto;min-height:clamp(235px,35svh,350px);padding:18px;border:1px solid #657bb3;
+  background:var(--face);border-radius:24px;box-shadow:var(--depth);text-align:center;
+}
+#screenPlay .card-shadow {border-radius:22px}
+#screenPlay #categoryDisplay {
+  color:white;font:900 clamp(24px,7vw,36px)/1.12 Arial;letter-spacing:-.7px;
+  text-transform:uppercase;text-wrap:balance;overflow-wrap:anywhere;text-shadow:none;
+}
+#screenPlay #categoryBadge {
+  color:var(--level-color,var(--gold));background:#10152ccc;border:1px solid currentColor;
+  font:bold 11px/1.35 Arial;letter-spacing:1px;max-width:100%;padding:6px 11px;border-radius:22px;
+}
+#screenPlay :is(#cardInstruction,#cardHint,#bidStatus,#currentBidText) {color:var(--soft);font-size:12px;overflow-wrap:anywhere}
+#screenPlay #wagerDisplay {color:var(--gold);font-variant-numeric:tabular-nums}
+#screenPlay .wager-adjust button {min-height:44px;min-width:44px;background:#15213e;border:1px solid #637cb3;color:var(--gold)}
+#screenPlay .player-turn-choices button {overflow-wrap:anywhere;padding:12px}
+#screenPlay.challenge-live-layout #cardStackContainer {height:auto;min-height:116px;margin-bottom:7px}
+#screenPlay.challenge-live-layout #activeCard {min-height:116px;height:auto;padding:14px}
+#screenPlay.challenge-live-layout #categoryDisplay {font-size:clamp(20px,5.7vw,28px)}
+#screenPlay #challengePanel {background:var(--face);border-color:#657bb3;box-shadow:var(--depth);margin-bottom:18px}
+#screenPlay #challengePlayerName {color:white;font-size:clamp(20px,6vw,28px);overflow-wrap:anywhere}
+#screenPlay #timerDisplay {
+  display:block;width:100%;height:auto;min-height:0;max-width:none;min-width:0;margin:12px auto 6px;padding:0 0 19px;
+  position:relative;background:none;border:none;border-radius:0;box-shadow:none;text-shadow:none;
+  color:var(--clock-color,var(--gold));font:900 clamp(46px,12vw,66px)/1 Arial;
+  font-variant-numeric:tabular-nums;text-align:center;animation:none;
+}
+#screenPlay #timerDisplay::before,#screenPlay #timerDisplay::after {
+  content:"";position:absolute;bottom:0;left:0;width:100%;height:9px;border-radius:10px;background:#394260;pointer-events:none;
+}
+#screenPlay #timerDisplay::after {background:currentColor;transform-origin:left;transform:scaleX(var(--fraction,1));transition:transform .18s linear}
+#screenPlay #timerDisplay[data-reset]::after {transition:none}
+#screenPlay #finishRoundBtn:enabled {background:#ff8495;color:#21162c;border-color:#ffafbb;box-shadow:none}
+#screenPlay :is(#challengeSuccessBtn,#challengeFailedBtn) {min-height:48px}
+/* Round results, standings and winner */
+#screenPlay :is(#roundScorePanel,#roundResultPanel) {background:var(--face);text-align:center;overflow-wrap:anywhere}
+#screenPlay #roundScorePanel input {min-height:60px;margin:14px auto;border:1px solid var(--gold);box-shadow:none}
+#screenPlay #roundScorePanel .quick-score-btn {
+  min-height:44px;min-width:0;background:#141e3b;color:#70e8bc;border:1px solid #429f89;box-shadow:none;font-size:17px;
+}
+#screenPlay #roundScorePanel .score-total-display {background:#101a35;border:1px solid var(--line);margin:16px auto}
+#screenPlay #roundPointsChange.points-negative {color:#ff8799}
+#screenPlay #scoreboardPanel .score-player,#screenCelebration #finalStandingsList > * {
+  background:#141e3b;border:1px solid var(--line);border-radius:13px;min-height:46px;
+  padding:11px 13px;color:#f3f6ff;overflow-wrap:anywhere;font-size:14px;
+}
+#screenPlay #scoreboardPanel .score-name {min-width:0;white-space:normal;overflow-wrap:anywhere}
+#screenPlay #scoreboardPanel .score-value {color:var(--gold);font-variant-numeric:tabular-nums}
+#screenPlay #scoreboardPanel .score-player.rank-1,#screenCelebration #finalStandingsList > :first-child {
+  border-color:var(--gold);background:linear-gradient(115deg,#413622,#232747);color:var(--gold);
+}
+#screenPlay #scoreboardPanel .score-player.rank-2,#screenCelebration #finalStandingsList > :nth-child(2) {border-color:#aabde0}
+#screenPlay #scoreboardPanel .score-player.rank-3,#screenCelebration #finalStandingsList > :nth-child(3) {border-color:#bc855c}
+#screenCelebration .winner-card {
+  padding:24px 16px;border-radius:24px;border:1px solid #ffd84d;
+  background:radial-gradient(ellipse at 50% 0%,#ffd84d2e,transparent 62%),var(--face);
+  box-shadow:var(--depth);margin:16px auto 26px;
+}
+#screenCelebration .winner-trophy {font-size:clamp(48px,15vw,72px);filter:drop-shadow(0 5px 12px #ffd84d44)}
+#screenCelebration #winnerName {color:white;font:italic 1000 clamp(28px,8vw,42px)/1.08 Arial;overflow-wrap:anywhere}
+#screenCelebration #winnerScore {color:var(--gold);font-size:23px}
+#screenCelebration .celebration-actions button {min-height:48px}
+@media(max-width:360px){
+  #screenPlayers .player-count-buttons {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #screenRules .classic-rules-grid {grid-template-columns:1fr}
+  #screenPlay .classic-card-picker {gap:6px}
+  #screenWelcome .game-mode-option {padding:10px;gap:8px}
+}
+    `;
+    document.head.appendChild(style);
+
+    // Mirror the existing readouts. The game remains the only source of time and difficulty.
+    function mirror(id, paint) {
+      const node = document.getElementById(id);
+      if (!node) return;
+      const refresh = () => paint(node, node.textContent.trim());
+      refresh();
+      new MutationObserver(refresh).observe(node, {childList:true, characterData:true, subtree:true});
+    }
+    mirror("categoryBadge", (node, text) => {
+      const level = text.split("·").pop().trim().toUpperCase();
+      const colour = LEVEL_COLOURS[DIFFICULTIES.find(d=>d.toUpperCase()===level)];
+      node.style.setProperty("--level-color", colour || "#ffd84d");
+    });
+    mirror("timerDisplay", (node, text) => {
+      const seconds = Number(text);
+      if (!Number.isFinite(seconds) || duration <= 0) return;
+      const limit=roundSeconds(duration,classicSpecial);
+      node.toggleAttribute("data-reset", seconds >= limit);
+      node.style.setProperty("--fraction", String(Math.max(0, Math.min(1, seconds / limit))));
+      node.style.setProperty("--clock-color", seconds <= 5 ? "#ff6478" : seconds <= 10 ? "#ff9b45" : "#ffd84d");
+    });
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", installClassicStyle, {once:true});
+  } else {
+    installClassicStyle();
+  }
+})();
