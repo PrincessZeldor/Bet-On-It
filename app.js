@@ -2974,10 +2974,10 @@ bindClick("challengeRulesBackBtn", () => {
 });
 
 
-  bindClick("modeSoloBtn", () => setGameMode("solo"));
+    bindClick("modeSoloBtn", () => setGameMode("solo"));
   bindClick("modeGroupBtn", () => setGameMode("group"));
 
-     document.querySelectorAll(".player-count-btn").forEach(button => {
+  document.querySelectorAll(".player-count-btn").forEach(button => {
     if (button.dataset.countBound === "true") return;
 
     button.addEventListener("click", () => {
@@ -2989,9 +2989,6 @@ bindClick("challengeRulesBackBtn", () => {
 
     button.dataset.countBound = "true";
   });
-
-  playerCountSelect.dataset.countBound = "true";
-}
 
   bindClick("addPlayerBtn", addPlayer);
 
