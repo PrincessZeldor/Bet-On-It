@@ -1975,14 +1975,17 @@ function populateSwipeThemeSelect() {
 /* =========================================================
    SWIPE MODE — DECK AND CARDS
    ========================================================= */
-
 function buildSwipeDeck() {
-  swipeDeck = shuffleArray(getAvailableCategories(swipeSelectedTheme));
+  swipeSelectedTheme = "ALL";
+
+  swipeDeck = shuffleArray(
+    Object.values(ALL_CATEGORIES).flat()
+  );
+
   swipeCurrentCard = null;
   swipeCardRevealed = false;
   swipeCardCount = 0;
 }
-
 function changeSwipeTheme(theme) {
   if (theme !== "ALL" && !ALL_CATEGORIES[theme]) {
     theme = "ALL";
