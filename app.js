@@ -733,6 +733,7 @@ function categoryKey(card) {
   return card.theme + "::" + card.category;
 }
 
+
 function createAdvancedOptions() {
   const optionsPanel = getElement("screenOptions")
     ?.querySelector(".options-panel");
@@ -756,50 +757,49 @@ function createAdvancedOptions() {
 
   panel.innerHTML = `
     <div class="advanced-option-block">
-      <label class="section-label" for="classicCategorySelect">
-        CHOOSE YOUR THEME
+      <label class="section-label">
+        CHOOSE YOUR CATEGORY THEME
       </label>
+
       <p class="option-description">
-        Choose a theme. You'll pick a difficulty each round.
+        Pick the topics you'd like to play.
       </p>
-      <select id="classicCategorySelect"
-        class="swipe-category-select"></select>
+
+      <div id="classicThemeButtons" class="classic-theme-grid"></div>
     </div>
-    <div id="deckSelectionSummary"
-      class="deck-selection-summary"></div>
   `;
 
   renderAdvancedOptions();
-  bindAdvancedOptions();
 }
 
 function renderAdvancedOptions() {
-  const select = getElement("classicCategorySelect");
-  if (!select) return;
+  const grid = getElement("classicThemeButtons");
+  if (!grid) return;
 
-  select.innerHTML = "";
+  grid.innerHTML = "";
 
   Object.keys(ALL_CATEGORIES).forEach(theme => {
-    const option = document.createElement("option");
-    option.value = theme;
-    option.textContent = theme;
-    select.appendChild(option);
-  });
+    const button = document.createElement("button");
 
-  select.value = selectedThemes[0] || Object.keys(ALL_CATEGORIES)[0];
-  selectedThemes = [select.value];
-  updateDeckSelectionSummary();
-}
+    button.type = "button";
+    button.className = "classic-theme-btn";
+    button.textContent = theme;
+    button.dataset.theme = theme;
 
-function bindAdvancedOptions() {
-  const select = getElement("classicCategorySelect");
-  if (!select) return;
+    button.classList.toggle(
+      "selected",
+      selectedThemes[0] === theme
+    );
 
-  select.addEventListener("change", () => {
-    selectedThemes = [select.value];
-    selectedIndividualCategories = [];
-    updateDeckSelectionSummary();
-    playSound("select");
+    button.addEventListener("click", () => {
+      selectedThemes = [theme];
+      selectedIndividualCategories = [];
+
+      renderAdvancedOptions();
+      playSound("select");
+    });
+
+    grid.appendChild(button);
   });
 }
 
@@ -807,13 +807,6 @@ function getFilteredCategories() {
   return ALL_CATEGORIES[selectedThemes[0]] || [];
 }
 
-function updateDeckSelectionSummary() {
-  const count = getFilteredCategories().length;
-  setText(
-    "deckSelectionSummary",
-    count + " CARDS AVAILABLE · ALL DIFFICULTIES"
-  );
-}
 /* =========================================================
    LEGACY OPTIONS SUPPORT
    ========================================================= */
