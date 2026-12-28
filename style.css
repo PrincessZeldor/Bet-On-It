@@ -4066,3 +4066,223 @@ select option {
 .player-count-btn:active {
   transform: scale(0.96);
 }
+
+/* =========================================
+   BET ON IT — PLAYER SETUP ARCADE DESIGN
+   ========================================= */
+
+#screenPlayers {
+  padding-bottom: 18px;
+}
+
+#screenPlayers .screen-heading {
+  padding: 20px 12px;
+  margin: 0 0 16px;
+  border: 1px solid #39466d;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 0%, #394777 0%, transparent 70%),
+    linear-gradient(145deg, #20294a, #11172f);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+#screenPlayers .eyebrow {
+  color: #ffd84d;
+  letter-spacing: 3px;
+}
+
+#screenPlayers .screen-heading h1 {
+  color: #ffffff;
+  font-size: clamp(27px, 7vw, 38px);
+  font-weight: 1000;
+  letter-spacing: -1px;
+}
+
+#screenPlayers .screen-heading p {
+  color: #c3cbe1;
+  font-size: 12px;
+}
+
+#screenPlayers .setup-panel {
+  padding: 15px;
+  border: 1px solid #394568;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #20294a, #151b34);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+#screenPlayers .setup-section {
+  margin-bottom: 20px;
+}
+
+#screenPlayers .section-label {
+  color: #ffd84d;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.7px;
+}
+
+/* GAME MODE CARDS */
+
+#screenPlayers .mode-options {
+  gap: 11px;
+}
+
+#screenPlayers .mode-btn {
+  min-height: 91px;
+  gap: 8px;
+  border: 1px solid #394568;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #252e50, #171d38);
+  color: #c3cbe1;
+  font-size: 11px;
+  font-weight: 900;
+  transition: 0.18s ease;
+}
+
+#screenPlayers .mode-icon {
+  font-size: 29px;
+}
+
+#screenPlayers .mode-btn.selected {
+  border: 2px solid #ffd84d;
+  background: linear-gradient(145deg, #40391f, #29243a);
+  color: #ffd84d;
+  box-shadow: 0 0 15px rgba(255, 216, 77, 0.15);
+}
+
+/* PLAYER COUNT BUTTONS */
+
+#screenPlayers .player-count-buttons {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+#screenPlayers .player-count-btn {
+  min-height: 46px;
+  border: 1px solid #394568;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #252e50, #171d38);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  transition: 0.15s ease;
+}
+
+#screenPlayers .player-count-btn.selected {
+  border: 2px solid #ffd84d;
+  background: #ffd84d;
+  color: #171d38;
+  box-shadow: 0 0 12px rgba(255, 216, 77, 0.2);
+}
+
+#screenPlayers .player-count-btn:active,
+#screenPlayers .mode-btn:active {
+  transform: scale(0.97);
+}
+
+/* PLAYER NAME CARDS */
+
+#screenPlayers .player-list-heading {
+  margin-bottom: 11px;
+}
+
+#screenPlayers .player-count {
+  color: #ffd84d;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+#playerSetupList {
+  display: grid;
+  gap: 10px;
+}
+
+#playerSetupList .player-setup-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  padding: 11px;
+  border: 1px solid #394568;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #252e50, #171d38);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+#playerSetupList .player-setup-avatar {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  padding: 3px;
+  border: 1px solid #6b5d35;
+  border-radius: 11px;
+  background: #30334d;
+  object-fit: contain;
+}
+
+#playerSetupList .player-setup-name {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  color: #ffd84d;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#playerSetupList .player-name-field {
+  width: 100%;
+  min-width: 0;
+  height: 40px;
+  padding: 9px 11px;
+  border: 1px solid #465273;
+  border-radius: 8px;
+  outline: none;
+  background: #11172f;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+#playerSetupList .player-name-field:focus {
+  border-color: #ffd84d;
+  box-shadow: 0 0 0 2px rgba(255, 216, 77, 0.12);
+}
+
+#playerSetupList .player-name-field::placeholder {
+  color: #858da9;
+}
+
+/* CONTINUE AND BACK */
+
+#screenPlayers .screen-actions {
+  margin-top: 17px;
+}
+
+#screenPlayers .screen-actions .primary-btn {
+  width: 100%;
+  min-height: 53px;
+  border-radius: 11px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+#screenPlayers .screen-actions .text-btn {
+  margin-top: 9px;
+}
+
+@media (max-width: 340px) {
+  #screenPlayers .setup-panel {
+    padding: 11px;
+  }
+
+  #playerSetupList .player-setup-avatar {
+    flex-basis: 41px;
+    width: 41px;
+    height: 41px;
+  }
+}
+
