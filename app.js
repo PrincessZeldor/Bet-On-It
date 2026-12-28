@@ -3243,7 +3243,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.1.0</div>
+  <div class="party-version">BET ON IT! · v3.2.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3303,7 +3303,7 @@ function partyPanelOpen(which){
   setText("partyHeading",{guide:"How to play",settings:"Settings",library:"Card library"}[which]);
   if(which==="library")partyLibrary();
   if(which==="guide"){
-    content.innerHTML=`<h3>Classic</h3><p>Sit in player order. Player 1 passes left to Player 2 for the first round. The phone moves left each round. Pick a difficulty. Bid aloud on how many different answers you can name. Select the highest bidder, enter the bid and tap Bet On It. A judge counts valid answers.</p>
+    content.innerHTML=`<h3>Classic</h3><p>Sit in player order. Player 1 hosts first. Everyone gets a guide on their first turn. The phone moves left each round. Pick a difficulty. Bid aloud on how many different answers you can name. Select the highest bidder, enter the bid and tap Bet On It. A judge counts valid answers.</p>
       <p>Easy +2, Medium +3, Hard +4, Extreme +5. A miss costs 1 on Easy or Medium and 2 on Hard or Extreme. Five extra answers earn +1. Specials can change the stakes. The winning score scales with group size. Tied leaders play sudden death.</p>
       <h3>Beat the Bet</h3><p>Pass the phone. Accept for +2 or −1, or take a tougher bet for +4 or −2. The countdown reveals the category. Count distinct answers aloud. Swipe right for success or left for failure. Highest score after equal turns wins. Tied players share the win.</p>
       <h3>Quickfire</h3><p>Play freely. Start the timer only if you want it. Swipe either way to move on. Undo brings back the last card.</p>
@@ -3610,7 +3610,7 @@ function prepareCallout(index){
       ${editable?'<button type="button" id="editBidPlayer">← Change player</button>':""}
     </div>`;
   setText("bidName",players[index].name);
-  const judge=classicHost()===players[index]?"Give the phone to another player to count. ":"Keep the phone to count. ";
+  const judge=players.length===1?"Count your answers. ":classicHost()===players[index]?"Give the phone to another player to count. ":"Keep the phone to count. ";
   setText("judgeTip",(automaticClassic()?judge:"")+"Tap Bet On It to start the countdown.");
   const hint=bidMatchHint(index);
   setText("bidMatch",hint);
@@ -3625,10 +3625,12 @@ function prepareCallout(index){
     const str=String(field.value).trim();
     return /^\d+$/.test(str)&&Number.isSafeInteger(Number(str))?Number(str):0;
   }
+  teach("bid","playerTurnPanel",fixed?"Check the winning bid":"Enter the bid","",true);
   function refresh(){
     minus.disabled=fixed||value()<=1;
     plus.disabled=fixed||value()>=Number.MAX_SAFE_INTEGER;
     panel.dataset.bidReady=String(value()>0);
+    teachBid(index,value()>0);
     field.setAttribute("aria-invalid","false");
     setText("bidProblem","");
   }
@@ -3660,7 +3662,7 @@ function prepareCallout(index){
     }
     launchCallout(index,n);
   });
-  panel.scrollIntoView?.({block:"nearest"});
+  if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
 }
 
 function cancelCallout(){
@@ -3907,7 +3909,8 @@ function settleRound(panel){
   if(matchEnded||tieRun)return;
   glowCue("resultPoints",result.hit?"#67efbd":"#ff718c");
   pulseDevice(result.hit?12:45);
-  panel.scrollIntoView?.({block:"nearest"});
+  teachNext();
+  if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
 }
 const scoringCSS=`
 #screenOptions #classicScoring {width:100%;border-radius:12px;background:#142143;color:white;font:bold 16px Arial;padding:12px;margin-bottom:8px;border:1px solid #6176aa}
@@ -4892,6 +4895,10 @@ function updateMemoryTask(){
   const study=challengeModeTimeLeft>challengeModeDuration-6;
   if(getElement("ccCheck").hidden!==study){
     getElement("ccCheck").hidden=study;
+    if(!study && lesson?.step?.stage==="attempt"){
+      lesson.step.heading.textContent="Recite the list";
+      lesson.step.copy.textContent="Tap Check List to stop the clock and compare your answer.";
+    }
     setText("ccTask",study?challengeCurrentCard.task:"Recite the list from memory. Checking ends the timer.");
   }
 }
@@ -4905,7 +4912,7 @@ function restoreBeatPlayers(){
 }
 // Classic and Beat the Bet share the timed task panel. The game that owns
 // the turn also owns its score, end condition and next player.
-let wildClassic=false, wildSeat=0, wildPool=[], beatPool=[], beatTurn=null;
+let wildClassic=false, wildPool=[], beatPool=[], beatTurn=null;
 let beatRounds=5, beatSeconds=30;
 const frequency={classic:10,quick:10,challenge:10};
 function wildOptions(mode){
@@ -4981,6 +4988,10 @@ function offerTurn(){
   if(!pauseState)playSound("select");
   window.scrollTo(0,0);
   getElement("passReady").focus({preventScroll:true});
+  startLesson(wildClassic?roundNum:challengeCardIndex,t.i);
+  teach("offer","passReady",wildClassic?"Take the challenge?":"Choose your bet",
+    wildClassic?"Tap Take it to play after 3 seconds. Pass to pick a regular card instead.":
+    "Tap Accept to play, or Double down for "+(t.wild?"half the time":"a higher target")+" and twice the stakes. The card appears after 3 seconds.");
   if(t.wild)announce("Wild challenge",t.card.type,(secret?"Only the player should see the screen. ":"")+t.card.instruction+(wildClassic?" Take it or pass.":" Double down for half the time."));
   else if(t.modifier)announce("Special card",t.modifier,{
     Lightning:"The clock is cut in half. Your target is already adjusted.",
@@ -4996,6 +5007,7 @@ function commitBet(double){
   t.target=double?t.raised:t.base;
   if(double && t.wild)challengeModeDuration=Math.ceil(beatSeconds/2);
   setText("passTarget",t.wild?"Wild challenge · "+challengeModeDuration+"s":"Name "+t.target+" in "+challengeModeDuration+"s");
+  clearStep();
   startReady();
 }
 function showChallengeCard(){
@@ -5022,11 +5034,13 @@ function showChallengeCard(){
   void card.offsetWidth;
   card.classList.add("cc-enter");
   resetChallengeModeTimer();
+  teachChallenge();
 }
 function startChallengeCardsMode(){
   if(!players.length)return;
   stopAllTimers();
   activePlayMode="challenge";
+  resetTutorial();
   challengeFinished=wildClassic=false;
   beatRounds=Number(getElement("beatRounds").value);
   beatSeconds=Number(getElement("beatSeconds").value)||30;
@@ -5039,10 +5053,11 @@ function startChallengeCardsMode(){
 }
 function tryClassicWild(){
   if(Math.random()*100>=frequency[quickClassicSnapshot?"quick":"classic"])return false;
+  handedRound=roundNum; // The Wild offer already names this host.
   wildClassic=true;
   challengeFinished=false;
   activePlayMode="challenge";
-  beatTurn={i:wildSeat++%players.length,card:drawWild("classic"),wild:true,base:0,raised:0,modifier:"",double:false,target:0};
+  beatTurn={i:(roundNum-1)%players.length,card:drawWild("classic"),wild:true,base:0,raised:0,modifier:"",double:false,target:0};
   showScreen("screenChallengeCards");
   offerTurn();
   return true;
@@ -5061,6 +5076,7 @@ function returnToClassic(played){
 }
 function judgeChallengeCard(success){
   if(pauseState||activePlayMode!=="challenge"||challengeFinished||!challengeCurrentCard||challengeCardJudged)return;
+  clearStep();
   challengeCardJudged=true;
   stopChallengeModeTimer();
   const t=beatTurn,player=players[t.i];
@@ -5130,7 +5146,7 @@ function bindResultSwipe(){
 let notice, handedRound=0;
 function installGuide(){
   const css=document.createElement("style");
-  css.textContent=guideCSS;
+  css.textContent=guideCSS+tutorialCSS;
   document.head.appendChild(css);
   notice=document.createElement("dialog");
   notice.id="turnNotice";
@@ -5140,7 +5156,7 @@ function installGuide(){
     <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button>`;
   document.body.appendChild(notice);
   notice.oncancel=e=>e.preventDefault();
-  bindClick("noticeOK",()=>notice.close());
+  bindClick("noticeOK",()=>{notice.close();focusLesson();});
 }
 function announce(label,title,detail,button="Got it"){
   if(!notice?.showModal || notice.open)return;
@@ -5153,16 +5169,17 @@ function announce(label,title,detail,button="Got it"){
   notice.scrollTop=0;
 }
 function classicHost(){
-  return players[roundNum%players.length];
+  return players[(roundNum-1)%players.length];
 }
 function passClassic(){
+  startLesson(roundNum,(roundNum-1)%players.length);
   const host=classicHost();
   setText("cardHint",host.name+" · Pick one difficulty");
   if(players.length<2||handedRound===roundNum)return;
   handedRound=roundNum;
   window.scrollTo(0,0);
-  announce("Round "+roundNum+" · Pass the phone left",host.name,
-    "You’re running this round. Pick a difficulty, read the card aloud and ask everyone to bid. You can bid too.",
+  announce(roundNum===1?"Round 1 · First host":"Round "+roundNum+" · Pass the phone left",host.name,
+    lesson?.on?"You’re in charge. Follow the guide as you play. You can bid too.":"Your turn to host. Pick a difficulty and read the card aloud.",
     "I've got the phone");
 }
 function specialText(s,swipe){
@@ -5234,7 +5251,7 @@ body #screenPlay #cardInstruction,#screenSwipe #quickHelp,#screenChallengeCards 
 #screenSwipe #quickHelp{margin:0 auto 14px}
 body #screenPlay #playerTurnPanel .special-banner,body #screenPlay #liveSpecial .special-banner,body #screenSwipe #swipeSpecial .special-banner,#screenChallengeCards #offerRule:not(:empty){border:2px solid #ffdc61;background:#372345;color:#fff4cf;border-radius:14px;padding:12px;text-align:center;font:700 16px/1.35 Arial}
 #screenPlay #playerTurnPanel .special-banner strong,#screenSwipe #swipeSpecial strong{font-size:20px}
-body .screen :is(#playerTurnChoices,#specialChoices):not(:empty),body .screen :is(#specialValue,#bidTarget,#addAnswer,#callBid,#passReady,#continueNextRoundBtn,#swipeStartTimerBtn,#ccCheck,#specialSubmit,#saveRoundScoreBtn):enabled:not([hidden]){outline:2px solid #ffdf7d;outline-offset:3px;border-radius:13px}
+
 body .screen :is(#playerTurnChoices,#specialChoices):not(:empty){padding:7px;margin:10px 0}
 body .screen #playerTurnPanel:has(#bidTarget[aria-invalid=true]) #bidTarget{outline-color:#ff7184}
 #screenPlay #playerTurnPanel[data-bid-ready="false"] #callBid,#screenPlay #playerTurnPanel[data-bid-ready="true"] #bidTarget{outline:none}
@@ -5249,6 +5266,155 @@ body #screenChallengeCards #offerRule:empty{display:none}
 @keyframes noticeIn{from{transform:translateY(12px) scale(.96);opacity:.3}}
 body.party-still #turnNotice[open]{animation:none}
 `;
+
+"use strict";
+// A seat owns the tutorial, regardless of who wins the bid. There is no
+// stored preference. A rematch with exactly the same roster is a fresh game.
+let lesson=null;
+function resetTutorial(){
+  clearStep();
+  lesson={seen:new Set(),turn:null,seat:null,on:false,step:null};
+}
+function clearStep(){
+  const step=lesson?.step;
+  if(!step)return;
+  delete step.screen.dataset.lesson;
+  step.coach.remove?.();
+  step.toggle.remove?.();
+  lesson.step=null;
+}
+function startLesson(turn,seat){
+  if(!lesson || lesson.turn===turn)return; // Redraw or decline a Wild.
+  clearStep();
+  lesson.turn=turn;
+  lesson.seat=seat;
+  lesson.on=!lesson.seen.has(seat);
+  lesson.seen.add(seat);
+}
+// Use the real controls. No imitation buttons, practice scores or Next taps.
+// Reopening help picks up at the active decision without replaying an action.
+function teach(stage,anchor,title,tip,card=false){
+  if(!lesson)return;
+  const screen=getElement(musicScreen),target=getElement(anchor);
+  if(!target||!screen)return;
+  clearStep();
+  const coach=document.createElement("aside");
+  coach.className="turn-coach";
+  coach.setAttribute("role","status");
+  coach.setAttribute("aria-live","polite");
+  coach.setAttribute("aria-atomic","true");
+  coach.tabIndex=-1;
+  const label=document.createElement("small");
+  const who=lesson.seat==="quick"?"Quickfire":players[lesson.seat]?.name;
+  label.textContent=who+" · Turn guide";
+  const heading=document.createElement("strong");
+  heading.textContent=title;
+  const copy=document.createElement("span");
+  copy.textContent=tip;
+  coach.append(label,heading,copy);
+  if(card){
+    const subject=document.createElement("b");
+    subject.textContent=currentCard.category;
+    const rule=document.createElement("span");
+    rule.textContent=explain(currentCard);
+    const badge=document.createElement("small");
+    badge.textContent=currentCard.difficulty+" · "+roundSeconds(duration,classicSpecial)+" sec";
+    coach.dataset.difficulty=currentCard.difficulty;
+    coach.append(badge,subject,rule);
+  }
+  const toggle=document.createElement("button");
+  toggle.type="button";
+  toggle.className="turn-help";
+  const step=lesson.step={screen,target,stage,coach,toggle,heading,copy};
+  toggle.onclick=()=>{
+    if(lesson?.step!==step)return;
+    lesson.on=!lesson.on;
+    renderLesson(true);
+  };
+  screen.appendChild(toggle);
+  renderLesson(false);
+}
+function renderLesson(fromButton){
+  const {screen,target,stage,coach,toggle}=lesson.step;
+  toggle.textContent=lesson.on?"Hide tutorial":"?  Show tutorial for this turn";
+  toggle.setAttribute("aria-expanded",String(lesson.on));
+  if(lesson.on){
+    screen.dataset.lesson=stage;
+    target.before?.(coach);
+    if(!notice?.open)focusLesson();
+  }else{
+    delete screen.dataset.lesson;
+    coach.remove?.();
+    if(fromButton)target.scrollIntoView?.({block:"center"});
+  }
+}
+function focusLesson(){
+  if(!lesson?.on||!lesson.step)return;
+  const {coach,screen}=lesson.step;
+  if(screen!==getElement(musicScreen))return;
+  const focus=lesson.step.stage==="quick"?lesson.step.target:coach;
+  focus.focus?.({preventScroll:true});
+  if(lesson.step.stage==="offer"){
+    getElement("handover").scrollIntoView?.({block:"nearest"});
+    return;
+  }
+  const box=coach.getBoundingClientRect?.();
+  if(box&&(box.top<0||box.bottom>window.innerHeight*.45))
+    coach.scrollIntoView({block:"start",behavior:"instant"});
+}
+function teachBid(index,ready){
+  const step=lesson?.step;
+  if(step?.stage!=="bid"||step.ready===ready)return;
+  step.ready=ready;
+  const solo=players.length===1;
+  step.heading.textContent=ready?"Start the countdown":solo?"Choose a target":"Enter "+players[index].name+"’s bid";
+  const count=automaticClassic()?(solo?"Tap once for each answer. ":classicHost()===players[index]?
+    "Hand the phone to someone else to count. ":"Keep the phone to count. "):"Keep count aloud. ";
+  step.copy.textContent=ready?count+"Tap Bet On It when ready.": "Type how many answers "+(solo?"you promise.":"they promised.")+" Use + or − to adjust.";
+}
+function teachChallenge(done=false){
+  const t=beatTurn;
+  if(!t)return;
+  const title=done?"How did it go?":t.wild?"Do the challenge":"Name "+t.target+" before time runs out";
+  const tip=done?"Tap Success if you did it or Failed if you missed.":t.card.memory?
+    "Study the list for 6 seconds. Recite it, then tap Check List.":t.card.secret?
+    "Hide the screen. When the group guesses, tap Success.":"When you finish, tap Success or Failed below the card.";
+  teach(done?"judge":"attempt",done?"ccDecision":"ccCard",title,tip);
+}
+function teachQuick(){
+  teach("quick","swipeActiveCard",swipeTurnComplete?"Next card":swipeTimerRunning?"Call out your answers":"Read the card aloud",
+    swipeTurnComplete?"Swipe left or right to keep playing.":swipeTimerRunning?
+    "Tap End Timer to stop early or swipe for a new card.":"Tap Start Timer if you want a clock. Swipe either way for the next card.");
+}
+const tutorialCSS=`
+/* Keep the guide in the document flow, clear of the phone keyboard and swipe gestures. */
+body .screen .turn-coach{display:block;box-sizing:border-box;width:100%;max-width:600px;margin:10px auto 14px;padding:14px 16px;text-align:left;letter-spacing:0;color:white;text-transform:none;border:1px solid #ffda6877;border-left:5px solid #ffda62;border-radius:16px;background:linear-gradient(115deg,#293456,#151e3d);outline:none;scroll-margin-top:10px;overflow-wrap:anywhere;grid-column:1/-1}
+body .screen .turn-coach small{display:block;font:800 12px/1.3 Arial;letter-spacing:1px;text-transform:uppercase;color:#ffdc69}
+body .screen .turn-coach strong{display:block;font:900 clamp(19px,5vw,24px)/1.16 Arial;margin:5px 0;color:white}
+body .screen .turn-coach span{display:block;color:#e0e9ff;font:500 16px/1.32 Arial}
+body .screen .turn-coach small:nth-of-type(2){margin-top:10px;border-top:1px solid #ffffff30;padding-top:9px;color:var(--rim,#ffdc69)}
+body .screen .turn-coach b{display:block;font:900 18px/1.25 Arial;color:white;margin:4px 0 3px}
+body .screen button.turn-help{display:block;box-sizing:border-box;min-height:44px;width:fit-content;max-width:100%;margin:14px auto max(8px,env(safe-area-inset-bottom));padding:8px 14px;font:700 14px/1.3 Arial;text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;background:none;color:#c1d1ff;border:none;box-shadow:none;cursor:pointer;grid-column:1/-1}
+body #screenPlay[data-lesson] :is(#cardHint,#judgeTip,#matchProgress,#bidMatch,.panel-heading),
+body #screenPlay[data-lesson]:not([data-lesson=live]) #cardStackContainer,
+body #screenPlay[data-lesson=bid] #playerTurnPanel[data-bid-ready=false] #callBid,
+body #screenPlay[data-lesson=bid] .bid-review .bid-label:first-child,
+body #screenPlay[data-lesson=special] h2#specialQuestion,
+body #screenSwipe[data-lesson] :is(#swipeHint,#swipeTimerMessage),
+body #screenChallengeCards[data-lesson] :is(#passNext,#ccFeedback),
+body #screenChallengeCards[data-lesson=attempt] .cc-player{display:none!important}
+body #screenPlay[data-lesson=pick] .turn-coach{margin-top:clamp(16px,10svh,96px)}
+body #screenPlay[data-lesson=bid] #bidTarget[aria-invalid=true]{outline:2px solid #ff7184}
+body #screenPlay[data-lesson=live] #cardInstruction{display:none}
+body #screenPlay[data-lesson=live] .turn-coach,body #screenChallengeCards[data-lesson=attempt] .turn-coach{padding:9px 12px;margin:6px auto}
+body #screenChallengeCards[data-lesson=offer] #passAvatar{width:48px;height:48px}
+body #screenChallengeCards[data-lesson=offer] #handover{padding:12px}
+body #screenChallengeCards[data-lesson=judge] #ccPrompt{min-height:0;padding:8px 0}
+body #screenSwipe[data-lesson] #swipeActiveCard{margin-top:8px;min-height:225px}
+`;
+function teachNext(){
+  teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+players[roundNum%players.length].name+".");
+}
 
 "use strict";
 // BET ON IT! — deck filters and game engine
@@ -5448,6 +5614,7 @@ function bindClick(id, handler) {
 }
 
 function showScreen(screenId) {
+  clearStep();
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
@@ -5735,10 +5902,11 @@ function specialBanner(s, swipe=false) {
 
 function specialSetup(panel) {
   const s = classicSpecial;
-  const chooser = roundNum%players.length;
+  const chooser = (roundNum-1)%players.length;
   function pick(prompt, exclude, done) {
     panel.innerHTML = specialBanner(s)+'<h2 id="specialQuestion"></h2><div class="player-turn-choices" id="specialChoices"></div>';
     setText("specialQuestion",prompt);
+    teach("special","playerTurnPanel",prompt,exclude<0?"Read the card aloud. Ask everyone how many they can name, then tap the winner.":"Tap one name below.",true);
     players.forEach((p,i)=>{
       if (i===exclude) return;
       const b=document.createElement("button");
@@ -5755,6 +5923,7 @@ function specialSetup(panel) {
       <input id="specialValue" autocomplete="off" ${word?'type="text" maxlength="30"':'type="number" inputmode="numeric" min="1" step="1"'}>
       <button type="button" class="primary-btn" id="specialSubmit">LOCK IN</button>`;
     setText("specialQuestion",prompt);
+    teach("special","playerTurnPanel",prompt,word?"Type the word they must avoid, then tap Lock In.":"Read the card aloud. Type one number, then tap Lock In. You cannot change it.",true);
     const input=getElement("specialValue");
     const button=getElement("specialSubmit");
     button.addEventListener("click",()=>{
@@ -6077,7 +6246,8 @@ function beginGame() {
     player.score = 0;
   });
 
-  wildClassic=false;wildPool=[];wildSeat=0;
+  wildClassic=false;wildPool=[];
+  resetTutorial();
   resetMatch();
   roundNum = 1;
   handedRound=0;
@@ -6213,6 +6383,7 @@ function dealCard() {
 
   if(getElement("cardHint"))picker.before?.(getElement("cardHint"));
   passClassic();
+  teach("pick","classicCardPicker","Tap one difficulty",players.length===1?"Choose a level, then set your own target.":automaticClassic()?"Harder cards earn more points. Everyone can bid, including you.":"The card you pick sets the topic for this round.");
 
   choices.forEach(card => {
     const button = document.createElement("button");
@@ -6334,6 +6505,7 @@ function startPlayerSelection() {
   `;
 
   if(players.length===1) return prepareCallout(0);
+  teach("choose","playerTurnPanel","Read this aloud", "Ask “How many can you name?” Everyone bids out loud. Tap whoever offers the most.",true);
   const choices = getElement("playerTurnChoices");
 
   players.forEach((player, index) => {
@@ -6485,6 +6657,7 @@ function showRoundScoreEntry() {
   panel.style.display = "";
 
   setText("scoreNote",[promisedAnswers?"Target · "+promisedAnswers:"",specialNote].filter(Boolean).join(" · "));
+  teach("score","roundScorePanel",specialTarget?"Enter the number of valid answers":"Enter the points earned","Use the number box or the + buttons, then tap Save Score.");
   const scoreInput = getElement("roundScoreInput");
 
 panel.querySelectorAll(".quick-score-btn").forEach(button => {
@@ -6534,6 +6707,7 @@ panel.innerHTML = `
   </button>
 `;
 
+    teachNext();
     offerRating("manualRating",currentCard);
     setText("earnedPoints",player.name+" · "+(score>0?"+":"")+score+" points this round");
     getElement("continueNextRoundBtn").addEventListener("click", () => {
@@ -6573,6 +6747,7 @@ function startTimer() {
     timeLeft <= 0
   ) return;
 
+  teach("live","challengePanel",liveRound?"Count each answer":"Keep count aloud",liveRound?"Tap the big counter once per different, valid answer. Use Undo for mistakes.":"Count different answers. Enter the score when time runs out.");
   timerRunning = true;
   timerDeadline = Date.now() + timeLeft * 1000;
     refreshMusic();
@@ -6640,6 +6815,7 @@ function pauseTimer() {
   updateTimerDisplay();
   if(timeLeft<=0)return showRoundScoreEntry();
   paintJudge();
+  teach("live","challengePanel","Timer paused","Tap Resume when everyone is ready.");
   setText("timerMessage", "TIMER PAUSED");
 
   setButtonDisabled("startTimerBtn", timeLeft <= 0);
@@ -6908,6 +7084,7 @@ function startSwipeMode(){
   previousSwipe=swipeCurrentCard=null;
   swipeDeck=[];
   try {hintSeen ||= localStorage.getItem(hintKey)==="1";} catch {}
+  resetTutorial();
   showScreen("screenSwipe");
   swipeDealNextCard();
 }
@@ -6935,6 +7112,7 @@ function swipeDealNextCard(undo=false) {
     swipeCurrentCard=next.card;
     swipeSpecial="special" in next?next.special:rollSpecial(true);
   }
+  startLesson(swipeCurrentCard,"quick");
   setButtonDisabled("undoCard",!previousSwipe);
   window.scrollTo(0,0);
   getElement("swipeHint").hidden=hintSeen;
@@ -6961,6 +7139,7 @@ function swipeDealNextCard(undo=false) {
   resetSwipeTimer();
   feedback(swipeSpecial?"special":"reveal","swipeCardContent");
 
+  teachQuick();
   card?.focus({ preventScroll: true });
   if(!undo)showSpecial(swipeSpecial,true);
 }
@@ -6976,6 +7155,7 @@ function endSwipeTurn() {
 
   setButtonDisabled("swipeEndTurnBtn", true);
   setText("swipeTimerMessage", "Swipe for the next card");
+  teachQuick();
 
   playSound("select");
 }
@@ -7067,6 +7247,7 @@ function selectSwipeDuration(seconds) {
   });
 
   resetSwipeTimer();
+  teachQuick();
   playSound("select");
 }
 
@@ -7096,6 +7277,7 @@ function startSwipeTimer() {
 
   setButtonDisabled("swipeStartTimerBtn",true);
   swipeTimerRunning = true;
+  teachQuick();
   document.querySelectorAll("#screenSwipe .swipe-duration-btn").forEach(b=>b.disabled=true);
   setButtonDisabled("swipeEndTurnBtn", false);
   swipeTimerDeadline = Date.now() + swipeTimeLeft * 1000;
@@ -7139,6 +7321,7 @@ function startSwipeTimer() {
   updateSwipeTimerDisplay();
 
   setText("swipeTimerMessage", "Time’s up!");
+  teachQuick();
 
   setButtonDisabled("swipeEndTurnBtn", true);
 
@@ -7337,7 +7520,7 @@ function createChallengeCardsScreen() {
           <div id="ccTrack"><div id="ccFill"></div></div>
         </div>
       </article>
-      <div class="cc-grid cc-judge">
+      <div class="cc-grid cc-judge" id="ccDecision">
         <button type="button" id="ccNo" class="failed-btn">← FAILED</button>
         <button type="button" id="ccYes" class="success-btn">SUCCESS →</button>
       </div>
@@ -7359,6 +7542,7 @@ function createChallengeCardsScreen() {
     syncChallengeControls();
     getElement("ccCheck").hidden=true;
     setText("ccTask",challengeCurrentCard.task);
+    teachChallenge(true);
   });
   bindResultSwipe();
   bindClick("ccYes",()=>judgeChallengeCard(true));
@@ -7422,6 +7606,7 @@ function startChallengeModeTimer() {
     if (!challengeModeTimeLeft) {
       stopChallengeModeTimer();
       paintChallengeClock("TIME'S UP!");
+      teachChallenge(true);
       syncChallengeControls();
       playSound("timeUp");
     } else if (before!==Math.ceil(challengeModeTimeLeft) && challengeModeTimeLeft<=10) finalTick(Math.ceil(challengeModeTimeLeft),"ccTime");
@@ -7445,6 +7630,7 @@ function finishChallengeCardsMode() {
     clearTimeout(challengeAdvance);
     return finishGame();
   }
+  clearStep();
   challengeFinished=true;
   setText("ccRound","Results");
   clearTimeout(challengeAdvance);
