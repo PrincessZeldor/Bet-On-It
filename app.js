@@ -876,7 +876,7 @@ function prepareConfirmation() {
     duration + " SECONDS"
   );
 
-  const list = getElement("confirmPlayerList");
+    const list = getElement("confirmPlayerList");
 
   if (list) {
     list.innerHTML = "";
@@ -885,10 +885,15 @@ function prepareConfirmation() {
       const item = document.createElement("div");
       item.className = "confirm-player";
 
-      const name = document.createElement("span");
-name.textContent = player.name;
+      const avatar = document.createElement("img");
+      avatar.src = player.avatar;
+      avatar.alt = "";
+      avatar.className = "confirm-player-avatar";
 
-item.append(name);
+      const name = document.createElement("span");
+      name.textContent = player.name;
+
+      item.append(avatar, name);
       list.appendChild(item);
     });
   }
