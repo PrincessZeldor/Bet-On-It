@@ -2138,12 +2138,16 @@ function endSwipeTurn() {
   playSound("select");
 }
 
-function animateSwipeCard(direction) {
+  function animateSwipeCard(direction) {
   if (
-  activePlayMode !== "swipe" ||
-  !swipeCurrentCard ||
-  !swipeTurnComplete
-) return;
+    activePlayMode !== "swipe" ||
+    !swipeCurrentCard ||
+    !swipeCardRevealed
+  ) return;
+
+  stopSwipeTimer();
+  swipeTurnComplete = true;
+  setButtonDisabled("swipeEndTurnBtn", true);
   const card = getElement("swipeActiveCard");
 
   if (card?.dataset.swiping === "true") return;
@@ -2429,11 +2433,8 @@ function bindSwipeEvents() {
       Math.abs(deltaX) < 55 ||
       Math.abs(deltaX) <= Math.abs(deltaY)
     ) return;
-
-    if (!swipeTurnComplete) return;
-
-    suppressNextSwipeClick();
-    animateSwipeCard(deltaX < 0 ? "left" : "right");
+     
+animateSwipeCard(deltaX < 0 ? "left" : "right");
   });
 
   card.addEventListener("pointercancel", () => {
