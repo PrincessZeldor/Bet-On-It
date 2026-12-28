@@ -1896,11 +1896,6 @@ function createSwipeModeScreen() {
         <p class="swipe-mode-intro">REVEAL IT. KEEP IT. OR THROW IT AWAY.</p>
       </div>
 
-      <div class="swipe-category-picker">
-        <label for="swipeThemeSelect">CHOOSE YOUR CATEGORIES</label>
-        <select id="swipeThemeSelect" class="swipe-category-select"></select>
-      </div>
-
       <div class="swipe-timer-panel">
         <div class="swipe-timer-label">CHALLENGE TIMER</div>
         <div class="swipe-duration-options">
@@ -1940,7 +1935,6 @@ function createSwipeModeScreen() {
     </div>
   `;
 
-  populateSwipeThemeSelect();
   bindSwipeEvents();
 }
 
