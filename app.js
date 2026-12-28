@@ -2400,6 +2400,16 @@ function bindSwipeEvents() {
   if (!card || card.dataset.gameBound === "true") return;
 
   card.dataset.gameBound = "true";
+   
+  card.addEventListener("animationend", event => {
+    if (
+      event.target === card &&
+      event.animationName === "swipeDealIn"
+    ) {
+      card.classList.remove("card-deal-animation");
+    }
+  });
+
 
   card.addEventListener("click", () => {
     if (suppressSwipeClick) {
