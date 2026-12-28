@@ -3243,7 +3243,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.3.0</div>
+  <div class="party-version">BET ON IT! · v3.4.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3302,13 +3302,7 @@ function partyPanelOpen(which){
   const panel=getElement("partyPanel"),content=getElement("partyContent");
   setText("partyHeading",{guide:"How to play",settings:"Settings",library:"Card library"}[which]);
   if(which==="library")partyLibrary();
-  if(which==="guide"){
-    content.innerHTML=`<h3>Classic</h3><p>Sit in player order. Player 1 hosts first. Everyone gets a guide on their first turn. The phone moves left each round. Pick a difficulty. Bid aloud on how many different answers you can name. Select the highest bidder, enter the bid and tap Bet On It. A judge counts valid answers.</p>
-      <p>Easy +2, Medium +3, Hard +4, Extreme +5. A miss costs 1 on Easy or Medium and 2 on Hard or Extreme. Five extra answers earn +1. Specials can change the stakes. The winning score scales with group size. Tied leaders play sudden death.</p>
-      <h3>Beat the Bet</h3><p>Pass the phone. Accept for +2 or −1, or take a tougher bet for +4 or −2. The countdown reveals the category. Count distinct answers aloud. Swipe right for success or left for failure. Highest score after equal turns wins. Tied players share the win.</p>
-      <h3>Quickfire</h3><p>Play freely. Start the timer only if you want it. Swipe either way to move on. Undo brings back the last card.</p>
-      <h3>Wild challenges</h3><p>In Classic, take the task for +3 or −1, or pass for a normal round. In Beat the Bet, doubling down halves the time. Memory lists disappear after six seconds. Wild challenges never stack with special cards.</p>`;
-  }
+  if(which==="guide")ruleMenu(content);
   if(which==="settings"){
     content.innerHTML=`<label>Music <input type="checkbox" id="partyMusic"></label>
       <label>Music volume <output id="volumeText"></output><input id="musicVolume" type="range" min="0" max="100" style="width:40%;accent-color:#ffdc56"></label>
@@ -3469,57 +3463,21 @@ function paintQuickCount(n){
   if(!Number.isInteger(n)||n<2||n>12)return;
   quickClassicCount=n;
   connectGoal("quick");
-  for(let i=2;i<=12;i++)getElement("quickCount"+i).setAttribute("aria-pressed",String(i===n));
-  setText("quickLaunch","START WITH "+n+" PLAYERS →");
-}
-
-function classicStartMarkup(){
-  return `<div class="start-nav">
-    <button type="button" id="classicMenu">← Home</button>
-    <button type="button" id="classicGuide">How to play ${partyIcon("guide")}</button>
-  </div>
-  <header><small>BET ON IT!</small><h1>CLASSIC</h1></header>
-  <section class="quick-setup" aria-labelledby="quickTitle">
-    <h2 id="quickTitle"><span aria-hidden="true">ϟ</span> Quick Start</h2>
-    <p>Player 1 starts with the phone. Number everyone in order to the left.</p>
-    <div class="quick-counts" role="group" aria-label="Number of players">
-      ${Array.from({length:11},(_,j)=>'<button type="button" id="quickCount'+(j+2)+'" aria-label="'+((j+2)+' players')+'">'+(j+2)+'</button>').join("")}
-    </div>
-    ${lengthChoice("quick")}
-    <details class="party-options"><summary>Party extras</summary>${wildOptions("quick")}</details>
-    <p class="quick-defaults">30 seconds · 15 themes · 25% specials · Auto scoring</p>
-    <button type="button" id="quickLaunch"></button>
-  </section>
-  <button type="button" id="customLaunch"><span><strong>Custom Game</strong>
-    <span>Choose players or teams, themes, scoring, timer, Extreme, 18+ and special cards.</span></span>
-    ${partyIcon("next")}</button>`;
+  getElement("classicCount").value=String(n);
+  setText("quickLaunch","Start Classic");
 }
 
 function installClassicStart(){
-  let screen=getElement("screenClassicStart");
-  if(!screen){
-    screen=document.createElement("section");
-    screen.id="screenClassicStart";
-    (document.querySelector(".app-shell")||document.body).appendChild(screen);
-  }
-  screen.classList.add("screen");
-  screen.innerHTML=classicStartMarkup();
   const style=document.createElement("style");
   style.textContent=classicStartCSS;
   document.head.appendChild(style);
-  for(let i=2;i<=12;i++)bindClick("quickCount"+i,()=>{paintQuickCount(i);playSound("select");});
   connectWild("quick");
-  paintQuickCount(quickClassicCount);
+  paintQuickCount(players.length>=2?players.length:quickClassicCount);
+  if(players.length>=2)getElement("beatCount").value=String(players.length);
+  updateSetupSummary("challenge");
   bindClick("classicMenu",()=>showScreen("screenWelcome"));
-  bindClick("classicGuide",()=>showScreen("screenRules"));
-  setText("rulesContinueBtn","CHOOSE GAME →");
   bindClick("quickLaunch",startQuickClassic);
-  bindClick("customLaunch",()=>{
-    activePlayMode="classic";
-    playSound("select");
-    setGameMode("group");
-    showScreen("screenPlayers");
-  });
+  bindClick("customLaunch",()=>customPlayers("classic"));
 }
 
 function bindCustomTimer(){
@@ -3529,32 +3487,9 @@ function bindCustomTimer(){
 }
 
 const classicStartCSS=`
-#screenClassicStart {width:100%;max-width:470px;margin:0 auto;padding:0 0 24px;--sun:#ffda50;color:white;font:500 15px/1.4 Arial,sans-serif}
-#screenClassicStart button {display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;font:bold 14px Arial;border:0;border-radius:12px;background:transparent;color:#d4e2ff;transition:transform .15s}
-#screenClassicStart button:active {transform:scale(.97)}
-#screenClassicStart button:focus-visible {outline:3px solid #71deff;outline-offset:3px}
-#screenClassicStart .start-nav {display:flex;justify-content:space-between}
-#screenClassicStart header {text-align:center;margin:clamp(5px,2svh,22px) auto}
-#screenClassicStart small {color:var(--sun);font:900 11px Arial;letter-spacing:3px}
-#screenClassicStart h1 {margin:3px auto 0;font:italic 1000 clamp(34px,10vw,48px)/1 Arial;letter-spacing:-2px;text-shadow:0 4px 0 #354374}
-#screenClassicStart .quick-setup {border-radius:24px;padding:clamp(14px,4.8vw,24px);background:radial-gradient(ellipse at 100% 0%,#654a27,transparent 60%),linear-gradient(135deg,#263764,#131a34);border:1px solid #e4b63f;box-shadow:0 5px #896124,0 16px 32px #05072077}
-#screenClassicStart h2,#screenClassicStart strong {margin:0;font:italic 1000 clamp(23px,7vw,32px)/1.1 Arial;letter-spacing:-1px;text-transform:uppercase}
-#screenClassicStart h2 {color:var(--sun)}
-#screenClassicStart p,#customLaunch span span {display:block;color:#d3dffa;font:500 14px/1.4 Arial;margin:8px 0 15px}
-#screenClassicStart .quick-counts {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
-#screenClassicStart .quick-counts button {background:#101a36;border:1px solid #556997;font:900 18px Arial;color:white;min-width:0;padding:0;min-height:46px}
-#screenClassicStart .quick-counts button[aria-pressed=true] {background:var(--sun);color:#111934;border-color:#ffe998;box-shadow:0 3px 0 #ae761b}
-#screenClassicStart .quick-defaults {text-align:center;font-size:13px;margin:16px 0 12px;text-wrap:balance}
-#screenClassicStart #quickLaunch {width:100%;background:linear-gradient(#ffe777,#ffca32);color:#14172f;font:1000 16px Arial;min-height:54px;box-shadow:0 4px #b47612;margin-bottom:4px}
-#screenClassicStart #customLaunch {margin-top:22px;text-align:left;border:1px solid #667eb6;background:linear-gradient(120deg,#253661,#151e3d);padding:18px;gap:14px;justify-content:space-between;width:100%;border-radius:19px;box-shadow:0 4px #253054}
-#customLaunch svg {flex:none;color:#ffdc56}
-#screenClassicStart strong {font-size:21px;color:white}
-#customLaunch span span {margin:5px 0 0}
 #screenPlayers .cycle-avatar {background:none;position:relative;border:0;padding:0;flex:none}
 #screenPlayers .cycle-avatar:after {content:"↻";position:absolute;right:-4px;bottom:-4px;border-radius:50%;background:#ffda50;color:#141c37;width:20px;font:bold 16px/20px Arial}
 #screenOptions #customSeconds {width:100%;padding:12px;background:#142143;color:white;border:1px solid #566fa8;border-radius:12px;margin-bottom:18px;font:bold 16px Arial}
-@media(max-width:370px){#screenClassicStart .quick-counts {grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(prefers-reduced-motion:reduce){#screenClassicStart button{transition:none}}
 `;
 
 "use strict";
@@ -3951,7 +3886,7 @@ function goalsFor(n){
 }
 function goalLabel(n){return n?"First to "+n:"Endless";}
 function lengthChoice(mode){
-  return '<div class="goal-choice"><label for="'+mode+'Goal">GAME LENGTH</label><select id="'+mode+'Goal"></select></div>';
+  return '<div class="goal-choice" id="'+mode+'GoalBox"><label for="'+mode+'Goal">Winning score</label><select id="'+mode+'Goal"></select></div>';
 }
 function connectGoal(mode){
   const field=getElement(mode+"Goal");
@@ -4678,47 +4613,11 @@ function pausePage(action){
   if(panel.open)panel.querySelector("button").focus();
 }
 
-const rulesData=[
-  ["classic","Classic","Choose your card","Sit in player order. Pass left each round. The new host picks a difficulty and reads the card.",
-   "Bid aloud","Say how many different answers you can name. Select the highest bidder and enter their bid.",
-   "Beat the clock","Earn 2, 3, 4 or 5 points from Easy to Extreme. Miss for −1 or −2 on Hard and Extreme. Five extra answers earn +1.","Choose players"],
-  ["swipe","Quickfire","Read the card","The category appears straight away. Play together or take turns.",
-   "Time it if you like","Pick 30, 45 or 60 seconds. Press Start Timer when you’re ready.",
-   "Swipe either way","Each new card resets the timer. Undo brings back the last card.","Start playing"],
-  ["challenge","Beat the Bet","Pass the phone","The player sees a target. The category stays hidden until they commit.",
-   "Take the risk","Accept for +2 or −1. Double down for +4 or −2. After 3, 2, 1, name as many different answers as you can.",
-   "Swipe the result","Right for success, left for a miss. Everyone gets equal turns. Highest score wins.","Custom players & teams"]
-];
 function installPolish(){
   document.querySelectorAll(".audio-bar").forEach(bar=>bar.remove());
   const style=document.createElement("style");
   style.textContent=polishCSS;
   document.head.append(style);
-  for(const [mode,title,...steps] of rulesData){
-    const classic=mode==="classic";
-    const prefix=classic?"":mode==="swipe"?"Swipe":"Challenge";
-    const page=getElement("screen"+prefix+"Rules");
-    if(!page)continue;
-    page.classList.add("bo-rules");
-    const id=classic?"rules":mode+"Rules";
-    page.innerHTML=`<small>How to play</small><h1>${title}</h1>
-      ${[0,2,4].map(n=>`<div class="bo-step"><b>0${n/2+1}</b><div><strong>${steps[n]}</strong>${steps[n+1]}</div></div>`).join("")}
-      ${classic?"<p>Wild challenges are optional. Play for +3 or −1, or pass to keep bidding.</p>":mode==="swipe"?deckOptions(mode):
-      '<label for="beatCount">Quick Start · Players</label><select id="beatCount">'+Array.from({length:12},(_,i)=>'<option value="'+(i+1)+'" '+(i===3?'selected':'')+'>'+(i?i+1+" players":"Solo")+'</option>').join("")+'</select>'+beatOptions()+'<button type="button" class="primary-btn" id="beatQuick">Start playing</button>'}
-      <button type="button" class="${mode==="challenge"?"secondary-btn":"primary-btn"}" id="${id}ContinueBtn">${steps[6]}</button>
-      <button type="button" class="text-btn" id="${id}BackBtn">Back</button>`;
-    if(!classic)bindDeckOptions(mode);
-    if(mode==="challenge"){
-      connectWild(mode);
-      bindClick("beatQuick",()=>{
-        const n=Number(getElement("beatCount").value)||4;
-        beatSavedPlayers={players,gameMode};
-        players=Array.from({length:n},(_,i)=>({...createPlayer("Player "+(i+1)),avatar:AVATARS[i%AVATARS.length]}));
-        gameMode=n===1?"solo":"group";
-        startChallengeCardsMode();
-      });
-    }
-  }
   // Reuse existing score controls and the shared settings dialog.
   const play=getElement("screenPlay");
   if(play){
@@ -4750,17 +4649,12 @@ const polishCSS=`
 .screen,#boPause{--accent:#ffda56;--bo-panel:linear-gradient(143deg,#22325a,#131b35);--line:#445986}
 #screenSwipe,#screenSwipeRules{--accent:#d1acff}
 #screenChallengeCards,#screenChallengeRules{--accent:#73defe}
-body .screen:is(.bo-rules,#screenSwipe,#screenChallengeCards){width:100%;max-width:500px;margin-inline:auto;box-sizing:border-box;padding-bottom:max(18px,env(safe-area-inset-bottom))}
-body .screen.bo-rules,#boPause,#handover{text-align:center;color:#f5f8ff;font:500 15px/1.4 Arial,sans-serif}
-.screen.bo-rules>small,#boPause small,#passLabel,#passNext,#swipeHint{font:900 12px/1.4 Arial;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
-.screen.bo-rules>h1,#boPause h2,#handover h2{font:italic 1000 clamp(28px,8vw,40px)/1.04 Arial;letter-spacing:-1px;color:white;text-transform:uppercase;margin:6px auto 20px;overflow-wrap:anywhere}
-.bo-step{display:grid;grid-template-columns:36px 1fr;gap:10px;text-align:left;padding:14px;margin:10px auto;border-radius:17px;background:var(--bo-panel);border:1px solid #435881;color:#d2def9;font:500 15px/1.4 Arial}
-.bo-step b{font:italic 900 22px Arial;color:var(--accent)}
-.bo-step strong{display:block;color:white;font:900 16px Arial;margin-bottom:4px}
-.screen.bo-rules .deck-options{margin:12px auto}
-.screen.bo-rules button,#boPause button,:is(#screenChallengeCards,#screenSwipe) #passReady{width:100%;border-radius:14px;padding:12px;min-height:48px;font:900 15px Arial;text-transform:uppercase;cursor:pointer}
-body .screen.bo-rules .primary-btn,#boPause .resume,:is(#screenChallengeCards,#screenSwipe) #passReady{background:#ffda56;color:#111933;border:0;box-shadow:0 4px 0 #b78325}
-.screen.bo-rules .text-btn{margin-top:8px;color:#cbdafe;background:none;border:none}
+body .screen:is(#screenSwipe,#screenChallengeCards){width:100%;max-width:500px;margin-inline:auto;box-sizing:border-box;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+#boPause,#handover{text-align:center;color:#f5f8ff;font:500 15px/1.4 Arial,sans-serif}
+#boPause small,#passLabel,#passNext,#swipeHint{font:900 12px/1.4 Arial;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent)}
+#boPause h2,#handover h2{font:italic 1000 clamp(28px,8vw,40px)/1.04 Arial;letter-spacing:-1px;color:white;text-transform:uppercase;margin:6px auto 20px;overflow-wrap:anywhere}
+#boPause button,:is(#screenChallengeCards,#screenSwipe) #passReady{width:100%;border-radius:14px;padding:12px;min-height:48px;font:900 15px Arial;text-transform:uppercase;cursor:pointer}
+#boPause .resume,:is(#screenChallengeCards,#screenSwipe) #passReady{background:#ffda56;color:#111933;border:0;box-shadow:0 4px 0 #b78325}
 body .screen .bo-nav{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,1fr);align-items:center;text-align:center;gap:5px;padding:8px;margin:0 auto 16px;border:1px solid #425683;border-radius:18px;background:var(--bo-panel)}
 body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenTiebreak #tieHome{min-height:44px;min-width:0;padding:5px;width:100%;margin:0;background:#233456;border:1px solid #526995;border-radius:12px;color:#eef4ff;font:900 clamp(12px,3.5vw,15px) Arial;text-transform:uppercase;box-shadow:none}
 .bo-nav strong{display:block;font:italic 900 clamp(14px,4.3vw,21px)/1.15 Arial;letter-spacing:-.3px;color:var(--accent);text-transform:uppercase}
@@ -4782,8 +4676,6 @@ body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenT
 #screenChallengeCards #handover{background:radial-gradient(ellipse at top,#194c78,transparent 72%),var(--bo-panel);border-color:#528ecb;box-shadow:0 7px 0 -2px #203560;margin-top:18px}
 #screenChallengeCards #ccMode{font-size:clamp(12px,3.6vw,18px)}
 #screenChallengeCards #ccPlayer{overflow-wrap:anywhere}
-#screenChallengeRules .bo-step,#screenSwipeRules .bo-step{padding:11px 12px}
-#screenChallengeRules #beatCount{margin-bottom:12px}
 @media(max-height:735px){
  #screenChallengeCards #handover{margin:8px auto;padding:15px 12px}
  #screenChallengeCards #passAvatar{width:72px;height:72px;margin:6px}
@@ -4821,10 +4713,10 @@ body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenT
 #boPause .finish{border-color:#edc956;color:#ffdc64;background:#312e39}
 #boPause .danger{color:#ffabb5;border-color:#9d5368;background:#3a2135}
 #partyPanel #partyClose{width:44px;background:#192444;color:#dce6ff;border-radius:50%;border:1px solid #3c4a70}
-#boPause button:focus-visible,.bo-nav button:focus-visible,.bo-rules button:focus-visible{outline:3px solid #8de3ff;outline-offset:3px}
+#boPause button:focus-visible,.bo-nav button:focus-visible{outline:3px solid #8de3ff;outline-offset:3px}
 @media(prefers-reduced-motion:no-preference){#swipeHint{animation:boNudge 1.35s ease-in-out 3}}
 @keyframes boNudge{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-@media(max-height:700px){#screenSwipe #swipeActiveCard{min-height:245px;margin:12px 0 19px}.bo-step{padding:10px;margin:7px auto;font-size:14px}}
+@media(max-height:700px){#screenSwipe #swipeActiveCard{min-height:245px;margin:12px 0 19px}}
 `;
 
 "use strict";
@@ -4925,13 +4817,13 @@ function connectWild(mode){
   field.onchange=()=>{frequency[mode]=Number(field.value);};
 }
 function beatOptions(){
-  return `<div class="party-options"><label for="beatRounds">Turns per player</label>
-    <select id="beatRounds"><option value="3">Quick · 3 each</option><option selected value="5">Party · 5 each</option><option value="8">Championship · 8 each</option><option value="0">Endless</option></select>
+  return `<div class="setup-field" id="beatLength"><label for="beatRounds">Turns per player</label>
+    <select id="beatRounds"><option value="3">Quick · 3 each</option><option selected value="5">Party · 5 each</option><option value="8">Championship · 8 each</option><option value="0">Endless</option></select></div>
     <details><summary>Customise game</summary>
     <label for="beatSeconds">Round timer</label><select id="beatSeconds"><option value="30">30 seconds</option><option value="45">45 seconds</option><option value="60">60 seconds</option></select>
     ${deckOptions("challenge")}${wildOptions("challenge")}
     <label for="beatSpecials">Special cards</label><select id="beatSpecials"><option value="0">Off</option><option selected value="15">Occasional · 15%</option><option value="30">Frequent · 30%</option></select>
-    </details></div>`;
+    </details>`;
 }
 function drawWild(mode){
   if(!wildPool.length){
@@ -4981,8 +4873,8 @@ function offerTurn(){
   const secret=t.wild&&t.card.secret;
   setText("offerRule",t.wild?t.card.type+(secret?" · Keep the screen facing you":wildClassic?" · "+t.card.title:""):rules[t.modifier]||"");
   setText("passTarget",t.wild?"Wild challenge · "+challengeModeDuration+"s":"Name "+t.base+" in "+challengeModeDuration+"s");
-  setText("passReady",wildClassic?"Take it · +3 / −1":"Accept · +2 / −1");
-  setText("raiseBet",wildClassic?"Pass":(t.wild?"Double down · Half time":"Double down · Name "+t.raised)+" · +4 / −2");
+  setText("passReady",wildClassic?"Take it\nEarn 3 points on success. Lose 1 on a miss.":"Accept\nEarn 2 points on success. Lose 1 on a miss.");
+  setText("raiseBet",wildClassic?"Pass":(t.wild?"Double down · Half time":"Double down · Name "+t.raised)+"\nEarn 4 points on success. Lose 2 on a miss.");
   setText("passBeat","");
   getElement("handover").hidden=false;
   if(!pauseState)playSound("select");
@@ -5025,7 +4917,7 @@ function showChallengeCard(){
   setText("ccRule",t.wild?c.instruction:t.modifier==="Sabotage"?"Avoid the banned word or lose the bet.":t.modifier==="Tag Team"?"Alternate answers with your helper.":t.modifier||"Different answers only");
   setText("ccTask",t.wild?c.task:explain(c));
   colourCard("ccCard",c);
-  setText("ccFeedback",(wildClassic?"+3 / −1":t.double?"+4 / −2":"+2 / −1")+" · Swipe left to fail or right to pass");
+  setText("ccFeedback",(wildClassic?"Success earns 3 points. A miss costs 1.":t.double?"Success earns 4 points. A miss costs 2.":"Success earns 2 points. A miss costs 1.")+" Swipe right for success or left for a miss.");
   const card=getElement("ccCard");
   card.style.transition="none";
   card.style.transform="";
@@ -5282,6 +5174,7 @@ function spotRegion(step){
   const el=getElement;
   const group=(...ids)=>ids.map(el);
   if(step.reading)return group("cardStackContainer");
+  if(step.stage==="setup"&&step.target.id==="playerSetupList")return [step.target.firstElementChild||step.target];
   switch(step.stage){
     case "choose":return group("playerTurnChoices");
     case "special":return step.target.querySelector("#specialValue")?
@@ -5366,7 +5259,9 @@ function mountSpot(step){
   function layout(){
     frame=0;
     if(lesson?.step!==step || !lesson.on)return;
-    const modal=notice?.open||pauseState||classicCallout||document.querySelector("#gameModal.show")||
+    const editingSetup=step.stage==="setup" && (step.screen.querySelector("details[open]") ||
+      document.activeElement?.matches(".player-name-field"));
+    const modal=editingSetup||readingRules||notice?.open||pauseState||classicCallout||document.querySelector("#gameModal.show")||
       (step.screen.id==="screenPlay" && getElement("scoreboardPanel")?.style.display==="block");
     if(modal||dragging){layer.style.display="none";return;}
     layer.style.display="";
@@ -5423,7 +5318,7 @@ function mountSpot(step){
     }
     const compact=plan.room<height;
     layer.classList.toggle("compact",compact);
-    coach.style.visibility=!compact||step.reading?"visible":"hidden";
+    coach.style.visibility=!compact||step.reading||step.more?"visible":"hidden";
     coach.dataset.edge=plan.up?"bottom":"top";
     coach.style.top=(compact?view.bottom-coach.offsetHeight-9:plan.y)+"px";
     layer.style.visibility="visible";
@@ -5453,6 +5348,7 @@ function mountSpot(step){
   listen(document,"animationend",schedule,true);
   listen(document,"transitionend",schedule,true);
   listen(document,"close",align,true);
+  if(step.stage==="setup")listen(document,"toggle",align,true);
   listen(document,"keydown",e=>{
     if(e.key==="Escape"&&!document.querySelector("dialog[open]")&&!e.defaultPrevented)step.toggle.onclick();
   });
@@ -5536,7 +5432,7 @@ function teach(stage,anchor,title,tip){
   const close=make("button","spot-close");
   close.type="button";
   close.textContent="×";
-  close.setAttribute("aria-label","Hide tutorial for this turn");
+  close.setAttribute("aria-label",stage==="setup"?"Hide setup guide":"Hide tutorial for this turn");
   const read=make("button","spot-read");
   read.type="button";
   read.textContent="I’ve read it →";
@@ -5554,6 +5450,10 @@ function teach(stage,anchor,title,tip){
   };
   toggle.onclick=()=>{
     if(lesson?.step!==step)return;
+    if(stage==="setup"&&!lesson.on){
+      lesson.on=true;
+      return guideSetupPage();
+    }
     lesson.on=!lesson.on;
     step.reading=false;
     renderLesson(true);
@@ -5568,7 +5468,7 @@ function spotlightReading(){
   paintSpot(step);
 }
 function paintSpot(step){
-  step.read.hidden=!step.reading;
+  step.read.hidden=!step.reading&&!step.more;
   step.heading.textContent=step.reading?"Read this card aloud":step.title;
   step.copy.textContent=step.reading?
     (players.length===1?"Think of a target.":classicSpecial?.group&&step.stage==="special"?
@@ -5578,7 +5478,8 @@ function paintSpot(step){
 function renderLesson(fromButton){
   const step=lesson.step;
   const {screen,target,stage,toggle}=step;
-  toggle.textContent=lesson.on?"Hide tutorial":"?  Show tutorial for this turn";
+  if(stage==="setup")toggle.textContent=lesson.on?"Hide setup guide":"Show setup guide";
+  else toggle.textContent=lesson.on?"Hide tutorial":"?  Show tutorial for this turn";
   toggle.setAttribute("aria-expanded",String(lesson.on));
   if(lesson.on){
     screen.dataset.lesson=stage;
@@ -5628,6 +5529,316 @@ body .screen button.turn-help{display:block;box-sizing:border-box;min-height:44p
 function teachNext(){
   teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+players[roundNum%players.length].name+".");
 }
+
+"use strict";
+// One shared rule reader for the home menu and all three setup pages.
+// The examples describe normal cards. Live special rules take priority.
+const ruleBook={
+  classic:[
+    ["Pass the phone left","Player 1 hosts the first round. The host picks a difficulty and reads the card aloud. Pass the phone left after each round.","The host can bid too."],
+    ["Make a bid","Say how many different answers you can give before time runs out. A bid is a promise to reach that number.","For “Animals”, Jo bids 4 and Sam bids 6. Sam must name at least 6 animals."],
+    ["Start the attempt","Tap the highest bidder, enter their number and tap Bet On It. After the countdown, the bidder answers aloud.","If the host wins the bid, give someone else the phone to count."],
+    ["Count each answer once","Tap the counter for each different correct answer. Repeats don’t count. Use Undo for a mistake.","With manual scoring, count aloud and enter the points yourself."],
+    ["Reach the bid","With automatic scoring, a successful bidder earns points based on the card. Only the bidder scores.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Give 5 more answers than promised for 1 bonus point."],
+    ["Miss the bid","Fall short and you lose 1 point on Easy or Medium, or 2 points on Hard or Extreme.","On Medium, a bid of 6 earns 3 points for 6 correct answers. Give only 5 and you lose 1 point."],
+    ["Watch for twists","Special cards change a rule for one round. Read the pop-up before bidding. A Wild challenge replaces bidding if you accept it.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
+    ["Win the game","Be first to reach the chosen score. If leaders tie when the game ends, they play a tiebreaker.","Endless has no target score. Use Home to end the game when you’re ready."]
+  ],
+  challenge:[
+    ["See your target","Pass the phone to the player named on screen. You’ll see how many different answers you need and how much time you have. The topic stays hidden.","For example, you might need to name 5 things in 30 seconds."],
+    ["Accept the bet","Tap Accept to play for the number shown. Reach it in time to earn 2 points. Miss it and you lose 1 point.","If the target is 5, give 5 or more correct answers to earn 2 points. Give only 4 and you lose 1."],
+    ["Or double down","Tap Double Down to take the higher target shown. Reach it to earn 4 points. Fall short and you lose 2 points.","If you raise the target from 5 to 7, giving 6 answers loses 2 points. Your original target no longer counts."],
+    ["Beat the clock","After you choose, the game counts down from 3. The card appears and the timer starts. Say your answers aloud.","Count different correct answers only. Saying “dog” twice still counts as one answer."],
+    ["Handle a surprise","Follow any special rule shown before you choose. A Wild card gives you a task instead of a number.","On a Wild card, Double Down halves your time. The reward and penalty are still 4 points for success and a loss of 2 for failure."],
+    ["Record the result","When the attempt ends, agree whether the player did it. Tap Success or swipe right if they did. Tap Failed or swipe left if they didn’t.","The clock doesn’t score the turn. The game updates the score when you choose the result."],
+    ["Pass it on","Hand the phone to the next named player. Everyone gets the same number of turns in a fixed game. The highest score wins and tied leaders share the win.","Playing solo? Try to beat your own score. In Endless, use Home to finish."]
+  ],
+  swipe:[
+    ["Read the card aloud","Answer together or take turns. Give as many different answers as you can. Follow any special rule that pops up.","There are no player names to enter and no automatic scoring."],
+    ["Choose whether to race","For a timed challenge, pick 30, 45 or 60 seconds and tap Start Timer. Tap End Timer to finish early.","Prefer to play without a clock? Just start answering."],
+    ["Swipe for the next card","Swipe left or right at any time. The next card appears with its timer reset and ready to start.","Undo returns to the previous card. Keep playing until you tap Home and quit."]
+  ]
+};
+const readModes=new Set();
+let readingRules=null;
+function installRuleReader(){
+  const style=document.createElement("style");
+  style.textContent=readerCSS+setupCSS;
+  document.head.appendChild(style);
+  const book=document.createElement("dialog");
+  book.id="ruleReader";
+  book.setAttribute("aria-labelledby","ruleMode");
+  book.innerHTML=`<header><strong id="ruleMode"></strong><button type="button" id="ruleExit">Home</button></header>
+    <div id="ruleTrack" aria-hidden="true"></div>
+    <article aria-live="polite" aria-atomic="true">
+      <small id="ruleCount"></small><h2 id="ruleTitle"></h2>
+      <p id="ruleText"></p><p id="ruleExample"></p>
+    </article>
+    <button type="button" id="ruleNext"></button>
+    <button type="button" id="rulePrev">← Previous rule</button>`;
+  document.body.appendChild(book);
+  book.oncancel=e=>{e.preventDefault();leaveRules(false);};
+  bindClick("ruleExit",()=>leaveRules(false));
+  bindClick("rulePrev",()=>moveRule(-1));
+  bindClick("ruleNext",()=>moveRule(1));
+  return book;
+}
+let ruleDialog;
+function openRules(mode,origin){
+  if(readingRules||!ruleBook[mode])return;
+  readingRules={mode,origin,index:0};
+  ruleDialog.showModal();
+  paintRule();
+}
+function paintRule(){
+  const {mode,index,origin}=readingRules;
+  const rules=ruleBook[mode],last=index===rules.length-1;
+  const [title,body,example]=rules[index];
+  setText("ruleMode",partyModes.find(row=>row[0]===mode)[1]+" · Rules");
+  setText("ruleCount","Rule "+(index+1)+" of "+rules.length);
+  setText("ruleTitle",title);
+  setText("ruleText",body);
+  setText("ruleExample",example);
+  setHTML("ruleTrack",rules.map((_,i)=>'<i class="'+(i<=index?'lit':'')+'"></i>').join(""));
+  setText("ruleExit",origin==="first"?"← Home":"Close");
+  setText("ruleNext",last?(origin==="menu"?"Got it · Done":"Got it · Set up game →"):"Got it · Next rule →");
+  getElement("rulePrev").disabled=index===0;
+  getElement("ruleNext").focus?.({preventScroll:true});
+  ruleDialog.scrollTop=0;
+}
+function moveRule(delta){
+  const r=readingRules;
+  if(!r||r.index+delta<0)return;
+  if(r.index+delta===ruleBook[r.mode].length)return leaveRules(true);
+  r.index+=delta;
+  paintRule();
+}
+function leaveRules(finished){
+  if(!readingRules)return;
+  const {mode,origin}=readingRules;
+  readingRules=null;
+  ruleDialog.close();
+  if(finished)readModes.add(mode);
+  if(origin==="first"){
+    if(!finished)return showScreen("screenWelcome");
+    startSetupGuide();
+  }else if(origin==="review")focusLesson();
+}
+function ruleMenu(content){
+  content.innerHTML=partyModes.map(([id,title])=>'<button class="rule-link" type="button" id="learn'+id+'">'+title+' <span>→</span></button>').join("");
+  for(const [id] of partyModes) getElement("learn"+id).onclick=()=>openRules(id,"menu");
+}
+const readerCSS=`
+#ruleReader{width:min(92vw,450px);box-sizing:border-box;max-height:90vh;max-height:90dvh;margin:auto;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#202f56,#10162f 70%);border:1px solid #6374a1;border-radius:24px;padding:clamp(14px,4vw,23px);color:white;box-shadow:0 24px 65px #0009;text-align:left;font:600 16px/1.4 Arial}
+#ruleReader::backdrop{background:#04071bc9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#ruleReader header,#partyPanel #partyContent .rule-link{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#ruleReader button,#partyPanel #partyContent .rule-link{border:none;cursor:pointer;background:none;font:800 15px Arial;letter-spacing:normal;color:#d2dfff;padding:6px;min-height:44px;width:auto;box-shadow:none}
+#partyPanel #partyContent .rule-link{width:100%;background:#22335b;margin:8px 0;padding:16px;border-radius:14px;font-size:18px;color:white}
+#ruleReader header strong{color:#f2f6ff;font:900 17px Arial}
+#ruleTrack{display:flex;gap:5px;margin:8px 0 18px}
+#ruleTrack i{flex:1;height:6px;background:#405076;border-radius:6px}
+#ruleTrack i.lit{background:#ffda5e}
+#ruleReader article{background:linear-gradient(140deg,#293f70,#141e3c);border:2px solid #ffdc6b;padding:clamp(14px,4vw,21px);border-radius:18px;box-shadow:0 0 18px #ffdc6b19}
+#ruleCount{color:#ffde75;font:900 13px Arial;letter-spacing:1.4px;text-transform:uppercase}
+#ruleReader h2{font:900 clamp(24px,7vw,32px)/1.1 Arial;margin:10px 0;color:white;letter-spacing:-.6px}
+#ruleReader p{font:500 18px/1.4 Arial;margin:12px 0;color:#f7f9ff}
+#ruleReader #ruleExample{font:600 16px/1.4 Arial;margin:16px 0 0;padding-top:14px;color:#a4f1dc;border-top:1px solid #57698d}
+#ruleReader #ruleNext{background:#ffdc5b;color:#151c35;border-radius:14px;min-height:54px;width:100%;margin:18px 0 5px;box-shadow:0 4px #bc801d;font:900 17px Arial}
+#ruleReader #rulePrev{width:100%;margin:4px 0 0}
+#rulePrev:disabled{visibility:hidden}
+#ruleReader button:focus-visible{outline:3px solid #80edff;outline-offset:3px}
+`;
+
+"use strict";
+// One entry screen per mode, with optional settings folded away.
+const setupPages={classic:"screenClassicStart",challenge:"screenChallengeRules",swipe:"screenSwipeRules"};
+let setupRun=null;
+function countPicker(mode){
+  const classic=mode==="classic",id=classic?"classicCount":"beatCount";
+  const counts=Array.from({length:classic?11:12},(_,i)=>i+(classic?2:1));
+  return `<div class="setup-field" id="${mode}CountBox"><label for="${id}">Who's playing?</label>
+    <select id="${id}">${counts.map(n=>'<option value="'+n+'" '+(n===4?'selected':'')+'>'+(n===1?"Solo":n+" players")+'</option>').join("")}</select></div>`;
+}
+function setupMarkup(mode){
+  const classic=mode==="classic",swipe=mode==="swipe";
+  const home=classic?"classicMenu":mode+"RulesBackBtn";
+  const title=partyModes.find(row=>row[0]===mode)[1];
+  const fields=classic?countPicker(mode)+lengthChoice("quick")+`
+    <details class="party-options"><summary>Optional challenges</summary>${wildOptions("quick")}</details>`:
+    swipe?`<p>Read a card and call out answers. Start the timer only if you want one.</p>
+    <details><summary>Choose your cards</summary>${deckOptions("swipe")}</details>`:
+    countPicker(mode)+beatOptions();
+  const launch=classic?"quickLaunch":swipe?"swipeRulesContinueBtn":"beatQuick";
+  return `<nav class="start-nav"><button type="button" id="${home}">← Home</button>
+    <button type="button" id="${mode}Guide">How to play</button></nav>
+    <header><small>BET ON IT!</small><h1>${title}</h1></header>
+    <section class="setup-surface">
+      ${fields}
+      <p class="setup-note" id="${mode}Summary"></p>
+      <div id="${mode}Actions">
+        <button type="button" class="go-play" id="${launch}">Start ${title}</button>
+        ${swipe?"":'<button type="button" class="go-custom" id="'+(classic?"customLaunch":"challengeRulesContinueBtn")+'">'+(classic?"Names, teams & game options":"Add names or teams")+' →</button>'}
+      </div>
+    </section>`;
+}
+function updateSetupSummary(mode){
+  if(mode==="classic"){
+    setText("classicSummary","30 seconds per round · Automatic scoring");
+  }else if(mode==="challenge"){
+    const n=Number(getElement("beatCount").value)||4;
+    const rounds=Number(getElement("beatRounds").value);
+    const seconds=Number(getElement("beatSeconds").value)||30;
+    setText("challengeSummary",seconds+" seconds per turn · "+(rounds?n*rounds+" turns in total":"Play until you stop"));
+  }else setText("swipeSummary","No scores · Play as long as you like");
+}
+function installSetup(){
+  ruleDialog=installRuleReader();
+  for(const mode of Object.keys(setupPages)){
+    let screen=getElement(setupPages[mode]);
+    if(!screen){
+      screen=document.createElement("section");
+      screen.id=setupPages[mode];
+      (document.querySelector(".app-shell")||document.body).appendChild(screen);
+    }
+    screen.classList.add("screen","mode-setup");
+    screen.innerHTML=setupMarkup(mode);
+    bindClick(mode+"Guide",()=>openRules(mode,"review"));
+    if(mode!=="classic")bindDeckOptions(mode);
+    if(mode==="challenge"){
+      connectWild(mode);
+      bindClick("beatQuick",()=>{
+        const n=Number(getElement("beatCount").value)||4;
+        beatSavedPlayers={players,gameMode};
+        players=Array.from({length:n},(_,i)=>({...createPlayer("Player "+(i+1)),avatar:AVATARS[i%AVATARS.length]}));
+        gameMode=n===1?"solo":"group";
+        startChallengeCardsMode();
+      });
+    }
+    screen.addEventListener("change",e=>{
+      const key=e.target.id;
+      if(key==="classicCount")paintQuickCount(Number(e.target.value));
+      updateSetupSummary(mode);
+      if(lesson?.step?.field===key)nextSetupStep();
+    });
+    updateSetupSummary(mode);
+  }
+  getElement("screenOptions")?.addEventListener("change",event=>{
+    if(event.target.id==="customGoal"&&lesson?.step?.field==="customGoal")nextSetupStep();
+  });
+  installClassicStart();
+}
+function syncPlayerCount(){
+  if(activePlayMode==="classic"){
+    paintQuickCount(players.length);
+    getElement("quickWild").value=String(frequency.classic);
+    frequency.quick=frequency.classic;
+  }else{
+    getElement("beatCount").value=String(players.length);
+    updateSetupSummary("challenge");
+  }
+}
+function chooseMode(mode){
+  setupRun={active:false};
+  // Bring a saved custom roster into setup without replacing it with quick names.
+  if(players.length>=2 && mode==="classic")paintQuickCount(players.length);
+  if(players.length>=2 && mode==="challenge"){
+    getElement("beatCount").value=String(players.length);
+    updateSetupSummary("challenge");
+  }
+  showScreen(setupPages[mode]);
+  if(readModes.has(mode))startSetupGuide();
+  else openRules(mode,"first");
+}
+function startSetupGuide(){
+  resetTutorial();
+  lesson.on=true;
+  setupRun.active=true;
+  guideSetupPage();
+}
+function setupSteps(page){
+  const classic=activePlayMode==="classic";
+  switch(page){
+    case "screenClassicStart":return [
+      ["classicCountBox","How many players?","Count everyone, including yourself. Each team counts as one player.","classicCount"],
+      ["quickGoalBox","Pick a winning score","The first player to reach this score wins. Party is a good first game.","quickGoal"],
+      ["classicActions","Ready to play?","Start with numbered players or add names and change the settings."]];
+    case "screenChallengeRules":return [
+      ["challengeCountBox","Who’s playing?","Choose Solo or count everyone in the group.","beatCount"],
+      ["beatLength","Turns per player","Choose how many turns each person gets. Three each makes a short game.","beatRounds"],
+      ["challengeActions","Ready to play?","Start with numbered players or enter names first."]];
+    case "screenSwipeRules":return [
+      ["swipeActions","Start when you’re ready","Your first card appears straight away. The timer waits for you."]];
+    case "screenPlayers":return [
+      ...(gameMode==="group"?[["playerCountSection","Check the group size","Count each person or team once."]]:[]),
+      ["playerSetupList","Enter names or keep the defaults",classic?"List players in order going left. Player 1 hosts first.":"The phone passes in the order shown."],
+      ["playersContinueBtn",classic?"Choose game options":"Start playing",classic?"Continue to check the winning score.":"The first player will see the opening bet."]];
+    case "screenOptions":return [
+      ["customGoalBox","Check the winning score","Choose how many points it takes to win. Endless has no score limit.","customGoal"],
+      ["advancedOptionsPanel","Optional settings","Open a section to change the timer, scoring, cards or surprises."],
+      ["optionsContinueBtn","Check your game","Review your choices before you start."]];
+    case "screenConfirm":return [["beginGameBtn","Ready for round one?","Check your choices above. Tap Start Game when you’re ready."]];
+    default:return [];
+  }
+}
+function guideSetupPage(){
+  if(!setupRun?.active)return;
+  const steps=setupSteps(musicScreen);
+  if(!steps.length)return;
+  setupRun.steps=steps;
+  setupRun.index=0;
+  showSetupStep();
+}
+function showSetupStep(){
+  const {index,steps}=setupRun;
+  const [anchor,title,tip,field]=steps[index];
+  teach("setup",anchor,title,tip);
+  const step=lesson?.step;
+  if(!step)return;
+  step.field=field;
+  step.more=index<steps.length-1;
+  step.read.textContent=field?"Keep selection →":"Next →";
+  step.read.onclick=()=>{if(lesson?.step===step)nextSetupStep();};
+  paintSpot(step);
+}
+function nextSetupStep(){
+  if(!setupRun?.active||!lesson?.on||!lesson.step?.more)return;
+  setupRun.index++;
+  showSetupStep();
+}
+function customPlayers(mode){
+  const classic=mode==="classic";
+  const n=classic?quickClassicCount:Number(getElement("beatCount").value)||4;
+  activePlayMode=mode;
+  setGameMode(n===1?"solo":"group");
+  if(n>1)setPlayerCount(n);
+  if(classic){
+    lengthIndex.custom=lengthIndex.quick;
+    frequency.classic=frequency.quick;
+  }
+  showScreen("screenPlayers");
+}
+const setupCSS=`
+#screenChallengeCards #handover :is(#passReady,#raiseBet){white-space:pre-line;height:auto;padding:12px;line-height:1.35;font-size:15px;text-transform:none}
+#screenChallengeCards #handover :is(#passReady,#raiseBet)::first-line{font-weight:900;font-size:17px;text-transform:uppercase}
+body .screen.mode-setup{width:100%;max-width:470px;margin:0 auto;padding:0 0 max(24px,env(safe-area-inset-bottom));box-sizing:border-box;color:white;font:500 16px/1.4 Arial}
+.mode-setup .start-nav{display:flex;justify-content:space-between}
+body .mode-setup button{padding:10px 8px;background:none;color:#dbe7ff;border:0;border-radius:14px;font:800 15px Arial;min-height:44px;box-shadow:none;cursor:pointer;width:auto;letter-spacing:normal}
+.mode-setup header{text-align:center;margin:12px 0 22px}
+.mode-setup header small{color:#ffdb5c;font:900 12px Arial;letter-spacing:3px}
+.mode-setup header h1{font:italic 1000 clamp(30px,9vw,46px)/1.1 Arial;letter-spacing:-1px;color:white;text-transform:uppercase;margin:4px 0}
+.mode-setup .setup-surface{border-radius:23px;background:linear-gradient(150deg,#243863,#121b36);border:1px solid #5871ab;padding:clamp(14px,5vw,22px);box-shadow:0 5px #1a294a}
+.mode-setup .setup-surface label,.mode-setup .setup-surface summary{display:block;margin:0 0 6px;text-align:left;font:800 16px/1.35 Arial;letter-spacing:normal;color:#f4f6ff}
+.mode-setup .setup-surface summary{display:list-item;color:#c7dcff;cursor:pointer;padding:10px 0;margin:0}
+body .mode-setup .setup-surface select{display:block;background:#101a34;color:white;border:1px solid #637caa;font:700 17px Arial;width:100%;box-sizing:border-box;min-height:50px;padding:10px;border-radius:12px;margin:0}
+.mode-setup .setup-field,.mode-setup .goal-choice{margin-bottom:16px}
+.mode-setup .setup-surface details{margin:10px 0;padding:0 4px;border-block:1px solid #48608b}
+.mode-setup details[open] select{margin-bottom:14px}
+.mode-setup .setup-note{margin:16px 0;text-align:center;color:#c5d4f7;font:600 15px/1.4 Arial}
+body .mode-setup .go-play,body .mode-setup .go-custom{display:block;width:100%;min-height:52px;font:900 17px Arial}
+body .mode-setup .go-play{background:#ffda56;box-shadow:0 4px #ad781e;color:#111b30}
+body .mode-setup .go-custom{margin-top:14px;border:1px solid #6079ab;background:#202e50}
+.mode-setup button:focus-visible,.mode-setup select:focus-visible{outline:3px solid #7ae1ff;outline-offset:3px}
+`;
 
 "use strict";
 // BET ON IT! — deck filters and game engine
@@ -5833,7 +6044,11 @@ function showScreen(screenId) {
   });
 
   if(notice?.open)notice.close();
-  if(screenId==="screenWelcome"){restoreBeatPlayers();restoreCustomClassic();}
+  if(screenId==="screenWelcome"){
+    setupRun=null;
+    restoreBeatPlayers();restoreCustomClassic();
+  }
+  if(["screenPlay","screenSwipe","screenChallengeCards"].includes(screenId))setupRun=null;
   const target = getElement(screenId);
 
   if (target) {
@@ -5847,6 +6062,7 @@ function showScreen(screenId) {
     refreshMusic();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (screenId==="screenWelcome") syncPartyAudio();
+    if(setupRun?.active)guideSetupPage();
   } else {
     console.warn("BET ON IT!: screen not found:", screenId);
   }
@@ -6344,6 +6560,7 @@ function prepareConfirmation() {
     return;
   }
 
+  setText("beginGameBtn","Start Game");
   setText("confirmMode", gameMode === "solo" ? "SOLO" : "PLAYERS / TEAMS");
   setText("confirmPlayerCount", String(players.length));
 
@@ -7763,7 +7980,13 @@ function createChallengeCardsScreen() {
   bindClick("ccYes",()=>judgeChallengeCard(true));
   bindClick("ccNo",()=>judgeChallengeCard(false));
   bindClick("ccAgain",startChallengeCardsMode);
-  bindClick("ccChange",()=>{restoreBeatPlayers();setGameMode(players.length>1?"group":"solo");showScreen("screenPlayers");});
+  bindClick("ccChange",()=>{
+    restoreBeatPlayers();
+    setGameMode(players.length>1?"group":"solo");
+    showScreen("screenPlayers");
+    setupRun={active:true};
+    startSetupGuide();
+  });
   bindClick("challengeHomeBtn",()=>challengeFinished?backToHome():openPause());
   bindClick("passReady",()=>commitBet(false));
   bindClick("raiseBet",()=>commitBet(true));
@@ -7898,17 +8121,7 @@ function bindModeSelection() {
 
       playSound("select");
 
-      if (mode === "classic") {
-        showScreen("screenClassicStart");
-      } else if (mode === "swipe") {
-        showScreen("screenSwipeRules");
-      } else if (
-        mode === "challenge" ||
-        mode === "challenge-cards" ||
-        mode === "challengeCards"
-      ) {
-        showScreen("screenChallengeRules");
-      }
+      chooseMode(mode==="classic"||mode==="swipe"?mode:"challenge");
     });
 
     button.dataset.gameBound = "true";
@@ -7937,28 +8150,20 @@ function stopAllTimers() {
 
 function bindEvents() {
 
-  bindClick("rulesContinueBtn", () => showScreen("screenClassicStart"));
-  bindClick("rulesBackBtn", () => showScreen("screenClassicStart"));
-
   bindClick("swipeRulesContinueBtn",()=>startSwipeMode());
 bindClick("swipeRulesBackBtn", () => {
   showScreen("screenWelcome");
 });
 
-bindClick("challengeRulesContinueBtn", () => {
-  activePlayMode = "challenge";
-  setGameMode("group");
-  showScreen("screenPlayers");
-  renderPlayerSetup();
-});
+bindClick("challengeRulesContinueBtn",()=>customPlayers("challenge"));
 
 bindClick("challengeRulesBackBtn", () => {
   activePlayMode = "classic";
   showScreen("screenWelcome");
 });
 
-bindClick("modeSoloBtn", () => {if(activePlayMode==="challenge")setGameMode("solo");});
-bindClick("modeGroupBtn", () => setGameMode("group"));
+bindClick("modeSoloBtn", () => {if(activePlayMode==="challenge"){setGameMode("solo");guideSetupPage();}});
+bindClick("modeGroupBtn", () => {setGameMode("group");guideSetupPage();});
 
   document.querySelectorAll(".player-count-btn").forEach(button => {
     if (button.dataset.countBound === "true") return;
@@ -7967,6 +8172,7 @@ bindClick("modeGroupBtn", () => setGameMode("group"));
       if (gameMode !== "group") return;
 
       setPlayerCount(button.dataset.playerCount);
+      if(lesson?.step?.target===getElement("playerCountSection"))nextSetupStep();
       playSound("select");
     });
 
@@ -7984,12 +8190,12 @@ bindClick("modeGroupBtn", () => setGameMode("group"));
     savePartyPrefs();
     if (activePlayMode === "challenge") return startChallengeCardsMode();
     if(players.length<2)return setGameMode("group");
-    showScreen("screenOptions");
     createAdvancedOptions();
+    showScreen("screenOptions");
   });
 
   bindClick("playersBackBtn", () => {
-
+    syncPlayerCount();
     showScreen(activePlayMode === "challenge" ? "screenChallengeRules" : "screenClassicStart");
   });
 
@@ -8016,6 +8222,7 @@ bindClick("modeGroupBtn", () => setGameMode("group"));
   bindClick("optionsContinueBtn", prepareConfirmation);
 
   bindClick("optionsBackBtn", () => {
+    lengthIndex.quick=lengthIndex.custom;
     showScreen("screenPlayers");
   });
 
@@ -8113,7 +8320,7 @@ function initialiseGame() {
   installScoring();
   installMatch();
   installRecap();
-  installClassicStart();
+  installSetup();
   // Ensure no confirmation popup is visible when the game opens.
   closeModal();
 
@@ -8129,7 +8336,7 @@ function initialiseGame() {
   bindModeSelection();
   installPolish();
   installGuide();
-  for(const id of ["rulesBackBtn","swipeRulesBackBtn","challengeRulesBackBtn","playersBackBtn","optionsBackBtn","confirmBackBtn"]){
+  for(const id of ["playersBackBtn","optionsBackBtn","confirmBackBtn"]){
     setText(id,"← BACK");
   }
 
