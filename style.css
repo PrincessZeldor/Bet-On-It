@@ -4034,3 +4034,35 @@ select option {
     font-size: 21px;
   }
 }
+
+/* PLAYER COUNT BUTTONS */
+
+.player-count-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.player-count-btn {
+  min-height: 46px;
+  border: 1px solid #394568;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #252e50, #171d38);
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.player-count-btn.selected {
+  border-color: #ffd84d;
+  background: #ffd84d;
+  color: #171d38;
+  box-shadow: 0 0 12px rgba(255, 216, 77, 0.25);
+}
+
+.player-count-btn:active {
+  transform: scale(0.96);
+}
