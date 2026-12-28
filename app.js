@@ -17,7 +17,7 @@ const CATEGORY_SOURCE = {
     "Things You Find in a Bathroom",
     "Things You Wear",
     "Things You Take on Holiday",
-    "Things Found in a Supermarket",
+    "Things Found in a Supermarket",9
     "Things You Find in a Garden",
     "Things You Keep in Your Bag",
     "Things You Find in a Bedroom",
@@ -698,11 +698,12 @@ function renderPlayerSetup() {
     players.length + (players.length === 1 ? " PLAYER" : " PLAYERS / TEAMS")
   );
 
-  const countSelect = getElement("playerCountSelect");
-  if (countSelect && gameMode === "group") {
-    countSelect.value = String(players.length);
-  }
-}
+    document.querySelectorAll(".player-count-btn").forEach(button => {
+    button.classList.toggle(
+      "selected",
+      Number(button.dataset.playerCount) === players.length
+    );
+  });
 
 // Compatibility with old event bindings until they are cleaned up.
 function addPlayer() {}
@@ -2976,14 +2977,17 @@ bindClick("challengeRulesBackBtn", () => {
   bindClick("modeSoloBtn", () => setGameMode("solo"));
   bindClick("modeGroupBtn", () => setGameMode("group"));
 
-   const playerCountSelect = getElement("playerCountSelect");
+     document.querySelectorAll(".player-count-btn").forEach(button => {
+    if (button.dataset.countBound === "true") return;
 
-if (playerCountSelect &&
-    playerCountSelect.dataset.countBound !== "true") {
-  playerCountSelect.addEventListener("change", () => {
-    if (gameMode === "group") {
-      setPlayerCount(playerCountSelect.value);
-    }
+    button.addEventListener("click", () => {
+      if (gameMode !== "group") return;
+
+      setPlayerCount(button.dataset.playerCount);
+      playSound("select");
+    });
+
+    button.dataset.countBound = "true";
   });
 
   playerCountSelect.dataset.countBound = "true";
