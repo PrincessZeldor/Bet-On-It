@@ -17,7 +17,7 @@ const CATEGORY_SOURCE = {
     "Things You Find in a Bathroom",
     "Things You Wear",
     "Things You Take on Holiday",
-    "Things Found in a Supermarket",9
+    "Things Found in a Supermarket",
     "Things You Find in a Garden",
     "Things You Keep in Your Bag",
     "Things You Find in a Bedroom",
@@ -704,6 +704,7 @@ function renderPlayerSetup() {
       Number(button.dataset.playerCount) === players.length
     );
   });
+}
 
 // Compatibility with old event bindings until they are cleaned up.
 function addPlayer() {}
@@ -2974,8 +2975,8 @@ bindClick("challengeRulesBackBtn", () => {
 });
 
 
-      bindClick("modeSoloBtn", () => setGameMode("solo"));
-  bindClick("modeGroupBtn", () => setGameMode("group"));
+bindClick("modeSoloBtn", () => setGameMode("solo"));
+bindClick("modeGroupBtn", () => setGameMode("group"));
 
   document.querySelectorAll(".player-count-btn").forEach(button => {
     if (button.dataset.countBound === "true") return;
@@ -2989,7 +2990,7 @@ bindClick("challengeRulesBackBtn", () => {
 
     button.dataset.countBound = "true";
   });
-
+   
   bindClick("addPlayerBtn", addPlayer);
 
   const playerInput = getElement("playerNameInput");
