@@ -4286,3 +4286,125 @@ select option {
   }
 }
 
+/* =========================================
+   BET ON IT — CATEGORY THEME SELECTION
+   ========================================= */
+
+#screenOptions {
+  padding-bottom: 18px;
+}
+
+#screenOptions .screen-heading {
+  padding: 20px 14px;
+  margin-bottom: 17px;
+  border: 1px solid #39466d;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 0%, #394777 0%, transparent 70%),
+    linear-gradient(145deg, #20294a, #11172f);
+  text-align: center;
+}
+
+#screenOptions .screen-heading .eyebrow {
+  color: #ffd84d;
+}
+
+#screenOptions .screen-heading h1 {
+  color: #ffffff;
+  font-size: clamp(27px, 7vw, 38px);
+  font-weight: 1000;
+}
+
+#screenOptions .screen-heading p {
+  color: #c3cbe1;
+  font-size: 12px;
+}
+
+#screenOptions .options-panel {
+  padding: 14px;
+  border: 1px solid #394568;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #20294a, #151b34);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+#screenOptions .advanced-options-panel {
+  display: block;
+  margin: 0;
+}
+
+#screenOptions .advanced-option-block {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+#screenOptions .advanced-option-block .section-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #ffd84d;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+}
+
+#screenOptions .advanced-option-block .option-description {
+  margin: 0 0 15px;
+  color: #c3cbe1;
+  font-size: 12px;
+}
+
+.classic-theme-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.classic-theme-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 57px;
+  padding: 11px 9px;
+  border: 1px solid #394568;
+  border-radius: 11px;
+  background: linear-gradient(145deg, #252e50, #171d38);
+  color: #d5d9e9;
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  transition: 0.16s ease;
+}
+
+.classic-theme-btn.selected {
+  border: 2px solid #ffd84d;
+  background: linear-gradient(145deg, #40391f, #29243a);
+  color: #ffd84d;
+  box-shadow: 0 0 13px rgba(255, 216, 77, 0.17);
+}
+
+.classic-theme-btn:active {
+  transform: scale(0.97);
+}
+
+#screenOptions .screen-actions {
+  margin-top: 17px;
+}
+
+#screenOptions .screen-actions .primary-btn {
+  width: 100%;
+  min-height: 53px;
+}
+
+@media (max-width: 340px) {
+  .classic-theme-grid {
+    gap: 7px;
+  }
+
+  .classic-theme-btn {
+    min-height: 49px;
+    padding: 8px 5px;
+    font-size: 10px;
+  }
+}
+
