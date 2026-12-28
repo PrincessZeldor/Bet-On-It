@@ -4408,3 +4408,136 @@ select option {
   }
 }
 
+
+/* =========================================
+   BET ON IT — FINAL GAME CONFIRMATION
+   ========================================= */
+
+#screenConfirm {
+  padding-bottom: 20px;
+}
+
+#screenConfirm .screen-heading {
+  padding: 22px 14px;
+  margin-bottom: 17px;
+  border: 1px solid #39466d;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 50% 0%, #394777 0%, transparent 70%),
+    linear-gradient(145deg, #20294a, #11172f);
+  text-align: center;
+}
+
+#screenConfirm .screen-heading .eyebrow {
+  color: #ffd84d;
+  letter-spacing: 3px;
+}
+
+#screenConfirm .screen-heading h1 {
+  color: #ffffff;
+  font-size: clamp(29px, 8vw, 40px);
+  font-weight: 1000;
+}
+
+#screenConfirm .screen-heading p {
+  color: #c3cbe1;
+  font-size: 12px;
+}
+
+#screenConfirm .confirmation-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 13px;
+  border: 1px solid #394568;
+  border-radius: 15px;
+  background: linear-gradient(145deg, #20294a, #151b34);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+#screenConfirm .confirmation-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #394568;
+  border-radius: 10px;
+  background: #252e50;
+}
+
+#screenConfirm .confirmation-label {
+  color: #aeb8d4;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+#screenConfirm .confirmation-item > strong {
+  color: #ffd84d;
+  font-size: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+#screenConfirm .confirmation-players {
+  grid-column: 1 / -1;
+  display: grid;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid #65572c;
+  border-radius: 11px;
+  background: linear-gradient(120deg, #40351d, #28243a);
+}
+
+#screenConfirm .confirm-player {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #625638;
+  border-radius: 9px;
+  background: rgba(17, 23, 47, 0.75);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+#screenConfirm .confirm-player-avatar {
+  width: 39px;
+  height: 39px;
+  flex: 0 0 39px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #30334d;
+  object-fit: contain;
+}
+
+#screenConfirm .screen-actions {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+#screenConfirm .screen-actions .primary-btn {
+  width: 100%;
+  min-height: 56px;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+#screenConfirm .screen-actions .text-btn {
+  margin-top: 0;
+}
+
+@media (max-width: 350px) {
+  #screenConfirm .confirmation-panel {
+    padding: 9px;
+    gap: 7px;
+  }
+
+  #screenConfirm .confirmation-item {
+    padding: 9px;
+  }
+}
