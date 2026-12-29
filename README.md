@@ -1,4 +1,4 @@
-# Bet On It! · v4.5.0
+# Bet On It! · v4.6.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
@@ -9,6 +9,10 @@ A pass-the-phone party game for a group or a solo challenge. Choose Original or 
 Tap **New here? Start Classic** and choose **Deal first card**. The first group defaults to four players. Change the count for 2–12 people or teams and add names if you like. The first player reads an Easy topic aloud. Everyone bids, then someone other than the highest bidder counts the answers. The clock waits until you confirm the bid.
 
 This is a scored Classic game with 30-second turns and Easy to Hard cards. The shortcut leaves Extreme, personal prompts, 18+ cards, modifiers and Wild tasks off. Use **Full setup & detailed rules** to bring your names into regular Classic. The guide switch on the shortcut applies to this game and its rematches.
+
+## Passing the phone
+
+With tutorials on, each Classic host gets help on their first turn. The red “I’m not new · Skip guide” button hides the guide for that host without skipping their card. Other hosts still get their own introduction. Tap Show tutorial to bring it back. A rematch resets the host list. The Classic tutorial switch in full setup and the guide checkbox in Quick Start still work.
 
 ## Choose a game
 

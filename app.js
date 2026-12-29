@@ -7418,6 +7418,100 @@ function paintInstall(installed=false){
 }
 
 "use strict";
+// Shared finish layer. Keep transforms off gesture surfaces and tutorial ancestors.
+const finishCSS=`
+#turnNotice #skipHostGuide[hidden]{display:none!important}
+#turnNotice #skipHostGuide,#turnSpot[data-intro=yes] .spot-tip button.spot-close{
+  box-sizing:border-box;position:static;display:flex;align-items:center;justify-content:center;
+  min-height:48px;width:100%;border:1px solid #ff9191!important;border-radius:12px;
+  padding:10px 8px;margin:10px 0 2px;cursor:pointer;background:linear-gradient(#d62744,#b01230)!important;
+  box-shadow:0 3px #730f28!important;color:#fff!important;font:900 16px/1.2 Arial!important;
+  text-transform:none;letter-spacing:normal;text-shadow:none!important;
+}
+#turnNotice #skipHostGuide{margin-top:14px;min-height:52px}
+#turnSpot[data-intro=yes] .spot-tip{padding:13px}
+#turnSpot[data-intro=yes] button.spot-read{width:100%}
+#turnSpot[data-intro=yes].brief .spot-tip{padding:8px 10px}
+#turnSpot[data-intro=yes].brief button.spot-close{min-height:44px;margin-top:7px}
+#turnSpot[data-intro=yes].short-tip .spot-tip{display:block}
+#turnSpot[data-intro=yes].compact .spot-tip{display:flex;align-items:center;gap:6px}
+#turnSpot[data-intro=yes].compact button.spot-close,#turnSpot[data-intro=yes].compact button.spot-read{font-size:14px!important;margin:0;min-height:44px;padding:5px}
+.pixel-party #turnNotice #skipHostGuide,.pixel-party #turnSpot[data-intro=yes] button.spot-close{border:3px solid #2d0821!important;border-radius:6px!important;background:#c81838!important}
+#turnSpot[data-intro=yes] .spot-tip button.spot-close:active,#turnNotice #skipHostGuide:active{filter:brightness(.88)}
+#turnNotice[data-kind=pass] #noticeTitle{line-height:1.1;overflow-wrap:anywhere}
+#turnNotice[data-kind=pass] #noticeBody{margin-bottom:15px}
+body:not(.pixel-party) #partyHome .party-brand{padding-bottom:16px}
+body:not(.pixel-party) #partyHome .party-brand h1{font-size:clamp(37px,12.6vw,62px)}
+body:not(.pixel-party) #partyHome .party-brand p{font:700 14px Arial;color:#cbd6f9;letter-spacing:.4px}
+body:not(.pixel-party) #partyHome #firstGame{
+  background:linear-gradient(112deg,#92ffe2,#54e6cd 60%,#70deff);
+  border:1px solid #bfffee;box-shadow:0 4px #158679,0 6px 22px #49ffdf22;
+  font-size:clamp(16px,4.6vw,20px);margin-bottom:17px
+}
+body:not(.pixel-party) #partyHome nav{gap:13px}
+body:not(.pixel-party) #partyHome nav button.party-mode{
+  min-height:105px;padding:14px 5%;border-radius:20px;border:1px solid var(--rim);
+  background:radial-gradient(ellipse at 92% 40%,var(--b),transparent 60%),linear-gradient(115deg,#101832 12%,var(--a));
+  box-shadow:inset 0 1px #ffffff26,0 3px var(--rim),0 9px 21px #02051b55;
+}
+body:not(.pixel-party) #partyHome nav button.party-mode:first-child{--a:#523044;--b:#a6581e;--rim:#e8ac44;min-height:117px}
+body:not(.pixel-party) #partyHome nav button.party-mode[data-game-mode=improv]{--a:#5a2047;--b:#aa397a;--rim:#c14f88;--tint:#ffb5db}
+body:not(.pixel-party) #partyHome nav button.party-mode:before{
+  inset:auto -4% auto auto;width:41%;height:auto;aspect-ratio:1;border-radius:50%;clip-path:none;
+  background:repeating-radial-gradient(circle,transparent 0 17%,#ffffff13 17.5% 18.5%,transparent 19% 24%);
+}
+body:not(.pixel-party) #partyHome nav button.party-mode .party-art{right:4%;width:25%;top:50%;max-height:84%}
+body:not(.pixel-party) #partyHome nav .party-mode:not(:first-child) b{display:none}
+body:not(.pixel-party) #partyHome nav button.party-mode .party-copy{gap:5px;width:70%}
+body:not(.pixel-party) #partyHome nav button.party-mode:first-child b{font-size:11px;padding:4px 10px;margin-top:2px}
+body:not(.pixel-party) #partyHome nav button.party-mode:first-child strong{font-size:clamp(27px,8vw,38px)}
+body:not(.pixel-party) #partyHome nav button.party-mode small{font-size:11px;letter-spacing:1.3px}
+body:not(.pixel-party) #partyHome nav button.party-mode:focus-visible{outline:3px solid var(--tint);outline-offset:4px}
+body:not(.pixel-party) #partyHome footer button{border-radius:12px;background:#16213b;border:1px solid #35456a;padding:8px 2px}
+@media(max-height:760px){
+ body:not(.pixel-party) #partyHome nav button.party-mode{min-height:85px;padding-block:10px}
+ body:not(.pixel-party) #partyHome nav button.party-mode:first-child{min-height:94px}
+ body:not(.pixel-party) #partyHome nav button.party-mode .party-copy{gap:3px}
+ body:not(.pixel-party) #partyHome .party-brand p{display:none}
+}
+@media(hover:hover){
+ body:not(.pixel-party):not(.party-still) #partyHome button.party-mode:hover .party-art{rotate:5deg;scale:1.06}
+}
+#screenCelebration #winnerHeading,#screenCelebration #winnerName,#ccResults #ccWinner{text-wrap:balance;overflow-wrap:anywhere}
+body:not(.pixel-party) #screenCelebration .celebration-stars,body:not(.pixel-party) #screenCelebration .celebration-content>.eyebrow{display:none}
+.pixel-party #screenCelebration .winner-trophy{display:none}
+body:not(.pixel-party) #screenCelebration .winner-trophy{font-size:0;margin:0}
+body:not(.pixel-party) #screenCelebration .winner-trophy svg{width:clamp(74px,14svh,120px);height:auto;display:block;margin:0 auto;filter:drop-shadow(0 8px 15px #ffb12d4a)}
+body:not(.pixel-party) #screenCelebration #winnerHeading{font:italic 1000 clamp(25px,7vw,38px)/1.1 Arial;margin:12px auto;color:white;letter-spacing:-1px}
+body:not(.pixel-party) #screenCelebration .winner-card,body:not(.pixel-party) #screenChallengeCards #ccResults>.cc-card{
+ border:1px solid #ffd56f;border-radius:24px;padding:22px 15px;
+ background:radial-gradient(ellipse at 50% -20%,#f9af4b51,transparent 70%),linear-gradient(135deg,#273465,#161b38);
+ box-shadow:inset 0 1px #fff5,0 5px #875227,0 10px 36px #fdb3371f;
+}
+body:not(.pixel-party) #screenCelebration #winnerLabel,body:not(.pixel-party) #ccResults #ccResultLabel{color:#ffdb77;font:900 12px Arial;text-transform:uppercase;letter-spacing:2.2px}
+body:not(.pixel-party) #screenCelebration #winnerScore{font:900 25px Arial;letter-spacing:.5px}
+#screenCelebration #matchReason{line-height:1.45;text-wrap:balance}
+#screenCelebration #winnerName,#ccResults #ccWinner{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.party-still) #partyHome .party-art{transition:rotate .2s ease,scale .2s ease}
+ body:not(.party-still) #partyHome .party-mode:nth-child(4){animation-delay:.14s}
+ body:not(.party-still) #screenPlay #classicCardPicker .classic-choice-card{animation:boDeal .26s cubic-bezier(.2,.76,.24,1) backwards}
+ body:not(.party-still) #screenPlay #classicCardPicker .classic-choice-card:nth-child(2){animation-delay:40ms}
+ body:not(.party-still) #screenPlay #classicCardPicker .classic-choice-card:nth-child(3){animation-delay:80ms}
+ body:not(.party-still) #screenPlay #classicCardPicker .classic-choice-card:nth-child(4){animation-delay:120ms}
+ body:not(.party-still) #screenPlay #activeCard.card-deal-animation{animation:boDeal .31s cubic-bezier(.17,.83,.26,1) backwards}
+ body:not(.party-still) #actPanel[data-phase=live] #actTitle,body:not(.party-still) #judgeResult,body:not(.party-still) #screenChallengeCards .cc-enter{animation:boLift .21s ease-out backwards}
+ body:not(.party-still) :is(#firstSetup,#gameBrief,#modeHelp)[open],body:not(.party-still) .screen.active .setup-surface:not([hidden]):not(#actPanel){animation:boLift .18s ease-out backwards}
+ body:not(.party-still) #screenCelebration.active .winner-trophy,body:not(.party-still) .screen.active .pixel-podium>div{animation:boCrown .46s cubic-bezier(.3,.9,.39,1.3) backwards}
+ body:not(.party-still) #screenCelebration.active .winner-card,body:not(.party-still) #ccResults:not([hidden])>.cc-card{animation:boLift .32s .06s ease-out backwards}
+ body.pixel-party:not(.party-still) #screenPlay #activeCard.card-deal-animation,body.pixel-party:not(.party-still) #screenPlay #classicCardPicker .classic-choice-card{animation:boLift .18s steps(5) backwards}
+}
+@keyframes boDeal{from{opacity:.65;transform:perspective(900px) rotateX(8deg) rotateY(-14deg) translateY(9px) scale(.965)}70%{transform:perspective(900px) rotateY(1deg) translateY(-2px)}to{transform:none;opacity:1}}
+@keyframes boLift{from{opacity:.68;translate:0 9px}to{opacity:1;translate:0 0}}
+@keyframes boCrown{from{scale:.78;translate:0 16px;opacity:.35}to{scale:1;translate:0 0;opacity:1}}
+`;
+
+"use strict";
 const openingTopics=new Set(["Things in a suitcase","Sports","Fruit","Pizza toppings","Ice cream flavours","Breakfast foods","Things in a fridge","Animals"]);
 let starterTransfer=null;
 function installFirstGame(){
@@ -7646,10 +7740,10 @@ function partyArt(mode) {
     <g transform="rotate(9 60 60)">${art[mode]}</g></svg>`;
 }
 const partyModes=[
-  ["classic","Classic","2–12 players","Outbid your friends. Prove it."],
-  ["challenge","Beat the Bet","1–12 players","Take the target or double down."],
+  ["classic","Classic","2–12 players","Bid high. Beat the clock."],
+  ["challenge","Beat the Bet","1–12 players","Take the bet or double down."],
   ["swipe","Quickfire","No setup","You make the rules, we bring the cards"],
-  ["improv","Improv","2–12 players","Think fast. Act ridiculous."]
+  ["improv","Improv","2–12 players","Act it out. Make them laugh."]
 ];
 function partyMarkup(){
   return `<div id="partyHome">
@@ -7666,11 +7760,11 @@ function partyMarkup(){
     <button type="button" data-game-mode="${key}" class="party-mode">
       ${partyArt(key)}
       <span class="party-copy"><small>${count}</small><strong>${name}</strong><span>${description}</span>
-      <b>Play ${key==="classic"?"Classic":""} ${partyIcon("next")}</b></span>
+      <b>${key==="classic"?"Full setup":"Play"} ${partyIcon("next")}</b></span>
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v4.5.0</div>
+  <div class="party-version">BET ON IT! · v4.6.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -7771,7 +7865,7 @@ function installPartyHome(){
   const screen=getElement("screenWelcome");
   if(!screen || !screen.replaceChildren)return;
   const style=document.createElement("style");
-  style.textContent=partyCSS;
+  style.textContent=partyCSS+finishCSS;
   document.head.appendChild(style);
   screen.innerHTML=partyMarkup();
   installFirstGame();
@@ -8775,16 +8869,25 @@ function finishGame(){
   const won=goalReached();
   celebrateMatch(tied,won?goalLabel(matchGoal):lastClassicRound()&&liveRound?.closed?"Highest score after "+roundNum+" rounds":"Final score",won&&liveRound?.closed);
 }
+function winningMargin(winners){
+  if(winners.length!==1||players.length<2)return "";
+  const lead=winners[0].score-Math.max(...players.filter(p=>p!==winners[0]).map(p=>p.score));
+  return lead>0?" · Won by "+lead+(lead===1?" point":" points"):"";
+}
 function celebrateMatch(winners,reason,review=false){
   if(matchEnded)return;
   clearTie();
   matchEnded=true;
-  setText("winnerName",winners.map(p=>p.name).join(" & "));
-  setText("winnerScore",winners[0].score+" POINTS");
+  const shared=winners.length>1;
+  setText("winnerHeading",shared?"Shared victory!":players.length===1?"Final score":"We have a winner!");
+  setText("winnerLabel",shared?"Joint champions":players.length===1?"Solo":"Champion");
+  setText("winnerName",winners.map(p=>seatName(players.indexOf(p))).join(" & "));
+  setText("winnerScore",winners[0].score+(Math.abs(winners[0].score)===1?" POINT":" POINTS"));
   const recap=review && liveRound
     ? " · "+liveRound.count+" answers on a bid of "+liveRound.target+" · "+signedScore(winners[0].score-liveRound.base)+" pts"
     : "";
-  setText("matchReason",reason+recap);
+  const edge=winningMargin(winners);
+  setText("matchReason",reason+edge+recap);
   if(review)showElement("reviewWin");else hideElement("reviewWin");
   const list=getElement("finalStandingsList");
   if(list){
@@ -8994,10 +9097,18 @@ function sparks(big){
   layer.setAttribute("aria-hidden","true");
   document.body.appendChild(layer);
   const colors=["#ffdb49","#7ce7ff","#edb4ff","#6bf1bc","#fff"];
+  const pixel=activeSkin==="pixel";
+  if(big)layer.dataset.finale="yes";
   const w=window.innerWidth,h=window.innerHeight,ms=big?1500:720;
   for(let i=0;i<(big?44:18);i++){
     const dot=document.createElement("i");
     dot.style.background=colors[i%colors.length];
+    if(big){
+      dot.style.width=pixel?"9px":i%3?"7px":"15px";
+      dot.style.height=pixel?"9px":i%3?"14px":"15px";
+      dot.style.borderRadius=pixel?"0":"2px";
+      if(!pixel&&i%3===0)dot.style.clipPath="polygon(50% 0,62% 37%,100% 50%,62% 63%,50% 100%,38% 63%,0 50%,38% 37%)";
+    }
     layer.appendChild(dot);
     const side=i%2?1:-1,x=big?(side===1?0:w):w*.5,y=h*(big ? .73:.52);
     const dx=side*w*(.08+Math.random()*(big ? .8:.4)),lift=h*(big ? .48:.1)*(1+Math.random());
@@ -9005,7 +9116,7 @@ function sparks(big){
       const t=k/18;
       return {transform:"translate("+(x+dx*t)+"px,"+(y-4*lift*t*(1-t)+h*.35*t*t)+"px) rotate("+(i*41+560*t)+"deg)",opacity:Math.min(1,4*(1-t))};
     });
-    try{dot.animate(frames,{duration:ms,fill:"forwards"});}catch{layer.remove();return;}
+    try{dot.animate(frames,{duration:ms,fill:"forwards",easing:pixel?"steps(20)":"linear"});}catch{layer.remove();return;}
   }
   setTimeout(()=>layer.remove(),ms+40);
 }
@@ -9017,10 +9128,11 @@ function feedback(id,element){
   const paired=activeSkin==="pixel"&&((id==="call"&&element==="stageHeadline")||(id==="reveal"&&element==="ccTitle"));
   if(!paired)cueSound(id);
   if((id==="reveal"||id==="special")&&["categoryDisplay","swipeCardContent","ccTitle"].includes(element)){
+    // Only move the text. The swipe surface stays under the pointer.
     animateCue(getElement(element),[
-      {clipPath:"inset(0 98% 0 0)",opacity:.4},
-      {clipPath:"inset(0 0 0 0)",opacity:1}
-    ],260);
+      {translate:"0 6px",opacity:.72},
+      {translate:"0 0",opacity:1}
+    ],185);
   }
   if(element)glowCue(element,id==="miss"?"#ff8198":id==="target"?"#65efbe":"#ffda54");
   if(id==="win"||id==="bonus"||id==="target")sparks(id==="win");
@@ -9891,14 +10003,22 @@ function installGuide(){
   notice.setAttribute("aria-labelledby","noticeTitle");
   notice.setAttribute("aria-describedby","noticeBody");
   notice.innerHTML=`<small id="noticeLabel"></small><h2 id="noticeTitle"></h2>
-    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button>`;
+    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button><button type="button" id="skipHostGuide" hidden>I’m not new · Skip guide</button>`;
   document.body.appendChild(notice);
   notice.oncancel=e=>e.preventDefault();
+  bindClick("skipHostGuide",()=>{
+    if(!notice.open||getElement("skipHostGuide").hidden||!lesson?.on)return;
+    notice.close();
+    lesson.step?.toggle.onclick();
+  });
   bindClick("noticeOK",()=>{notice.close();focusLesson();});
 }
 function announce(label,title,detail,button="Got it"){
   if(!notice?.showModal || notice.open)return;
   notice.dataset.kind=button==="I've got the phone"?"pass":"special";
+  const guided=notice.dataset.kind==="pass"&&activePlayMode==="classic"&&lesson?.on;
+  getElement("skipHostGuide").hidden=!guided;
+  if(guided)button="Show me how to play";
   setText("noticeLabel",label);
   setText("noticeTitle",title);
   setText("noticeBody",detail);
@@ -9911,11 +10031,11 @@ function classicHost(){
 }
 function passClassic(){
   startLesson(roundNum,(roundNum-1)%players.length);
-  const host=classicHost();
-  setText("cardHint",host.name+" · Pick one difficulty");
+  const hostName=seatName((roundNum-1)%players.length);
+  setText("cardHint",hostName+" · Pick one difficulty");
   const hint=getElement("cardHint");
   if(hint){
-    hint.dataset.host=host.name+"’s turn";
+    hint.dataset.host=hostName+"’s turn";
     const fox=document.createElement("i");
     fox.setAttribute("aria-hidden","true");
     hint.appendChild(fox);
@@ -9923,8 +10043,8 @@ function passClassic(){
   if(players.length<2||handedRound===roundNum)return;
   handedRound=roundNum;
   window.scrollTo(0,0);
-  announce(lastClassicRound()?"Final round · Highest score wins":roundNum===1?"Round 1 · First host":"Round "+roundNum+" · Pass the phone left",host.name,
-    lesson?.on?"You’re in charge. Follow the guide as you play. You can bid too.":"Your turn to host. Pick a difficulty and read the card aloud.",
+  announce(lastClassicRound()?"Final round · Highest score wins":roundNum===1?"Round 1 · First host":"Round "+roundNum+" · Pass the phone left",hostName,
+    lesson?.on?"You’re hosting. We’ll guide you through this round. You can bid too.":"Your turn to host. Pick a difficulty and read the card aloud.",
     "I've got the phone");
 }
 function specialText(s){
@@ -10251,7 +10371,7 @@ body:has(dialog[open],#gameModal.show,#swipeActiveCard.is-dragging,#swipeActiveC
 let lesson=null;
 function resetTutorial(mode){
   clearStep();
-  lesson={automatic:helpFor(mode).tutorials,seen:new Set(),turn:null,seat:null,on:false,step:null};
+  lesson={mode,automatic:helpFor(mode).tutorials,seen:new Set(),turn:null,seat:null,on:false,step:null};
 }
 function clearStep(){
   const step=lesson?.step;
@@ -10301,6 +10421,13 @@ function teach(stage,anchor,title,tip){
   read.textContent="I’ve read it →";
   const toggle=make("button","turn-help");
   toggle.type="button";
+  // Classic can start straight on a card or a Wild task, without a handover.
+  const intro=lesson.mode==="classic"&&["pick","choose","offer","setup"].includes(stage);
+  if(intro){
+    layer.dataset.intro="yes";
+    close.textContent=stage==="setup"?"Skip setup guide":"I’m not new · Skip guide";
+    close.setAttribute("aria-label",close.textContent);
+  }
   coach.append(text,read,close);
   layer.append(shade,ring,coach);
   const step=lesson.step={screen,target,stage,layer,shade,ring,coach,toggle,heading,copy,read,close,title,tip,reading:false};
@@ -10332,6 +10459,8 @@ function spotlightReading(){
 }
 function paintSpot(step){
   step.read.hidden=!step.reading&&!step.more;
+  if(step.layer.dataset.intro==="yes"&&step.stage!=="setup")
+    step.read.textContent=step.reading&&step.stage==="choose"?"We’ve got a bid →":"I’ve read it →";
   step.heading.textContent=step.reading?(classicSpecial?.id==="blind"?"Read the theme aloud":"Read this card aloud"):step.title;
   step.copy.textContent=step.reading?
     (currentCard?.personal?currentCard.rule+" Skip freely before bidding.":players.length===1?"Think of a target.":classicSpecial?.group&&step.stage==="special"?
@@ -10639,7 +10768,7 @@ function chooseMode(mode){
   const prefs=helpFor(mode);
   setText("helpMode",partyModes.find(row=>row[0]===mode)[1]);
   setText("helpTutorialsHint",mode==="swipe"?"Guide the first card.":
-    mode==="classic"?"Guide setup and each host’s first round.":"Guide setup and each player’s first turn.");
+    mode==="classic"?"Guide each host once. Anyone can skip their own guide.":"Guide setup and each player’s first turn.");
   getElement("helpRules").checked=prefs.rules;
   getElement("helpTutorials").checked=prefs.tutorials;
   paintHelpChoice();
@@ -10861,7 +10990,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.5.0. Activate five times for themes">BET ON IT! · v4.5.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.6.0. Activate five times for themes">BET ON IT! · v4.6.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -13036,8 +13165,8 @@ function finishChallengeCardsMode() {
   const ranked=challengeCardIndex>0 && !solo;
   pixelPodium("ccRanks",challengeCardIndex?leaders:[],sorted);
   setText("ccResultLabel",ranked?(leaders.length>1?"JOINT WINNERS":"WINNER"):solo?"SOLO RESULT":"GAME ENDED");
-  setText("ccWinner",ranked?leaders.map(p=>p.name).join(" & "):solo?players[0].name:"No cards judged");
-  setText("ccSummary",challengeModeScore+" of "+challengeCardIndex+" bets won");
+  setText("ccWinner",ranked?leaders.map(p=>seatName(players.indexOf(p))).join(" & "):solo?players[0].name:"No cards judged");
+  setText("ccSummary",challengeModeScore+" of "+challengeCardIndex+" bets won"+(ranked?winningMargin(leaders):""));
   const list=getElement("ccRanks");
   list.replaceChildren();
   sorted.forEach(player=>{
@@ -13057,7 +13186,10 @@ function finishChallengeCardsMode() {
   });
   renderRecap("challengeHighlights",true);
   getElement("ccWinner").focus();
-  if (challengeCardIndex) feedback("win","ccWinner");
+  if (challengeCardIndex){
+    feedback("win","ccWinner");
+    animateCue(getElement("ccWinner"),[{opacity:.55,translate:"0 8px"},{opacity:1,translate:"0 0"}],280);
+  }
 }
 
 function bindModeSelection() {
