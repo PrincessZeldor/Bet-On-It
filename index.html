@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101831">
+  <meta name="description" content="Play Classic, Beat the Bet, Quickfire and Improv with friends on one phone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>BET ON IT!</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bet-192.png">
+  <link rel="apple-touch-icon" href="bet-180.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-shell">
+  <section id="screenWelcome" class="screen active" aria-label="Bet On It">
+    <div class="launch">
+      <img src="assets/logo.png" width="922" height="142" alt="Bet On It!">
+      <noscript>Turn on JavaScript to play Bet On It!</noscript>
+    </div>
+  </section>
+
+  <!-- CLASSIC GAME -->
+  <section id="screenPlay" class="screen">
+    <div id="scoreboardPanel" class="scoreboard-panel">
+      <div class="scoreboard-title">
+        <h2>LEADERBOARD</h2>
+        <button id="closeScoreboardBtn" type="button" class="close-btn" aria-label="Close scoreboard">✕</button>
+      </div>
+      <div id="gamePlayerGrid" class="game-player-grid"></div>
+    </div>
+
+    <div class="game-content">
+      <div class="card-area">
+        <div class="card-stack-container" id="cardStackContainer">
+          <div class="card-shadow card-shadow-back"></div>
+          <div class="card-shadow card-shadow-middle"></div>
+
+          <article id="activeCard" class="game-card">
+            <div class="card-topline">
+              <span class="card-brand">BET ON IT!</span>
+              <span class="card-star">★</span>
+            </div>
+
+            <div class="card-content">
+              <div id="categoryBadge" class="category-badge">CATEGORY</div>
+              <h2 id="categoryDisplay">READY?</h2>
+              <p id="cardInstruction" class="card-instruction">GET READY TO BID!</p>
+            </div>
+
+            <div class="card-bottomline">
+              <span>THINK FAST</span><span>★</span><span>PLAY SMART</span>
+            </div>
+          </article>
+        </div>
+
+        <div id="cardHint" class="card-hint">REVEAL YOUR NEXT CATEGORY</div>
+      </div>
+
+      <div class="card-controls">
+        <button id="nextCardBtn" class="primary-btn" type="button">REVEAL CATEGORY</button>
+        <button id="skipCardBtn" class="secondary-btn" type="button">SKIP CATEGORY</button>
+      </div>
+
+      <section id="challengePanel" class="challenge-panel">
+        <div class="challenge-heading">
+          <span class="eyebrow">THE CHALLENGE IS ON</span>
+          <h2 id="challengePlayerName">PLAYER</h2>
+          <p id="challengeInstruction">NAME AT LEAST 1 ANSWER!</p>
+        </div>
+
+        <div id="timerDisplay" class="timer-display">30</div>
+        <div class="timer-label">SECONDS REMAINING</div>
+
+        <div class="timer-controls">
+          <button id="startTimerBtn" class="primary-btn" type="button">START TIMER</button>
+          <button id="pauseTimerBtn" class="secondary-btn" type="button">PAUSE</button>
+          <button id="finishRoundBtn" class="secondary-btn" type="button">FINISH ROUND</button>
+        </div>
+
+        <div id="timerMessage" class="timer-message">GET READY!</div>
+
+      </section>
+    </div>
+  </section>
+
+  <section id="screenSwipe" class="screen"></section>
+  <section id="screenChallengeCards" class="screen"></section>
+
+  <!-- CELEBRATION -->
+  <section id="screenCelebration" class="screen">
+    <div class="celebration-content">
+      <div class="celebration-stars">✦ ★ ✦</div>
+      <div class="eyebrow">GAME OVER</div>
+      <h1 id="winnerHeading">WE HAVE A WINNER!</h1>
+      <div class="winner-trophy">🏆</div>
+
+      <div class="winner-card">
+        <div class="winner-label">CHAMPION</div>
+        <div id="winnerName" class="winner-name">PLAYER 1</div>
+        <div id="winnerScore" class="winner-score">0 POINTS</div>
+      </div>
+
+      <div class="final-standings">
+        <h2>FINAL STANDINGS</h2>
+        <div id="finalStandingsList" class="final-standings-list"></div>
+      </div>
+
+      <div class="celebration-actions">
+        <button id="playAgainBtn" class="primary-btn large-btn" type="button">PLAY AGAIN</button>
+        <button id="backToHomeBtn" class="secondary-btn" type="button">BACK TO HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="gameModal" class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="modal-box">
+      <div id="modalIcon" class="modal-icon">!</div>
+      <h2 id="modalTitle">ARE YOU SURE?</h2>
+      <p id="modalMessage">Do you want to continue?</p>
+      <div class="modal-actions">
+        <button id="modalConfirmBtn" class="primary-btn" type="button">CONFIRM</button>
+        <button id="modalCancelBtn" class="secondary-btn" type="button">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCESSIBLE STATUS MESSAGE -->
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+</div>
+
+<!-- Keep sound.js before app.js so audio functions are available to the game. -->
+<script src="sound.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

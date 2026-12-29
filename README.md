@@ -1,67 +1,24 @@
-BET ON IT
+# Bet On It! · v4.1.0
 
-Play here at: https://princesszeldor.github.io/Bet-On-It/
+[Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
-A multiplayer party game built around categories, challenges and wagers.
+A pass-the-phone party game for a group or a solo challenge. Choose Original or Pixel Party and play with optional tutorials, music and effects.
 
-Think you know the answer? Put your points on it.
+## Choose a game
 
-BET ON IT is a party game where players take turns tackling different challenges, making predictions and deciding how many points they're willing to wager. Play it safe or take a risk. The aim is simple: finish with the highest score.
+- **Classic** · Choose a difficulty and bid aloud. The highest bidder races the clock while another player counts their answers.
+- **Beat the Bet** · Accept a target or double down for higher stakes. Play solo or take turns.
+- **Quickfire** · Swipe either way to draw another prompt. Use the timer if you like. You make the rules, we bring the cards.
+- **Improv** · Take turns playing scenes, giving clues and doing impressions. Pass freely. There are no scores.
 
-Features
+Personalised cards use names from setup. In Quickfire they refer to the people around you. Adult prompts are opt-in and intended for adult groups only.
 
-- Multiplayer gameplay
-- Player profiles with selectable avatars
-- A range of categories and topics
-- Customisable round timers
-- Point wagering and scoring
-- Live scoreboard
-- End-of-game winner screen
-- Background music and sound effects, with individual controls
-- Mobile-friendly layout
-- Installable Progressive Web App
+## Install and play offline
 
-Categories
+Open the game online first. On iPhone, use Safari’s Share menu and choose Add to Home Screen. On Android, use Install app or Add to Home screen if offered. Allow the first load to finish before playing offline. If you recently updated the game, close older tabs and reopen it online. Check the version in Settings.
 
-The game currently includes the following categories:
+## Hosting
 
-- General
-- Pop Culture
-- Movies
-- The 90s
-- The 2010s
-- Geography
-- History
-- Sport
-- Science & Nature
-- Music
-- Arts & Literature
+This is the ready-to-serve GitHub Pages release. Keep index.html at the publishing root with app.js, sound.js, style.css, manifest.webmanifest, sw.js, the three app icons and the assets directory. No build command is required. Host over HTTPS to enable installation and offline caching.
 
-How to Play
-
-1. Start a new game.
-2. Read the rules.
-3. Choose your categories and round duration.
-4. Add players and select their avatars.
-5. Confirm the game setup.
-6. Take turns revealing cards and completing challenges.
-7. Choose how many points to wager.
-8. Build your score and compete to finish at the top of the leaderboard.
-
-Built With
-
-- HTML
-- CSS
-- JavaScript
-- Progressive Web App technologies
-- Service Workers
-
-The game is built using standard web technologies, without the need for a JavaScript framework.
-
-BET ON IT is an ongoing project, with further improvements and additions planned.
-
-About
-
-BET ON IT is designed for groups of friends and family looking for a competitive party game that's easy to pick up and fun to play.
-
-Make your call. Place your bet. BET ON IT.
+The game logic, decks, theme resources and music are bundled in app.js. The original theme also uses sound.js for effects. Keep avatar filenames in sync with app.js and sw.js. Change the service worker cache version whenever publishing a revised set of assets.
