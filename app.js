@@ -25,7 +25,7 @@ const CATEGORIES = [
         "Things on a campsite",
         "Islands",
         "Cities with famous landmarks",
-        "Symbols on a road map",
+        "Things marked on a theme park map",
         "Things in a hotel room",
         "Places to buy food at an airport",
         "Things you take on a plane"
@@ -37,11 +37,11 @@ const CATEGORIES = [
         "International airlines",
         "Landmarks in London",
         "Places to visit in Italy",
-        "French cities",
+        "Things you might see in Paris",
         "Countries containing the letter U",
-        "Cities in Germany",
+        "Things you can order at a hotel reception",
         "Things you see on a train platform",
-        "Countries where people speak Spanish",
+        "Things you see on a sightseeing bus",
         "Things people wear in the snow",
         "Things that travel on water",
         "Things you can do in a national park",
@@ -52,38 +52,38 @@ const CATEGORIES = [
         "Things you can see from a beach",
         "Spanish holiday destinations",
         "Countries with mountains",
-        "Places on a train route",
+        "Things a train passes on a journey",
         "Things you buy at a campsite"
       ],
       "Hard": [
         "Cities you can spell without an A",
         "Countries beginning with A",
-        "Cities in Africa",
+        "Things in a hotel that cost extra",
         "Things you might cross on a bridge",
         "British seaside towns",
         "Countries with five letters or fewer",
         "Famous buildings in films",
-        "Cities that hosted the Summer or Winter Olympics",
+        "Things that can delay a flight",
         "Things you buy in a duty-free shop",
         "Things you see in a desert",
-        "Capital cities starting with B, M or S",
+        "Holiday items starting with B, M or S",
         "Things on a cruise ship",
         "Things sold at a train station",
         "Countries with blue on their flag",
-        "Countries where English is widely spoken",
+        "Things you hear at an airport",
         "Cities with a beach",
         "Things written on a passport",
         "Cities in the USA"
       ],
       "Extreme": [
-        "Capital cities ending in a vowel",
+        "Holiday destinations ending in a vowel",
         "Countries beginning with S",
         "Countries ending in A",
-        "Countries with three colours on their flag",
+        "Holiday activities starting with S",
         "Cities beginning with L",
         "Countries without the letter E",
-        "Countries starting and ending with a vowel",
-        "European countries with no A"
+        "Things at an airport with a four-letter name",
+        "Things in a suitcase with no A in the name"
       ]
     }
   },
@@ -115,7 +115,7 @@ const CATEGORIES = [
         "Animals in Disney films"
       ],
       "Medium": [
-        "Films starring Tom Hanks",
+        "Films set on a ship or boat",
         "Animated sidekicks",
         "Horror films",
         "Film directors",
@@ -219,7 +219,7 @@ const CATEGORIES = [
         "British singers or bands",
         "American singers or bands",
         "Percussion instruments",
-        "Things seen in a live music performance"
+        "Things sold at a band’s merchandise stand"
       ],
       "Medium": [
         "Artists with one-word names",
@@ -231,7 +231,7 @@ const CATEGORIES = [
         "Bands or solo acts with numbers in their names",
         "DJs",
         "Music festivals",
-        "Songs about places",
+        "Songs that mention a place in the lyrics",
         "Bands fronted by women",
         "Musical theatre shows",
         "Songs with animals in their titles",
@@ -253,7 +253,7 @@ const CATEGORIES = [
         "Artists with stage names",
         "Songs featuring a day of the week",
         "Bands with an animal in their name",
-        "Countries that take part in Eurovision",
+        "Name songs by Elton John",
         "Songs with a place in the title",
         "Film theme songs",
         "Bands that play at festivals",
@@ -271,8 +271,8 @@ const CATEGORIES = [
         "Name songs by Justin Bieber",
         "Name songs by Ariana Grande",
         "Name songs by Britney Spears",
-        "Songs named after a person",
-        "Bands with a colour in their name",
+        "Songs with a weather word in the title",
+        "Name songs by Spice Girls",
         "Songs with a number in the title",
         "Songs mentioning food in the title"
       ],
@@ -281,10 +281,10 @@ const CATEGORIES = [
         "Name songs by Harry Styles",
         "Name songs by Fleetwood Mac",
         "Name songs by The Killers",
-        "Name songs by Spice Girls",
+        "Bands with a colour in their name",
         "Name songs by One Direction",
         "Name songs by George Michael",
-        "Name songs by Elton John",
+        "Songs with a question in the title",
         "Name songs by David Bowie"
       ]
     }
@@ -317,7 +317,7 @@ const CATEGORIES = [
         "Exercises you can do at home"
       ],
       "Medium": [
-        "England footballers",
+        "Sports where the fastest time wins",
         "Tennis players",
         "Winter Olympic events",
         "Combat sports",
@@ -346,10 +346,10 @@ const CATEGORIES = [
         "Equipment used by swimmers",
         "Things you see at a racecourse",
         "Countries that play in the football World Cup",
-        "Clubs that play in Europe",
+        "Name footballers who have played for Real Madrid",
         "Things used in cricket",
-        "Sports where you can win a medal",
-        "Countries that play cricket",
+        "Sports where players aim at a target",
+        "Name footballers who have played for Barcelona",
         "Things worn by cyclists",
         "Sports where people perform to music",
         "Name footballers who have played for England",
@@ -360,8 +360,8 @@ const CATEGORIES = [
         "Name footballers who have played for Manchester City"
       ],
       "Extreme": [
-        "Name footballers who have played for Real Madrid",
-        "Name footballers who have played for Barcelona",
+        "Football clubs named after a city",
+        "Sports played without shoes",
         "Name footballers who have played for Tottenham Hotspur",
         "Name footballers who have played for France",
         "Name footballers who have played for Brazil",
@@ -479,12 +479,12 @@ const CATEGORIES = [
         "Jobs that involve making things",
         "Things with buttons",
         "Things that make heat",
-        "Things used to clean a cut",
-        "Things inside an aeroplane cockpit"
+        "Things in a wash bag",
+        "Things passengers do on a long flight"
       ],
       "Medium": [
         "Dinosaurs",
-        "Metals used at home",
+        "Things that make bubbles",
         "Things people used before electricity",
         "Things measured in minutes",
         "Things people used before cars",
@@ -510,20 +510,20 @@ const CATEGORIES = [
       "Hard": [
         "Objects made of copper or steel",
         "Things you see in the night sky",
-        "Objects shaped like a cylinder",
+        "Things shaped like a tin can",
         "Things astronauts wear",
         "Things kept behind glass in museums",
-        "Planets in our solar system",
+        "Things that set off an alarm",
         "Things built out of stone",
         "Tools with handles",
         "Things with a thermostat",
-        "Things that send radio signals",
+        "Things you can control with a remote",
         "Things that need oil to work",
         "Machines used to lift things",
         "Kitchen items with blades",
         "Things that show a temperature",
         "Things with an engine but no wheels",
-        "Things with an on and off switch",
+        "Things that switch on when you move",
         "Parts of a smartphone",
         "Things with a digital display"
       ],
@@ -582,7 +582,7 @@ const CATEGORIES = [
         "Things you open with a key",
         "Things that can rust",
         "Things with a handle",
-        "Things with a button",
+        "Things that come on a roll",
         "Things that come in a tube",
         "Things you shake before using",
         "Things that buzz",
@@ -599,7 +599,7 @@ const CATEGORIES = [
         "Things made from both wood and fabric",
         "Things that have both numbers and letters",
         "Things you can roll up",
-        "Things with a dial",
+        "Objects with a built-in mirror",
         "Things you can see through",
         "Things with a warning label",
         "Things with a padlock",
@@ -613,7 +613,7 @@ const CATEGORIES = [
         "Things with wheels beginning with C",
         "Things with handles starting with S",
         "Things with a zip and a strap",
-        "Things you can fold with exactly five letters"
+        "Five-letter names of things you can fold"
       ]
     }
   },
@@ -676,7 +676,7 @@ const CATEGORIES = [
         "Things a landlord might inspect",
         "Things with hidden compartments",
         "Reasons to return a parcel",
-        "Everyday objects named after brands",
+        "Things people buy in refill packs",
         "Things people own but never use",
         "Objects with both glass and metal",
         "Things that are shared in a block of flats",
@@ -722,7 +722,7 @@ const CATEGORIES = [
         "Online games",
         "Types of video on YouTube",
         "Details on a social media profile",
-        "Things on a smartphone",
+        "Things you can do on a phone without internet",
         "Shopping apps",
         "Ways to contact someone online"
       ],
@@ -773,7 +773,7 @@ const CATEGORIES = [
       "Extreme": [
         "Apps with a single word as their name",
         "Apps with blue logos",
-        "Podcasts with a person’s name in the title",
+        "Apps with a face in the logo",
         "Apps with a green logo",
         "Four-letter names of apps",
         "Websites beginning with A"
@@ -817,7 +817,7 @@ const CATEGORIES = [
         "Things in a video rental shop",
         "Things in a 1990s bedroom",
         "Retro fashion trends",
-        "Things people kept in photo albums",
+        "Things people used to send by post",
         "Songs from school assemblies",
         "Classic arcade games",
         "Things at a seaside arcade",
@@ -838,14 +838,14 @@ const CATEGORIES = [
         "Old mobile phone brands",
         "Things replaced by phone apps",
         "TV shows with puppets",
-        "Things from an old computer room",
+        "Things you had to rewind",
         "Songs from the 1990s",
         "Clothes popular in the 2000s",
         "British children’s TV programmes",
         "Characters on cereal boxes",
         "Shops on a traditional high street",
         "Games played before computers",
-        "Game shows with prizes",
+        "TV shows with a live audience",
         "Things you could find in a school computer room",
         "Characters on children’s TV",
         "Things in an old record shop",
@@ -883,7 +883,7 @@ const CATEGORIES = [
         "Nocturnal animals",
         "Things in a pond",
         "Animals that fly",
-        "Things on a woodland walk",
+        "Animals you might see in a garden",
         "Animals with spots",
         "Animals with claws",
         "Animals you can recognise by their sound",
@@ -917,7 +917,7 @@ const CATEGORIES = [
       "Hard": [
         "Flightless birds",
         "Extinct animals",
-        "Primates",
+        "Animals that climb trees to find food",
         "Animals beginning with C",
         "Freshwater fish",
         "Animals with camouflage",
@@ -929,7 +929,7 @@ const CATEGORIES = [
         "Sea animals with fins",
         "Animals that change colour",
         "Things birds eat",
-        "Animals named after places",
+        "Animals with a colour in their name",
         "Animals with a pouch",
         "Animals with flippers",
         "Animals seen on safari",
@@ -941,7 +941,7 @@ const CATEGORIES = [
         "Animals with six letters and no A",
         "Birds with four-letter names",
         "Animals ending in Y",
-        "Animals with two words in their names",
+        "Animals with two-word names",
         "Names for baby animals"
       ]
     }
@@ -1004,7 +1004,7 @@ const CATEGORIES = [
         "Strategy games",
         "Games with fishing",
         "Games adapted for TV or film",
-        "Games with a colour in the title",
+        "Name characters from the Mario Kart games",
         "Games where you can build a home",
         "Name characters from the Super Mario games",
         "Name characters from the Sonic games",
@@ -1025,7 +1025,7 @@ const CATEGORIES = [
         "Name characters from the Street Fighter games",
         "Name characters from the Mortal Kombat games",
         "Name characters from the Animal Crossing games",
-        "Name characters from the Mario Kart games"
+        "Games with a colour in the title"
       ]
     }
   },
@@ -1076,7 +1076,7 @@ const CATEGORIES = [
         "Things kept in a wallet",
         "Offers seen on supermarket shelves",
         "Things sold in a petrol station",
-        "Things you can buy at a market stall",
+        "Things shops put behind a locked display case",
         "Types of insurance",
         "Things you can pay for in instalments",
         "Things sold in a charity shop"
@@ -1089,11 +1089,11 @@ const CATEGORIES = [
         "Brands with green logos",
         "Businesses with loyalty schemes",
         "Brands with a place in their name",
-        "British supermarket own brands",
+        "Things sold under a supermarket’s own brand",
         "Watch brands",
         "Things sold in packs of ten or more",
-        "Currencies used on holiday",
-        "Brands of chocolate sold in Britain",
+        "Things printed on a shop receipt",
+        "Chocolate bars with nuts in them",
         "Competing brands of fizzy drinks",
         "Items sold at a car dealership",
         "Things sold by weight",
@@ -1160,7 +1160,7 @@ const CATEGORIES = [
         "Words that mean fast",
         "Words with a double T",
         "Three-syllable words",
-        "Pairs of words that sound alike but have different meanings"
+        "Word pairs that sound the same but have different spellings"
       ],
       "Hard": [
         "Words with a silent first letter",
@@ -1174,7 +1174,7 @@ const CATEGORIES = [
         "Words ending in a double L",
         "Words with three different vowels",
         "Words beginning with CH",
-        "Words made from BREAKFAST using each letter once at most",
+        "Words you can spell using the letters in BREAKFAST",
         "Words starting with KN",
         "Five-letter words ending in T",
         "Things you can spell with three letters",
@@ -1191,7 +1191,7 @@ const CATEGORIES = [
         "Words ending in ABLE",
         "Six-letter words with no repeated letters",
         "Words that start and end in S",
-        "Words with silent letters beginning with W"
+        "Words starting with a silent W"
       ]
     }
   },
@@ -1210,7 +1210,7 @@ const CATEGORIES = [
         "Things kept in a museum",
         "Outdoor activities for children",
         "Things made from cardboard",
-        "Things taken on a camping holiday",
+        "Things you see at a birthday party",
         "Places to go at the weekend",
         "Things to do in a park",
         "Places to take children",
@@ -1230,19 +1230,19 @@ const CATEGORIES = [
         "Jobs in tourism"
       ],
       "Medium": [
-        "New flavours of crisps",
+        "Foods sold from an ice cream van",
         "Rooms in a house",
         "Places you use a towel",
-        "Things traded at a market",
+        "Things to do at the seaside on a rainy day",
         "Animals in a pet shop",
         "Places open on Sundays",
         "Things in a leisure centre",
         "Things at a bowling alley",
-        "Things at a street market",
+        "Things you see on a parade float",
         "Things in a public library",
         "Types of public transport",
-        "Things you can hire for a day",
-        "Things at an outdoor concert",
+        "Things you can do at a holiday park",
+        "Things you take to an outdoor cinema",
         "Places you can walk a dog",
         "Things in a skate park",
         "Types of fairground ride",
@@ -1324,7 +1324,7 @@ const ADULT = [
         "Types of glassware",
         "Pub games",
         "Drinks served hot",
-        "Types of live music",
+        "Music styles you might hear at a gig",
         "Things in a nightclub cloakroom"
       ],
       "Hard": [
@@ -1378,7 +1378,7 @@ const ADULT = [
       "Medium": [
         "Foods served at a romantic meal",
         "Things people return after a break-up",
-        "Traditional anniversary gifts",
+        "Things couples keep from their wedding day",
         "Things couples buy when moving in together",
         "Things to take on a first date",
         "Types of dating profile photo",
@@ -1387,7 +1387,7 @@ const ADULT = [
         "Songs played at weddings",
         "Types of wedding transport",
         "Wedding cake flavours",
-        "Wedding venues",
+        "Things couples hire for a wedding",
         "Reasons couples move home",
         "Romantic films",
         "TV dating shows",
@@ -1442,7 +1442,7 @@ const ADULT = [
       "Medium": [
         "Terms for going to the loo",
         "Personal hygiene products",
-        "Foods sold in a long thin shape",
+        "Long, thin foods",
         "Places that have changing rooms",
         "Things you can buy at an adult shop",
         "Words for being drunk",
@@ -1509,7 +1509,7 @@ const ADULT = [
         "Foods sold ready-made in supermarkets",
         "Types of reality TV show",
         "Pieces used in board games",
-        "Sweet and salty snacks",
+        "Snacks that taste both sweet and salty",
         "Things people order from room service",
         "TV shows with celebrity contestants",
         "Types of massage",
@@ -1517,7 +1517,7 @@ const ADULT = [
         "TV shows about food",
         "Things people buy online at night",
         "Things on an all-you-can-eat buffet",
-        "Types of gossip magazine"
+        "Things on the cover of a gossip magazine"
       ],
       "Hard": [
         "Things people practise in a mirror",
@@ -1558,8 +1558,8 @@ const ADULT = [
         "Creatures in horror films",
         "Places said to be haunted",
         "Costume items for a zombie walk",
-        "Things used in a séance",
-        "Things in a horror film hotel",
+        "Things people use to tell fortunes",
+        "Things in a creepy hotel room",
         "Ghosts in films or TV",
         "Animals active after dark",
         "Things ghosts do in horror films",
@@ -1594,7 +1594,7 @@ const ADULT = [
         "Actors in horror films",
         "Horror sequels",
         "Films featuring zombies",
-        "Things you see in a haunted castle",
+        "Places a villain could hide in a castle",
         "Things found in an abandoned hospital"
       ],
       "Extreme": [
@@ -1610,12 +1610,45 @@ const ADULT = [
 
 "use strict";
 const CARD_LIMITS = {
+  "Places to buy food at an airport": 5,
+  "African countries": 4,
+  "Countries containing the letter U": 4,
+  "Cities in Asia": 4,
+  "Countries beginning with A": 4,
+  "Countries with five letters or fewer": 4,
+  "Holiday items starting with B, M or S": 4,
+  "Holiday destinations ending in a vowel": 3,
+  "Countries beginning with S": 3,
+  "Countries ending in A": 3,
+  "Holiday activities starting with S": 3,
+  "Cities beginning with L": 3,
+  "Countries without the letter E": 3,
+  "Things at an airport with a four-letter name": 3,
+  "Things in a suitcase with no A in the name": 3,
+  "Films with animals": 4,
+  "Things in a superhero costume": 4,
+  "TV police shows": 4,
+  "Fictional schools": 3,
+  "Films with sequels": 4,
+  "Movie robots": 4,
+  "Fictional pubs or cafés": 3,
+  "Films named after a character": 4,
+  "TV shows set in hospitals": 3,
   "Name films starring Tom Hanks": 5,
   "Name films starring Jim Carrey": 5,
   "Name films starring Will Smith": 5,
   "Name films starring Dwayne Johnson": 5,
   "Name films starring Adam Sandler": 5,
   "Name films starring Eddie Murphy": 5,
+  "Name characters from The Simpsons": 6,
+  "Name characters from Harry Potter": 6,
+  "Name characters from Toy Story": 6,
+  "Name characters from The Lion King": 6,
+  "Name characters from Friends": 6,
+  "Name characters from Shrek": 6,
+  "Films with numbers in their titles": 4,
+  "Films with a wedding scene": 4,
+  "Films with a place in the title": 4,
   "Name films starring Jennifer Aniston": 4,
   "Name films starring Leonardo DiCaprio": 4,
   "Name films starring Sandra Bullock": 4,
@@ -1630,29 +1663,39 @@ const CARD_LIMITS = {
   "Name films starring Will Ferrell": 4,
   "Name films directed by Steven Spielberg": 4,
   "Name films directed by Tim Burton": 4,
-  "Name films directed by Christopher Nolan": 3,
-  "Name films directed by Quentin Tarantino": 3,
-  "Name films directed by Martin Scorsese": 3,
-  "Name films directed by James Cameron": 3,
-  "Name films directed by Alfred Hitchcock": 3,
-  "Name characters from The Simpsons": 6,
-  "Name characters from Harry Potter": 6,
-  "Name characters from Toy Story": 6,
-  "Name characters from The Lion King": 6,
-  "Name characters from Friends": 6,
-  "Name characters from Shrek": 6,
   "Name characters from The Office (US)": 4,
   "Name characters from The Avengers": 4,
   "Name characters from The Incredibles": 4,
   "Name characters from The Big Bang Theory": 4,
   "Name characters from Finding Nemo": 4,
   "Name characters from The Wizard of Oz": 4,
+  "Films about winning a competition": 3,
+  "Films based on children’s books": 3,
+  "Name films directed by Christopher Nolan": 3,
+  "Name films directed by Quentin Tarantino": 3,
+  "Name films directed by Martin Scorsese": 3,
+  "Name films directed by James Cameron": 3,
+  "Name films directed by Alfred Hitchcock": 3,
+  "Films with a colour in the title": 3,
+  "Songs with names in the title": 4,
+  "Instruments you blow into": 6,
+  "Things a singer uses on stage": 5,
+  "Percussion instruments": 5,
+  "Things sold at a band’s merchandise stand": 6,
+  "Artists with one-word names": 4,
+  "Songs with colours in the title": 4,
+  "Bands or solo acts with numbers in their names": 3,
+  "Songs with animals in their titles": 4,
+  "Instruments in a rock band": 4,
+  "Instruments with keys": 3,
+  "Things in a drum kit": 3,
   "Name songs by Taylor Swift": 6,
   "Name songs by Queen": 6,
   "Name songs by ABBA": 6,
   "Name songs by The Beatles": 6,
   "Name songs by Ed Sheeran": 6,
   "Name songs by Rihanna": 6,
+  "Songs with a place in the title": 4,
   "Name songs by Eminem": 4,
   "Name songs by Adele": 4,
   "Name songs by Oasis": 4,
@@ -1666,6 +1709,9 @@ const CARD_LIMITS = {
   "Name songs by Justin Bieber": 4,
   "Name songs by Ariana Grande": 4,
   "Name songs by Britney Spears": 4,
+  "Songs with a weather word in the title": 4,
+  "Bands with a colour in their name": 4,
+  "Songs with a number in the title": 4,
   "Name songs by Dua Lipa": 3,
   "Name songs by Harry Styles": 3,
   "Name songs by Fleetwood Mac": 3,
@@ -1675,6 +1721,12 @@ const CARD_LIMITS = {
   "Name songs by George Michael": 3,
   "Name songs by Elton John": 3,
   "Name songs by David Bowie": 3,
+  "Actions a referee or umpire takes": 5,
+  "Sports or games with a net": 5,
+  "Things a goalkeeper wears": 5,
+  "Sports played on sand": 4,
+  "Positions in a football team": 4,
+  "Sports where players aim at a target": 5,
   "Name footballers who have played for England": 5,
   "Name footballers who have played for Manchester United": 5,
   "Name footballers who have played for Liverpool": 5,
@@ -1687,40 +1739,27 @@ const CARD_LIMITS = {
   "Name footballers who have played for France": 4,
   "Name footballers who have played for Brazil": 4,
   "Name footballers who have played for Spain": 4,
+  "Foods beginning with C": 4,
   "Name menu items sold at McDonald’s": 6,
   "Name menu items sold at KFC": 6,
   "Name menu items sold at Greggs": 6,
   "Name menu items sold at Subway": 6,
+  "Foods ending in E": 4,
+  "Foods with double letters": 4,
   "Name menu items sold at Nando’s": 4,
   "Name menu items sold at Costa Coffee": 4,
   "Name menu items sold at Starbucks": 4,
   "Name menu items sold at Burger King": 4,
   "Name menu items sold at Domino’s": 4,
-  "Name characters from the Super Mario games": 5,
-  "Name characters from the Sonic games": 5,
-  "Name characters from Pokémon": 5,
-  "Name characters from the Zelda games": 5,
-  "Name characters from the Grand Theft Auto games": 5,
-  "Name characters from the Street Fighter games": 3,
-  "Name characters from the Mortal Kombat games": 3,
-  "Name characters from the Animal Crossing games": 3,
-  "Name characters from the Mario Kart games": 3,
-  "Capital cities ending in a vowel": 3,
-  "Countries beginning with S": 3,
-  "Countries ending in A": 3,
-  "Countries with three colours on their flag": 3,
-  "Cities beginning with L": 3,
-  "Countries without the letter E": 3,
-  "Countries starting and ending with a vowel": 3,
-  "European countries with no A": 3,
-  "Films about winning a competition": 3,
-  "Films based on children’s books": 3,
-  "Films with a colour in the title": 3,
   "Vegetables with exactly six letters": 3,
   "Takeaway dishes containing rice": 3,
   "Cheeses beginning with C or M": 3,
   "Pasta dishes starting with S or P": 3,
   "Vegetables with no letter A or E": 3,
+  "Things that measure time": 5,
+  "Things you use to fix a bike": 5,
+  "Things astronauts wear": 3,
+  "Things that set off an alarm": 5,
   "Household items with a motor and a plug": 3,
   "Machines with a screen and a keypad": 3,
   "Things with both a battery and a speaker": 3,
@@ -1728,11 +1767,15 @@ const CARD_LIMITS = {
   "Machines with a door and a motor": 3,
   "Electrical items with five-letter names": 3,
   "Electrical gadgets beginning with S": 3,
+  "Things with laces": 3,
+  "Things that have both numbers and letters": 4,
   "Waterproof objects you can fold": 3,
   "Things with wheels beginning with C": 3,
   "Things with handles starting with S": 3,
   "Things with a zip and a strap": 3,
-  "Things you can fold with exactly five letters": 3,
+  "Five-letter names of things you can fold": 3,
+  "Bedroom furniture": 5,
+  "Things people buy in refill packs": 4,
   "Household objects with exactly two syllables": 3,
   "Things in a hallway beginning with S": 3,
   "Things with a lid and a printed date": 3,
@@ -1741,7 +1784,7 @@ const CARD_LIMITS = {
   "Kitchen utensils with six letters": 3,
   "Apps with a single word as their name": 3,
   "Apps with blue logos": 3,
-  "Podcasts with a person’s name in the title": 3,
+  "Apps with a face in the logo": 3,
   "Apps with a green logo": 3,
   "Four-letter names of apps": 3,
   "Websites beginning with A": 3,
@@ -1751,94 +1794,57 @@ const CARD_LIMITS = {
   "Video games with a number in the title": 3,
   "Cartoon characters whose names begin with B": 3,
   "Films with a child’s name in the title": 3,
+  "Farm birds": 5,
+  "Types of shark": 4,
+  "Animals with long necks": 4,
+  "Animals beginning with C": 4,
+  "Animals that sleep through winter": 4,
+  "Animals that change colour": 3,
+  "Animals with a colour in their name": 4,
+  "Animals with a pouch": 3,
+  "Animals with a mane": 3,
   "Animals with exactly five letters": 3,
   "Animals with a double letter in their name": 3,
   "Animals with six letters and no A": 3,
   "Birds with four-letter names": 3,
   "Animals ending in Y": 3,
-  "Animals with two words in their names": 3,
+  "Animals with two-word names": 3,
   "Names for baby animals": 3,
+  "Game consoles": 5,
+  "Game controllers": 5,
+  "Games with a colour in the title": 4,
+  "Name characters from the Super Mario games": 5,
+  "Name characters from the Sonic games": 5,
+  "Name characters from Pokémon": 5,
+  "Name characters from the Zelda games": 5,
+  "Name characters from the Grand Theft Auto games": 5,
+  "Name characters from the Street Fighter games": 3,
+  "Name characters from the Mortal Kombat games": 3,
+  "Name characters from the Animal Crossing games": 3,
+  "Name characters from the Mario Kart games": 3,
+  "Phone brands": 5,
+  "Brands named after people": 4,
+  "Items sold at a car dealership": 4,
+  "Car brands with a badge showing an animal": 3,
   "Clothing brands with a person’s name in them": 3,
   "Shops with one-word names starting with S": 3,
   "Brands with a crown or a star in the logo": 3,
   "Car models starting with F or C": 3,
   "Shops with a colour in the name": 3,
   "Brands beginning with the letter R": 3,
-  "Words with Y as their only vowel": 3,
-  "Five-letter words beginning with a vowel": 3,
-  "Words ending in ABLE": 3,
-  "Six-letter words with no repeated letters": 3,
-  "Words that start and end in S": 3,
-  "Words with silent letters beginning with W": 3,
-  "Outdoor objects beginning with B": 3,
-  "Things in a park with five letters": 3,
-  "Places ending in the word station": 3,
-  "Things at the seaside beginning with S": 3,
-  "Activities that require a helmet": 3,
-  "Pub names containing a colour": 3,
-  "Cocktails made with vodka": 3,
-  "Drinks with a place in the name": 3,
-  "Pub names with a royal title": 3,
-  "Cocktails with a fruit in the name": 3,
-  "Drinks beginning with C": 3,
-  "Songs with heart in the title": 3,
-  "Films with love in the title": 3,
-  "Wedding items beginning with B": 3,
-  "Romantic films with a colour in the title": 3,
-  "Fictional couples from British TV": 3,
-  "Body parts with four letters": 3,
-  "Toiletries beginning with S": 3,
-  "Things in a bathroom with two syllables": 3,
-  "Words for underwear beginning with B or P": 3,
-  "Body parts containing a double letter": 3,
-  "Sweets with a colour in the name": 3,
-  "Foods with a person’s name in the title": 3,
-  "Chocolate bars beginning with M": 3,
-  "TV shows with a place in the title": 3,
-  "Snacks with four-letter names": 3,
-  "Horror films with one-word titles": 3,
-  "Horror franchises with three or more films": 3,
-  "Horror films named after a person": 3,
-  "Fictional vampires": 3,
-  "Horror films with an animal in the title": 3,
-  "Countries containing the letter U": 4,
-  "Countries beginning with A": 4,
-  "Countries with five letters or fewer": 4,
-  "Capital cities starting with B, M or S": 4,
-  "Films with animals": 4,
-  "Films with sequels": 4,
-  "Films named after a character": 4,
-  "Films with numbers in their titles": 4,
-  "Films with a wedding scene": 4,
-  "Films with a place in the title": 4,
-  "Songs with names in the title": 4,
-  "Artists with one-word names": 4,
-  "Songs with colours in the title": 4,
-  "Songs with animals in their titles": 4,
-  "Songs with a place in the title": 4,
-  "Songs named after a person": 4,
-  "Bands with a colour in their name": 4,
-  "Songs with a number in the title": 4,
-  "Foods beginning with C": 4,
-  "Foods ending in E": 4,
-  "Foods with double letters": 4,
-  "Things that have both numbers and letters": 4,
-  "Everyday objects named after brands": 4,
-  "Animals beginning with C": 4,
-  "Animals named after places": 4,
-  "Games with a colour in the title": 4,
-  "Brands named after people": 4,
-  "Words starting with S": 4,
-  "Words ending in T": 4,
-  "Words starting with B": 4,
-  "Four-letter words": 4,
-  "Words beginning with a vowel": 4,
-  "Words ending in ING": 4,
+  "Words starting with S": 8,
+  "Words ending in T": 7,
+  "Words starting with B": 8,
+  "Four-letter words": 8,
+  "Words beginning with a vowel": 7,
+  "Words ending in ING": 7,
   "Words that rhyme with cat, dog or fish": 4,
-  "Words with double letters": 4,
-  "Words with three letters": 4,
-  "Words ending in Y": 4,
-  "Two-syllable words": 4,
+  "Words with double letters": 6,
+  "Words with three letters": 8,
+  "Words ending in Y": 7,
+  "Words that mean big": 5,
+  "Words describing height": 4,
+  "Two-syllable words": 6,
   "Words starting with SH": 4,
   "Words ending in LY": 4,
   "Words with a silent letter": 4,
@@ -1850,6 +1856,7 @@ const CARD_LIMITS = {
   "Words that rhyme with cake": 4,
   "Words ending in ER": 4,
   "Three-syllable words": 4,
+  "Word pairs that sound the same but have different spellings": 4,
   "Words with a silent first letter": 4,
   "Words ending in OUS": 4,
   "Words ending in MENT": 4,
@@ -1857,7 +1864,7 @@ const CARD_LIMITS = {
   "Words ending in two vowels": 4,
   "Words ending in a double L": 4,
   "Words beginning with CH": 4,
-  "Words made from BREAKFAST using each letter once at most": 4,
+  "Words you can spell using the letters in BREAKFAST": 4,
   "Words starting with KN": 4,
   "Five-letter words ending in T": 4,
   "Things you can spell with three letters": 4,
@@ -1865,19 +1872,69 @@ const CARD_LIMITS = {
   "Words that rhyme with blue": 4,
   "Four-syllable words": 4,
   "Words that rhyme with air": 4,
+  "Words with Y as their only vowel": 3,
+  "Five-letter words beginning with a vowel": 3,
+  "Words ending in ABLE": 3,
+  "Six-letter words with no repeated letters": 3,
+  "Words that start and end in S": 3,
+  "Words starting with a silent W": 3,
+  "Places to store a suitcase": 5,
+  "Things at a bus stop": 5,
+  "Foods sold from an ice cream van": 5,
+  "Things in a skate park": 5,
+  "Outdoor objects beginning with B": 3,
+  "Things in a park with five letters": 3,
+  "Places ending in the word station": 3,
+  "Things at the seaside beginning with S": 3,
+  "Activities that require a helmet": 3,
+  "Jobs at a nightclub": 5,
+  "Types of beer": 6,
+  "Spirits sold in pubs": 5,
+  "Things in a hotel minibar": 6,
+  "Things a DJ uses": 5,
+  "Jobs in a bar": 4,
+  "Things in a nightclub cloakroom": 5,
+  "Cider brands": 4,
+  "Pub names containing a colour": 3,
+  "Cocktails made with vodka": 3,
+  "Drinks with a place in the name": 3,
+  "Pub names with a royal title": 3,
+  "Cocktails with a fruit in the name": 3,
+  "Drinks beginning with C": 3,
+  "Settings on a dating app": 6,
+  "Dating apps or websites": 4,
+  "TV dating shows": 4,
   "Songs with love in the title": 4,
-  "Planets in our solar system": 6,
-  "Things in a superhero costume": 4,
-  "Things that measure time": 5,
-  "TV police shows": 4,
-  "Actions a referee or umpire takes": 5,
-  "Sports or games with a net": 5,
-  "Instruments you blow into": 6,
-  "Bedroom furniture": 5,
-  "Game consoles": 5,
-  "Phone brands": 5,
-  "Embarrassing body noises": 4,
-  "Pairs of words that sound alike but have different meanings": 4
+  "TV shows about weddings": 3,
+  "Songs with heart in the title": 3,
+  "Films with love in the title": 3,
+  "Wedding items beginning with B": 3,
+  "Romantic films with a colour in the title": 3,
+  "Fictional couples from British TV": 3,
+  "Embarrassing body noises": 5,
+  "Things you can delete from a browser": 4,
+  "Body parts covered by swimwear": 5,
+  "Types of body spray": 4,
+  "Things sold in a vending machine in a pub": 3,
+  "Body parts with four letters": 3,
+  "Toiletries beginning with S": 3,
+  "Things in a bathroom with two syllables": 3,
+  "Words for underwear beginning with B or P": 3,
+  "Body parts containing a double letter": 3,
+  "Things used to take a selfie": 4,
+  "TV singing competitions": 4,
+  "Sweets with a colour in the name": 3,
+  "Foods with a person’s name in the title": 3,
+  "Chocolate bars beginning with M": 3,
+  "TV shows with a place in the title": 3,
+  "Snacks with four-letter names": 3,
+  "Things found in a coffin": 4,
+  "Things a vampire avoids in stories": 4,
+  "Horror films with one-word titles": 3,
+  "Horror franchises with three or more films": 3,
+  "Horror films named after a person": 3,
+  "Fictional vampires": 3,
+  "Horror films with an animal in the title": 3
 };
 
 "use strict";
@@ -2903,8 +2960,8 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Forbidden Words",
-    "title": "VENTRILOQUIST",
-    "task": "Do not say puppet, voice, mouth, dummy. One slip ends the turn.",
+    "title": "MAGICIAN",
+    "task": "Do not say magic, trick, hat, rabbit. One slip ends the turn.",
     "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
     "adult": false,
     "secret": true,
@@ -2943,8 +3000,8 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Forbidden Words",
-    "title": "DÉJÀ VU",
-    "task": "Do not say again, before, French, feeling, happened. One slip ends the turn.",
+    "title": "SLEEPWALKING",
+    "task": "Do not say bed, night, asleep, dream, feet. One slip ends the turn.",
     "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
     "adult": false,
     "secret": true,
@@ -2953,8 +3010,8 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Forbidden Words",
-    "title": "PROCRASTINATION",
-    "task": "Do not say delay, later, time, avoid, tomorrow. One slip ends the turn.",
+    "title": "SNOOZE BUTTON",
+    "task": "Do not say alarm, clock, morning, sleep, press. One slip ends the turn.",
     "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
     "adult": false,
     "secret": true,
@@ -3473,7 +3530,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Tiny clues",
-    "title": "ARTIFICIAL INTELLIGENCE",
+    "title": "SELF-CHECKOUT",
     "task": "No parts of the answer or gestures. A longer word ends the turn.",
     "instruction": "Get the group to guess this using only one-syllable words.",
     "adult": false,
@@ -3503,8 +3560,8 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Act It Out",
-    "title": "NO REPEATS",
-    "task": "Count aloud from one to twenty.",
+    "title": "CLAP ON THREES",
+    "task": "Count from 1 to 20. Clap instead of saying 3, 6, 9, 12, 15 or 18.",
     "instruction": "Perform a counting routine. Clap instead of saying 3, 6, 9 and so on.",
     "adult": false,
     "secret": false,
@@ -3513,7 +3570,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Things you’d pack for a penguin",
+    "title": "Pack a bag for a penguin. Explain one thing you put in.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -3523,7 +3580,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Invent a country and a law that would get you banned",
+    "title": "Welcome tourists to your made-up country. Warn them about one strange law.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -3613,7 +3670,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Explain a household gadget in five words",
+    "title": "Describe a kitchen gadget in five words. Let the group guess it.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -3873,7 +3930,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Apologise for a disaster in exactly four words",
+    "title": "You sank a boat. Apologise in exactly four words.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -3913,7 +3970,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Blame a kitchen appliance for being late in six words",
+    "title": "In six words, blame your toaster for making you late.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -4033,7 +4090,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Give a useless object a luxury name and a price",
+    "title": "Sell a useless object. Give it a fancy name and a price.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -4393,7 +4450,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Superpowers paired with inconvenient side effects",
+    "title": "Show off a superpower. Then reveal the annoying side effect.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -4423,7 +4480,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Invent a superhero and a problem they can’t solve",
+    "title": "Introduce yourself as a superhero. Admit one thing you can’t fix.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": false,
@@ -4663,7 +4720,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Ways to ruin a toast in five words",
+    "title": "Ruin a wedding toast in just five words.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -4703,7 +4760,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Things said at both a nightclub and a library",
+    "title": "Say one line that fits both a nightclub and a library.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -4993,7 +5050,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Dating bios in exactly four words",
+    "title": "Read out a dating profile in exactly four words.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5003,7 +5060,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Lines for a first date and a house viewing",
+    "title": "Say one line that fits a first date and a house viewing.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5183,7 +5240,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Things to say in bed and at the gym",
+    "title": "Say one line that works both in bed and at the gym.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5303,7 +5360,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Unsexy safe words with three syllables",
+    "title": "Pick the least sexy safe word you can. Say it in a sultry voice.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5333,7 +5390,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Lines for both the bedroom and an MOT test",
+    "title": "Say one line that works both in the bedroom and at an MOT test.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5703,7 +5760,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Expenses a ghost could claim, with a reason",
+    "title": "You’re a ghost. Claim a work expense and explain why you need it.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5853,7 +5910,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Lines for both a funeral and a roast dinner",
+    "title": "Say one line that fits both a funeral and a roast dinner.",
     "task": "Give one example in character. Let the next player try a different take if they want.",
     "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
     "adult": true,
@@ -5913,7 +5970,7 @@ const IMPROV_CARDS = [
   },
   {
     "type": "Scenes from a Hat",
-    "title": "Invent a fictional villain’s embarrassing secret in exactly six words",
+    "title": "Reveal a villain’s embarrassing secret in six words.",
     "task": "Give the group one short example.",
     "instruction": "Make it up on the spot.",
     "adult": true,
@@ -6473,32 +6530,32 @@ function topics(group,rows){
 }
 topics("Everyday",[
 "Foods @ likes|Things @ owns|Colours @ wears|Drinks @ enjoys|Things @ does every morning|Places @ goes regularly|Things @ carries when going out|Things in @’s kitchen|TV shows @ has watched|Things @ buys at the supermarket|Things @ wears in winter|Things @ keeps near the bed|Things @ packs for a holiday|Things @ does on a phone|People @ knows by name|Things @ might eat for breakfast|Things @ finds funny|Things @ uses in the bathroom|Things @ does at weekends|Snacks @ likes|Animals @ likes|Things @ can cook|Shops @ has visited|Things @ has in the fridge|Things @ would order from a takeaway",
-"Films @ has seen|Songs @ knows the words to|Things @ would buy with £100|Hobbies @ has tried|Cities @ has visited|Apps @ uses every week|Things @ complains about|Pizza toppings @ would choose|Things @ is good at|Things @ would pack for a festival|Things @ would take to the beach|Things @ would like as a gift|Things @ always forgets|Things @ finds relaxing|Games @ has played|Things @ ate this week|Things @ would order at a café|Things @ would hate to lose|Sports @ has tried|Things @ buys online|Things @ has fixed|Things @ liked as a child|Things @ would do on a free day|Things @ would change at home|Things @ loves about summer",
-"Places @ wants to visit|Things @ has collected|Things @ refuses to eat|Things @ is scared of|Things @ would spend a million pounds on|Things @ would love to learn|Things @ misses about school|Things @ has won|Things @ is proud of|Things @ has taught someone|Things @ would take to a desert island|Things @ would change about a favourite film|Things @ would save from a flood|Things @ would never lend out|Artists @ has listened to this month|Things @ does to cheer up|Things @ notices about new people|Things @ has made by hand|Things @ would queue for|Things @ has bought twice|Things @ would enjoy about a road trip|Things @ used to be afraid of|Things @ would put in a dream kitchen|Things @ would give up to save money|Books @ has read",
-"Things @ said today|Things @ has changed opinions about|Things @ has done for the first time this year|Things @ has returned to a shop|Things @ has lost on holiday|Things @ has kept for over ten years|Things @ would happily do again tomorrow|Things @ learned from a friend|Things @ has built|Things @ remembers about a first day at school|Things @ taught themselves|Things @ has broken by accident|Things @ has done on stage|Things @ has cooked for other people|Things @ once saved up for|Things @ has borrowed and returned|Things @ has written by hand this week|Things @ has taken apart|Things @ has photographed this week|Things @ has tried once and never again|Things @ has repaired with tape|Things @ has made as a gift|Things @ has done before sunrise|Things @ has done in the rain|Things @ has done to surprise someone"
+"Films @ has seen|Songs @ knows the words to|Things @ would buy with £100|Hobbies @ has tried|Cities @ would visit for free|Apps @ uses every week|Things @ complains about|Pizza toppings @ would choose|Things @ is good at|Things @ would pack for a festival|Things @ would take to the beach|Things @ would like as a gift|Things @ always forgets|Things @ finds relaxing|Games @ has played|Things @ ate this week|Things @ would order at a café|Things @ would hate to lose|Sports @ has tried|Things @ buys online|Things @ would try to fix before buying a new one|Things @ liked as a child|Things @ would do on a free day|Things @ would change at home|Things @ loves about summer",
+"Places @ wants to visit|Things @ would collect if space were free|Things @ refuses to eat|Things @ is scared of|Things @ would spend a million pounds on|Things @ would love to learn|Things @ misses about school|Prizes @ would love to win|Things @ is proud of|Things @ has taught someone|Things @ would take to a desert island|Things @ would change about a favourite film|Things @ would save from a flood|Things @ would never lend out|Artists @ has listened to this month|Things @ does to cheer up|Things @ notices about new people|Things @ has made by hand|Things @ would queue for|Things @ has bought twice|Things @ would enjoy about a road trip|Things @ used to be afraid of|Things @ would put in a dream kitchen|Things @ would give up to save money|Books @ has read",
+"Things @ said today|Things @ has changed opinions about|Things @ has done for the first time this year|Things @ would take back to a shop|Things @ would hate to lose on holiday|Things @ has kept for over ten years|Things @ would happily do again tomorrow|Things @ learned from a friend|Things @ would build with a big box of bricks|Things @ remembers about a first day at school|Things @ taught themselves|Things @ has broken by accident|Things @ would be happy to do on stage|Things @ has cooked for other people|Things @ once saved up for|Things @ has borrowed and returned|Things @ would write on a sticky note|Things @ would take apart to see how they work|Things @ would photograph on a day out|Things @ has tried once and never again|Things @ would try to fix with tape|Things @ would make as a gift|Things @ has done before sunrise|Things @ has done in the rain|Things @ has done to surprise someone"
 ]);
 topics("Funny",[
-"Things that make @ roll their eyes|Things @ would eat straight from the packet|Things @ would sing in the shower|Things @ would dance to|Things @ might trip over|Things @ talks to besides people|Things @ would cover in ketchup|Things @ would do for free pizza|Things @ would wear as fancy dress|Things @ would fight a seagull for|Things @ might shout at the TV|Things @ hides in a messy drawer|Things @ would put on a giant sandwich|Things @ would hoard if they were free|Things @ does when nobody is watching|Things @ would hate to sit on|Things @ laughs at online|Things @ would put googly eyes on|Things @ would rescue from the bin|Things @ might use as a microphone",
-"Things @ would ban as prime minister|Things @ would panic about on a camping trip|Things @ would name a pet|Things @ might forget on a date|Things @ would take to a zombie shelter|Things @ would buy from a motorway services shop|Things @ thinks are overrated|Things @ pretends to understand|Things @ would blame on a pet|Things @ would do if invisible|Things @ might lose on a roller coaster|Things @ would put in a time capsule|Things @ would boo at a talent show|Things @ would eat for a dare|Things @ would use to scare a spider|Things @ would hate to find in a shoe|Things @ would happily do in pyjamas|Things @ would buy just for the packaging|Things @ would ask a talking dog|Things @ might say in their sleep",
-"Things @ would outsource to a robot|Things @ would instantly regret buying|Things @ would be terrible at teaching|Things @ would sneak into a cinema|Things @ would pack for a trip to space|Things @ could talk about for an hour|Things @ would wear to meet royalty|Things @ would argue with a satnav about|Things @ would secretly enjoy on a kids’ day out|Things @ would keep in a secret bunker|Things @ would try to sell at a car boot sale|Things @ would do to get on TV|Things @ would change about Mondays|Things @ would refuse to do for £100|Things @ would ban from group chats|Things @ would hide before visitors arrive|Things @ would buy a pet for Christmas|Things @ would race a friend to finish|Things @ would teach a parrot to say|Things @ would take too seriously at sports day",
-"Words @ uses too often|Things @ has blamed on bad luck|Things @ has laughed at today|Things @ has worn backwards|Things @ has accidentally dropped in water|Things @ has burnt while cooking|Things @ has forgotten in a shop|Things @ secretly enjoys about getting older|Things @ has mistaken for something else|Things @ has rescued with five seconds to spare|Things @ has done for a bet|Things @ has tried to balance on their head|Things @ has pretended to like|Things @ has fallen asleep watching|Things @ has done to avoid washing up"
+"Things that make @ roll their eyes|Things @ would eat straight from the packet|Things @ would sing in the shower|Things @ would dance to|Things @ might trip over|Things @ talks to besides people|Things @ would cover in ketchup|Things @ would do for free pizza|Things @ would wear as fancy dress|Things @ would fight a seagull for|TV shows that make @ shout at the screen|Things @ hides in a messy drawer|Things @ would put on a giant sandwich|Things @ would hoard if they were free|Things @ does when nobody is watching|Things @ would hate to sit on|Things @ laughs at online|Things @ would put googly eyes on|Things @ would rescue from the bin|Things @ might use as a microphone",
+"Things @ would ban as prime minister|Things @ would panic about on a camping trip|Names @ would give a puppy|Things @ might forget on a date|Things @ would take to a zombie shelter|Things @ would buy from a motorway services shop|Things @ thinks are overrated|Things @ pretends to understand|Things @ would blame on a pet|Things @ would do if invisible|Things @ might lose on a roller coaster|Things @ would put in a time capsule|Things @ would boo at a talent show|Things @ would eat for a dare|Things @ would use to scare a spider|Things @ would hate to find in a shoe|Things @ would happily do in pyjamas|Things @ would buy just for the packaging|Animals @ would like to have as a pet|Noises that would wake @ up",
+"Things @ would outsource to a robot|Things @ would instantly regret buying|Things @ would be terrible at teaching|Things @ would sneak into a cinema|Things @ would pack for a trip to space|Things @ could talk about for an hour|Things @ would wear to meet royalty|Things that annoy @ on a long drive|Things @ would secretly enjoy on a kids’ day out|Things @ would keep in a secret bunker|Things @ would try to sell at a car boot sale|Things @ would do to get on TV|Things @ would change about Mondays|Things @ would refuse to do for £100|Things @ would ban from group chats|Things @ would hide before visitors arrive|Things @ would buy a pet for Christmas|Things @ would race a friend to finish|Words @ uses in group chats|Things @ would take too seriously at sports day",
+"Words @ uses too often|Things @ has blamed on bad luck|Things @ has laughed at today|Things @ could wear backwards|Things @ has accidentally dropped in water|Things @ has burnt while cooking|Things @ has forgotten in a shop|Things @ secretly enjoys about getting older|Things @ has mistaken for something else|Things @ would grab before missing a train|Things @ would do to win a bet|Things @ would try to balance on their head|Things @ has pretended to like|Things @ has fallen asleep watching|Things @ has done to avoid washing up"
 ]);
 topics("After hours",[
-"Things @ finds attractive|Things @ would wear on a date|Drinks @ would order at a bar|Places @ would take a date|Things @ would put on a dating profile|Things @ might do after a few drinks|Things @ would pack for a romantic weekend|Things @ finds unromantic|Songs @ would put on a date playlist|Things @ would eat after a night out|Things @ would want by the bed|Things @ would buy for a crush|Things @ would do to flirt|Things @ likes about kissing|Things @ would do before a date arrives|Things @ would find awkward on a date|Things @ would do on a honeymoon|Places @ would go dancing|Things @ would text after a great date|Things @ finds sexy",
-"Things @ would hide before a date|Things @ would swipe left on|Things @ might regret texting an ex|Things @ would lie about to impress a crush|Things @ would find distracting in bed|Things @ would laugh at during sex|Things @ would put on a hangover shopping list|Things @ would wear to a singles party|Things @ would never say on a first date|Things @ would order from an adult shop|Things @ considers a turn-off|Celebrities @ would kiss|Things @ would do to escape a bad date|Places @ would hate to bump into an ex|Things @ would call a partner as a pet name|Things @ would do to get a free drink|Things @ would find embarrassing at a hotel|Things @ would want for breakfast in bed|Things @ would rather keep off social media|Things @ would do on a wild night in",
-"Things @ would consider a bedroom dealbreaker|Things @ would search in incognito mode|Things @ would never share with a partner|Things @ might whisper to a lover|Things @ would be embarrassed to buy in person|Things @ would find worse than being ghosted|Things @ would not want on a dating app screenshot|Things @ would hate to hear through a hotel wall|Things @ would say to a terrible kisser|Things @ would keep in a naughty drawer|Things @ would never try in bed|Things @ would find sexy on a partner|Things @ would pretend to know about wine|Things @ would consider cheating|Places @ might enjoy a private romantic encounter|Things @ would never send in a flirty voice note|Things @ would do to avoid a morning-after chat|Things @ would enjoy more than sex|Things @ would ban from the bedroom|Things @ would buy with a secret £500",
-"Things @ would leave out of a dating history|Things @ would hate a housemate to overhear|Things @ would do on a couples retreat|Things @ would find awkward to explain to a date’s parents|Things @ would ask a sex therapist|Things @ would be surprised to see in a lover’s suitcase|Things @ would refuse to wear even in private|Things @ would put in a cheeky anniversary hamper|Things @ would hate to discover on a shared search history|Things @ would find too cheesy even on Valentine’s Day|Things @ would consider a disastrous proposal|Things @ would forbid in a best man’s speech|Things @ would do to disguise a love bite|Things @ would object to in a prenup|Things @ would take to a private island with a lover"
+"Things @ finds attractive|Things @ would wear on a date|Drinks @ would order at a bar|Places @ would take a date|Things @ would put on a dating profile|Things @ might do after a few drinks|Things @ would pack for a romantic weekend|Things @ finds unromantic|Songs @ would put on a date playlist|Things @ would eat after a night out|Things @ would want by the bed|Things @ would buy for a crush|Things @ would do to flirt|Things @ likes about kissing|Things @ would do before a date arrives|Things @ would find awkward on a date|Things @ would do on a honeymoon|Places @ would go dancing|Emojis @ would send after a great date|Things @ finds sexy",
+"Things @ would hide before a date|Things @ would swipe left on|Places @ would avoid after a break-up|Things @ would lie about to impress a crush|Things @ would find distracting in bed|Things @ would find funny in a movie love scene|Things @ would put on a hangover shopping list|Things @ would wear to a singles party|Topics @ would avoid on a first date|Things @ would order from an adult shop|Things @ considers a turn-off|Celebrities @ would kiss|Things @ would do to escape a bad date|Places @ would hate to bump into an ex|Things @ would call a partner as a pet name|Things @ would do to get a free drink|Things @ would find embarrassing at a hotel|Things @ would want for breakfast in bed|Things @ would rather keep off social media|Things @ would do on a wild night in",
+"Things @ would consider a bedroom dealbreaker|Things @ would hide before sharing a screen|Things @ would never share with a partner|Songs @ would play to set the mood|Things @ would be embarrassed to buy in person|Things @ would find worse than being ghosted|Things @ would not want on a dating app screenshot|Things @ would hate to hear through a hotel wall|Foods @ would avoid before a kiss|Things @ would keep in a naughty drawer|Things @ would ban from a hotel honeymoon suite|Things @ would find sexy on a partner|Things @ would pretend to know about wine|Things @ would consider cheating|Places @ might enjoy a private romantic encounter|Things @ would never send in a flirty voice note|Things @ would do to avoid a morning-after chat|Things @ would enjoy more than sex|Things @ would ban from the bedroom|Things @ would buy with a secret £500",
+"Things @ would cut from a reality dating show|Things @ would hate a housemate to overhear|Things @ would do on a couples retreat|Things @ would find awkward to explain to a date’s parents|Dating dilemmas @ would ask a friend about|Things @ would be surprised to see in a lover’s suitcase|Things @ would refuse to wear even in private|Things @ would put in a cheeky anniversary hamper|Things @ would hate to discover on a shared search history|Things @ would find too cheesy even on Valentine’s Day|Things @ would consider a disastrous proposal|Things @ would forbid in a best man’s speech|Things @ would do to disguise a love bite|Things @ would fight to keep in a celebrity divorce|Things @ would take to a private island with a lover"
 ]);
 topics("Everyone Knows",[
 "Foods everyone likes|Drinks everyone has tried|Things everyone owns|Animals everyone has seen|Things everyone does before bed|Things everyone can cook|Things everyone has worn|Things everyone has touched today|Shops everyone has visited|Things everyone can draw|Things everyone can see right now|Things everyone can spell|Things everyone has bought|Things everyone uses every week|Things everyone has eaten for breakfast",
 "Films everyone has seen|Places everyone has visited|Songs everyone recognises|Games everyone has played|Things everyone finds annoying|Things everyone can do with one hand|Things everyone liked as a child|Things everyone has lost|TV shows everyone knows|Sports everyone has tried|Things everyone has broken|Things everyone has packed for a trip|Things everyone would put on a pizza|Things everyone has done in the rain|Things everyone likes about weekends",
-"Things everyone would spend £50 on|Things everyone avoids eating|Things everyone would like to learn|Things everyone has made by hand|Celebrities everyone can recognise|Things everyone has forgotten to do|Things everyone has laughed at this week|Things everyone has done at a wedding|Things everyone would take camping|Things everyone has done on a train",
-"Books everyone has read|Things everyone has collected|Things everyone has done this morning|Things everyone has cooked from scratch|Things everyone would like to change about their town|Things everyone has bought second-hand|Things everyone would ban from a cinema|Things everyone has done on stage|Things everyone has dressed up as|Things everyone has repaired"
+"Things everyone would spend £50 on|Things everyone avoids eating|Things everyone would like to learn|Things everyone has made by hand|Celebrities everyone can recognise|Things everyone has forgotten to do|Things everyone has laughed at this week|Things everyone would expect at a wedding|Things everyone would take camping|Things everyone has done on a train",
+"Stories everyone knows the ending of|Things everyone could collect for free|Things everyone has done this morning|Meals everyone knows how to make|Places everyone would like in their neighbourhood|Things everyone has bought second-hand|Things everyone would ban from a cinema|Things everyone has seen on a stage|Costumes everyone would recognise|Things everyone can do with a phone"
 ]);
 const personalActs=[];
 function addScenes(type,rule,formats,ideas){
  for(const format of formats)for(const idea of ideas.split("|")){
-  personalActs.push({type,instruction:rule,title:format.replace("~",idea),task:"",personal:true,
+  personalActs.push({type,idea,instruction:rule,title:format.replace("~",idea),task:"",personal:true,
    adult:type==="After Dark",secret:type==="Who Am I?",difficulty:"Medium"});
  }
 }
@@ -6617,6 +6674,7 @@ body #screenPlay #classicCardPicker.hot-seat button{min-height:58px;height:auto;
 @media(prefers-reduced-motion:no-preference){body.pixel-party [data-personal=yes] :is(#actType,#categoryBadge,#ccCounter,#swipeCardTheme):before{content:"♥ ";display:inline-block;animation:heartPop .65s ease-in-out 3 alternate}
 @keyframes heartPop{to{transform:translateY(-4px) scale(1.2)}}}`;
 
+
 "use strict";
 // Each type has a public handover and a separate live prompt.
 const formats={
@@ -6695,7 +6753,6 @@ function actGuide(r,live){
  }else if(t==="Act It Out"){
   rule=c.task;
   if(c.title==="ANIMAL NOISES")rule="Name an animal, then make its sound. Do this with five different animals.";
-  if(c.title==="NO REPEATS")rule="Count from 1 to 20. Clap instead of saying 3, 6, 9, 12, 15 or 18.";
   if(c.title==="REMOTE CONTROL")rule="Mime a goal. Let the group call “rewind” then “slow motion”. Replay it both ways without talking.";
  }else if(t==="Sound Effects"){
   rule=a+", act it out and react to the noises. "+b+", make every sound.";
@@ -6834,7 +6891,7 @@ function installImprov(){
 function startImprov(d){
   resetFriends();stopAllTimers();resetTutorial("improv");setupRun=null;
   const pools=new Map([...d.acts].map(t=>[t,IMPROV_CARDS.filter(c=>c.type===t&&(!c.adult||d.adult))]));
-  performanceRun={pools,bags:new Map(),order:[],turn:0,paused:false};
+  performanceRun={pools,bags:new Map(),lastScenes:new Map(),order:[],turn:0,paused:false};
   activePlayMode="improv";showScreen("screenImprov");nextAct(false);
 }
 function endImprov(){
@@ -6862,12 +6919,20 @@ function nextAct(advance){
   let bag=r.bags.get(type);
   if(!bag?.length){
     bag=shuffleArray(r.pools.get(type));r.bags.set(type,bag);
-    if(bag.length>1&&bag.at(-1)===r.card)bag.unshift(bag.pop());
+
   }
   const i=r.turn%players.length;
   const partner=seatName((i+1+Math.floor(r.turn/players.length)%(players.length-1))%players.length);
   r.lead=seatName(i);r.partner=partner;r.next=seatName((i+1)%players.length);
-  const c=r.card=castScene(bag.pop(),i,partner);
+  const last=r.lastScenes.get(type);
+  const sceneKey=c=>c.idea||c.title;
+  if(last&&sceneKey(bag.at(-1))===last){
+    const j=bag.findIndex(c=>sceneKey(c)!==last);
+    if(j!==-1)[bag[j],bag[bag.length-1]]=[bag.at(-1),bag[j]];
+  }
+  const raw=bag.pop();
+  r.lastScenes.set(type,sceneKey(raw));
+  const c=r.card=castScene(raw,i,partner);
   getElement("actPanel").dataset.paused="no";
   getElement("actPanel").dataset.personal=c.personal?"yes":"no";
   r.seconds=pairedActs.includes(type)?60:30;r.cues=shuffleArray(stylesOnCue);r.phase="ready";
@@ -7211,14 +7276,14 @@ const CHALLENGES = [
     "title": "WORD LADDER",
     "difficulty": "Hard",
     "instruction": "Say seven different words in a chain. For example, cat → train → nose.",
-    "task": "Chain seven distinct words. Start each with the last letter of the previous word."
+    "task": "Start with any word. Say six more. Each starts with the last letter of the word before it. No repeats."
   },
   {
     "type": "🎯 Under Pressure",
     "title": "FILM BUFF",
     "difficulty": "Hard",
     "instruction": "Finish the task before the clock runs out.",
-    "task": "Name five films and one actor from each."
+    "task": "Name five different films with an animal in the story."
   },
   {
     "type": "🎯 Under Pressure",
@@ -7239,7 +7304,7 @@ const CHALLENGES = [
     "title": "SPLIT FOCUS",
     "difficulty": "Extreme",
     "instruction": "Finish the task before the clock runs out.",
-    "task": "Count from one to ten. Say the next letter of the alphabet after each number, starting with A."
+    "task": "Count to ten, adding a letter after each number. Start with “1, A, 2, B” and finish at “10, J”."
   },
   {
     "type": "🎯 Under Pressure",
@@ -7295,7 +7360,7 @@ const CHALLENGES = [
     "title": "WORLD TOUR",
     "difficulty": "Extreme",
     "instruction": "Complete the task before time runs out.",
-    "task": "Name four countries beginning with four different letters."
+    "task": "Name four things you can ride that have no engine."
   },
   {
     "type": "🎯 Under Pressure",
@@ -7351,6 +7416,147 @@ function paintInstall(installed=false){
     try{await prompt.prompt();await prompt.userChoice;}finally{paintInstall();}
   };
 }
+
+"use strict";
+const openingTopics=new Set(["Things in a suitcase","Sports","Fruit","Pizza toppings","Ice cream flavours","Breakfast foods","Things in a fridge","Animals"]);
+let starterTransfer=null;
+function installFirstGame(){
+  const style=document.createElement("style");
+  style.textContent=firstGameCSS;
+  document.head.appendChild(style);
+  const box=document.createElement("dialog");
+  box.id="firstSetup";
+  box.setAttribute("aria-labelledby","firstTitle");
+  box.innerHTML=`<div class="first-head"><strong>CLASSIC · QUICK START</strong>
+    <button id="firstCancel" type="button" aria-label="Back to menu">×</button></div>
+    <h2 id="firstTitle">How many are playing?</h2>
+    <div id="firstCount" role="group" aria-label="Players or teams">
+      ${Array.from({length:11},(_,i)=>'<button id="firstN'+(i+2)+'" type="button">'+(i+2)+'</button>').join("")}
+    </div>
+    <button type="button" id="firstNames" aria-expanded="false" aria-controls="firstRoster"></button>
+    <div id="firstRoster" hidden></div>
+    <section class="first-rules">
+      <h3>How to play</h3>
+      <p><b>1</b><span id="firstHost"></span></p>
+      <p><b>2</b><span>Bid aloud. “I can name five!” “I can name seven!” The highest bidder has 30 seconds to prove it.</span></p>
+      <p><b>3</b><span>Tap the bidder, enter the bid and start. Someone else taps for each correct answer.</span></p>
+      <small id="firstGoal"></small>
+    </section>
+    <label><input type="checkbox" id="firstGuide"> Guide each host’s first turn</label>
+    <button type="button" id="firstPlay"></button>
+    <button type="button" id="firstFull">Full setup &amp; detailed rules →</button>`;
+  document.body.appendChild(box);
+  let roster=[],size=4;
+  box.onclose=()=>{if(!box.open){roster=[];getElement("firstRoster").replaceChildren();}};
+  function summary(){
+    const name=roster[0].name.trim()||"Player 1";
+    setText("firstHost",name+" reads the card aloud. Pass left each round.");
+    setText("firstGoal","Hit your bid to earn points. Miss and lose points. First to 20 or highest after "+partyLength(size)+" rounds wins.");
+    setText("firstPlay","Deal first card · "+size+" players →");
+    setText("firstNames",getElement("firstRoster").hidden?(roster.slice(0,size).some((p,i)=>p.name.trim()&&p.name.trim()!=="Player "+(i+1))?"Edit names":"Add names · optional")+"  +":"Done editing names ✓");
+  }
+  function fields(){
+    const list=getElement("firstRoster");
+    list.replaceChildren();
+    if(list.hidden)return;
+    roster.slice(0,size).forEach((p,i)=>{
+      const label=document.createElement("label"),input=document.createElement("input");
+      label.textContent=String(i+1);
+      input.type="text";input.maxLength=20;input.autocomplete="off";
+      input.placeholder="Player "+(i+1);
+      input.value=p.name===input.placeholder?"":p.name;
+      input.setAttribute("aria-label","Name for player "+(i+1));
+      input.oninput=()=>{p.name=input.value;summary();};
+      label.appendChild(input);list.appendChild(label);
+    });
+  }
+  function choose(n){
+    size=n;
+    for(let i=2;i<=12;i++)getElement("firstN"+i).setAttribute("aria-pressed",String(i===n));
+    fields();summary();
+  }
+  for(let n=2;n<=12;n++)getElement("firstN"+n).onclick=()=>choose(n);
+  getElement("firstGame").onclick=()=>{
+    if(box.open||pendingMode||activeBrief||musicScreen!=="screenWelcome")return;
+    roster=Array.from({length:12},(_,i)=>players[i]?{...players[i]}:{name:"Player "+(i+1),avatar:AVATARS[i%AVATARS.length]});
+    getElement("firstGuide").checked=helpFor("classic").tutorials;
+    getElement("firstRoster").hidden=true;
+    getElement("firstNames").setAttribute("aria-expanded","false");
+    choose(players.length>=2?players.length:4);
+    box.showModal();box.scrollTop=0;
+    getElement("firstN"+size).focus({preventScroll:true});
+  };
+  getElement("firstNames").onclick=()=>{
+    const list=getElement("firstRoster");
+    list.hidden=!list.hidden;
+    getElement("firstNames").setAttribute("aria-expanded",String(!list.hidden));
+    fields();summary();
+    if(!list.hidden)list.querySelector("input").focus();
+  };
+  getElement("firstCancel").onclick=()=>box.close();
+  getElement("firstFull").onclick=()=>{
+    if(!box.open)return;
+    starterTransfer=roster.slice(0,size).map(p=>({...p}));
+    box.close();chooseMode("classic");
+    getElement("helpTutorials").checked=getElement("firstGuide").checked;
+    paintHelpChoice();
+  };
+  getElement("firstPlay").onclick=()=>{
+    if(!box.open||musicScreen!=="screenWelcome")return;
+    box.close();
+    players=roster.slice(0,size).map((p,i)=>({...p,name:p.name.trim()||"Player "+(i+1)}));
+    gameMode="group";
+    deckSettings.classic={starter:true,guide:getElement("firstGuide").checked,personal:false,adult:false,extreme:false};
+    selectedThemes=["ALL"];
+    manualClassic=false;standardPace=true;customGoal=20;duration=30;
+    frequency.classic=classicChance=0;
+    savePartyPrefs();
+    beginGame();
+  };
+}
+const firstGameCSS=`
+#partyHome #firstGame{width:100%;margin:0 0 14px;min-height:52px;gap:10px;border-radius:16px;border:1px solid #7bffe1;background:linear-gradient(115deg,#6af6d6,#54dacc);color:#092034;font:900 19px Arial;box-shadow:0 4px #187b78}
+#partyHome #firstGame span{font:700 15px Arial;border-right:1px solid #12475466;padding-right:11px}
+#firstSetup{box-sizing:border-box;width:min(94vw,420px);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0 clamp(14px,4.5vw,22px) 6px;border:1px solid #657fb8;border-radius:24px;background:linear-gradient(155deg,#233965,#10162e 75%);color:#fff;font:500 16px/1.32 Arial;text-align:left;box-shadow:0 18px 50px #0009}
+#firstSetup::backdrop{background:#040719ca;backdrop-filter:blur(6px)}
+#firstSetup [hidden]{display:none!important}
+#firstSetup button{cursor:pointer;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:4px;border:0;background:transparent;color:#dceaff;box-shadow:none;font:700 15px Arial;letter-spacing:0;text-transform:none}
+#firstSetup .first-head{display:flex;align-items:center;justify-content:space-between;color:#66f0d9;font:900 12px Arial;letter-spacing:1.6px;margin-top:4px}
+#firstSetup #firstCancel{width:44px;font-size:27px}
+#firstSetup h2{font:900 clamp(22px,6.2vw,27px)/1.15 Arial;letter-spacing:-.6px;color:white;margin:0 0 13px;text-align:left}
+#firstCount{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+#firstCount button{font-size:17px;border-radius:11px;background:#334979;border:1px solid #637aac}
+#firstCount button[aria-pressed=true]{color:#071f39;background:#67edd5;border-color:#a0ffdf;box-shadow:0 3px #1a817a}
+#firstSetup #firstNames{color:#91f2e3}
+#firstSetup #firstRoster{display:grid;gap:6px;padding-bottom:12px}
+#firstSetup label{min-height:46px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
+#firstRoster input{min-width:0;flex:1;padding:10px;background:#101934;color:white;border-radius:10px;border:1px solid #7793c6;font:16px Arial}
+#firstRoster input::placeholder{color:#becbea}
+#firstSetup .first-rules{background:#0b1432aa;border-radius:16px;padding:13px;overflow-wrap:anywhere}
+#firstSetup h3{font:900 18px Arial;color:#ffda60;text-align:left;margin:0 0 7px}
+#firstSetup p{display:flex;gap:9px;font:500 15px/1.3 Arial;color:white;text-align:left;margin:7px 0}
+#firstSetup p b{border-radius:50%;background:#354677;color:#fff;flex:none;text-align:center;width:21px;height:21px;line-height:21px}
+#firstSetup small{display:block;border-top:1px solid #ffffff38;padding-top:8px;font:600 14px/1.35 Arial;color:#bbcff7}
+#firstSetup #firstGuide{width:21px;height:21px;accent-color:#55ead4;margin:0}
+#firstSetup #firstPlay{background:#ffda60;color:#161f39;border-radius:13px;box-shadow:0 4px #b57220;font:900 18px Arial;min-height:50px;margin-bottom:6px}
+#firstSetup :focus-visible,#partyHome #firstGame:focus-visible{outline:3px solid white;outline-offset:2px}
+.pixel-party #partyHome #firstGame,.pixel-party #firstSetup #firstPlay,.pixel-party #firstSetup #firstCount button{font-family:var(--pp-font),Arial;border:3px solid #0a1234;border-radius:4px;box-shadow:0 4px #101634}
+.pixel-party #firstSetup{border-radius:5px;border:4px solid #101634;background:#edfaff;color:#101634}
+.pixel-party #firstSetup .first-head,.pixel-party #firstSetup h2,.pixel-party #firstSetup button,.pixel-party #firstSetup #firstNames{color:#101634}
+.pixel-party #firstSetup .first-rules{background:#192958;border-radius:4px}
+.pixel-party #firstSetup #firstCount button{background:#bfdbff}
+.pixel-party #firstSetup #firstCount button[aria-pressed=true]{background:#ffdb51}
+.pixel-party #firstSetup :focus-visible{outline-color:#1767ad}
+.pixel-party #firstSetup #firstTitle{font:900 23px/1.17 Arial!important;text-shadow:none!important;text-transform:none}
+.pixel-party #firstSetup #firstPlay,.pixel-party #partyHome #firstGame{--paint:var(--pp-yellow)!important}
+.pixel-party #firstSetup :is(#firstFull,#firstNames,#firstPlay),.pixel-party #partyHome #firstGame{font-family:Arial!important;font-weight:900!important;text-transform:none;text-shadow:none!important}
+.pixel-party #firstSetup #firstPlay,.pixel-party #partyHome #firstGame{color:#121e45!important}
+.pixel-party #firstSetup :is(#firstNames,#firstPlay,#firstFull){margin:6px 0 10px}
+.pixel-party #firstCount{gap:9px 4px}
+.pixel-party #firstSetup :focus-visible{outline:3px solid #067591!important}
+@media(max-height:700px){#firstSetup .first-rules{padding:10px}#firstSetup p{margin:5px 0;font-size:14px}#firstSetup h2{margin-bottom:8px}#firstSetup .first-head{margin:0}}
+@media(max-width:350px){#firstCount{gap:4px}#firstSetup{padding-inline:11px}#firstSetup #firstPlay{font-size:16px}}
+`;
 
 "use strict";
 // Phase 1 • home and local preferences. No external assets required.
@@ -7455,6 +7661,7 @@ function partyMarkup(){
     <div aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
     <h1>BET <em>ON IT!</em></h1><p>Big talk. Bigger pressure.</p>
   </header>
+  <button type="button" id="firstGame" aria-haspopup="dialog"><span>New here?</span> Start Classic ${partyIcon("next")}</button>
   <nav aria-label="Choose a game">${partyModes.map(([key,name,count,description])=>`
     <button type="button" data-game-mode="${key}" class="party-mode">
       ${partyArt(key)}
@@ -7463,7 +7670,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v4.2.0</div>
+  <div class="party-version">BET ON IT! · v4.5.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -7567,6 +7774,7 @@ function installPartyHome(){
   style.textContent=partyCSS;
   document.head.appendChild(style);
   screen.innerHTML=partyMarkup();
+  installFirstGame();
   screen.querySelectorAll("[data-party-panel]").forEach(b=>b.onclick=()=>partyPanelOpen(b.dataset.partyPanel));
   getElement("partyClose").onclick=()=>getElement("partyPanel").close();
   getElement("partyPanel").onclose=()=>getElement("partyContent").replaceChildren();
@@ -7676,7 +7884,7 @@ function setupMarkup(){
       <button class="go-play" type="button" id="cpToChoice">Next · Choose game →</button>
     </section>
     <section class="setup-surface" id="cpChoice" hidden>
-      <p id="cpFacts" class="cp-facts">Party · First to 20 · 30 seconds<br>Automatic scoring · Easy to Extreme</p>
+      <p id="cpFacts" class="cp-facts">Party · 30 seconds<br>Automatic scoring · Easy to Extreme</p>
       ${stageSetup()}
       <div id="cpPresets">
       ${preset("cpStandard","★","Standard","All 15 regular categories, including Extreme. Personalised group rounds. No 18+ or Wild cards.")}
@@ -7724,7 +7932,7 @@ function openSetupPage(page,initial=false){
   setText("classicMenu",page>0?"← Back":"← Home");
   setText("cpStep",title+" · "+["Players","Names","Play","Custom 1 of 2","Custom 2 of 2"][page]);
   setText("cpTitle",improv&&page===2?"Choose your games":page===4?"Game settings":setupTitles[page]);
-  if(page===2)setText("cpFacts",beat?(rounds?rounds+" turns each":"Endless")+" · 30 seconds · Easy to Extreme":"First to 20 · 30 seconds · Easy to Extreme");
+  if(page===2)setText("cpFacts",beat?(rounds?rounds+" turns each · "+rounds*setupDraft.count+" turns total":"Endless")+" · 30 seconds":"First to 20 or highest after "+partyLength(setupDraft.count)+" rounds · 30 seconds");
   if(page===1)renderPlayerSetup("cpRoster",setupDraft.people.slice(0,setupDraft.count));
   if(page===3)paintPacks();
   if(page===4){
@@ -7753,7 +7961,7 @@ function resetSetupDraft(mode,editCount){
   setText("cpCustomInfo",beat?"Pick categories, 18+, Extreme, timer and surprises.":"Pick categories, Extreme, 18+, time, points and surprises.");
   setText("cpToWild","Next →");
   setText("cpStart",beat?"Start Beat the Bet":"Start Classic");
-  if(editCount)setupDraft.rounds=beatRounds;
+  if(editCount){setupDraft.rounds=beatRounds;setupDraft.turnsPicked=true;}
   paintPersonal();
   pickCount(editCount||(players.length>=2?players.length:4));
   for(const key of Object.keys(beatFields))paintField(key);
@@ -7772,6 +7980,7 @@ function paintPersonal(){
 function pickCount(n){
   getElement("cpPersonal").hidden=n===1;
   setupDraft.count=n;
+  if(setupDraft.mode==="challenge"&&!setupDraft.turnsPicked)setupDraft.rounds=n>=5?3:5;
   setText("cpStandardInfo","All 15 categories and Extreme. "+(n>1?"Personalised rounds. ":"")+"No 18+ or Wild cards.");
   setText("cpWithWildInfo","All 15 categories and Extreme, "+(n>1?"personalised rounds and ":"")+"Wild challenges. No 18+.");
   while(setupDraft.people.length<n){
@@ -7808,7 +8017,7 @@ function launchSetupGame(custom,wild){
   if(!chosen.length)return openSetupPage(3);
   const extreme=!custom||draft.extreme;
   const settings=mode==="classic"?{
-    goal:custom?draft.Goal:20, seconds:custom?draft.Clock:30,
+    goal:custom?draft.Goal:20,limit:custom?0:partyLength(draft.count), seconds:custom?draft.Clock:30,
     specials:custom?draft.Chance:25, wilds:custom?draft.Tasks:wild?10:0, extreme
   }:{seconds:custom?draft.Seconds:30,specials:custom?draft.Specials:15,wilds:custom?draft.Wilds:wild?10:0,extreme};
   settings.personal=personal;
@@ -7829,6 +8038,7 @@ function launchSetupGame(custom,wild){
     manualClassic=false;
     frequency.classic=settings.wilds;
     duration=settings.seconds;
+    standardPace=!!settings.limit;
     customGoal=settings.goal;
     classicChance=settings.specials;
     savePartyPrefs();
@@ -7842,6 +8052,7 @@ function installSetupButtons(){
   bindClick("classicMenu",()=>setupDraft.page>0?openSetupPage(setupDraft.page-1):showScreen("screenWelcome"));
   bindClick("cpHarder",()=>{setupDraft.extreme=!setupDraft.extreme;paintPacks();});
   for(const [key,values] of Object.entries(beatFields))for(const v of values)bindClick("cp"+key+v,()=>{
+    if(key==="Turns")setupDraft.turnsPicked=true;
     setupDraft[key==="Turns"?"rounds":key]=v;
     paintField(key);
     const anchor={Clock:"cpTime",Goal:"cpGoal",Chance:"cpChance",Tasks:"cpWildRate",Turns:"beatLength",Seconds:"cpClock",Specials:"cpModifiers",Wilds:"cpTasks"}[key];
@@ -8197,6 +8408,7 @@ function automaticClassic(){return !manualClassic;}
 function difficultyPoints(level){
   return ({Easy:2,Medium:3,Hard:4,Extreme:5})[level]??2;
 }
+function bonusGap(level){return level==="Extreme"?3:level==="Hard"?4:5}
 function roundAward(target,count,id,forbidden=false,level=currentCard?.difficulty){
   if(id==="sudden"&&forbidden)return {points:["Hard","Extreme"].includes(level)?-2:-1,reason:"MISTAKE",hit:false};
   if(id==="ban" && forbidden)return {points:0,reason:"FORBIDDEN WORD",hit:false};
@@ -8204,7 +8416,7 @@ function roundAward(target,count,id,forbidden=false,level=currentCard?.difficult
     const points=id==="lock"?0:(["Hard","Extreme"].includes(level)?-2:-1)*(id==="risk"?2:1);
     return {points,reason:(target-count===1?"ONE":target-count)+" SHORT!",hit:false};
   }
-  const bonus=count>=target+5;
+  const bonus=count>=target+bonusGap(level);
   return {points:difficultyPoints(level)*(["double","risk"].includes(id)?2:1)+(bonus?1:0),reason:bonus?"BONUS EARNED!":"TARGET HIT!",hit:true};
 }
 function signedScore(n){return (n>0?"+":"")+n;}
@@ -8212,7 +8424,7 @@ function stakesLine(id){
   if(id==="duel")return "Most answers wins +"+difficultyPoints(currentCard.difficulty)+" · Ties score zero";
   const hit=roundAward(1,1,id).points;
   const miss=roundAward(1,0,id).points;
-  return "Hit +"+hit+" · Miss "+signedScore(miss)+" · Five extra +1";
+  return "Hit +"+hit+" · Miss "+signedScore(miss)+" · "+bonusGap(currentCard.difficulty)+" extra for +1";
 }
 function installScoring(){
   const style=document.createElement("style");
@@ -8268,7 +8480,7 @@ function changeAnswer(round,delta){
   if(delta<0 && round.count===0)return;
   round.count+=delta;
   paintJudge();
-  if(delta>0 && !round.forbidden && (round.count===round.target||round.count===round.target+5)){
+  if(delta>0 && !round.forbidden && (round.count===round.target||round.count===round.target+bonusGap(round.level)&&round.id!=="duel"&&!(contest&&round.id==="steal"))){
     const button=getElement("addAnswer");
     button.classList.remove("judge-pop");
     void button.offsetWidth;
@@ -8287,7 +8499,9 @@ function paintJudge(){
   setText("answerCount",r.count+" / "+r.target);
   setText("answerCaption",timerRunning?"Tap once per valid answer":"PAUSED");
   getElement("answerFill").style.transform="scaleX("+Math.min(1,r.count/r.target)+")";
-  let message=ahead<0?(-ahead)+" to go":ahead<5?"Target hit! "+(5-ahead)+" more for +1":"Bonus earned! +1";
+  const gap=bonusGap(r.level);
+  let message=ahead<0?(-ahead)+" to go":ahead<gap?"Target hit! "+(gap-ahead)+" more for +1":"Bonus earned! +1";
+  if(r.id==="steal"&&contest&&ahead>=0)message="Steal secured!";
   if(r.id==="duel")message=contest?"Beat "+contest.first.count+" answers":"Set the score to beat";
   if(r.id==="ban"){
     getElement("wordFlag").setAttribute("aria-pressed",String(r.forbidden));
@@ -8424,7 +8638,14 @@ const scoringCSS=`
 
 "use strict";
 // Classic match length is independent of the round timer.
-let customGoal=20,matchGoal=0;
+let customGoal=20,matchGoal=0,standardPace=false,roundLimit=0;
+function partyLength(n){
+  return n*Math.max(2,Math.ceil(12/n));
+}
+function lastClassicRound(){return roundLimit>0&&roundNum>=roundLimit}
+function roundTitle(){
+  return lastClassicRound()?"FINAL ROUND":"ROUND "+roundNum+(roundLimit?" / "+roundLimit:"");
+}
 let matchEnded=false,endingEarly=false,reviewingWin=false;
 let tieRun=null;
 function goalLabel(n){return n?"First to "+n:"Endless";}
@@ -8477,6 +8698,7 @@ function resetMatch(){
   clearTie();
   matchEnded=endingEarly=reviewingWin=false;
   matchGoal=customGoal;
+  roundLimit=standardPace&&matchGoal===20&&players.length>1?partyLength(players.length):0;
   showElement("finishGameBtn");
   hideElement("reviewWin");
 }
@@ -8486,6 +8708,13 @@ function paintMatch(){
   const leaders=players.filter(p=>p.score===best);
   const name=leaders.length===1?leaders[0].name:leaders.length+" tied";
   const left=matchGoal-best;
+  if(roundLimit){
+    const state=players.every(p=>p.score===0)?"All square":name+" · "+best+" pts";
+    const target=lastClassicRound()?"Highest score wins":left>0&&left<=2?"MATCH POINT":"First to "+matchGoal;
+    setText("matchProgress",state+" · "+target);
+    getElement("matchProgress")?.classList.toggle("match-near",lastClassicRound()||left<=2);
+    return;
+  }
   const near=matchGoal>0 && left>0 && left<=(automaticClassic()?2:1);
   const prefix=near?"MATCH POINT · ":"";
   const suffix=matchGoal?Math.max(0,left)+" to win":best+" pts";
@@ -8494,13 +8723,17 @@ function paintMatch(){
 }
 function bidMatchHint(index){
   if(!matchGoal)return "";
+  if(lastClassicRound()){
+    const gap=Math.max(...players.filter((p,i)=>i!==index).map(p=>p.score))-players[index].score;
+    return gap<0?"Final round · You lead by "+(-gap):gap===0?"Final round · Tied for first":"Final round · "+gap+" behind";
+  }
   const needed=matchGoal-players[index].score;
   if(needed<=0)return "";
   if(!automaticClassic())return needed+" points to win";
   if(classicSpecial?.id==="duel")return needed+" points to win";
   const hit=difficultyPoints(currentCard?.difficulty)*(["risk","double"].includes(classicSpecial?.id)?2:1);
   if(needed<=hit)return "MATCH POINT · Hit the target to win";
-  if(needed===hit+1)return "MATCH POINT · Beat the bid by five to win";
+  if(needed===hit+1)return "MATCH POINT · Beat the bid by "+bonusGap(currentCard?.difficulty)+" to win";
   return needed+" points to win";
 }
 function goalReached(){
@@ -8509,6 +8742,10 @@ function goalReached(){
 function checkMatch(){
   paintMatch();
   if(endingEarly||matchEnded||tieRun)return;
+  if(lastClassicRound()&&liveRound?.closed&&!liveRound.follow&&!goalReached()){
+    setText("continueNextRoundBtn","SHOW RESULTS →");
+    return;
+  }
   if(reviewingWin){
     setText("continueNextRoundBtn",goalReached()?"CONFIRM WIN →":"NEXT ROUND →");
   }else if(goalReached())finishGame();
@@ -8536,7 +8773,7 @@ function finishGame(){
   const tied=players.filter(p=>p.score===best);
   if(tied.length>1)return startTie(tied);
   const won=goalReached();
-  celebrateMatch(tied,won?goalLabel(matchGoal):"Final score",won&&liveRound?.closed);
+  celebrateMatch(tied,won?goalLabel(matchGoal):lastClassicRound()&&liveRound?.closed?"Highest score after "+roundNum+" rounds":"Final score",won&&liveRound?.closed);
 }
 function celebrateMatch(winners,reason,review=false){
   if(matchEnded)return;
@@ -9348,7 +9585,11 @@ body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenT
 // These caps apply even on the longest clock.
 const promptLimits=new Map(Object.entries(CARD_LIMITS));
 function numberRange(card,seconds){
-  if(card.personal)return {Easy:[4,8],Medium:[3,6],Hard:[2,4],Extreme:[1,3]}[card.difficulty];
+  if(card.personal){
+    // Each answer in the group deck needs agreement from every player.
+    return (card.judge===-1 ? {Easy:[3,5],Medium:[2,4],Hard:[2,3],Extreme:[1,3]} :
+      {Easy:[3,6],Medium:[3,5],Hard:[2,4],Extreme:[1,3]})[card.difficulty];
+  }
   const [low,high]={Easy:[4,9],Medium:[3,7],Hard:[2,5],Extreme:[1,3]}[card.difficulty];
   const text=card.category;
   const constraint=/paired with|exactly|syllable|rhym|describe|in order|two different|both a|without using|[0-9]s .* with/i.test(text)?3:
@@ -9441,7 +9682,7 @@ function prepareBeatTurn(replacement=false){
       if(players.length>1)options.push("Tag Team");
       modifier=options[Math.floor(Math.random()*options.length)];
     }
-    const seconds=modifier==="Lightning"?Math.ceil(beatSeconds/2):modifier==="Time Bonus"?beatSeconds+10:beatSeconds;
+    const seconds=modifier==="Lightning"?Math.ceil(beatSeconds/2):beatSeconds;
     let [lo,hi]=numberRange(card,seconds);
     if(modifier==="Lightning"){hi=Math.max(2,Math.floor(hi*.7));lo=Math.min(lo,hi-1);}
     base=lo+Math.floor(Math.random()*(hi-lo));
@@ -9458,21 +9699,27 @@ function offerTurn(){
   for(const id of ["ccGame","ccResults"])getElement(id).hidden=true;
   const round=1+Math.floor(challengeCardIndex/players.length);
   setText("ccMode",wildClassic?"Wild card":"Beat the Bet");
-  setText("ccRound",wildClassic?"Round "+roundNum:"Round "+round+(beatRounds?" / "+beatRounds:""));
+  setText("ccRound",wildClassic?roundTitle():beatRounds===round?"Final round":"Round "+round+(beatRounds?" / "+beatRounds:""));
   setText("passLabel",players.length===1?"Your turn":"Pass the phone to…");
   const p=players[t.i];
   setText("passName",seatName(t.i));
   getElement("passAvatar").src=p.avatar;
-  const next=players[(t.i+1)%players.length];
-  setText("passNext",wildClassic?"Pass to play a normal round":p.score+" pts"+(players.length>1&&(!beatRounds||challengeCardIndex+1<beatRounds*players.length)?" · Next up · "+next.name:""));
+  const nextIndex=(t.i+1)%players.length;
+  const group=players.length>1;
+  const behind=Math.max(...players.map(x=>x.score))-p.score;
+  const position=!group||!challengeCardIndex?"":behind?" · "+behind+" behind":players.some(x=>x!==p&&x.score===p.score)?" · Joint lead":" · Leading";
+  const last=beatRounds&&challengeCardIndex+1===beatRounds*players.length;
+  const next=last?" · Last turn":group?" · Next up · "+seatName(nextIndex):"";
+  setText("passNext",wildClassic?"Pass to play a normal round":p.score+" pts"+position+next);
   const rules={Lightning:"Half the normal time. The target is already lower.",
     "Tag Team":"Pick a helper and alternate answers. Only you score.",
     "Time Bonus":"Ten extra seconds are already on your clock.","Sudden Death":"First repeat or wrong answer ends the turn. Mark Failed immediately."};
   getElement("handover").dataset.personal=t.card.personal?"yes":"no";
   const twist=t.card.personal?t.card.theme+" · "+t.card.rule:t.modifier?t.modifier+" · "+rules[t.modifier]:"";
-  t.twist=twist;
+  const counter=group&&!t.wild&&!t.card.personal&&t.modifier!=="Tag Team"?seatName(nextIndex)+" counts aloud. No repeats.":"";
+  t.twist=[twist,counter].filter(Boolean).join(" ");
   const secret=t.wild&&t.card.secret;
-  setText("offerRule",t.wild?t.card.type+(secret?" · Keep the screen facing you":wildClassic?" · "+t.card.title:""):twist);
+  setText("offerRule",t.wild?t.card.type+(secret?" · Keep the screen facing you":wildClassic?" · "+t.card.title:""):t.twist);
   setText("passTarget",t.wild?"Wild challenge · "+challengeModeDuration+"s":"Name "+t.base+" in "+challengeModeDuration+"s");
   setText("passReady",wildClassic?"Take it\nEarn 3 points on success. Lose 1 on a miss.":"Accept\nEarn 2 points on success. Lose 1 on a miss.");
   getElement("raiseBet").classList.toggle("high-risk",!wildClassic);
@@ -9561,8 +9808,8 @@ function returnToClassic(played){
   showScreen("screenPlay");
   renderScoreboard();
   paintMatch();
-  if(played && goalReached())return finishGame();
-  if(played){roundNum++;setText("roundDisplay","ROUND "+roundNum);}
+  if(played && (goalReached()||lastClassicRound()))return finishGame();
+  if(played){roundNum++;setText("roundDisplay",roundTitle());}
   dealCard();
 }
 function judgeChallengeCard(success){
@@ -9676,13 +9923,13 @@ function passClassic(){
   if(players.length<2||handedRound===roundNum)return;
   handedRound=roundNum;
   window.scrollTo(0,0);
-  announce(roundNum===1?"Round 1 · First host":"Round "+roundNum+" · Pass the phone left",host.name,
+  announce(lastClassicRound()?"Final round · Highest score wins":roundNum===1?"Round 1 · First host":"Round "+roundNum+" · Pass the phone left",host.name,
     lesson?.on?"You’re in charge. Follow the guide as you play. You can bid too.":"Your turn to host. Pick a difficulty and read the card aloud.",
     "I've got the phone");
 }
 function specialText(s){
 
-  if(s.id==="double"&&automaticClassic())return "Double the points for a hit. The five-extra bonus stays at +1.";
+  if(s.id==="double"&&automaticClassic())return "Double the points for a hit. The bonus stays at +1.";
   if(s.id==="lock"&&players.length===1)return "Set one target. You can’t change it once it’s locked.";
   return s.rule;
 }
@@ -9695,27 +9942,30 @@ function colourCard(id,card){
   if(face)face.dataset.difficulty=card.difficulty;
 }
 const specificHelp={
-  "Words that rhyme with cat, dog or fish":"Pick any one of the three sounds for each answer.",
-  "TV shows paired with their composers":"Give the show and the person who wrote its theme music.",
-  "Films paired with a complaint from the villain":"Name a film, then give a complaint in the villain’s voice.",
-  "Invent a festival and two acts that fit its theme":"Each festival needs a name and two different performers.",
-  "Explain a household gadget in five words":"Name the gadget, then use exactly five words to describe its job.",
-  "Invent a country and a law that would get you banned":"Give a made-up country and one thing it forbids.",
-  "Invent a sport and explain how to get sent off":"Give a new sport and a rule that would get you thrown out.",
-  "Words you can spell using the letters in BREAKFAST":"Use each letter once per word, except A, which appears twice.",
-  "Make a four-word headline using just one initial":"All four words must start with the same letter.",
-  "Invent a cocktail named after a bad decision and list two ingredients":"Each answer needs a name and two ingredients.",
-  "Invent a final boss and its embarrassing weakness":"Name a new villain and one silly way to beat them.",
-  "Pairs of homophones":"Give two words that sound alike but have different meanings.",
-  "Pairs of anagrams":"Rearrange the same letters to make a second word.",
-  "Things that work differently in space":"Name an object and say what would change.",
-  "Match an animal to a job and explain your choice":"Give an animal, a job and one reason they fit.",
-  "Describe a guilty pleasure like a job on your CV":"Give each habit a very serious job description.",
-  "Invent a superhero and a problem they can’t solve":"Each answer needs a hero and one impossible problem."
+  "Things you see on a sightseeing bus": "Include things on board or things you pass on the tour.",
+  "Islands people visit on holiday": "Name one island at a time. Each different island counts once.",
+  "Artists with one-word names": "Give a stage name or band name written as one word.",
+  "Sports where people perform to music": "Name the sport or event. Count each one once.",
+  "Takeaway dishes containing rice": "Name a dish that comes with rice. Changing the serving size does not count.",
+  "Things with both a battery and a speaker": "Each item needs its own battery and speaker. Name the item once.",
+  "Things with a warning label": "Name the item that carries the warning. Any warning counts.",
+  "Name characters from Pokémon": "Name human characters, such as trainers. Save the creatures for the species card.",
+  "Brands named after people": "Name the brand. The person’s name must be part of the brand.",
+  "Products advertised by celebrities": "Name a product you have seen a famous person advertise.",
+  "Words describing people": "Give a word that describes someone’s looks or personality.",
+  "Word pairs that sound the same but have different spellings": "Say both words and spell them. Each pair scores once.",
+  "Words you can spell using the letters in BREAKFAST": "Use each letter once per word. You can use A twice.",
+  "Words starting with a silent W": "Say each word, then spell it to check that the W is silent.",
+  "Pub names containing a colour": "Name a real pub with a colour in its name.",
+  "Topics people discuss on a first date": "Name a subject you might talk about. A single word is fine.",
+  "Desserts containing chocolate": "Name a dessert that contains chocolate.",
+  "Horror films with one-word titles": "Give the title of a horror film. The whole title must be one word.",
+  "Words that rhyme with cat, dog or fish": "Pick any one of the three sounds for each answer."
 };
 function explain(card){
   if(card.personal)return card.rule;
   const q=card.category;
+  if(Object.hasOwn(specificHelp,q))return specificHelp[q];
   if(CARD_FAMILIES[q]){
     if(q.startsWith("Name films"))return "Say one film title per answer. Sequels count separately.";
     if(q.startsWith("Name songs"))return "Say song titles. Count each song once, even if it has several versions.";
@@ -9723,7 +9973,6 @@ function explain(card){
     if(q.startsWith("Name footballers"))return "Current and former players count. One name per player.";
     return "Each different menu item counts once. Sizes do not count separately.";
   }
-  if(specificHelp[q])return specificHelp[q];
   if(/paired with|and their |pairs of|with their |and what they|with a named/i.test(q))return "Give both parts together. Each complete pair counts once.";
   if(/syllable/i.test(q))return "Say the word aloud. Count the beats to check it fits.";
   if(/rhyme|rhyming/i.test(q))return "Go by the sound at the end of each word.";
@@ -10086,7 +10335,7 @@ function paintSpot(step){
   step.heading.textContent=step.reading?(classicSpecial?.id==="blind"?"Read the theme aloud":"Read this card aloud"):step.title;
   step.copy.textContent=step.reading?
     (currentCard?.personal?currentCard.rule+" Skip freely before bidding.":players.length===1?"Think of a target.":classicSpecial?.group&&step.stage==="special"?
-      "Follow the special rule for this round.":"Ask “How many can you name?” Take bids out loud."):step.tip;
+      "Follow the special rule for this round.":deckSettings.classic.starter&&roundNum===1?"Start with “I can name five!” Anyone can offer more. Stop when nobody raises.":"Ask “How many can you name?” Take bids out loud."):step.tip;
   step.align?.();
 }
 function renderLesson(fromButton){
@@ -10154,14 +10403,14 @@ const ruleBook={
     ["Make a bid","Say how many different answers you can give before time runs out. A bid is a promise to reach that number.","For “Animals”, Jo bids 4 and Sam bids 6. Sam must name at least 6 animals."],
     ["Start the attempt","Tap the highest bidder, enter their number and tap Bet On It. After the countdown, the bidder answers aloud.","If the host wins the bid, give someone else the phone to count."],
     ["Count each answer once","Tap the counter for each different correct answer. Repeats don’t count. Use Undo for a mistake.","The game adds or subtracts points automatically."],
-    ["Reach the bid","On a normal round only the bidder scores. Match the bid or beat it to earn the points shown on the card.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Give 5 more answers than promised for 1 bonus point."],
+    ["Reach the bid","On a normal round only the bidder scores. Match the bid or beat it to earn the points shown on the card.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Earn 1 bonus point by beating your bid by 5 on Easy or Medium, 4 on Hard or 3 on Extreme."],
     ["Miss the bid","Fall short and you lose 1 point on Easy or Medium, or 2 points on Hard and Extreme.","On Medium, a bid of 6 earns 3 points for 6 correct answers. Give only 5 and you lose 1 point."],
     ["It’s Personal!","With three or more players, the named judge sits out bidding and decides which answers count. In Hot Seat they choose the topic too.","Everyone Knows needs the whole room to agree. Skip uncomfortable prompts before bidding. Custom games can switch personalised rounds off."],
     ["Watch for twists","Modifiers can change the clock, the stakes or who plays. Read the pop-up before bidding. With Wilds on, a task can replace a bid after round one.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
-    ["Win the game","Reach the winning score first. Standard is 20 points. In Endless, use Home to finish. If leaders tie when the game ends, they play a tiebreaker.","Standard rounds last 30 seconds. Custom games can change the clock and goal."]
+    ["Win the game","Standard ends at 20 points or after the rounds shown. Highest score wins. Tied leaders play a tiebreaker. In Endless, use Home to finish.","Standard rounds last 30 seconds. Custom games have no round limit. Choose a points goal or Endless."]
   ],
   challenge:[
-    ["Choose your group","Tap Solo or a player count, then enter names in turn order. Pick 3, 5 or 8 turns each, or Endless.","Both Standard options include Extreme. Customise lets you switch it off."],
+    ["Choose your group","Tap Solo or a player count, then enter names in turn order. We suggest 3 turns each for groups of 5 or more and 5 for smaller groups. You can choose 3, 5, 8 or Endless.","Both Standard options include Extreme. Customise lets you switch it off."],
     ["See your target","Pass the phone to the player named on screen. You’ll see how many different answers you need and how much time you have. The topic stays hidden.","For example, you might need to name 5 things in 30 seconds."],
     ["Accept the bet","Tap Accept to play for the number shown. Reach it in time to earn 2 points. Miss it and you lose 1 point.","If the target is 5, give 5 or more correct answers to earn 2 points. Give only 4 and you lose 1."],
     ["Or double down","Tap Double Down to take the higher target shown. Reach it to earn 4 points. Fall short and you lose 2 points.","If you raise the target from 5 to 7, giving 6 answers loses 2 points. Your original target no longer counts."],
@@ -10275,7 +10524,7 @@ const readerCSS=`
 let activeBrief=null;
 function showBrief(mode,start,options){
   const cfg=options??(mode==="classic"?
-    {seconds:duration,goal:customGoal,specials:classicChance,wilds:frequency.classic,extreme:deckSettings.classic.extreme}:
+    {seconds:duration,goal:customGoal,limit:roundLimit,specials:classicChance,wilds:frequency.classic,extreme:deckSettings.classic.extreme}:
     {seconds:beatSeconds,specials:beatSpecials,wilds:frequency.challenge,extreme:deckSettings.challenge.extreme});
   const hasWild=cfg.wilds>0;
   const facts=[cfg.seconds+" sec",cfg.extreme?"Easy to Extreme":"Easy to Hard","Modifiers "+(cfg.specials?cfg.specials+"%":"off"),"Wilds "+(hasWild?cfg.wilds+"%":"off")].join(" · ");
@@ -10286,8 +10535,8 @@ function showBrief(mode,start,options){
     improv:["Pass the phone to the named player. Check who else is performing.","Keep secret answers private. Tap Ready to reveal the scene after three seconds.","No scores. No judge. Finish or pass to change players. New card keeps your turn."],
     classic:[
       "Pick a difficulty and read the card aloud. Everyone bids how many different answers they can give.",
-      "Enter the highest bid and bidder. Someone else taps once per correct answer before time runs out.",
-      "Hit the bid to earn points. Miss it and lose points. Pass left each round. "+(cfg.goal?"First to "+cfg.goal+" wins.":"Endless play ends from Home.")
+      "Enter the highest bid and bidder. Another player taps once per valid answer. Everyone checks for repeats.",
+      "Hit the bid to earn points. Miss it and lose points. Pass left each round. "+(cfg.limit?"First to 20 or highest score after "+cfg.limit+" rounds wins.":cfg.goal?"First to "+cfg.goal+" wins.":"Endless play ends from Home.")
     ],
     challenge:[
       (count===1?"Check your target.":"Pass to the named player.")+(hasWild?" After the countdown, reach the target with different answers or complete the Wild task in time.":" After the countdown, name that many different answers before time runs out."),
@@ -10403,6 +10652,7 @@ function paintHelpChoice(){
 }
 function cancelHelp(){
   pendingMode=null;
+  starterTransfer=null;
   helpDialog.close();
 }
 function confirmHelp(){
@@ -10411,8 +10661,9 @@ function confirmHelp(){
   const prefs={rules:getElement("helpRules").checked,tutorials:getElement("helpTutorials").checked};
   helpPrefs.set(mode,prefs);
   try{localStorage.setItem(helpKey(mode),JSON.stringify(prefs));}catch{}
+  const group=starterTransfer;
   cancelHelp();
-  enterSetup(mode);
+  enterSetup(mode,0,group);
 }
 const helpCSS=`
 #modeHelp{box-sizing:border-box;margin:auto;width:min(92vw,420px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#213158,#10162f 75%);color:white;border:1px solid #6478a5;border-radius:24px;padding:clamp(16px,5vw,24px);text-align:center;box-shadow:0 20px 60px #030718a8;font:600 16px/1.4 Arial}
@@ -10451,7 +10702,7 @@ function installSetup(){
   installSetupButtons();
   installImprov();
 }
-function enterSetup(mode,editCount=0){
+function enterSetup(mode,editCount=0,group=null){
   setupRun={mode,active:false};
   if(mode==="swipe"){
     setupDraft={mode};
@@ -10459,6 +10710,7 @@ function enterSetup(mode,editCount=0){
     return startSetupGuide();
   }
   resetSetupDraft(mode,editCount);
+  if(mode==="classic"&&group){setupDraft.people=group;pickCount(group.length);}
   showScreen(setupScreen);
   if(!editCount&&helpFor(mode).rules)openRules(mode,"first");
   else startSetupGuide();
@@ -10609,7 +10861,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.2.0. Activate five times for themes">BET ON IT! · v4.2.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.5.0. Activate five times for themes">BET ON IT! · v4.5.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -11132,7 +11384,7 @@ const specialCards = [
   {id:"double",name:"×2 DOUBLE DOWN",rule:"Meet your bid to double the card’s points. Miss it and lose the usual amount."},
   {id:"extra",name:"TIME BONUS",rule:"You get ten extra seconds. Bid with the longer clock in mind."},
   {id:"team",name:"★ TAG TEAM",group:true,rule:"The highest bidder picks a helper. Take turns answering. Only the bidder scores."},
-  {id:"risk",name:"DOUBLE OR NOTHING",rule:"Double the reward or double the loss. The five-extra bonus stays at one point."},
+  {id:"risk",name:"DOUBLE OR NOTHING",rule:"Double the reward or double the loss. The bonus stays at one point."},
   {id:"lock",name:"ONE SHOT",rule:"Everyone bids once. Highest bid plays. First bid wins a tie. Miss and score zero."},
   {id:"ban",name:"FORBIDDEN WORD",group:true,rule:"After bidding, the group bans one word. Say it and score zero."},
   {id:"sudden",name:"SUDDEN DEATH",rule:"An invalid or repeated answer ends the attempt. Tap Mistake to stop and lose the bid."},
@@ -11319,6 +11571,7 @@ function beginGame() {
 
   wildClassic=false;wildPool=[];
   resetTutorial("classic");
+  if(deckSettings.classic.starter)lesson.automatic=deckSettings.classic.guide;
   resetMatch();
   roundNum = 1;
   handedRound=0;
@@ -11337,7 +11590,7 @@ showElement("cardStackContainer");
   hideElement("challengePanel");
   hideElement("roundResultPanel");
 
-  setText("roundDisplay", "ROUND " + roundNum);
+  setText("roundDisplay",roundTitle());
   setText("categoryBadge", "CATEGORY");
   setText("categoryDisplay", "READY?");
   setText("cardInstruction", "REVEAL YOUR CATEGORY TO BEGIN");
@@ -11351,7 +11604,7 @@ showElement("cardStackContainer");
 
   startMusic();
   playSound("start");
-  dealCard();
+  dealCard(!!deckSettings.classic.starter);
 }
 
 function resetRoundState() {
@@ -11396,7 +11649,7 @@ function resetRoundState() {
   updateClassicDiscardButton();
 }
 
-function dealCard() {
+function dealCard(openEasy=false) {
   if (activePlayMode !== "classic" || matchEnded || tieRun) return;
 
   if (challengeActive) {
@@ -11454,6 +11707,14 @@ function dealCard() {
   hideElement("skipCardBtn");
 
   if(getElement("cardHint"))picker.before?.(getElement("cardHint"));
+  if(openEasy===true&&deckSettings.classic.starter&&roundNum===1){
+    const index=deck.findIndex(c=>c.difficulty==="Easy"&&openingTopics.has(c.category));
+    if(index>=0){
+      handedRound=1;
+      startLesson(1,0);
+      return revealClassic(picker,deck.splice(index,1)[0],null,false);
+    }
+  }
   const event=classicPersonal();
   const hot=event?.hot;
   picker.classList.toggle("hot-seat",!!hot);
@@ -11499,38 +11760,7 @@ function dealCard() {
       // Only the chosen difficulty spends a card.
       if(!event)deck.splice(deck.indexOf(original),1);
       else if(!hot)card=personalised("classic",original.difficulty,event.judge);
-      picker.classList.remove("hot-seat");
-      currentCard = card;
-      classicSpecial=event?null:rollSpecial(false);
-      cardRevealed = true;
-
-      picker.innerHTML = "";
-      picker.style.display = "none";
-      showElement("cardStackContainer");
-
-      setText(
-        "categoryBadge",
-        card.icon+" "+card.theme.toUpperCase() + " · " +
-        card.difficulty.toUpperCase()
-      );
-      setText("categoryDisplay",classicSpecial?.id==="blind"?"Topic hidden":card.category);
-      setText("cardInstruction",classicSpecial?.id==="blind"?"Bid on the theme above.":explain(card));
-      colourCard("activeCard",card);
-      setText("cardHint", "");
-
-      const activeCard = getElement("activeCard");
-      if (activeCard) {
-        activeCard.classList.remove("card-deal-animation");
-        void activeCard.offsetWidth;
-        activeCard.classList.add("card-deal-animation");
-      }
-
-      hideElement("biddingPanel");
-      startPlayerSelection();
-      spotlightReading();
-      if(event&&!hot)showJudge(card);else showSpecial(classicSpecial);
-      updateClassicDiscardButton();
-      if(event)cueSound("personal");else feedback(classicSpecial?"special":"reveal","categoryDisplay");
+      revealClassic(picker,card,event,hot);
     });
 
     picker.appendChild(button);
@@ -11543,6 +11773,44 @@ function dealCard() {
   }
 
   playSound("card");
+}
+
+function revealClassic(picker,card,event,hot){
+  picker.classList.remove("hot-seat");
+  currentCard = card;
+  classicSpecial=event?null:rollSpecial(false);
+  cardRevealed = true;
+
+  picker.innerHTML = "";
+  picker.style.display = "none";
+  showElement("cardStackContainer");
+
+  setText(
+    "categoryBadge",
+    card.icon+" "+card.theme.toUpperCase() + " · " +
+    card.difficulty.toUpperCase()
+  );
+  setText("categoryDisplay",classicSpecial?.id==="blind"?"Topic hidden":card.category);
+  setText("cardInstruction",classicSpecial?.id==="blind"?"Bid on the theme above.":explain(card));
+  if(deckSettings.classic.starter&&roundNum===1){
+    setText("cardInstruction",seatName(0)+", read this aloud. Ask “How many can you name in 30 seconds?”");
+  }
+  colourCard("activeCard",card);
+  setText("cardHint", "");
+
+  const activeCard = getElement("activeCard");
+  if (activeCard) {
+    activeCard.classList.remove("card-deal-animation");
+    void activeCard.offsetWidth;
+    activeCard.classList.add("card-deal-animation");
+  }
+
+  hideElement("biddingPanel");
+  startPlayerSelection();
+  spotlightReading();
+  if(event&&!hot)showJudge(card);else showSpecial(classicSpecial);
+  updateClassicDiscardButton();
+  if(event)cueSound("personal");else feedback(classicSpecial?"special":"reveal","categoryDisplay");
 }
 
 function skipCategory() {
@@ -11943,7 +12211,7 @@ function stopClassicTimer() {
 
 function nextRound() {
   if(matchEnded||tieRun)return;
-  if(goalReached())return finishGame();
+  if(goalReached() || (lastClassicRound()&&liveRound?.closed&&!liveRound.follow))return finishGame();
   if(reviewingWin){reviewingWin=false;startMusic();}
   if (challengeActive) {
     showToast("FINISH THE CURRENT ROUND FIRST");
@@ -11955,7 +12223,7 @@ function nextRound() {
   cardRevealed = false;
 
   resetRoundState();
-  setText("roundDisplay", "ROUND " + roundNum);
+  setText("roundDisplay",roundTitle());
   if(!tryClassicWild())dealCard();
 }
 
