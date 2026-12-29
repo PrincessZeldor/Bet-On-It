@@ -6724,6 +6724,10 @@ function seatName(i){
  const name=players[i].name;
  return players.some((p,j)=>j!==i&&p.name.trim().toLowerCase()===name.trim().toLowerCase())?name+" · Seat "+(i+1):name;
 }
+function playerLabel(player){
+ const i=players.indexOf(player);
+ return i<0?player.name:seatName(i);
+}
 function actGuide(r,live){
  const c=r.card,t=c.type,[lead,other,ready,action]=formats[t];
  const a=r.lead,b=r.partner,press=t==="Press Conference";
@@ -7420,6 +7424,9 @@ function paintInstall(installed=false){
 "use strict";
 // Shared finish layer. Keep transforms off gesture surfaces and tutorial ancestors.
 const finishCSS=`
+/* Support upgrades where an earlier stylesheet is still cached. */
+#screenPlay #classicCardPicker .classic-choice-card{opacity:1}
+
 #turnNotice #skipHostGuide[hidden]{display:none!important}
 #turnNotice #skipHostGuide,#turnSpot[data-intro=yes] .spot-tip button.spot-close{
   box-sizing:border-box;position:static;display:flex;align-items:center;justify-content:center;
@@ -7764,7 +7771,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v4.6.0</div>
+  <div class="party-version">BET ON IT! · v4.6.1</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -8426,7 +8433,7 @@ function launchCallout(index,target){
   const run={card:currentCard,timeout:null};
   classicCallout=run;
   refreshMusic();
-  setText("stageName",players[index].name);
+  setText("stageName",seatName(index));
   setText("stageCategory",classicSpecial?.id==="blind"?"Topic revealed at zero":currentCard.category);
   setText("stageTerms",bidTerms(target));
   setText("stageExtra",[classicSpecial?.name,specialNote].filter(Boolean).join(" · "));
@@ -8623,7 +8630,7 @@ function settleRound(panel){
       ${r.id==="ban"?'<button type="button" id="correctWord"></button>':""}
     </details></div>`;
   offerRating("turnRating",currentCard);
-  setText("resultName",r.player.name);
+  setText("resultName",playerLabel(r.player));
   function apply(delta=0,toggle=false){
     if(liveRound!==r||!r.closed)return;
     r.count=Math.max(0,r.count+delta);
@@ -8635,7 +8642,7 @@ function settleRound(panel){
     if(duel){
       const pts=difficultyPoints(r.level);
       const difference=first?r.count-first.count:0;
-      result={hit:difference>0,points:difference>0?pts:0,reason:!first?"SCORE TO BEAT":difference===0?"TIE":(difference>0?r:first).player.name+" wins"};
+      result={hit:difference>0,points:difference>0?pts:0,reason:!first?"SCORE TO BEAT":difference===0?"TIE":playerLabel((difference>0?r:first).player)+" wins"};
       if(first){
         first.player.score=first.base+(difference<0?pts:0);
         recapTurns.set(roundNum,{player:first.player,card:currentCard,target:first.target,count:first.count,hit:difference<0,points:difference<0?pts:0});
@@ -8655,14 +8662,14 @@ function settleRound(panel){
     setButtonDisabled("correctDown",!r.count);
     if(r.id==="ban")setText("correctWord",r.forbidden?"Undo forbidden word":"Mark forbidden word");
     if(duel&&first){
-      setText("resultName",first.player.name+" · "+first.count+" vs "+r.player.name+" · "+r.count);
+      setText("resultName",playerLabel(first.player)+" · "+first.count+" vs "+playerLabel(r.player)+" · "+r.count);
       setText("resultPoints",first.count===r.count?"0 POINTS":"+"+difficultyPoints(r.level)+" POINTS");
-      setText("resultTotal",first.player.name+" · "+first.player.score+" / "+r.player.name+" · "+r.player.score);
+      setText("resultTotal",playerLabel(first.player)+" · "+first.player.score+" / "+playerLabel(r.player)+" · "+r.player.score);
     }
     if(duel&&!first)setText("resultPoints","Second player goes next");
     if(!first&&(duel||steal)){
       const other=players[(selectedPlayerIndex+1)%players.length];
-      setText("continueNextRoundBtn",r.follow?(duel?"Challenge · ":"Steal · ")+other.name:"Next round");
+      setText("continueNextRoundBtn",r.follow?(duel?"Challenge · ":"Steal · ")+playerLabel(other):"Next round");
     }
     renderScoreboard();
     recordClassic(result.points,r.count,result.hit,r.forbidden);
@@ -8684,7 +8691,7 @@ function settleRound(panel){
       const hand=getElement("playerTurnPanel");
       hand.style.display="";
       hand.innerHTML='<h2 id="rivalName"></h2><p id="rivalInfo"></p><button class="primary-btn" id="rivalStart">Ready · Start</button>';
-      setText("rivalName",players[other].name);
+      setText("rivalName",seatName(other));
       setText("rivalInfo",specialNote+" · "+duration+" seconds");
       getElement("rivalStart").onclick=()=>{
         if(classicCallout||liveRound!==r)return;
@@ -8800,7 +8807,7 @@ function paintMatch(){
   if(!players.length)return;
   const best=Math.max(...players.map(p=>p.score));
   const leaders=players.filter(p=>p.score===best);
-  const name=leaders.length===1?leaders[0].name:leaders.length+" tied";
+  const name=leaders.length===1?playerLabel(leaders[0]):leaders.length+" tied";
   const left=matchGoal-best;
   if(roundLimit){
     const state=players.every(p=>p.score===0)?"All square":name+" · "+best+" pts";
@@ -8898,7 +8905,7 @@ function celebrateMatch(winners,reason,review=false){
     sorted.forEach((p,i)=>{
       if(i && (p.score!==sorted[i-1].score||winners.includes(p)!==winners.includes(sorted[i-1])))rank=i+1;
       const row=document.createElement("div");
-      row.textContent=rank+". "+p.name+" — "+p.score+" POINTS"+(winners.includes(p)?" ★":"");
+      row.textContent=rank+". "+playerLabel(p)+" — "+p.score+" POINTS"+(winners.includes(p)?" ★":"");
       list.appendChild(row);
     });
   }
@@ -8926,11 +8933,11 @@ function readyTie(){
   if(!t.remaining.length)t.remaining=shuffleArray(getFilteredCategories().filter(c=>c.difficulty==="Easy"));
   t.card=t.remaining.pop();
   setText("tieSeries","TIEBREAK "+t.series+" · TURN "+(t.index+1)+" OF "+t.finalists.length);
-  setText("tieWho",t.finalists[t.index].name);
+  setText("tieWho",playerLabel(t.finalists[t.index]));
   setText("tieTask","Pass the phone to the judge");
   setText("tieClock","15");
   setText("tieGo","REVEAL & START");
-  setText("tieScores",t.finalists.map((p,i)=>p.name+" · "+(t.results[i]??"—")).join("   /   "));
+  setText("tieScores",t.finalists.map((p,i)=>playerLabel(p)+" · "+(t.results[i]??"—")).join("   /   "));
   hideElement("tieCount");hideElement("tieMinus");hideElement("tiePlus");
   showElement("tieGo");showElement("tieShare");
   window.scrollTo({top:0,behavior:"instant"});
@@ -9434,7 +9441,7 @@ function gameAwards(turns,challenge){
   function award(title,rows,metric,caption,min=false){
     if(!rows.length)return;
     const value=(min?Math.min:Math.max)(...rows.map(metric));
-    const names=[...new Set(rows.filter(t=>metric(t)===value).map(t=>t.player))].map(p=>p.name);
+    const names=[...new Set(rows.filter(t=>metric(t)===value).map(t=>t.player))].map(p=>playerLabel(p));
     awards.push({title,names:names.join(" & "),detail:caption(value)});
   }
   if(!challenge){
@@ -9477,7 +9484,7 @@ function renderRecap(id,challenge=false){
   add(stats,"summary","Player stats · "+turns.length+" turns");
   for(const s of summary){
     const row=add(stats,"article","");
-    add(row,"strong",s.player.name);
+    add(row,"strong",playerLabel(s.player));
     add(row,"span",s.played+" turns · "+s.player.score+" pts"+(s.known?" · "+s.hits+"/"+s.known+" successful":""));
   }
   if(turns.some(t=>t.hit===null))add(stats,"p","Manual points alone do not establish a successful bid. Only judged turns count towards accuracy.");
@@ -9485,7 +9492,7 @@ function renderRecap(id,challenge=false){
   add(log,"summary","Review turns & rate cards");
   for(const [i,t] of turns.entries()){
     const row=add(log,"article","");
-    add(row,"small",(i+1)+" · "+t.player.name+" · "+t.card.difficulty);
+    add(row,"small",(i+1)+" · "+playerLabel(t.player)+" · "+t.card.difficulty);
     add(row,"strong",t.card.category||t.card.title);
     add(row,"span",(t.target?"Bid "+t.target+" · ":"")+(t.count!==null?t.count+" valid · ":"")+signedScore(t.points)+" pts");
     row.appendChild(ratingPicker(t.card));
@@ -9935,7 +9942,7 @@ function judgeChallengeCard(success){
   recapTurns.set(wildClassic?roundNum:challengeCardIndex,{card:t.card,player,target:t.target,count:null,hit:success,points});
   if(!wildClassic){challengeCardIndex++;if(success)challengeModeScore++;}
   setText("ccScore",player.score+" PTS");
-  setText("ccFeedback",player.name+" · "+signedScore(points)+" pts");
+  setText("ccFeedback",playerLabel(player)+" · "+signedScore(points)+" pts");
   paintChallengeClock(success?"SUCCESS":"MISSED");
   getElement("ccCheck").hidden=true;
   syncChallengeControls();
@@ -10495,7 +10502,7 @@ function teachBid(index,ready){
   if(step?.stage!=="bid"||step.ready===ready)return;
   step.ready=ready;
   const solo=players.length===1;
-  step.title=ready?"Start the countdown":solo?"Choose a target":"Enter "+players[index].name+"’s bid";
+  step.title=ready?"Start the countdown":solo?"Choose a target":"Enter "+seatName(index)+"’s bid";
   const count=automaticClassic()?countingTip(index):"Keep count aloud. ";
   step.tip=ready?count+"Tap Bet On It.": "Type how many answers "+(solo?"you promise.":"they promised.");
   if(!step.reading)paintSpot(step);
@@ -10518,7 +10525,8 @@ const tutorialCSS=`
 body .screen button.turn-help{display:block;box-sizing:border-box;min-height:44px;width:fit-content;max-width:100%;margin:14px auto max(8px,env(safe-area-inset-bottom));padding:8px 14px;font:700 14px/1.3 Arial;text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;background:none;color:#c1d1ff;border:none;box-shadow:none;cursor:pointer;grid-column:1/-1}
 `;
 function teachNext(){
-  teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+players[roundNum%players.length].name+".");
+  if(lastClassicRound())return teach("result","roundScorePanel","Final round","Check the count, then tap Show Results. Tied leaders play a tiebreaker.");
+  teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+seatName(roundNum%players.length)+".");
 }
 
 "use strict";
@@ -10990,7 +10998,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.6.0. Activate five times for themes">BET ON IT! · v4.6.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.6.1. Activate five times for themes">BET ON IT! · v4.6.1</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -11080,7 +11088,7 @@ function pixelPodium(anchor,leaders,ordered){
     pet.className="pet-"+index;
     const place=document.createElement("b"),player=document.createElement("strong"),score=document.createElement("span");
     place.textContent=String(rank);
-    player.textContent=p.name;
+    player.textContent=playerLabel(p);
     score.textContent=p.score+" PTS";
     column.append(pet,place,player,score);
     root.appendChild(column);
@@ -11586,7 +11594,7 @@ function specialSetup(panel) {
   if (s.id==="lock") {
     let winner=-1, best=0;
     function bid(i) {
-      ask(players[i].name+" — enter your only bid",false,n=>{
+      ask(seatName(i)+" — enter your only bid",false,n=>{
         if(winner<0 || n>best){winner=i;best=n;}
         specialBidPending=i+1<players.length;
         updateClassicDiscardButton();
@@ -11600,7 +11608,7 @@ function specialSetup(panel) {
   } else {
     pick("Bid aloud. Who bid highest?",-1,i=>{
       if(s.id==="team") {
-        pick(players[i].name+", choose your helper",i,j=>{
+        pick(seatName(i)+", choose your helper",i,j=>{
           classicSpecial={...s,helper:j};
           specialNote="Helper · "+seatName(j)+" · Alternate answers";
           prepareCallout(i);
@@ -11850,7 +11858,7 @@ function dealCard(openEasy=false) {
   if(hot){
     handedRound=roundNum;
     startLesson(roundNum,(roundNum-1)%players.length);
-    const name=players[event.judge].name;
+    const name=seatName(event.judge);
     getElement("cardHint").dataset.host=name+" · Hot Seat";
     setText("cardHint","♛ "+name+" · Choose a topic to judge");
     announce("Hot Seat · Pass the phone to",name,"Choose one of three topics. Everyone else bids. You decide what counts.");
@@ -12159,7 +12167,7 @@ function showRoundScoreEntry() {
     </button>
   `;
 
-  setText("roundScorePlayer", player.name.toUpperCase());
+  setText("roundScorePlayer", playerLabel(player).toUpperCase());
 
   panel.style.display = "";
 
@@ -12216,7 +12224,7 @@ panel.innerHTML = `
 
     teachNext();
     offerRating("manualRating",currentCard);
-    setText("earnedPoints",player.name+" · "+(score>0?"+":"")+score+" points this round");
+    setText("earnedPoints",playerLabel(player)+" · "+(score>0?"+":"")+score+" points this round");
     getElement("continueNextRoundBtn").addEventListener("click", () => {
       panel.style.display = "none";
       selectedPlayerIndex = -1;
@@ -12409,7 +12417,7 @@ if (player.originalIndex === selectedPlayerIndex) {
 
     const name = document.createElement("span");
     name.className = "score-name";
-    name.textContent = player.name;
+    name.textContent = seatName(player.originalIndex);
 
     const score = document.createElement("strong");
     score.className = "score-value";
@@ -12510,7 +12518,7 @@ function createSwipeModeScreen() {
         #screenOptions #classicThemeButtons .classic-theme-btn:first-child {grid-column:1/-1}
         #screenPlay .classic-card-picker.four-levels {grid-template-columns:repeat(2,minmax(0,1fr))}
         #screenPlay .four-levels .classic-choice-card {min-height:clamp(135px,21svh,192px);padding:12px;height:auto;gap:6px}
-        #screenPlay .choice-extreme {--choice-accent:#cd94ff;animation-delay:.4s}
+        #screenPlay .choice-extreme {--choice-accent:#cd94ff}
         #qLevel[data-level="Extreme"] {color:#cd94ff}
         #screenSwipe {overflow-x:clip;padding:0 4px 22px}
         #screenSwipe .q-row {display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -13176,7 +13184,7 @@ function finishChallengeCardsMode() {
     avatar.src=player.avatar;
     avatar.alt="";
     const name=document.createElement("strong");
-    name.textContent=player.name;
+    name.textContent=playerLabel(player);
     const points=document.createElement("b");
     points.textContent=player.score+" PTS";
     const rank=document.createElement("span");

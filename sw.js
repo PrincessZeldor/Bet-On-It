@@ -1,7 +1,7 @@
 "use strict";
 const root=self.registration.scope;
 const prefix="bet-on-it-"+new URL(root).pathname+"-";
-const version=prefix+"4.6.0-clean-1";
+const version=prefix+"4.6.1-clean-1";
 const url=path=>new URL(path,root).href;
 const assets=["./","app.js","sound.js","assets/logo.png","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
 const avatars=[1798242549536,1798242554060,1798242595102,1798242603893,1798242610268,1798242616107];
@@ -14,7 +14,7 @@ self.addEventListener("install",event=>event.waitUntil((async()=>{
     const path=url(href);
     if(path.startsWith(root))styles.add(path);
   }
-  await cache.addAll([...styles]);
+  await cache.addAll([...styles].map(path=>new Request(path,{cache:"reload"})));
   await cache.addAll(avatars.map(id=>url("assets/"+id+".png")));
   await self.skipWaiting();
 })()));
