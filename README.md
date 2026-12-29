@@ -1,4 +1,4 @@
-# Bet On It! · v4.6.1
+# Bet On It! · v4.7.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
@@ -46,4 +46,4 @@ Open the game online first. On iPhone, use Safari’s Share menu and choose Add 
 
 This is the ready-to-serve GitHub Pages release. Keep index.html at the publishing root with app.js, sound.js, style.css, manifest.webmanifest, sw.js, the three app icons and the assets directory. No build command is required. Host over HTTPS to enable installation and offline caching.
 
-The game logic, decks, theme resources and music are bundled in app.js. The original theme also uses sound.js for effects. Keep avatar filenames in sync with app.js and sw.js. Change the service worker cache version whenever publishing a revised set of assets.
+The game logic and decks are bundled in app.js. Keep both audio scripts and the three Pixel Party WebP sheets in assets/ for online and offline play. The original theme also uses sound.js for effects. Keep avatar filenames in sync with app.js and sw.js. Change the service worker cache version whenever publishing a revised set of assets.

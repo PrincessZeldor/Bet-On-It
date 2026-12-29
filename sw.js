@@ -1,13 +1,14 @@
 "use strict";
 const root=self.registration.scope;
 const prefix="bet-on-it-"+new URL(root).pathname+"-";
-const version=prefix+"4.6.1-clean-1";
+const version=prefix+"4.7.0-clean-1";
 const url=path=>new URL(path,root).href;
 const assets=["./","app.js","sound.js","assets/logo.png","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
+const media=["assets/original-audio.js","assets/pixel-audio.js","assets/menu.webp","assets/choose.webp","assets/winners.webp"];
 const avatars=[1798242549536,1798242554060,1798242595102,1798242603893,1798242610268,1798242616107];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
-  await cache.addAll(assets.map(path=>new Request(url(path),{cache:"reload"})));
+  await cache.addAll(assets.concat(media).map(path=>new Request(url(path),{cache:"reload"})));
   const html=await (await cache.match(root)).text();
   const styles=new Set();
   for(const [,href] of html.matchAll(/<link\b[^>]*\bhref\s*=\s*["']([^"']+\.css(?:\?[^"']*)?)["']/gi)){
@@ -26,10 +27,14 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   if(request.method!=="GET"||!request.url.startsWith(root)||request.headers.has("range"))return;
   const path=request.url.slice(root.length).split("?")[0];
-  if(!/^(?:index\.html|app\.js|sound\.js|manifest\.webmanifest|bet-\d+\.png|[^/]+\.css|assets\/[\w.-]+\.png)?$/.test(path))return;
+  if(!media.includes(path)&&!/^(?:index\.html|app\.js|sound\.js|manifest\.webmanifest|bet-\d+\.png|[^/]+\.css|assets\/[\w.-]+\.png)?$/.test(path))return;
   const key=path==="index.html"?root:request.url;
   event.respondWith((async()=>{
     const cache=await caches.open(version);
+    if(media.includes(path)){
+      const saved=await cache.match(key,{ignoreSearch:true});
+      if(saved)return saved;
+    }
     try{
       const result=await fetch(request);
       if(result.ok&&result.type!=="opaque"){
