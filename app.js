@@ -10,7 +10,6 @@ const CATEGORIES = [
     "cards": {
       "Easy": [
         "Countries",
-        "World capitals",
         "European cities",
         "Languages",
         "US states",
@@ -22,59 +21,69 @@ const CATEGORIES = [
         "Cities in Britain",
         "Countries with beaches",
         "Holiday souvenirs",
-        "Things on a map",
         "Modes of transport",
-        "Things to photograph abroad",
-        "Places to eat on holiday",
         "Things on a campsite",
         "Islands",
-        "Things you’d pack for a penguin"
+        "Cities with famous landmarks",
+        "Symbols on a road map",
+        "Things in a hotel room",
+        "Places to buy food at an airport",
+        "Things you take on a plane"
       ],
       "Medium": [
         "African countries",
-        "Asian capital cities",
         "Currencies",
         "Countries with red on their flag",
-        "Cities with underground trains",
         "International airlines",
-        "Named seas, bays and gulfs",
-        "Cities in Spain",
         "Landmarks in London",
-        "Countries with Spanish as an official or main language",
-        "Mountain ranges",
         "Places to visit in Italy",
-        "World rivers",
         "French cities",
-        "National parks",
         "Countries containing the letter U",
-        "Major ports",
         "Cities in Germany",
-        "Island nations",
-        "Bad places to lose a flip-flop"
+        "Things you see on a train platform",
+        "Countries where people speak Spanish",
+        "Things people wear in the snow",
+        "Things that travel on water",
+        "Things you can do in a national park",
+        "Things you see at a harbour",
+        "Islands people visit on holiday",
+        "Things you take to the beach",
+        "Cities in Asia",
+        "Things you can see from a beach",
+        "Spanish holiday destinations",
+        "Countries with mountains",
+        "Places on a train route",
+        "Things you buy at a campsite"
       ],
       "Hard": [
-        "Landlocked countries",
-        "Walled cities",
-        "Capital cities in Africa",
-        "Countries with a star on their flag",
-        "Rivers of Europe",
-        "UK cathedral cities",
-        "Countries smaller than Ireland",
-        "UNESCO World Heritage Sites",
-        "Cities that hosted an Olympics",
-        "Countries on the Mediterranean",
-        "World deserts",
-        "Countries with two official languages or more",
-        "Capital cities beginning with B, M or S",
-        "Islands in the Pacific",
-        "Cities you can spell without an A"
+        "Cities you can spell without an A",
+        "Countries beginning with A",
+        "Cities in Africa",
+        "Things you might cross on a bridge",
+        "British seaside towns",
+        "Countries with five letters or fewer",
+        "Famous buildings in films",
+        "Cities that hosted the Summer or Winter Olympics",
+        "Things you buy in a duty-free shop",
+        "Things you see in a desert",
+        "Capital cities starting with B, M or S",
+        "Things on a cruise ship",
+        "Things sold at a train station",
+        "Countries with blue on their flag",
+        "Countries where English is widely spoken",
+        "Cities with a beach",
+        "Things written on a passport",
+        "Cities in the USA"
       ],
       "Extreme": [
-        "Capitals paired with their rivers",
-        "Countries with their currency and capital",
-        "Countries ending in A paired with a neighbour",
-        "Countries and their flag colours, without looking",
-        "Invent a country and a law that would get you banned"
+        "Capital cities ending in a vowel",
+        "Countries beginning with S",
+        "Countries ending in A",
+        "Countries with three colours on their flag",
+        "Cities beginning with L",
+        "Countries without the letter E",
+        "Countries starting and ending with a vowel",
+        "European countries with no A"
       ]
     }
   },
@@ -96,18 +105,17 @@ const CATEGORIES = [
         "Cartoons",
         "Action films",
         "Christmas films",
-        "TV detectives",
         "Films with animals",
         "Cooking shows",
         "Fictional families",
         "Things in a superhero costume",
         "Film genres",
         "TV game shows",
-        "Things a superhero wears"
+        "TV police shows",
+        "Animals in Disney films"
       ],
       "Medium": [
         "Films starring Tom Hanks",
-        "British sitcoms",
         "Animated sidekicks",
         "Horror films",
         "Film directors",
@@ -119,37 +127,70 @@ const CATEGORIES = [
         "Actors who played superheroes",
         "Fictional pubs or cafés",
         "Musical films",
-        "TV talent show judges",
         "Films set in space",
-        "On-screen doctors",
         "Films featuring time travel",
         "Films named after a character",
         "Movie monsters",
-        "Bad hiding places in a horror film"
+        "Talent shows",
+        "TV shows set in hospitals",
+        "Name films starring Tom Hanks",
+        "Name films starring Jim Carrey",
+        "Name films starring Will Smith",
+        "Name films starring Dwayne Johnson",
+        "Name films starring Adam Sandler",
+        "Name films starring Eddie Murphy",
+        "Name characters from The Simpsons",
+        "Name characters from Harry Potter",
+        "Name characters from Toy Story",
+        "Name characters from The Lion King",
+        "Name characters from Friends",
+        "Name characters from Shrek",
+        "British sitcoms"
       ],
       "Hard": [
         "Films with numbers in their titles",
         "Actors who played real people",
         "Films set in London",
-        "Silent film stars",
-        "Films with a wedding scene and the couple’s names",
         "Animated films outside Disney",
         "Film remakes",
-        "TV spin-offs",
-        "Actors turned directors",
-        "One-word film titles with their lead actor",
-        "Oscar-winning actors",
-        "Foreign-language films",
         "Films set on islands",
-        "Actors who voiced animated animals",
-        "Films with a number in the title"
+        "Film characters who wear a mask",
+        "Films with a wedding scene",
+        "TV shows with a family in the title",
+        "Actors who have played a villain",
+        "Actors in action films",
+        "Films with a place in the title",
+        "Animated animals that talk",
+        "Name films starring Jennifer Aniston",
+        "Name films starring Leonardo DiCaprio",
+        "Name films starring Sandra Bullock",
+        "Name films starring Julia Roberts",
+        "Name films starring Jack Black",
+        "Name films starring Harrison Ford",
+        "Name films starring Cameron Diaz",
+        "Name films starring Tom Cruise",
+        "Name films starring Ryan Reynolds",
+        "Name films starring Emma Watson",
+        "Name films starring Keanu Reeves",
+        "Name films starring Will Ferrell",
+        "Name films directed by Steven Spielberg",
+        "Name films directed by Tim Burton",
+        "Name characters from The Office (US)",
+        "Name characters from The Avengers",
+        "Name characters from The Incredibles",
+        "Name characters from The Big Bang Theory",
+        "Name characters from Finding Nemo",
+        "Name characters from The Wizard of Oz"
       ],
       "Extreme": [
-        "Best Picture winners",
-        "Directors paired with two of their films",
-        "Films paired with their original novelists",
-        "Actors paired with two characters they played",
-        "Films paired with a complaint from the villain"
+        "Films about winning a competition",
+        "Films based on children’s books",
+        "Name films directed by Christopher Nolan",
+        "Name films directed by Quentin Tarantino",
+        "Name films directed by Martin Scorsese",
+        "Name films directed by James Cameron",
+        "Name films directed by Alfred Hitchcock",
+        "Films with a colour in the title"
       ]
     }
   },
@@ -169,16 +210,16 @@ const CATEGORIES = [
         "Pop stars",
         "Songs to dance to",
         "Rappers",
-        "Things musicians wear on stage",
         "Songs with names in the title",
         "Karaoke favourites",
-        "British artists",
         "Songs from films",
         "Instruments you blow into",
         "Things at a festival",
-        "Artists from America",
-        "Music video locations",
-        "Things you could use as a drum"
+        "Things a singer uses on stage",
+        "British singers or bands",
+        "American singers or bands",
+        "Percussion instruments",
+        "Things seen in a live music performance"
       ],
       "Medium": [
         "Artists with one-word names",
@@ -186,45 +227,65 @@ const CATEGORIES = [
         "Girl groups",
         "Songs with colours in the title",
         "String instruments",
-        "Artists known for playing guitar",
         "Christmas songs",
-        "Duets",
         "Bands or solo acts with numbers in their names",
         "DJs",
-        "Classical composers",
         "Music festivals",
-        "Artists from outside the UK and USA",
         "Songs about places",
         "Bands fronted by women",
         "Musical theatre shows",
         "Songs with animals in their titles",
-        "Famous drummers",
         "Artists who also act",
-        "Songs you should never play at a wedding"
+        "Instruments in a rock band",
+        "Instruments with keys",
+        "Singers from countries outside the UK and USA",
+        "Things in a drum kit",
+        "Name songs by Taylor Swift",
+        "Name songs by Queen",
+        "Name songs by ABBA",
+        "Name songs by The Beatles",
+        "Name songs by Ed Sheeran",
+        "Name songs by Rihanna",
+        "Songs recorded as duets"
       ],
       "Hard": [
-        "Debut albums paired with the artist",
-        "Eurovision acts",
-        "Songs named after cities",
-        "Bands named after a real or fictional person",
         "Singers who left a group",
         "Artists with stage names",
         "Songs featuring a day of the week",
-        "Film composers",
-        "Albums named after the artist",
-        "Songs with questions as titles",
-        "Artists who headlined Glastonbury",
-        "Bands with siblings",
-        "Songs with food in the title",
-        "Music producers",
-        "Bands with an animal in their name"
+        "Bands with an animal in their name",
+        "Countries that take part in Eurovision",
+        "Songs with a place in the title",
+        "Film theme songs",
+        "Bands that play at festivals",
+        "Jobs in the music industry",
+        "Name songs by Eminem",
+        "Name songs by Adele",
+        "Name songs by Oasis",
+        "Name songs by Bruno Mars",
+        "Name songs by Lady Gaga",
+        "Name songs by Beyoncé",
+        "Name songs by Michael Jackson",
+        "Name songs by Coldplay",
+        "Name songs by Elvis Presley",
+        "Name songs by Katy Perry",
+        "Name songs by Justin Bieber",
+        "Name songs by Ariana Grande",
+        "Name songs by Britney Spears",
+        "Songs named after a person",
+        "Bands with a colour in their name",
+        "Songs with a number in the title",
+        "Songs mentioning food in the title"
       ],
       "Extreme": [
-        "Albums paired with their opening tracks",
-        "Cover songs paired with both artists",
-        "Artists paired with their real full names",
-        "Eurovision winners paired with countries",
-        "Invent a festival and two acts that fit its theme"
+        "Name songs by Dua Lipa",
+        "Name songs by Harry Styles",
+        "Name songs by Fleetwood Mac",
+        "Name songs by The Killers",
+        "Name songs by Spice Girls",
+        "Name songs by One Direction",
+        "Name songs by George Michael",
+        "Name songs by Elton John",
+        "Name songs by David Bowie"
       ]
     }
   },
@@ -247,59 +308,64 @@ const CATEGORIES = [
         "Actions a referee or umpire takes",
         "Sports played outdoors",
         "Reasons to stop a match",
-        "Exercises",
-        "Sports venues",
         "Things in a gym",
         "Sports or games with a net",
         "Things fans shout",
         "Sports played indoors",
-        "Things a goalkeeper could catch"
+        "Types of places where people play sport",
+        "Things a goalkeeper wears",
+        "Exercises you can do at home"
       ],
       "Medium": [
         "England footballers",
         "Tennis players",
         "Winter Olympic events",
-        "Famous race circuits",
         "Combat sports",
-        "Sports with international rankings",
-        "Sports with weight divisions",
         "Football managers",
         "Events in athletics",
         "Sports that use wheels",
         "Rugby teams",
-        "European football stadiums",
         "NBA teams",
         "Football competitions",
-        "Olympic host cities",
-        "Professional golfers",
         "Boxers",
         "Sports with judges",
         "Sports that use a stick or bat",
-        "Excuses for missing an open goal"
+        "Sports involving cars or bikes",
+        "Sports you can play in a park",
+        "Sports that use gloves",
+        "English football stadiums",
+        "Sports played at the Summer Olympics",
+        "Things on a golf course",
+        "Sports played on sand"
       ],
       "Hard": [
-        "Wimbledon singles champions",
-        "Premier League goalkeepers",
-        "Cities with rival football clubs",
-        "Olympic swimming events",
-        "Racehorses or jockeys that won the Grand National",
-        "Men’s or women’s football World Cup semi-finalists",
         "Women's international footballers",
-        "Champions League winning clubs",
-        "Cricket grounds",
-        "British Olympic gold medallists",
-        "Countries that have played in a Cricket World Cup",
-        "Footballers who played in three countries",
-        "Tour de France winners",
-        "NFL teams paired with cities",
-        "Sports where the winner is judged on style"
+        "Things used in tennis",
+        "Positions in a football team",
+        "Cities with football clubs",
+        "Equipment used by swimmers",
+        "Things you see at a racecourse",
+        "Countries that play in the football World Cup",
+        "Clubs that play in Europe",
+        "Things used in cricket",
+        "Sports where you can win a medal",
+        "Countries that play cricket",
+        "Things worn by cyclists",
+        "Sports where people perform to music",
+        "Name footballers who have played for England",
+        "Name footballers who have played for Manchester United",
+        "Name footballers who have played for Liverpool",
+        "Name footballers who have played for Arsenal",
+        "Name footballers who have played for Chelsea",
+        "Name footballers who have played for Manchester City"
       ],
       "Extreme": [
-        "Olympic champions paired with their events",
-        "Football stadiums paired with home teams",
-        "Formula One champions paired with title years",
-        "Football clubs paired with nicknames and cities",
-        "Invent a sport and explain how to get sent off"
+        "Name footballers who have played for Real Madrid",
+        "Name footballers who have played for Barcelona",
+        "Name footballers who have played for Tottenham Hotspur",
+        "Name footballers who have played for France",
+        "Name footballers who have played for Brazil",
+        "Name footballers who have played for Spain"
       ]
     }
   },
@@ -350,36 +416,45 @@ const CATEGORIES = [
         "Cooking techniques",
         "Types of beans",
         "Things you can pickle",
-        "Pizza toppings that would start an argument"
+        "Name menu items sold at McDonald’s",
+        "Name menu items sold at KFC",
+        "Name menu items sold at Greggs",
+        "Name menu items sold at Subway",
+        "Meats used as pizza toppings"
       ],
       "Hard": [
-        "Fermented foods",
-        "Dishes named after places",
         "French desserts",
-        "Varieties of apple",
-        "Types of edible mushroom",
-        "Regional British dishes",
         "Cuts of meat",
-        "Sauces named after places or people",
-        "Pasta shapes or varieties named in Italian",
         "Edible seeds",
-        "Foods with silent letters",
         "Types of chilli",
         "Middle Eastern dishes",
         "Foods ending in E",
-        "Meals you could make using only tins"
+        "Foods kept in jars",
+        "Foods with place names in their names",
+        "Fruits that grow on trees",
+        "Types of food on a vegetarian menu",
+        "Foods served in British pubs",
+        "Sauces you put on chips",
+        "Pasta shapes",
+        "Foods with double letters",
+        "Name menu items sold at Nando’s",
+        "Name menu items sold at Costa Coffee",
+        "Name menu items sold at Starbucks",
+        "Name menu items sold at Burger King",
+        "Name menu items sold at Domino’s",
+        "Foods sold in tins"
       ],
       "Extreme": [
-        "National dishes paired with countries",
-        "Cheeses paired with their country of origin",
-        "Pasta shapes described and named",
-        "Dishes paired with three vegetables in each",
-        "Invent a disgusting ice cream and give it a posh name"
+        "Vegetables with exactly six letters",
+        "Takeaway dishes containing rice",
+        "Cheeses beginning with C or M",
+        "Pasta dishes starting with S or P",
+        "Vegetables with no letter A or E"
       ]
     }
   },
   {
-    "name": "Big Brain",
+    "name": "How Things Work",
     "icon": "🧠",
     "colour": "#85baff",
     "cards": {
@@ -388,68 +463,78 @@ const CATEGORIES = [
         "School subjects",
         "Body parts",
         "Things that float",
-        "Famous inventors",
         "Shapes",
         "Things powered by electricity",
         "Things made of metal",
         "Things that produce light",
         "Weather words",
         "Jobs in a hospital",
-        "Things in a science lab",
-        "Famous historical people",
         "Things that grow in a garden",
         "Things that measure time",
         "Things that melt",
         "Objects with magnets",
-        "Things you might find on a spaceship",
         "Things that spin",
-        "Things that make a bang"
+        "Things that make a bang",
+        "Things you use to fix a bike",
+        "Jobs that involve making things",
+        "Things with buttons",
+        "Things that make heat",
+        "Things used to clean a cut",
+        "Things inside an aeroplane cockpit"
       ],
       "Medium": [
-        "Chemical elements",
-        "Human organs",
-        "Ancient civilisations",
-        "Bones",
-        "Units of measurement",
-        "Inventions from before 1900",
-        "Famous scientists",
-        "Fields of science and what they study",
-        "Things studied under a microscope",
-        "Historic battles",
-        "British monarchs",
         "Dinosaurs",
-        "Named rocks and minerals",
-        "Greek gods and heroes",
-        "Mathematical terms",
-        "Renewable resources",
-        "Famous explorers",
-        "Human muscles",
-        "Things that orbit the Sun",
-        "Things an alien might mistake for food"
+        "Metals used at home",
+        "Things people used before electricity",
+        "Things measured in minutes",
+        "Things people used before cars",
+        "People who wear a uniform at work",
+        "Things tested at a hospital",
+        "Things found at a castle",
+        "Things worn by royalty",
+        "Materials used to make jewellery",
+        "Things with numbers on them",
+        "Things powered by sunlight",
+        "Body parts that bend",
+        "Things with switches",
+        "Things you can recharge",
+        "Things that stretch",
+        "Things that use water",
+        "Things you can freeze",
+        "Things you measure with a ruler",
+        "Body parts above the shoulders",
+        "Things that protect your body",
+        "Things seen through a magnifying glass",
+        "Things that fly without wings"
       ],
       "Hard": [
-        "Elements that are metals",
-        "US presidents",
-        "Roman emperors",
-        "Constellations",
-        "Scientific instruments",
-        "Philosophers",
-        "Parts of a cell",
-        "Egyptian deities",
-        "Words from geometry",
-        "Nobel Prize winners",
-        "Moons in our solar system",
-        "Geological periods or epochs",
-        "Named planets, moons, asteroids or comets",
-        "Ancient wonders and monuments",
-        "Things that work differently in space"
+        "Objects made of copper or steel",
+        "Things you see in the night sky",
+        "Objects shaped like a cylinder",
+        "Things astronauts wear",
+        "Things kept behind glass in museums",
+        "Planets in our solar system",
+        "Things built out of stone",
+        "Tools with handles",
+        "Things with a thermostat",
+        "Things that send radio signals",
+        "Things that need oil to work",
+        "Machines used to lift things",
+        "Kitchen items with blades",
+        "Things that show a temperature",
+        "Things with an engine but no wheels",
+        "Things with an on and off switch",
+        "Parts of a smartphone",
+        "Things with a digital display"
       ],
       "Extreme": [
-        "Elements paired with chemical symbols",
-        "Historic events paired with exact years",
-        "Scientists paired with discoveries",
-        "SI units paired with what they measure",
-        "Explain a household gadget in five words"
+        "Household items with a motor and a plug",
+        "Machines with a screen and a keypad",
+        "Things with both a battery and a speaker",
+        "Battery-powered objects with a screen",
+        "Machines with a door and a motor",
+        "Electrical items with five-letter names",
+        "Electrical gadgets beginning with S"
       ]
     }
   },
@@ -461,7 +546,6 @@ const CATEGORIES = [
       "Easy": [
         "Things that smell bad",
         "Things that wobble",
-        "Things you could wear as a hat",
         "Noisy things",
         "Things that roll",
         "Things that stick together",
@@ -478,53 +562,58 @@ const CATEGORIES = [
         "Things you can juggle",
         "Things that drip",
         "Things you can wave",
-        "Things a giant could use as a spoon"
+        "Things that squeak",
+        "Types of headwear"
       ],
       "Medium": [
-        "Things you hope aren't in your bed",
-        "Bad places to sneeze",
-        "Things a pirate might collect",
-        "Things that could ruin a picnic",
-        "Objects that look like faces",
-        "Things you could race down a hill",
-        "Unusual hiding places for a key",
-        "Things that might scare a ghost",
-        "Things that could block a drain",
-        "Useless gifts for a fish",
-        "Reasons a robot might cry",
-        "Bad names for a pet snake",
-        "Things you could use instead of an umbrella",
-        "Places to find a lost sock",
-        "Things that might frighten a postie",
-        "Things you shouldn't put in a toaster",
-        "Odd items to take up a mountain",
-        "Things a penguin might order",
-        "Sounds that would wake a dragon",
-        "Terrible names for a pet spider"
+        "Things on a bed",
+        "Things in a picnic basket",
+        "Objects with a face or dial",
+        "Things used in races",
+        "Places to keep spare keys",
+        "Waterproof clothing",
+        "Things carried by postal workers",
+        "Foods you can toast",
+        "Things in a hiking backpack",
+        "Things you wind up",
+        "Things with a zip",
+        "Things you can inflate",
+        "Things with stripes",
+        "Things you open with a key",
+        "Things that can rust",
+        "Things with a handle",
+        "Things with a button",
+        "Things that come in a tube",
+        "Things you shake before using",
+        "Things that buzz",
+        "Things with a lid",
+        "Things made from rubber",
+        "Things you fold",
+        "Things with feathers",
+        "Things found in a laundry basket",
+        "Items removed from blocked drains"
       ],
       "Hard": [
-        "Jobs a snowman couldn't do",
         "Things that are both round and noisy",
-        "Ridiculous reasons to call a plumber",
-        "Things a vampire would leave a bad review for",
-        "Terrible prizes for a spelling bee",
-        "Things that could replace a steering wheel",
-        "Things that would confuse a time traveller",
-        "Excuses for bringing a goat to work",
-        "Things a detective might find in a cake",
-        "Things that would make a terrible pillow",
-        "Uses for a single shoelace",
-        "Products nobody wants inflatable",
-        "Things a wizard might need a refund for",
-        "Things that could double as a drum and a seat",
-        "Things a ghost would complain about"
+        "Things with laces",
+        "Things made from both wood and fabric",
+        "Things that have both numbers and letters",
+        "Things you can roll up",
+        "Things with a dial",
+        "Things you can see through",
+        "Things with a warning label",
+        "Things with a padlock",
+        "Things with a rubber grip",
+        "Things that come in sheets",
+        "Things people wear in pairs",
+        "Things fastened with a buckle"
       ],
       "Extreme": [
-        "Things to say at both a funeral and a job interview",
-        "New sports involving a spoon and a hat",
-        "Fish-themed names for hair salons",
-        "Things a fridge and a teacher might both say",
-        "Apologise for a disaster in exactly four words"
+        "Waterproof objects you can fold",
+        "Things with wheels beginning with C",
+        "Things with handles starting with S",
+        "Things with a zip and a strap",
+        "Things you can fold with exactly five letters"
       ]
     }
   },
@@ -553,19 +642,16 @@ const CATEGORIES = [
         "Things you clean",
         "Things in a toolbox",
         "Things in a street",
-        "Things a robot vacuum would swallow"
+        "Things a vacuum cleaner picks up",
+        "Things on the floor"
       ],
       "Medium": [
         "Things people forget to charge",
         "Things with expiry dates",
         "Reasons the doorbell rings",
         "Things under a sofa",
-        "Things people put their names on",
-        "Excuses for missing homework",
-        "Things with instruction manuals",
         "Reasons neighbours complain",
         "Things you might borrow",
-        "Things that ruin a morning",
         "Things with replaceable batteries",
         "Things that need ironing",
         "Things you run out of at the worst moment",
@@ -574,8 +660,13 @@ const CATEGORIES = [
         "Things you keep in the freezer",
         "Things you can recycle",
         "Things on a noticeboard",
-        "Things you do while on hold",
-        "Reasons to pretend you’re asleep"
+        "Things people do before breakfast",
+        "Things you hear when calling a business",
+        "Places to keep shoes",
+        "Items on a bathroom shelf",
+        "Things you replace every year",
+        "Things labelled with a name at school",
+        "Things sold with an instruction manual"
       ],
       "Hard": [
         "Household objects with springs",
@@ -583,23 +674,26 @@ const CATEGORIES = [
         "Jobs to do before moving house",
         "Things with adjustable settings",
         "Things a landlord might inspect",
-        "First aid kit items paired with their uses",
         "Things with hidden compartments",
         "Reasons to return a parcel",
-        "Accounts you could log into without using a phone",
-        "Things you only clean before visitors arrive",
         "Everyday objects named after brands",
         "Things people own but never use",
         "Objects with both glass and metal",
         "Things that are shared in a block of flats",
-        "Reasons your neighbour is dressed as a wizard"
+        "Items in a first aid kit",
+        "Things you can unlock with a code",
+        "Things people clean in a bathroom",
+        "Things with a plug in the kitchen",
+        "Things in a bedside table",
+        "Items with a wash label"
       ],
       "Extreme": [
         "Household objects with exactly two syllables",
         "Things in a hallway beginning with S",
-        "Describe chores without using any word ending in G",
         "Things with a lid and a printed date",
-        "Blame a kitchen appliance for being late in six words"
+        "Chores beginning with S",
+        "Things on a desk starting with P",
+        "Kitchen utensils with six letters"
       ]
     }
   },
@@ -616,7 +710,6 @@ const CATEGORIES = [
         "Things you can buy online",
         "Things people unbox",
         "Things people search for",
-        "Video topics",
         "Things on a phone screen",
         "Reasons to send a message",
         "Things you can stream",
@@ -627,54 +720,63 @@ const CATEGORIES = [
         "Types of online adverts",
         "Things people review",
         "Online games",
-        "Things to photograph for a profile",
-        "Things you take photos of"
+        "Types of video on YouTube",
+        "Details on a social media profile",
+        "Things on a smartphone",
+        "Shopping apps",
+        "Ways to contact someone online"
       ],
       "Medium": [
         "Internet slang",
         "Famous memes",
         "Video creators",
-        "Photo filters",
-        "Hashtags",
         "Online shopping sites",
-        "Reasons to mute a group chat",
         "Social media platforms",
         "Apps for editing photos or videos",
-        "Internet challenges",
-        "Influencer sponsorships",
         "Podcast titles",
         "Ways to finish an email",
-        "Reasons to unfollow someone",
-        "Online communities",
         "Things in a morning routine video",
-        "Things people argue about online",
-        "Types of clickbait",
         "Places with terrible Wi-Fi",
-        "Texts you’d hate to send to your boss"
+        "Things you can change in a photo editor",
+        "Symbols you can type on a keyboard",
+        "Things people share in short videos",
+        "Products advertised by influencers",
+        "Online platforms for chatting with friends",
+        "Topics discussed in online forums",
+        "Things you can do in a video call",
+        "Parts of an email",
+        "Things in a phone settings menu",
+        "Things you can download",
+        "Places you can use public Wi-Fi",
+        "Kinds of online tutorial",
+        "Things you can do in a messaging app"
       ],
       "Hard": [
-        "Internet abbreviations with meanings",
-        "Social platforms from before 2010",
-        "Filename extensions",
-        "Video game streamers",
         "Things people put behind a paywall",
-        "Famous internet animals",
-        "Search engines",
-        "Trends that started on TikTok",
         "Tools for creators",
-        "Terrible ideas for an amateur tutorial",
         "Things people include in a username",
-        "Browser names",
-        "Things that could get a post removed",
-        "Popular online catchphrases",
-        "New names for a family group chat after a scandal"
+        "Common text abbreviations",
+        "Ways to communicate before smartphones",
+        "Things attached to emails",
+        "Things found on a search results page",
+        "Buttons on a web browser",
+        "Reasons a post gets reported",
+        "Words that appear on social media buttons",
+        "Types of emoji face",
+        "Reasons a video call cuts out",
+        "Apps that use a location",
+        "Sites for booking a holiday",
+        "Things a phone can scan",
+        "Symbols on a phone status bar",
+        "Types of post on a social network"
       ],
       "Extreme": [
-        "Memes the group can identify from your description",
-        "Apps paired with their parent companies",
-        "Internet trends paired with their breakout year",
-        "Podcast titles paired with hosts",
-        "Pitch an app nobody needs in exactly five words"
+        "Apps with a single word as their name",
+        "Apps with blue logos",
+        "Podcasts with a person’s name in the title",
+        "Apps with a green logo",
+        "Four-letter names of apps",
+        "Websites beginning with A"
       ]
     }
   },
@@ -687,7 +789,6 @@ const CATEGORIES = [
         "Playground games",
         "Childhood toys",
         "School dinner foods",
-        "Old cartoons",
         "Fairy tales",
         "Things in a school bag",
         "Party games",
@@ -701,55 +802,64 @@ const CATEGORIES = [
         "Things at a school disco",
         "Things kids collect",
         "Board games",
-        "Things on a school trip",
-        "Things grandparents say",
-        "Things you traded at school"
+        "Things you traded at school",
+        "Cartoons shown before 2010",
+        "Things found in a grandparent’s photo album",
+        "Things in a playground",
+        "Games played with a ball at school",
+        "Things carried by a teacher"
       ],
       "Medium": [
-        "Things people did before smartphones",
         "2000s pop stars",
         "1990s films",
-        "Old game consoles",
         "TV shows watched after school",
         "Toys with batteries",
-        "Things on a mixtape",
         "Things in a video rental shop",
-        "Things kids traded at school",
-        "Old-fashioned names",
         "Things in a 1990s bedroom",
         "Retro fashion trends",
-        "Discontinued snacks",
         "Things people kept in photo albums",
         "Songs from school assemblies",
         "Classic arcade games",
         "Things at a seaside arcade",
         "Characters from children’s books",
         "Things you did on a family road trip",
-        "Playground rules adults would hate"
+        "Things people used before smartphones",
+        "Consoles sold before 2010",
+        "Ways to listen to music before streaming",
+        "Names of fairy tale characters",
+        "Sweets sold in pick and mix",
+        "Things you did at break time",
+        "Things in a pencil case",
+        "School clubs",
+        "Things printed in a school yearbook"
       ],
       "Hard": [
         "1980s bands",
-        "1990s dance hits",
-        "2000s fashion disasters",
         "Old mobile phone brands",
-        "British children's TV shows before 2000",
         "Things replaced by phone apps",
-        "Animated films released before 1995",
-        "Retro advertising mascots",
-        "Things on a 1980s high street",
         "TV shows with puppets",
-        "Bands that reunited",
         "Things from an old computer room",
-        "Fads from before the internet",
-        "Game shows from the 1990s",
-        "Things kids today might struggle to use"
+        "Songs from the 1990s",
+        "Clothes popular in the 2000s",
+        "British children’s TV programmes",
+        "Characters on cereal boxes",
+        "Shops on a traditional high street",
+        "Games played before computers",
+        "Game shows with prizes",
+        "Things you could find in a school computer room",
+        "Characters on children’s TV",
+        "Things in an old record shop",
+        "Childhood toys made of wood",
+        "Things you find in a school hall",
+        "Handheld games"
       ],
       "Extreme": [
-        "Toys paired with the decade they launched",
-        "Pre-2000 TV shows paired with their presenters",
-        "1990s hit singles paired with artists",
-        "Old consoles paired with launch titles",
-        "Explain an old gadget without saying what it does"
+        "Toys with names starting with B or S",
+        "Children’s programmes with an animal in the title",
+        "Songs from animated films",
+        "Video games with a number in the title",
+        "Cartoon characters whose names begin with B",
+        "Films with a child’s name in the title"
       ]
     }
   },
@@ -767,7 +877,6 @@ const CATEGORIES = [
         "Animals with fur",
         "Flowers",
         "Animals on a farm",
-        "Trees",
         "Animals with tails",
         "Animals that swim",
         "Things in a forest",
@@ -775,10 +884,13 @@ const CATEGORIES = [
         "Things in a pond",
         "Animals that fly",
         "Things on a woodland walk",
-        "Animal noises",
         "Animals with spots",
         "Animals with claws",
-        "Animals you could fit in a shoebox"
+        "Animals you can recognise by their sound",
+        "Animals smaller than a shoebox",
+        "Things found in the sea",
+        "Farm birds",
+        "Types of tree"
       ],
       "Medium": [
         "African animals",
@@ -789,7 +901,6 @@ const CATEGORIES = [
         "Animals with stripes",
         "Wild animals in Britain",
         "Animals that eat fish",
-        "Tropical plants",
         "Animals that live in groups",
         "Animals from Australia",
         "Animals with shells",
@@ -800,7 +911,8 @@ const CATEGORIES = [
         "Types of shark",
         "Dog breeds",
         "Animals living in deserts",
-        "Animals you’d hate to share a lift with"
+        "Animals with long necks",
+        "Animals with wings that are not birds"
       ],
       "Hard": [
         "Flightless birds",
@@ -808,23 +920,29 @@ const CATEGORIES = [
         "Primates",
         "Animals beginning with C",
         "Freshwater fish",
-        "Australian animals and their habitats",
-        "Animals that hibernate",
         "Animals with camouflage",
         "British garden birds",
-        "Species of whale or dolphin",
-        "Animals with camouflage and what they blend into",
         "Animals found in the Arctic",
-        "Insects paired with a food they eat",
-        "Animals with place names in their names",
-        "Animals that can travel on land and in water"
+        "Animals that can travel on land and in water",
+        "Animals found in trees",
+        "Animals that sleep through winter",
+        "Sea animals with fins",
+        "Animals that change colour",
+        "Things birds eat",
+        "Animals named after places",
+        "Animals with a pouch",
+        "Animals with flippers",
+        "Animals seen on safari",
+        "Animals with a mane"
       ],
       "Extreme": [
         "Animals with exactly five letters",
-        "Animals paired with collective nouns",
-        "Animals paired with the names of their young",
-        "Animals with two different vowels and no A",
-        "Match an animal to a job and explain your choice"
+        "Animals with a double letter in their name",
+        "Animals with six letters and no A",
+        "Birds with four-letter names",
+        "Animals ending in Y",
+        "Animals with two words in their names",
+        "Names for baby animals"
       ]
     }
   },
@@ -837,69 +955,77 @@ const CATEGORIES = [
         "Video game titles",
         "Video game characters",
         "Game consoles",
-        "Things you can drive or dodge in a racing game",
         "Things a player collects",
         "Game villains",
         "Things in a fantasy world",
-        "Games to play with friends",
         "Things in a gaming setup",
         "Ways to lose a life in a game",
         "Games on phones",
         "Things a player can ride",
-        "Video game sports",
         "Things hidden in treasure chests",
         "Game genres",
         "Things that restore health in games",
         "Things you can customise in a game",
         "Enemies in a platform game",
         "Places in an adventure game",
-        "Things you collect in a video game"
+        "Obstacles in racing games",
+        "Multiplayer video games",
+        "Sports you can play in video games",
+        "Things in a castle in a game",
+        "Game controllers",
+        "Things in a football game",
+        "Power-ups in video games"
       ],
       "Medium": [
-        "Nintendo games",
         "PlayStation games",
         "PC games",
         "Fighting game characters",
         "Games with crafting",
         "Racing games",
-        "Things built in Minecraft",
         "Pokémon species",
         "Games with a survival mode",
         "Games based on films",
         "Games with open worlds",
-        "Game studios",
         "Games featuring robots",
         "Games where you play as an animal",
         "Puzzle games",
         "Games featuring dragons",
         "Games with split-screen play",
-        "Game series with at least three entries",
         "Games with character creation",
-        "Useless rewards for beating a boss"
+        "Companies that make video games",
+        "Things you can build in a game",
+        "Things you can unlock in a game",
+        "Games made by Nintendo",
+        "Building materials in video games",
+        "Games with a sequel"
       ],
       "Hard": [
-        "Games released before 2000",
         "Games set in space",
-        "Video game locations",
-        "Games with time travel",
-        "Games with silent protagonists",
-        "Indie game titles",
         "Strategy games",
         "Games with fishing",
-        "Fictional currencies in games",
         "Games adapted for TV or film",
-        "Games paired with a named companion",
-        "Games with multiple endings",
         "Games with a colour in the title",
-        "Games with level editors",
-        "Games where you can build a home"
+        "Games where you can build a home",
+        "Name characters from the Super Mario games",
+        "Name characters from the Sonic games",
+        "Name characters from Pokémon",
+        "Name characters from the Zelda games",
+        "Name characters from the Grand Theft Auto games",
+        "Games where you fly",
+        "Games with a non-human hero",
+        "Games that feature a dog",
+        "Games with a story mode",
+        "Games you control with your body",
+        "Named locations in video games",
+        "Games played with a joystick",
+        "Things you spend coins on in games",
+        "Games where you can buy a vehicle"
       ],
       "Extreme": [
-        "Games paired with their developers",
-        "Games paired with their first release year",
-        "Final bosses paired with game titles",
-        "Game characters paired with voice actors",
-        "Invent a final boss and its embarrassing weakness"
+        "Name characters from the Street Fighter games",
+        "Name characters from the Mortal Kombat games",
+        "Name characters from the Animal Crossing games",
+        "Name characters from the Mario Kart games"
       ]
     }
   },
@@ -912,7 +1038,6 @@ const CATEGORIES = [
         "High street shops",
         "Clothing brands",
         "Car brands",
-        "Things you pay for monthly",
         "Expensive hobbies",
         "Things on a shopping list",
         "Fast food chains",
@@ -927,8 +1052,10 @@ const CATEGORIES = [
         "Places to spend pocket money",
         "Things people buy on impulse",
         "Things people insure",
-        "Things you could buy with £5",
-        "Things you can buy for a pound"
+        "Items sold at a pound shop",
+        "Ways to earn money",
+        "Shops selling food",
+        "Bills paid monthly"
       ],
       "Medium": [
         "Designer labels",
@@ -937,44 +1064,51 @@ const CATEGORIES = [
         "Chocolate brands",
         "Companies with red logos",
         "Coffee chains",
-        "Ways to pay for things",
-        "Things people collect as investments",
         "Brands named after people",
         "Things sold in vending machines",
-        "Things you’d hate to find missing from a wallet",
         "Things you pay for by the hour",
         "Ways to raise money for charity",
         "Subscription services",
         "Brands with animals in their logos",
         "Products advertised by celebrities",
-        "Types of business on a high street",
         "Things sold at auction",
-        "Ways shops tempt you to spend",
-        "Bad excuses for returning a sofa"
+        "Ways to pay in a shop or online",
+        "Things kept in a wallet",
+        "Offers seen on supermarket shelves",
+        "Things sold in a petrol station",
+        "Things you can buy at a market stall",
+        "Types of insurance",
+        "Things you can pay for in instalments",
+        "Things sold in a charity shop"
       ],
       "Hard": [
-        "Companies named after places",
         "Brands with initials as names",
-        "Businesses started in Britain",
         "Things you pay a deposit for",
-        "Famous entrepreneurs",
         "Companies that make both clothes and shoes",
-        "Luxury watch brands",
         "Products with famous mascots",
         "Brands with green logos",
-        "Things people buy in bulk for work",
-        "Currencies no longer used",
-        "Companies more than a century old",
-        "Famous business rivalries",
         "Businesses with loyalty schemes",
-        "Things to sell to a millionaire who has everything"
+        "Brands with a place in their name",
+        "British supermarket own brands",
+        "Watch brands",
+        "Things sold in packs of ten or more",
+        "Currencies used on holiday",
+        "Brands of chocolate sold in Britain",
+        "Competing brands of fizzy drinks",
+        "Items sold at a car dealership",
+        "Things sold by weight",
+        "Things you pay to repair",
+        "Shoe brands",
+        "Car brands with a badge showing an animal",
+        "Brands of household appliances"
       ],
       "Extreme": [
-        "Brands paired with founders",
-        "Companies paired with headquarters cities",
-        "Brands paired with their country of origin",
-        "Car manufacturers paired with two models",
-        "Give a useless object a luxury name and a price"
+        "Clothing brands with a person’s name in them",
+        "Shops with one-word names starting with S",
+        "Brands with a crown or a star in the logo",
+        "Car models starting with F or C",
+        "Shops with a colour in the name",
+        "Brands beginning with the letter R"
       ]
     }
   },
@@ -986,8 +1120,6 @@ const CATEGORIES = [
       "Easy": [
         "Words starting with S",
         "Words ending in T",
-        "Words with two syllables",
-        "Words describing size",
         "Words for colours",
         "Words starting with B",
         "Four-letter words",
@@ -995,20 +1127,20 @@ const CATEGORIES = [
         "Words beginning with a vowel",
         "Words ending in ING",
         "Words for sounds",
-        "Action verbs",
         "Words that rhyme with cat, dog or fish",
         "Words with double letters",
         "Words describing people",
-        "Words starting with P",
         "Words with three letters",
         "Words you see on signs",
         "Words ending in Y",
-        "Words that mean big"
+        "Words that mean big",
+        "Things you can read",
+        "Words describing height",
+        "Words for actions",
+        "Two-syllable words"
       ],
       "Medium": [
         "Words starting with SH",
-        "Words with three syllables",
-        "Words containing OO",
         "Words ending in LY",
         "Pairs of opposites",
         "Compound words",
@@ -1019,112 +1151,130 @@ const CATEGORIES = [
         "Words beginning and ending with the same letter",
         "Words ending in TION",
         "Words with no E",
-        "Words that are both nouns and verbs",
-        "Pairs of homophones",
-        "Words with two different meanings",
-        "Words containing PH",
         "Words beginning with UN",
         "Words describing how food tastes",
-        "Words that rhyme with cake"
+        "Words that rhyme with cake",
+        "Words containing PH",
+        "Words ending in ER",
+        "Words with a double L",
+        "Words that mean fast",
+        "Words with a double T",
+        "Three-syllable words",
+        "Pairs of words that sound alike but have different meanings"
       ],
       "Hard": [
-        "Words with four syllables",
-        "Words with two pairs of double letters",
         "Words with a silent first letter",
         "Words containing X",
-        "Words with three consecutive vowels",
-        "Words borrowed from French",
-        "Words that rhyme with air",
         "Words containing both Z and E",
         "Words ending in OUS",
-        "Words with four different vowels",
-        "Palindromes",
-        "Words containing CH that sound like K or SH",
         "Words ending in MENT",
         "Six-letter words starting with C",
-        "Words you can spell using the letters in BREAKFAST"
+        "Words with a double S",
+        "Words ending in two vowels",
+        "Words ending in a double L",
+        "Words with three different vowels",
+        "Words beginning with CH",
+        "Words made from BREAKFAST using each letter once at most",
+        "Words starting with KN",
+        "Five-letter words ending in T",
+        "Things you can spell with three letters",
+        "Words starting with two consonants",
+        "Words that rhyme with blue",
+        "Words with double O in the middle",
+        "Four-syllable words",
+        "Words that read the same backwards",
+        "Words that rhyme with air"
       ],
       "Extreme": [
         "Words with Y as their only vowel",
-        "Five-syllable words beginning with a vowel",
-        "Words ending in OLOGY with their meanings",
-        "Seven-letter words with no repeated letters",
-        "Make a four-word headline using just one initial"
+        "Five-letter words beginning with a vowel",
+        "Words ending in ABLE",
+        "Six-letter words with no repeated letters",
+        "Words that start and end in S",
+        "Words with silent letters beginning with W"
       ]
     }
   },
   {
-    "name": "Anything Goes",
+    "name": "Out & About",
     "icon": "🎲",
     "colour": "#ffbb62",
     "cards": {
       "Easy": [
-        "Wishes",
-        "Superpowers",
-        "Places to hide",
-        "Dream jobs",
         "Things to do on a rainy day",
-        "Names for a puppy",
-        "Things to take to a desert island",
-        "Things to do with a million pounds",
         "Reasons to celebrate",
-        "Things that make you laugh",
-        "Things to put in a time capsule",
-        "Things you'd change about school",
-        "Things to do if you could fly",
         "Places for a surprise party",
-        "Things you'd do as a giant",
-        "Things that should be free",
-        "People to invite to dinner",
-        "Things to do with an empty box",
-        "Things to teach an alien",
-        "Things to take to the moon"
+        "Places to store a suitcase",
+        "Things on a tropical island",
+        "Types of live entertainment",
+        "Things kept in a museum",
+        "Outdoor activities for children",
+        "Things made from cardboard",
+        "Things taken on a camping holiday",
+        "Places to go at the weekend",
+        "Things to do in a park",
+        "Places to take children",
+        "Things at a swimming pool",
+        "Places to buy lunch",
+        "Things at a zoo",
+        "Things you need for a walk",
+        "People who work outdoors",
+        "Things in a town centre",
+        "Things on a pavement",
+        "Things you queue for",
+        "Places you buy tickets for",
+        "Things in a public garden",
+        "Things at a bus stop",
+        "Places you can sit outside",
+        "Things you take on a day trip",
+        "Jobs in tourism"
       ],
       "Medium": [
-        "Rules for a new country",
-        "Names for a superhero",
-        "Things to ask your future self",
-        "Things to do if you were invisible",
-        "Things you'd put in a dream house",
-        "Things to ask a talking dog",
-        "Ways to entertain a bored king",
-        "Unusual uses for a towel",
         "New flavours of crisps",
-        "Things that should be Olympic sports",
-        "Inventions to make mornings easier",
-        "Names for a floating city",
-        "Things to do if gravity stopped",
-        "Things a mermaid might own",
-        "Questions for a time traveller",
-        "Things you'd put in a museum of yourself",
-        "Things to swap with a stranger",
-        "Events for a pet talent show",
-        "Things to sell on the Moon",
-        "Things a snowman would buy in summer"
+        "Rooms in a house",
+        "Places you use a towel",
+        "Things traded at a market",
+        "Animals in a pet shop",
+        "Places open on Sundays",
+        "Things in a leisure centre",
+        "Things at a bowling alley",
+        "Things at a street market",
+        "Things in a public library",
+        "Types of public transport",
+        "Things you can hire for a day",
+        "Things at an outdoor concert",
+        "Places you can walk a dog",
+        "Things in a skate park",
+        "Types of fairground ride",
+        "Things at a train station",
+        "Places with free entry",
+        "Things on a pier",
+        "Types of outdoor event"
       ],
       "Hard": [
-        "Useless superpowers",
-        "Things to pack for a trip to the past",
-        "Laws for a city run by cats",
-        "Things to say to your clone",
-        "Jobs for retired superheroes",
-        "Names for a restaurant in space",
-        "Products for people with three arms",
-        "Things a genie might wish for",
-        "Ways to spend an extra hour that cost nothing",
-        "New holidays and their traditions",
-        "Ideas for an underwater theme park",
-        "Names for a band of ghosts",
-        "Ways to cross a river without getting wet",
-        "Games to play in zero gravity",
-        "Birthday gifts that would get you uninvited"
+        "Ways to cross a river",
+        "Things inside an aquarium",
+        "Places with a ticket machine",
+        "Things sold at a car boot sale",
+        "Things in a public square",
+        "Things on a walking trail",
+        "Things you see in a nature reserve",
+        "Places with a gift shop",
+        "Things in a hotel lobby",
+        "Things you need to go fishing",
+        "Things in a changing room",
+        "Things at a village fair",
+        "Places with a reception desk",
+        "Things you can rent by the hour",
+        "Things at a wedding venue",
+        "Free outdoor activities"
       ],
       "Extreme": [
-        "Two-word horror stories",
-        "Superpowers paired with inconvenient side effects",
-        "Rhyming names for imaginary countries",
-        "New inventions combining two kitchen utensils",
-        "Invent a superhero and a problem they can’t solve"
+        "Outdoor objects beginning with B",
+        "Things in a park with five letters",
+        "Places ending in the word station",
+        "Things at the seaside beginning with S",
+        "Activities that require a helmet"
       ]
     }
   }
@@ -1141,8 +1291,6 @@ const ADULT = [
         "Things in a pub",
         "Cocktails",
         "Nightclub songs",
-        "Reasons to leave a party",
-        "Things in a taxi",
         "Things on a bar menu",
         "Late-night snacks",
         "Things people spill",
@@ -1150,60 +1298,54 @@ const ADULT = [
         "Fancy dress ideas",
         "Things in a beer garden",
         "Things lost on a night out",
-        "Things a DJ would hate to hear",
-        "Things a DJ says",
         "Drinks brands",
         "Places to go after dinner",
-        "Things people say in a nightclub queue",
-        "Party decorations",
-        "Things people do at karaoke",
-        "Things you lose on a night out"
+        "Decorations at an adults-only birthday party",
+        "Jobs at a nightclub",
+        "Types of beer",
+        "Places to buy a drink",
+        "Party food",
+        "Things on a dance floor",
+        "Spirits sold in pubs",
+        "Things a taxi driver uses"
       ],
       "Medium": [
-        "Things people text after midnight",
-        "Terrible chat-up lines",
-        "Things you regret ordering",
-        "Things a bouncer hears",
-        "Reasons to abandon a dance floor",
-        "Ways a hen do can go wrong",
-        "Things people argue about in a kebab shop",
-        "Things people pretend to know at a wine tasting",
         "Things in a hotel minibar",
-        "Things people borrow in club toilets",
-        "Things you'd find in your pocket the next morning",
-        "Ways to dodge buying a round",
-        "Excuses for leaving before the bill",
-        "Signs a house party is over",
-        "Reasons your mates lost you",
-        "Things you shout over loud music",
-        "Ways to ruin a pub quiz",
-        "Things you hope aren't on camera",
         "Things a stag party might wear",
-        "Reasons a DJ might refuse your request"
+        "Ways to meet a date on a night out",
+        "Things left in a coat pocket after a party",
+        "Things to tidy up after a house party",
+        "Things a DJ uses",
+        "Bar equipment",
+        "Cocktail mixers",
+        "Drinks served in a bottle",
+        "Things at a karaoke night",
+        "Jobs in a bar",
+        "Types of glassware",
+        "Pub games",
+        "Drinks served hot",
+        "Types of live music",
+        "Things in a nightclub cloakroom"
       ],
       "Hard": [
         "Pub names involving animals",
-        "Fake names for expensive cocktails",
-        "Songs that clear a dance floor",
-        "Things to tell a taxi driver instead of your address",
-        "Unlikely things to bring home from a club",
-        "Reasons to wake up in fancy dress",
-        "Things you might take home by mistake after a party",
-        "Things learned from a blurry receipt",
-        "Excuses for being in the wrong group photo",
-        "Things you regret saying to the DJ",
-        "Things that would get a wedding DJ fired",
-        "Ways to ruin a toast in five words",
-        "Things a bartender could write in a memoir",
-        "Signs your date owns the pub",
-        "Names for pubs run by exes"
+        "Songs played at school discos",
+        "Beer brands",
+        "Cocktail garnishes",
+        "Cider brands",
+        "Drinks made with rum",
+        "Things you book for a hen party",
+        "Types of wine",
+        "Names of drinking games",
+        "Things at a comedy club"
       ],
       "Extreme": [
-        "Cocktails paired with three ingredients",
-        "Pub names that sound like medical complaints",
-        "Things said at both a nightclub and a library",
-        "Rhyming excuses for missing last orders",
-        "Invent a cocktail named after a bad decision and list two ingredients"
+        "Pub names containing a colour",
+        "Cocktails made with vodka",
+        "Drinks with a place in the name",
+        "Pub names with a royal title",
+        "Cocktails with a fruit in the name",
+        "Drinks beginning with C"
       ]
     }
   },
@@ -1213,72 +1355,60 @@ const ADULT = [
     "colour": "#ff7489",
     "cards": {
       "Easy": [
-        "Dating red flags",
         "First date locations",
         "Ways to find a date online or in person",
         "Things exes leave behind",
-        "Excuses for cancelling a date",
-        "Bad gifts for a partner",
         "Things couples argue about",
-        "Things people lie about on dates",
         "Things in a dating profile",
-        "Reasons to block someone",
         "Pet names for partners",
-        "Things to ask on a first date",
-        "Things people hide before a date",
-        "Ways to meet someone",
-        "Bad places to propose",
         "Things to share as a couple",
         "Things couples do on holiday",
-        "Annoying habits in bed",
-        "Things people brag about",
-        "Signs a date is going badly"
+        "Settings on a dating app",
+        "Things people wear on a first date",
+        "Valentine’s Day gifts",
+        "Topics people discuss on a first date",
+        "Activities at a singles event",
+        "Places to get married",
+        "Types of flowers in a bouquet",
+        "Things in a wedding photo",
+        "People at a wedding",
+        "Things sold in a florist’s shop",
+        "Honeymoon destinations"
       ],
       "Medium": [
-        "Things never to say to the in-laws",
-        "Things that ruin a romantic meal",
-        "Signs someone isn't over an ex",
-        "Questionable dating profile photos",
-        "Reasons to sneak out of a date",
-        "Things you dread hearing on speakerphone",
-        "Things a jealous partner might check",
-        "Worst things to forget on an anniversary",
-        "Things that make a wedding awkward",
-        "Things to avoid on a double date",
-        "Signs a date is secretly an interview",
-        "Texts that deserve no reply",
-        "Things people do to look unavailable",
-        "Things you shouldn't compare your partner to",
-        "Reasons not to move in together",
-        "Things that make you mute a partner's family chat",
-        "Things a terrible wingman says",
-        "Ways to make a proposal uncomfortable",
-        "Reasons to fake a phone call",
-        "Things you shouldn’t bring on a first date"
+        "Foods served at a romantic meal",
+        "Things people return after a break-up",
+        "Traditional anniversary gifts",
+        "Things couples buy when moving in together",
+        "Things to take on a first date",
+        "Types of dating profile photo",
+        "Wedding traditions",
+        "Dating apps or websites",
+        "Songs played at weddings",
+        "Types of wedding transport",
+        "Wedding cake flavours",
+        "Wedding venues",
+        "Reasons couples move home",
+        "Romantic films",
+        "TV dating shows",
+        "Jobs at a wedding"
       ],
       "Hard": [
-        "Things that sound romantic but feel threatening",
-        "Things to avoid saying after a first kiss",
-        "Belongings that suggest a secret life",
-        "Phrases that mean you're about to be dumped",
-        "Petty reasons to get the ick",
-        "Ways to ruin a couples massage",
-        "Questions that make dinner with an ex worse",
-        "Things to delete before lending a date your phone",
-        "Clues your date brought a parent along",
-        "Unromantic uses for a wedding ring",
-        "Compliments that insult your date's family",
-        "Reasons to leave before the starters arrive",
-        "Things a terrible relationship coach might advise",
-        "Uncomfortable honeymoon discoveries",
-        "Excuses for forgetting your own wedding"
+        "Famous fictional couples",
+        "Romantic comedies set in a city",
+        "Films about a wedding",
+        "Things printed on a wedding invitation",
+        "Flowers given on Valentine’s Day",
+        "Things people book for a honeymoon",
+        "Songs with love in the title",
+        "TV shows about weddings"
       ],
       "Extreme": [
-        "Breakup lines involving a kitchen appliance",
-        "Dating bios in exactly four words",
-        "Lines for a first date and a house viewing",
-        "Marriage vows with a built-in loophole",
-        "Write a five-word dating bio for a villain"
+        "Songs with heart in the title",
+        "Films with love in the title",
+        "Wedding items beginning with B",
+        "Romantic films with a colour in the title",
+        "Fictional couples from British TV"
       ]
     }
   },
@@ -1293,67 +1423,55 @@ const ADULT = [
         "Things people do naked",
         "Embarrassing body noises",
         "Things you keep private",
-        "Things you hide from parents",
         "Things behind a locked door",
-        "Things that make people cringe",
         "Things in a bedside drawer",
-        "Reasons to clear your search history",
-        "Things to avoid saying at work",
-        "Things you'd hate to shout in public",
         "Things that vibrate",
         "Things that get sweaty",
-        "Things that are awkward to buy",
-        "People you wouldn't want to see you naked",
-        "Things that make a bad impression",
         "Reasons to close the curtains",
-        "Things you shouldn't put in a work email",
-        "Things you hide when visitors arrive"
+        "Things kept in a locked drawer",
+        "Items sold at a late-night pharmacy",
+        "Places people hide presents",
+        "Things you can delete from a browser",
+        "Body parts covered by swimwear",
+        "Things you use after a shower",
+        "Things you keep in a bathroom cabinet",
+        "Things people do behind a closed door",
+        "Kinds of underwear",
+        "Places where people get tattoos"
       ],
       "Medium": [
-        "Things that sound rude but aren't",
-        "Foods that look suggestive",
-        "Things that kill the mood",
-        "Things you shouldn't say in a lift",
-        "Embarrassing autocorrect disasters",
-        "Things you wouldn't lend a stranger",
-        "Things you wouldn't name a sex toy",
-        "Things that should stay in the group chat",
-        "Places to avoid a wardrobe malfunction",
-        "Things you can't explain to your nan",
-        "Things you'd hate to hear through a bedroom wall",
         "Terms for going to the loo",
-        "Questions to avoid asking your boss",
-        "Things you'd hate to see on a shared screen",
-        "Things that sound suspicious when whispered",
-        "Lies people tell the doctor",
-        "Tattoos that age badly",
-        "Things not to say at a nudist beach",
-        "Things that ruin a sexy voice note",
-        "Things a smart speaker should never repeat"
+        "Personal hygiene products",
+        "Foods sold in a long thin shape",
+        "Places that have changing rooms",
+        "Things you can buy at an adult shop",
+        "Words for being drunk",
+        "Places where people undress",
+        "Things a beautician uses",
+        "Things people shave",
+        "Types of body piercing",
+        "Body parts that grow hair",
+        "Things sold at a lingerie shop",
+        "Words for a backside",
+        "Places with a hot tub",
+        "Types of body spray"
       ],
       "Hard": [
-        "Things to say in bed and at the gym",
-        "Names for an adult shop",
-        "Things you shouldn't shout during a massage",
-        "Terrible names for intimate products",
-        "Things that sound filthy in a cooking show",
-        "Excuses for accidentally liking a revealing photo",
-        "Things you should never say to a stripper",
-        "Awful things to hear at a waxing salon",
-        "Things that sound wrong in a hotel corridor",
-        "Ways to make a hot tub awkward",
-        "Things that sound suggestive at a DIY shop",
-        "Things to whisper to ruin a romantic moment",
-        "Inappropriate names for a yoga pose",
-        "Unsexy safe words with three syllables",
-        "Terrible first lines for a best man’s speech"
+        "Things that leave marks on skin",
+        "Things removed before a massage",
+        "Things used in a tattoo studio",
+        "Things found in a public toilet",
+        "Things that stain teeth",
+        "Things sold in a vending machine in a pub",
+        "Words for bad smells",
+        "Things you can hear through a wall"
       ],
       "Extreme": [
-        "Double entendres involving fruit",
-        "Lines for both the bedroom and an MOT test",
-        "Innuendos involving garden tools",
-        "Three-word phrases that ruin pillow talk",
-        "Confess an embarrassing secret in exactly six words"
+        "Body parts with four letters",
+        "Toiletries beginning with S",
+        "Things in a bathroom with two syllables",
+        "Words for underwear beginning with B or P",
+        "Body parts containing a double letter"
       ]
     }
   },
@@ -1365,70 +1483,61 @@ const ADULT = [
       "Easy": [
         "Foods you eat in bed",
         "Reality shows you binge",
-        "Things people secretly collect",
         "Songs people belt out alone",
-        "Reasons to stay in pyjamas",
-        "Things people do when home alone",
-        "Unnecessary purchases",
         "Comfort films",
         "Things you eat straight from the packet",
-        "Things people do instead of working",
         "Things people watch on repeat",
-        "Things people sniff",
-        "Things people secretly enjoy about hotels",
         "Things you buy to cheer yourself up",
-        "Things people photograph but never post",
         "Things people do in the shower",
         "Things people hide in cupboards",
         "Things you could spend all Sunday doing",
-        "Things people exaggerate",
-        "Snacks you hide from everyone"
+        "Snacks you hide from everyone",
+        "Things people do on a lunch break",
+        "Late-night takeaways",
+        "Things you eat with a spoon",
+        "Chocolate bars",
+        "Things people collect",
+        "Things bought at a petrol station",
+        "Dessert toppings",
+        "Things people do in bed",
+        "Snacks sold in cinemas"
       ],
       "Medium": [
-        "Things adults still do like kids",
-        "Odd food combinations",
-        "Things you do when the boss leaves",
-        "Things people read over shoulders",
-        "Things you pretend to understand",
-        "Things you pretend are homemade",
         "Things you watch while eating dinner",
-        "Things you snoop on online",
-        "Things people do to get a freebie",
-        "Things people secretly check in mirrors",
-        "Things you judge strangers for",
-        "Things you pretend you've read",
-        "Things you do when the camera is off",
-        "Things people watch just for the drama",
-        "Small lies that save you effort",
-        "Reasons to pretend you're asleep",
-        "Things you leave until a partner gets home",
-        "Things you say you bought for someone else",
-        "Things people do to win at board games",
-        "Excuses for watching one more episode"
+        "Childhood games played by adults",
+        "Things people read on a train",
+        "Foods sold ready-made in supermarkets",
+        "Types of reality TV show",
+        "Pieces used in board games",
+        "Sweet and salty snacks",
+        "Things people order from room service",
+        "TV shows with celebrity contestants",
+        "Types of massage",
+        "Treatments at a spa",
+        "TV shows about food",
+        "Things people buy online at night",
+        "Things on an all-you-can-eat buffet",
+        "Types of gossip magazine"
       ],
       "Hard": [
-        "Things you could blame on the dog",
         "Things people practise in a mirror",
-        "Signs you've binge-watched too much TV",
-        "Things people buy to look sophisticated",
-        "Things you do to seem busy at work",
-        "Things you'd hate your smart speaker to repeat",
-        "Embarrassing things to have on a loyalty card",
-        "Things people hide before a cleaner arrives",
-        "Things you do for a flattering photo",
-        "Things people hide the real price of",
-        "Unlikely things to become obsessed with",
-        "Things people secretly rank their friends on",
-        "Things you'd hate your bank statement to say aloud",
-        "Things people pretend are self-care",
-        "Things you would do for the last biscuit"
+        "Streaming services for binge-watching",
+        "Things used to take a selfie",
+        "Items people buy on credit",
+        "Songs by boy bands",
+        "Flavoured lattes",
+        "Desserts containing chocolate",
+        "TV singing competitions",
+        "Brands of ice cream",
+        "TV shows about home makeovers",
+        "Sitcoms set at work"
       ],
       "Extreme": [
-        "Guilty pleasures disguised as job titles",
-        "Embarrassing hobbies described in corporate jargon",
-        "Fake health benefits of your favourite junk foods",
-        "Excuses for buying two of something useless",
-        "Describe a guilty pleasure like a job on your CV"
+        "Sweets with a colour in the name",
+        "Foods with a person’s name in the title",
+        "Chocolate bars beginning with M",
+        "TV shows with a place in the title",
+        "Snacks with four-letter names"
       ]
     }
   },
@@ -1440,652 +1549,5091 @@ const ADULT = [
       "Easy": [
         "Things in a haunted house",
         "Horror villains",
-        "Things to fear after dark",
         "Things in a graveyard",
-        "Things ghosts do",
         "Things at a funeral",
-        "Things that give you nightmares",
         "Things a witch owns",
-        "Reasons to scream",
         "Scary costumes",
-        "Things that could haunt you",
-        "Bad places to get locked in",
         "Creepy sounds",
         "Things people leave in a will",
-        "Things a zombie might wear",
-        "Things you don't want to find in a basement",
-        "Things that ruin a séance",
-        "Things to take to a haunted hotel",
-        "Things to do on your last day on Earth",
-        "Things a ghost might steal"
+        "Creatures in horror films",
+        "Places said to be haunted",
+        "Costume items for a zombie walk",
+        "Things used in a séance",
+        "Things in a horror film hotel",
+        "Ghosts in films or TV",
+        "Animals active after dark",
+        "Things ghosts do in horror films",
+        "Rooms with a lock",
+        "Things kept in a basement",
+        "Things seen at Halloween",
+        "Things found in a coffin"
       ],
       "Medium": [
-        "Bad songs for a funeral",
-        "Things you'd hate on your gravestone",
-        "Things to say at the gates of hell",
-        "Worst people to haunt you",
-        "Things you can't take to the afterlife",
-        "Reasons a ghost might get evicted",
-        "Things a zombie would complain about",
-        "Terrible last words",
-        "Reasons to fake your own funeral in a film",
-        "Things you wouldn't want read from your diary",
-        "Reasons to be turned away from heaven",
-        "Things a grim reaper might say on a date",
-        "Inappropriate funeral outfits",
-        "Things that ruin a villain's entrance",
-        "Things to ask a skeleton",
-        "Things you hope your ancestors didn't see",
-        "Things a demon would take on holiday",
-        "Jobs that would be easier as a ghost",
-        "Things you'd sell your soul for",
-        "Reasons to fire a guardian angel"
+        "Things buried in a time capsule",
+        "Things worn by film villains",
+        "Horror films set at night",
+        "Things in a vampire film",
+        "Things in a ghost story",
+        "Animals associated with Halloween",
+        "Items in a witch’s costume",
+        "Places where horror films are set",
+        "Things used in a magic show",
+        "Things in a cemetery chapel",
+        "Objects used to make scary sounds",
+        "Horror film weapons",
+        "Things at a Halloween party",
+        "Famous monsters",
+        "Items used for Halloween makeup"
       ],
       "Hard": [
-        "Expenses a ghost could claim, with a reason",
-        "Terrible names for a funeral home",
-        "Worst places to scatter ashes",
-        "Things to leave your enemy in a will",
-        "Things you'd hate to hear at your own wake",
-        "Reasons to complain about reincarnation",
-        "Awful prizes in an afterlife raffle",
-        "Dating red flags in a vampire",
-        "Things to include in hell's welcome pack",
-        "Things that could make a zombie lose its appetite",
-        "Things a psychic should never predict at a wedding",
-        "Reasons to demand a refund from a medium",
-        "Places a ghost would hate to be trapped",
-        "Ways to upset a haunted doll",
-        "Reviews of terrible trips to the underworld"
+        "Jobs connected with funerals",
+        "Films featuring ghosts",
+        "Horror films set in a house",
+        "Things a vampire avoids in stories",
+        "Famous fictional witches",
+        "Actors in horror films",
+        "Horror sequels",
+        "Films featuring zombies",
+        "Things you see in a haunted castle",
+        "Things found in an abandoned hospital"
       ],
       "Extreme": [
-        "Epitaphs that sound like restaurant reviews",
-        "Job adverts for the underworld in five words",
-        "Lines for both a funeral and a roast dinner",
-        "Rhyming slogans for haunted businesses",
-        "Write a four-word warning for a haunted object"
+        "Horror films with one-word titles",
+        "Horror franchises with three or more films",
+        "Horror films named after a person",
+        "Fictional vampires",
+        "Horror films with an animal in the title"
       ]
     }
   }
 ];
 
 "use strict";
-const CHALLENGES = [
+const CARD_LIMITS = {
+  "Name films starring Tom Hanks": 5,
+  "Name films starring Jim Carrey": 5,
+  "Name films starring Will Smith": 5,
+  "Name films starring Dwayne Johnson": 5,
+  "Name films starring Adam Sandler": 5,
+  "Name films starring Eddie Murphy": 5,
+  "Name films starring Jennifer Aniston": 4,
+  "Name films starring Leonardo DiCaprio": 4,
+  "Name films starring Sandra Bullock": 4,
+  "Name films starring Julia Roberts": 4,
+  "Name films starring Jack Black": 4,
+  "Name films starring Harrison Ford": 4,
+  "Name films starring Cameron Diaz": 4,
+  "Name films starring Tom Cruise": 4,
+  "Name films starring Ryan Reynolds": 4,
+  "Name films starring Emma Watson": 4,
+  "Name films starring Keanu Reeves": 4,
+  "Name films starring Will Ferrell": 4,
+  "Name films directed by Steven Spielberg": 4,
+  "Name films directed by Tim Burton": 4,
+  "Name films directed by Christopher Nolan": 3,
+  "Name films directed by Quentin Tarantino": 3,
+  "Name films directed by Martin Scorsese": 3,
+  "Name films directed by James Cameron": 3,
+  "Name films directed by Alfred Hitchcock": 3,
+  "Name characters from The Simpsons": 6,
+  "Name characters from Harry Potter": 6,
+  "Name characters from Toy Story": 6,
+  "Name characters from The Lion King": 6,
+  "Name characters from Friends": 6,
+  "Name characters from Shrek": 6,
+  "Name characters from The Office (US)": 4,
+  "Name characters from The Avengers": 4,
+  "Name characters from The Incredibles": 4,
+  "Name characters from The Big Bang Theory": 4,
+  "Name characters from Finding Nemo": 4,
+  "Name characters from The Wizard of Oz": 4,
+  "Name songs by Taylor Swift": 6,
+  "Name songs by Queen": 6,
+  "Name songs by ABBA": 6,
+  "Name songs by The Beatles": 6,
+  "Name songs by Ed Sheeran": 6,
+  "Name songs by Rihanna": 6,
+  "Name songs by Eminem": 4,
+  "Name songs by Adele": 4,
+  "Name songs by Oasis": 4,
+  "Name songs by Bruno Mars": 4,
+  "Name songs by Lady Gaga": 4,
+  "Name songs by Beyoncé": 4,
+  "Name songs by Michael Jackson": 4,
+  "Name songs by Coldplay": 4,
+  "Name songs by Elvis Presley": 4,
+  "Name songs by Katy Perry": 4,
+  "Name songs by Justin Bieber": 4,
+  "Name songs by Ariana Grande": 4,
+  "Name songs by Britney Spears": 4,
+  "Name songs by Dua Lipa": 3,
+  "Name songs by Harry Styles": 3,
+  "Name songs by Fleetwood Mac": 3,
+  "Name songs by The Killers": 3,
+  "Name songs by Spice Girls": 3,
+  "Name songs by One Direction": 3,
+  "Name songs by George Michael": 3,
+  "Name songs by Elton John": 3,
+  "Name songs by David Bowie": 3,
+  "Name footballers who have played for England": 5,
+  "Name footballers who have played for Manchester United": 5,
+  "Name footballers who have played for Liverpool": 5,
+  "Name footballers who have played for Arsenal": 5,
+  "Name footballers who have played for Chelsea": 5,
+  "Name footballers who have played for Manchester City": 5,
+  "Name footballers who have played for Real Madrid": 4,
+  "Name footballers who have played for Barcelona": 4,
+  "Name footballers who have played for Tottenham Hotspur": 4,
+  "Name footballers who have played for France": 4,
+  "Name footballers who have played for Brazil": 4,
+  "Name footballers who have played for Spain": 4,
+  "Name menu items sold at McDonald’s": 6,
+  "Name menu items sold at KFC": 6,
+  "Name menu items sold at Greggs": 6,
+  "Name menu items sold at Subway": 6,
+  "Name menu items sold at Nando’s": 4,
+  "Name menu items sold at Costa Coffee": 4,
+  "Name menu items sold at Starbucks": 4,
+  "Name menu items sold at Burger King": 4,
+  "Name menu items sold at Domino’s": 4,
+  "Name characters from the Super Mario games": 5,
+  "Name characters from the Sonic games": 5,
+  "Name characters from Pokémon": 5,
+  "Name characters from the Zelda games": 5,
+  "Name characters from the Grand Theft Auto games": 5,
+  "Name characters from the Street Fighter games": 3,
+  "Name characters from the Mortal Kombat games": 3,
+  "Name characters from the Animal Crossing games": 3,
+  "Name characters from the Mario Kart games": 3,
+  "Capital cities ending in a vowel": 3,
+  "Countries beginning with S": 3,
+  "Countries ending in A": 3,
+  "Countries with three colours on their flag": 3,
+  "Cities beginning with L": 3,
+  "Countries without the letter E": 3,
+  "Countries starting and ending with a vowel": 3,
+  "European countries with no A": 3,
+  "Films about winning a competition": 3,
+  "Films based on children’s books": 3,
+  "Films with a colour in the title": 3,
+  "Vegetables with exactly six letters": 3,
+  "Takeaway dishes containing rice": 3,
+  "Cheeses beginning with C or M": 3,
+  "Pasta dishes starting with S or P": 3,
+  "Vegetables with no letter A or E": 3,
+  "Household items with a motor and a plug": 3,
+  "Machines with a screen and a keypad": 3,
+  "Things with both a battery and a speaker": 3,
+  "Battery-powered objects with a screen": 3,
+  "Machines with a door and a motor": 3,
+  "Electrical items with five-letter names": 3,
+  "Electrical gadgets beginning with S": 3,
+  "Waterproof objects you can fold": 3,
+  "Things with wheels beginning with C": 3,
+  "Things with handles starting with S": 3,
+  "Things with a zip and a strap": 3,
+  "Things you can fold with exactly five letters": 3,
+  "Household objects with exactly two syllables": 3,
+  "Things in a hallway beginning with S": 3,
+  "Things with a lid and a printed date": 3,
+  "Chores beginning with S": 3,
+  "Things on a desk starting with P": 3,
+  "Kitchen utensils with six letters": 3,
+  "Apps with a single word as their name": 3,
+  "Apps with blue logos": 3,
+  "Podcasts with a person’s name in the title": 3,
+  "Apps with a green logo": 3,
+  "Four-letter names of apps": 3,
+  "Websites beginning with A": 3,
+  "Toys with names starting with B or S": 3,
+  "Children’s programmes with an animal in the title": 3,
+  "Songs from animated films": 3,
+  "Video games with a number in the title": 3,
+  "Cartoon characters whose names begin with B": 3,
+  "Films with a child’s name in the title": 3,
+  "Animals with exactly five letters": 3,
+  "Animals with a double letter in their name": 3,
+  "Animals with six letters and no A": 3,
+  "Birds with four-letter names": 3,
+  "Animals ending in Y": 3,
+  "Animals with two words in their names": 3,
+  "Names for baby animals": 3,
+  "Clothing brands with a person’s name in them": 3,
+  "Shops with one-word names starting with S": 3,
+  "Brands with a crown or a star in the logo": 3,
+  "Car models starting with F or C": 3,
+  "Shops with a colour in the name": 3,
+  "Brands beginning with the letter R": 3,
+  "Words with Y as their only vowel": 3,
+  "Five-letter words beginning with a vowel": 3,
+  "Words ending in ABLE": 3,
+  "Six-letter words with no repeated letters": 3,
+  "Words that start and end in S": 3,
+  "Words with silent letters beginning with W": 3,
+  "Outdoor objects beginning with B": 3,
+  "Things in a park with five letters": 3,
+  "Places ending in the word station": 3,
+  "Things at the seaside beginning with S": 3,
+  "Activities that require a helmet": 3,
+  "Pub names containing a colour": 3,
+  "Cocktails made with vodka": 3,
+  "Drinks with a place in the name": 3,
+  "Pub names with a royal title": 3,
+  "Cocktails with a fruit in the name": 3,
+  "Drinks beginning with C": 3,
+  "Songs with heart in the title": 3,
+  "Films with love in the title": 3,
+  "Wedding items beginning with B": 3,
+  "Romantic films with a colour in the title": 3,
+  "Fictional couples from British TV": 3,
+  "Body parts with four letters": 3,
+  "Toiletries beginning with S": 3,
+  "Things in a bathroom with two syllables": 3,
+  "Words for underwear beginning with B or P": 3,
+  "Body parts containing a double letter": 3,
+  "Sweets with a colour in the name": 3,
+  "Foods with a person’s name in the title": 3,
+  "Chocolate bars beginning with M": 3,
+  "TV shows with a place in the title": 3,
+  "Snacks with four-letter names": 3,
+  "Horror films with one-word titles": 3,
+  "Horror franchises with three or more films": 3,
+  "Horror films named after a person": 3,
+  "Fictional vampires": 3,
+  "Horror films with an animal in the title": 3,
+  "Countries containing the letter U": 4,
+  "Countries beginning with A": 4,
+  "Countries with five letters or fewer": 4,
+  "Capital cities starting with B, M or S": 4,
+  "Films with animals": 4,
+  "Films with sequels": 4,
+  "Films named after a character": 4,
+  "Films with numbers in their titles": 4,
+  "Films with a wedding scene": 4,
+  "Films with a place in the title": 4,
+  "Songs with names in the title": 4,
+  "Artists with one-word names": 4,
+  "Songs with colours in the title": 4,
+  "Songs with animals in their titles": 4,
+  "Songs with a place in the title": 4,
+  "Songs named after a person": 4,
+  "Bands with a colour in their name": 4,
+  "Songs with a number in the title": 4,
+  "Foods beginning with C": 4,
+  "Foods ending in E": 4,
+  "Foods with double letters": 4,
+  "Things that have both numbers and letters": 4,
+  "Everyday objects named after brands": 4,
+  "Animals beginning with C": 4,
+  "Animals named after places": 4,
+  "Games with a colour in the title": 4,
+  "Brands named after people": 4,
+  "Words starting with S": 4,
+  "Words ending in T": 4,
+  "Words starting with B": 4,
+  "Four-letter words": 4,
+  "Words beginning with a vowel": 4,
+  "Words ending in ING": 4,
+  "Words that rhyme with cat, dog or fish": 4,
+  "Words with double letters": 4,
+  "Words with three letters": 4,
+  "Words ending in Y": 4,
+  "Two-syllable words": 4,
+  "Words starting with SH": 4,
+  "Words ending in LY": 4,
+  "Words with a silent letter": 4,
+  "Words that rhyme with light": 4,
+  "Words starting with TR": 4,
+  "Words beginning and ending with the same letter": 4,
+  "Words ending in TION": 4,
+  "Words beginning with UN": 4,
+  "Words that rhyme with cake": 4,
+  "Words ending in ER": 4,
+  "Three-syllable words": 4,
+  "Words with a silent first letter": 4,
+  "Words ending in OUS": 4,
+  "Words ending in MENT": 4,
+  "Six-letter words starting with C": 4,
+  "Words ending in two vowels": 4,
+  "Words ending in a double L": 4,
+  "Words beginning with CH": 4,
+  "Words made from BREAKFAST using each letter once at most": 4,
+  "Words starting with KN": 4,
+  "Five-letter words ending in T": 4,
+  "Things you can spell with three letters": 4,
+  "Words starting with two consonants": 4,
+  "Words that rhyme with blue": 4,
+  "Four-syllable words": 4,
+  "Words that rhyme with air": 4,
+  "Songs with love in the title": 4,
+  "Planets in our solar system": 6,
+  "Things in a superhero costume": 4,
+  "Things that measure time": 5,
+  "TV police shows": 4,
+  "Actions a referee or umpire takes": 5,
+  "Sports or games with a net": 5,
+  "Instruments you blow into": 6,
+  "Bedroom furniture": 5,
+  "Game consoles": 5,
+  "Phone brands": 5,
+  "Embarrassing body noises": 4,
+  "Pairs of words that sound alike but have different meanings": 4
+};
+
+"use strict";
+const CARD_FAMILIES = {
+  "Name films starring Tom Hanks": "Name films starring …",
+  "Name films starring Jim Carrey": "Name films starring …",
+  "Name films starring Will Smith": "Name films starring …",
+  "Name films starring Dwayne Johnson": "Name films starring …",
+  "Name films starring Adam Sandler": "Name films starring …",
+  "Name films starring Eddie Murphy": "Name films starring …",
+  "Name films starring Jennifer Aniston": "Name films starring …",
+  "Name films starring Leonardo DiCaprio": "Name films starring …",
+  "Name films starring Sandra Bullock": "Name films starring …",
+  "Name films starring Julia Roberts": "Name films starring …",
+  "Name films starring Jack Black": "Name films starring …",
+  "Name films starring Harrison Ford": "Name films starring …",
+  "Name films starring Cameron Diaz": "Name films starring …",
+  "Name films starring Tom Cruise": "Name films starring …",
+  "Name films starring Ryan Reynolds": "Name films starring …",
+  "Name films starring Emma Watson": "Name films starring …",
+  "Name films starring Keanu Reeves": "Name films starring …",
+  "Name films starring Will Ferrell": "Name films starring …",
+  "Name films directed by Steven Spielberg": "Name films directed by …",
+  "Name films directed by Tim Burton": "Name films directed by …",
+  "Name films directed by Christopher Nolan": "Name films directed by …",
+  "Name films directed by Quentin Tarantino": "Name films directed by …",
+  "Name films directed by Martin Scorsese": "Name films directed by …",
+  "Name films directed by James Cameron": "Name films directed by …",
+  "Name films directed by Alfred Hitchcock": "Name films directed by …",
+  "Name characters from The Simpsons": "Name characters from …",
+  "Name characters from Harry Potter": "Name characters from …",
+  "Name characters from Toy Story": "Name characters from …",
+  "Name characters from The Lion King": "Name characters from …",
+  "Name characters from Friends": "Name characters from …",
+  "Name characters from Shrek": "Name characters from …",
+  "Name characters from The Office (US)": "Name characters from …",
+  "Name characters from The Avengers": "Name characters from …",
+  "Name characters from The Incredibles": "Name characters from …",
+  "Name characters from The Big Bang Theory": "Name characters from …",
+  "Name characters from Finding Nemo": "Name characters from …",
+  "Name characters from The Wizard of Oz": "Name characters from …",
+  "Name songs by Taylor Swift": "Name songs by …",
+  "Name songs by Queen": "Name songs by …",
+  "Name songs by ABBA": "Name songs by …",
+  "Name songs by The Beatles": "Name songs by …",
+  "Name songs by Ed Sheeran": "Name songs by …",
+  "Name songs by Rihanna": "Name songs by …",
+  "Name songs by Eminem": "Name songs by …",
+  "Name songs by Adele": "Name songs by …",
+  "Name songs by Oasis": "Name songs by …",
+  "Name songs by Bruno Mars": "Name songs by …",
+  "Name songs by Lady Gaga": "Name songs by …",
+  "Name songs by Beyoncé": "Name songs by …",
+  "Name songs by Michael Jackson": "Name songs by …",
+  "Name songs by Coldplay": "Name songs by …",
+  "Name songs by Elvis Presley": "Name songs by …",
+  "Name songs by Katy Perry": "Name songs by …",
+  "Name songs by Justin Bieber": "Name songs by …",
+  "Name songs by Ariana Grande": "Name songs by …",
+  "Name songs by Britney Spears": "Name songs by …",
+  "Name songs by Dua Lipa": "Name songs by …",
+  "Name songs by Harry Styles": "Name songs by …",
+  "Name songs by Fleetwood Mac": "Name songs by …",
+  "Name songs by The Killers": "Name songs by …",
+  "Name songs by Spice Girls": "Name songs by …",
+  "Name songs by One Direction": "Name songs by …",
+  "Name songs by George Michael": "Name songs by …",
+  "Name songs by Elton John": "Name songs by …",
+  "Name songs by David Bowie": "Name songs by …",
+  "Name footballers who have played for England": "Name footballers who have played for …",
+  "Name footballers who have played for Manchester United": "Name footballers who have played for …",
+  "Name footballers who have played for Liverpool": "Name footballers who have played for …",
+  "Name footballers who have played for Arsenal": "Name footballers who have played for …",
+  "Name footballers who have played for Chelsea": "Name footballers who have played for …",
+  "Name footballers who have played for Manchester City": "Name footballers who have played for …",
+  "Name footballers who have played for Real Madrid": "Name footballers who have played for …",
+  "Name footballers who have played for Barcelona": "Name footballers who have played for …",
+  "Name footballers who have played for Tottenham Hotspur": "Name footballers who have played for …",
+  "Name footballers who have played for France": "Name footballers who have played for …",
+  "Name footballers who have played for Brazil": "Name footballers who have played for …",
+  "Name footballers who have played for Spain": "Name footballers who have played for …",
+  "Name menu items sold at McDonald’s": "Name menu items sold at …",
+  "Name menu items sold at KFC": "Name menu items sold at …",
+  "Name menu items sold at Greggs": "Name menu items sold at …",
+  "Name menu items sold at Subway": "Name menu items sold at …",
+  "Name menu items sold at Nando’s": "Name menu items sold at …",
+  "Name menu items sold at Costa Coffee": "Name menu items sold at …",
+  "Name menu items sold at Starbucks": "Name menu items sold at …",
+  "Name menu items sold at Burger King": "Name menu items sold at …",
+  "Name menu items sold at Domino’s": "Name menu items sold at …",
+  "Name characters from the Super Mario games": "Name characters from …",
+  "Name characters from the Sonic games": "Name characters from …",
+  "Name characters from Pokémon": "Name characters from …",
+  "Name characters from the Zelda games": "Name characters from …",
+  "Name characters from the Grand Theft Auto games": "Name characters from …",
+  "Name characters from the Street Fighter games": "Name characters from …",
+  "Name characters from the Mortal Kombat games": "Name characters from …",
+  "Name characters from the Animal Crossing games": "Name characters from …",
+  "Name characters from the Mario Kart games": "Name characters from …"
+};
+
+"use strict";
+const IMPROV_CARDS = [
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "LOST KEYS",
-    "difficulty": "Easy",
+    "task": "Pat your pockets, search the sofa, then find the keys in your hand.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Pat your pockets, search the sofa, then find the keys in your hand."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1201
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "BUS STOP",
-    "difficulty": "Easy",
+    "task": "Check your watch, flag down a bus, then watch it drive past.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Check your watch, flag down a bus, then watch it drive past."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1202
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "BAD WEATHER",
-    "difficulty": "Easy",
+    "task": "Open an umbrella, fight the wind, then wring out your coat.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Open an umbrella, fight the wind, then wring out your coat."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1203
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "PIZZA CHEF",
-    "difficulty": "Easy",
+    "task": "Knead the dough, toss it and catch it on your head.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Knead the dough, toss it and catch it on your head."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1204
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "PUPPY SCHOOL",
-    "difficulty": "Easy",
+    "task": "Call your dog, throw a ball and fetch it yourself.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Call your dog, throw a ball and fetch it yourself."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1205
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "ROCK STAR",
-    "difficulty": "Easy",
+    "task": "Tune a guitar, play a solo and bow to the crowd.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Tune a guitar, play a solo and bow to the crowd."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1206
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "SLEEPY MORNING",
-    "difficulty": "Easy",
+    "task": "Silence an alarm, put on slippers and pour cereal.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Silence an alarm, put on slippers and pour cereal."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1207
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "HAIR DISASTER",
-    "difficulty": "Easy",
+    "task": "Ask for a trim, inspect the result and demand a hat.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Ask for a trim, inspect the result and demand a hat."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1208
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "BEACH DAY",
-    "difficulty": "Medium",
+    "task": "Spread a towel, step on hot sand and flee a wave.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Spread a towel, step on hot sand and flee a wave."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1209
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "ROYAL VISIT",
-    "difficulty": "Medium",
+    "task": "Wave to a crowd, lose your crown and blame a guard.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Wave to a crowd, lose your crown and blame a guard."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1210
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "BAD SIGNAL",
-    "difficulty": "Medium",
+    "task": "Answer a call, freeze mid-sentence and reconnect in slow motion.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Answer a call, freeze mid-sentence and reconnect in slow motion."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1211
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "MUSEUM GUARD",
-    "difficulty": "Medium",
+    "task": "Spot a moving statue, investigate and turn into a statue yourself.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Spot a moving statue, investigate and turn into a statue yourself."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1212
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "WEATHER REPORT",
-    "difficulty": "Medium",
+    "task": "Forecast sunshine, get soaked and blame the map.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Forecast sunshine, get soaked and blame the map."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1213
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "DETECTIVE",
-    "difficulty": "Medium",
+    "task": "Find a clue, question a suspect and accidentally confess.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Find a clue, question a suspect and accidentally confess."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1214
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "SPACE TOURIST",
-    "difficulty": "Medium",
+    "task": "Launch, float weightlessly and open a floating sandwich.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Launch, float weightlessly and open a floating sandwich."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1215
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "TIME WARP",
-    "difficulty": "Medium",
+    "task": "Order lunch as a cave dweller, a knight and a robot.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Order lunch as a cave dweller, a knight and a robot."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1216
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "WRONG ROOM",
-    "difficulty": "Hard",
+    "task": "Walk into a meeting, realise your mistake and pretend to be the boss.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Walk into a meeting, realise your mistake and pretend to be the boss."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1217
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "LIFT MUSIC",
-    "difficulty": "Hard",
+    "task": "Press a button, get stuck and direct an imaginary orchestra.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Press a button, get stuck and direct an imaginary orchestra."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1218
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "WILD WEST",
-    "difficulty": "Hard",
+    "task": "Enter a saloon, challenge a rival and settle it with a dance.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Enter a saloon, challenge a rival and settle it with a dance."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1219
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "DOUBLE AGENT",
-    "difficulty": "Hard",
+    "task": "Play both sides of a secret exchange. Use two voices and a code phrase.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Play both sides of a secret exchange. Use two voices and a code phrase."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1220
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "BAD MAGIC",
-    "difficulty": "Hard",
+    "task": "Introduce a trick, lose your assistant and turn yourself into a rabbit.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Introduce a trick, lose your assistant and turn yourself into a rabbit."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1221
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "SOAP OPERA",
-    "difficulty": "Hard",
+    "task": "Play twins arguing about a will. Give each twin two lines and end with a gasp.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Play twins arguing about a will. Give each twin two lines and end with a gasp."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1222
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "BODY SWAP",
-    "difficulty": "Extreme",
+    "task": "Act out a cat waking as a human and a human waking as a cat. Switch twice.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Act out a cat waking as a human and a human waking as a cat. Switch twice."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1223
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "REMOTE CONTROL",
+    "task": "Score a goal at normal speed, rewind it, then replay it in slow motion. No talking.",
+    "instruction": "Mime a football replay. The audience controls the speed.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Extreme",
-    "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "Act out a goal at normal speed, rewind and slow motion without speaking."
+    "source": 1224
   },
   {
-    "type": "🎭 Act It Out",
+    "type": "Act It Out",
     "title": "THREE AGES",
-    "difficulty": "Extreme",
+    "task": "React to the same birthday gift at ages five, thirty and ninety. Never name the gift.",
     "instruction": "Act out each cue in order. Include every action to pass.",
-    "task": "React to the same birthday gift at ages five, thirty and ninety. Never name the gift."
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1225
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "SOCKS FOR SNAKES",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1226
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A CHOCOLATE TEAPOT",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1227
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "AN INVISIBLE UMBRELLA",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1228
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A PILLOW FOR A POTATO",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1229
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A TINY HAT FOR A THUMB",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1230
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A WATERPROOF TOWEL",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1231
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A DOORBELL FOR A TENT",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1232
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A TOOTHBRUSH FOR A SHARK",
+    "task": "Give it a brand name and one ridiculous benefit.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Easy",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give it a brand name and one ridiculous benefit."
+    "source": 1233
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A SILENT ALARM CLOCK",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1234
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "AN INFLATABLE FRIDGE",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1235
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A TREADMILL FOR SNAILS",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1236
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A HELMET FOR A BANANA",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1237
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A SOFA MADE OF JELLY",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1238
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A ZIP FOR A MOUTH",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1239
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A SUIT FOR A GHOST",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1240
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "AN AUTOGRAPH FROM A PIGEON",
+    "task": "Give a price, two uses and a slogan.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Medium",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a price, two uses and a slogan."
+    "source": 1241
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A PARACHUTE FOR TOAST",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Hard",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Name two benefits, admit a flaw and turn it into a selling point."
+    "source": 1242
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A FRIDGE THAT GIVES ADVICE",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Hard",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Name two benefits, admit a flaw and turn it into a selling point."
+    "source": 1243
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A TENT FOR THE MOON",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Hard",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Name two benefits, admit a flaw and turn it into a selling point."
+    "source": 1244
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A HOT TUB FOR A SNOWMAN",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Hard",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Name two benefits, admit a flaw and turn it into a selling point."
+    "source": 1245
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A MICROWAVE THAT SINGS",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Hard",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Name two benefits, admit a flaw and turn it into a selling point."
+    "source": 1246
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A JEALOUS MIRROR",
+    "task": "Name two benefits, admit a flaw and turn it into a selling point.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Hard",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Name two benefits, admit a flaw and turn it into a selling point."
+    "source": 1247
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A TIME MACHINE STUCK ON MONDAY",
+    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Extreme",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character."
+    "source": 1248
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A LIE DETECTOR FOR PETS",
+    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Extreme",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character."
+    "source": 1249
   },
   {
-    "type": "📣 Sell it",
+    "type": "Sell it",
     "title": "A HAUNTED VENDING MACHINE",
+    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character.",
+    "instruction": "Sell this ridiculous product to the room.",
+    "adult": false,
+    "secret": false,
     "difficulty": "Extreme",
-    "instruction": "Pitch the product out loud. Include every detail before the clock runs out.",
-    "task": "Give a brand name, a refund policy and a rhyming slogan. Stay in character."
+    "source": 1250
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A DOG BARKING AT A DOORBELL",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1251
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A STEAM TRAIN LEAVING",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1252
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A CAR THAT WON’T START",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1253
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "POPCORN POPPING",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1254
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A STORM WITH THUNDER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1255
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A CAT DEMANDING BREAKFAST",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1256
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A BALLOON LOSING AIR",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1257
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "AN ALARM CLOCK WAKING A SNORER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Easy",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1258
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A RACE CAR SKIDDING",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1259
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A BABY REFUSING DINNER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1260
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A SHEEP ON A MOTORBIKE",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1261
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A ROBOT RUNNING OUT OF POWER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1262
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A KETTLE BOILING OVER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1263
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A DUCK IN A BUBBLE BATH",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1264
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A CREAKY DOOR IN A HAUNTED HOUSE",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1265
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A DINOSAUR WITH HICCUPS",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Medium",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1266
   },
   {
-    "type": "🔊 Sound check",
-    "title": "A PHONE BUZZING IN A BISCUIT TIN",
+    "type": "Sound check",
+    "title": "A PHONE BUZZING AND FALLING INTO WATER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Hard",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1267
   },
   {
-    "type": "🔊 Sound check",
-    "title": "A VAMPIRE AT THE DENTIST",
+    "type": "Sound check",
+    "title": "A DENTIST’S DRILL AND A BIG SNEEZE",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Hard",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1268
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A PIRATE ON A ROLLER COASTER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Hard",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1269
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "AN ELEPHANT TRYING TO WHISPER",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Hard",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1270
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A DJ FIGHTING A FLY",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Hard",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1271
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "AN ORCHESTRA TUNING UP, THEN SNEEZING",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Hard",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1272
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A GHOST TRYING TO WHISTLE",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Extreme",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1273
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "A CHICKEN LEARNING TO BEATBOX",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Extreme",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1274
   },
   {
-    "type": "🔊 Sound check",
+    "type": "Sound check",
     "title": "AN OPERA SINGER ON A TRAMPOLINE",
+    "task": "Close guesses count. Listen for the character and the action.",
+    "instruction": "Use sounds alone. Let the audience guess the scene. No words or gestures.",
+    "adult": false,
+    "secret": true,
     "difficulty": "Extreme",
-    "instruction": "Sounds only. Someone must guess the scene. No words or gestures.",
-    "task": "Make the group hear this scene. They need the main character or object and what happens.",
-    "groupOnly": true,
-    "secret": true
+    "source": 1275
   },
+  {
+    "type": "Forbidden Words",
+    "title": "UMBRELLA",
+    "task": "Do not say rain, wet. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1301
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "PIZZA",
+    "task": "Do not say cheese, slice. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1302
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "TOOTHBRUSH",
+    "task": "Do not say teeth, paste. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1303
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "BANANA",
+    "task": "Do not say yellow, fruit. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1304
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "PENGUIN",
+    "task": "Do not say bird, ice. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1305
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "BIRTHDAY",
+    "task": "Do not say cake, party. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1306
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "BICYCLE",
+    "task": "Do not say wheel, ride. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1307
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "CASTLE",
+    "task": "Do not say king, queen. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1308
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "KARAOKE",
+    "task": "Do not say sing, song, microphone. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1309
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "POPCORN",
+    "task": "Do not say cinema, butter, film. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1310
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "SUITCASE",
+    "task": "Do not say holiday, luggage, clothes. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1311
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "MERMAID",
+    "task": "Do not say fish, sea, tail. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1312
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "SNEEZE",
+    "task": "Do not say nose, bless, cold. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1313
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "PILLOW",
+    "task": "Do not say bed, head, sleep. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1314
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "VOLCANO",
+    "task": "Do not say lava, mountain, erupt. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1315
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "TELESCOPE",
+    "task": "Do not say stars, space, see. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1316
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "ROUNDABOUT",
+    "task": "Do not say car, circle, road, drive. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1317
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "VENTRILOQUIST",
+    "task": "Do not say puppet, voice, mouth, dummy. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1318
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "PASSWORD",
+    "task": "Do not say login, secret, computer, forget. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1319
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "REHEARSAL",
+    "task": "Do not say practice, show, play, actor. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1320
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "ESCALATOR",
+    "task": "Do not say stairs, steps, moving, shopping. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1321
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "DÉJÀ VU",
+    "task": "Do not say again, before, French, feeling, happened. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1322
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "PROCRASTINATION",
+    "task": "Do not say delay, later, time, avoid, tomorrow. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1323
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "AUTOCORRECT",
+    "task": "Do not say phone, spelling, text, mistake, typing. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1324
+  },
+  {
+    "type": "Forbidden Words",
+    "title": "GRAVITY",
+    "task": "Do not say fall, down, earth, force, apple. One slip ends the turn.",
+    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1325
+  },
+  {
+    "type": "Silent scenes",
+    "title": "WALKING A DOG THAT DRAGS YOU",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1326
+  },
+  {
+    "type": "Silent scenes",
+    "title": "EATING BURNING HOT PIZZA",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1327
+  },
+  {
+    "type": "Silent scenes",
+    "title": "BRUSHING YOUR TEETH WITH SOAP",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1328
+  },
+  {
+    "type": "Silent scenes",
+    "title": "OPENING A SHAKEN FIZZY DRINK",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1329
+  },
+  {
+    "type": "Silent scenes",
+    "title": "PUTTING ON SHOES THAT ARE TOO SMALL",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1330
+  },
+  {
+    "type": "Silent scenes",
+    "title": "CATCHING A HUGE FISH",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1331
+  },
+  {
+    "type": "Silent scenes",
+    "title": "FLYING A KITE IN A STORM",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1332
+  },
+  {
+    "type": "Silent scenes",
+    "title": "HOLDING A BABY WHO STARTS CRYING",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1333
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A BARBER CUTTING OFF TOO MUCH HAIR",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1334
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A CHEF CHASING A LOBSTER",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1335
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A ROBOT LEARNING BALLET",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1336
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A PIRATE FINDING AN EMPTY CHEST",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1337
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A VAMPIRE APPLYING SUN CREAM",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1338
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A WAITER DROPPING A BIRTHDAY CAKE",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1339
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A SPY HIDING BEHIND A TINY TREE",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1340
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A LIFEGUARD RESCUING A RUBBER DUCK",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1341
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A MAGICIAN LOSING A RABBIT",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1342
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A DRUMMER FIGHTING A MOSQUITO",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1343
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A GOALKEEPER SAVING A WATERMELON",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1344
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A GHOST AFRAID OF THE DARK",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1345
+  },
+  {
+    "type": "Silent scenes",
+    "title": "AN ASTRONAUT TRYING TO EAT SOUP",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1346
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A DENTIST WORKING ON A CROCODILE",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1347
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A SUPERHERO IRONING A CAPE",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1348
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A WIZARD RETURNING A FAULTY WAND",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1349
+  },
+  {
+    "type": "Silent scenes",
+    "title": "A DETECTIVE QUESTIONING A MIRROR",
+    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
+    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1350
+  },
+  {
+    "type": "Tiny clues",
+    "title": "GIRAFFE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1351
+  },
+  {
+    "type": "Tiny clues",
+    "title": "SNOWMAN",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1352
+  },
+  {
+    "type": "Tiny clues",
+    "title": "PANCAKE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1353
+  },
+  {
+    "type": "Tiny clues",
+    "title": "RABBIT",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1354
+  },
+  {
+    "type": "Tiny clues",
+    "title": "RAINBOW",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1355
+  },
+  {
+    "type": "Tiny clues",
+    "title": "FOOTBALL",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1356
+  },
+  {
+    "type": "Tiny clues",
+    "title": "SPIDER",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1357
+  },
+  {
+    "type": "Tiny clues",
+    "title": "POPSTAR",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Easy",
+    "source": 1358
+  },
+  {
+    "type": "Tiny clues",
+    "title": "ASTRONAUT",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1359
+  },
+  {
+    "type": "Tiny clues",
+    "title": "BACKPACK",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1360
+  },
+  {
+    "type": "Tiny clues",
+    "title": "MERMAID COSTUME",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1361
+  },
+  {
+    "type": "Tiny clues",
+    "title": "WASHING MACHINE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1362
+  },
+  {
+    "type": "Tiny clues",
+    "title": "ROLLER SKATES",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1363
+  },
+  {
+    "type": "Tiny clues",
+    "title": "SANDCASTLE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1364
+  },
+  {
+    "type": "Tiny clues",
+    "title": "FIRE ENGINE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1365
+  },
+  {
+    "type": "Tiny clues",
+    "title": "TOFFEE APPLE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 1366
+  },
+  {
+    "type": "Tiny clues",
+    "title": "SURPRISE PARTY",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1367
+  },
+  {
+    "type": "Tiny clues",
+    "title": "VENDING MACHINE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1368
+  },
+  {
+    "type": "Tiny clues",
+    "title": "ESCAPE ROOM",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1369
+  },
+  {
+    "type": "Tiny clues",
+    "title": "HAUNTED HOTEL",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1370
+  },
+  {
+    "type": "Tiny clues",
+    "title": "TALENT SHOW",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1371
+  },
+  {
+    "type": "Tiny clues",
+    "title": "UNDERCOVER DETECTIVE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Hard",
+    "source": 1372
+  },
+  {
+    "type": "Tiny clues",
+    "title": "TIME TRAVEL",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1373
+  },
+  {
+    "type": "Tiny clues",
+    "title": "REALITY TELEVISION",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1374
+  },
+  {
+    "type": "Tiny clues",
+    "title": "ARTIFICIAL INTELLIGENCE",
+    "task": "No parts of the answer or gestures. A longer word ends the turn.",
+    "instruction": "Get the group to guess this using only one-syllable words.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Extreme",
+    "source": 1375
+  },
+  {
+    "type": "Act It Out",
+    "title": "ANIMAL NOISES",
+    "task": "Use a different animal each time.",
+    "instruction": "Name an animal, then imitate its call. Do this five times.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1379
+  },
+  {
+    "type": "Act It Out",
+    "title": "TINY TALE",
+    "task": "Tell a story using the words moon, biscuit and shoe.",
+    "instruction": "Improvise a tiny story using all three words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1382
+  },
+  {
+    "type": "Act It Out",
+    "title": "NO REPEATS",
+    "task": "Count aloud from one to twenty.",
+    "instruction": "Perform a counting routine. Clap instead of saying 3, 6, 9 and so on.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1391
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you’d pack for a penguin",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 20
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a country and a law that would get you banned",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 60
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Bad hiding places in a horror film",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 100
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "A film villain makes a complaint about the plot",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 120
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Songs you should never play at a wedding",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 160
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a festival and two acts that fit its theme",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 180
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for missing an open goal",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 220
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a sport and explain how to get sent off",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 240
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a disgusting ice cream and give it a posh name",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 300
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things an alien might mistake for food",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 340
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Explain a household gadget in five words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 360
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a giant could use as a spoon",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 380
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Bad places to sneeze",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 382
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a pirate might collect",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 383
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that might scare a ghost",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 388
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Useless gifts for a fish",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 390
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons a robot might cry",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 391
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Bad names for a pet snake",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 392
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a penguin might order",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 398
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Sounds that would wake a dragon",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 399
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Jobs a snowman couldn't do",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 401
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ridiculous reasons to call a plumber",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 403
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a vampire would leave a bad review for",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 404
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Terrible prizes for a spelling bee",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 405
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that could replace a steering wheel",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 406
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that would confuse a time traveller",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 407
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for bringing a goat to work",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 408
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a detective might find in a cake",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 409
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that would make a terrible pillow",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 410
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Products nobody wants inflatable",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 412
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a wizard might need a refund for",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 413
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a ghost would complain about",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 415
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to say at both a funeral and a job interview",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 416
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "New sports involving a spoon and a hat",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 417
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Fish-themed names for hair salons",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 418
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a fridge and a teacher might both say",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 419
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Apologise for a disaster in exactly four words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 420
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for missing homework",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 446
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to pretend you’re asleep",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 460
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons your neighbour is dressed as a wizard",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 475
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Blame a kitchen appliance for being late in six words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 480
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Texts you’d hate to send to your boss",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 520
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Terrible ideas for an amateur tutorial",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 530
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "New names for a family group chat after a scandal",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 535
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Pitch an app nobody needs in exactly five words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 540
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Playground rules adults would hate",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 580
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Explain an old gadget without saying what it does",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 600
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Animals you’d hate to share a lift with",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 640
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Match an animal to a job and explain your choice",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 660
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Useless rewards for beating a boss",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 700
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a final boss and its embarrassing weakness",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 720
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Bad excuses for returning a sofa",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 760
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Give a useless object a luxury name and a price",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 780
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Make a four-word headline using just one initial",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 840
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to do with a million pounds",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 848
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd change about school",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 852
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to do if you could fly",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 853
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that should be free",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 856
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to teach an alien",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 859
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Rules for a new country",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 861
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Names for a superhero",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 862
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to ask your future self",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 863
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to do if you were invisible",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 864
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to ask a talking dog",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 866
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to entertain a bored king",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 867
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that should be Olympic sports",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 870
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Inventions to make mornings easier",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 871
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Names for a floating city",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 872
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to do if gravity stopped",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 873
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a mermaid might own",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 874
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Questions for a time traveller",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 875
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd put in a museum of yourself",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 876
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to sell on the Moon",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 879
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a snowman would buy in summer",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 880
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Useless superpowers",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 881
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to pack for a trip to the past",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 882
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Laws for a city run by cats",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 883
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to say to your clone",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 884
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Jobs for retired superheroes",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 885
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Names for a restaurant in space",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 886
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Products for people with three arms",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 887
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a genie might wish for",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 888
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "New holidays and their traditions",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 890
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ideas for an underwater theme park",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 891
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Names for a band of ghosts",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 892
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Games to play in zero gravity",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 894
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Birthday gifts that would get you uninvited",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 895
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Two-word horror stories",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 896
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Superpowers paired with inconvenient side effects",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 897
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Rhyming names for imaginary countries",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 898
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "New inventions combining two kitchen utensils",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 899
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a superhero and a problem they can’t solve",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 900
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a DJ would hate to hear",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 913
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things people say in a nightclub queue",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 917
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things people text after midnight",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 921
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a bouncer hears",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 924
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to abandon a dance floor",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 925
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways a hen do can go wrong",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 926
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things people argue about in a kebab shop",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 927
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things people pretend to know at a wine tasting",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 928
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to dodge buying a round",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 932
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for leaving before the bill",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 933
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons your mates lost you",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 935
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to ruin a pub quiz",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 937
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you hope aren't on camera",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 938
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons a DJ might refuse your request",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 940
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Fake names for expensive cocktails",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 942
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to tell a taxi driver instead of your address",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 944
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Unlikely things to bring home from a club",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 945
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to wake up in fancy dress",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 946
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you might take home by mistake after a party",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 947
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things learned from a blurry receipt",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 948
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for being in the wrong group photo",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 949
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you regret saying to the DJ",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 950
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that would get a wedding DJ fired",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 951
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to ruin a toast in five words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 952
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a bartender could write in a memoir",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 953
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Signs your date owns the pub",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 954
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Names for pubs run by exes",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 955
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things said at both a nightclub and a library",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 958
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Rhyming excuses for missing last orders",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 959
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a cocktail named after a bad decision and list two ingredients",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 960
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for cancelling a date",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 965
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things people brag about",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 979
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things never to say to the in-laws",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 981
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to sneak out of a date",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 985
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you dread hearing on speakerphone",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 986
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Signs a date is secretly an interview",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 991
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Texts that deserve no reply",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 992
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you shouldn't compare your partner to",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 994
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that make you mute a partner's family chat",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 996
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a terrible wingman says",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 997
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to make a proposal uncomfortable",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 998
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to fake a phone call",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 999
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to avoid saying after a first kiss",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1002
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Belongings that suggest a secret life",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1003
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Phrases that mean you're about to be dumped",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1004
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Petty reasons to get the ick",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1005
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to ruin a couples massage",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1006
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Questions that make dinner with an ex worse",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1007
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Clues your date brought a parent along",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1009
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Unromantic uses for a wedding ring",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1010
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Compliments that insult your date's family",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1011
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to leave before the starters arrive",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1012
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a terrible relationship coach might advise",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1013
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Uncomfortable honeymoon discoveries",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1014
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for forgetting your own wedding",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1015
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Breakup lines involving a kitchen appliance",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1016
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Dating bios in exactly four words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1017
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Lines for a first date and a house viewing",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1018
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Marriage vows with a built-in loophole",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1019
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Write a five-word dating bio for a villain",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1020
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to avoid saying at work",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1031
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate to shout in public",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1032
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you shouldn't put in a work email",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1039
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that sound rude but aren't",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1041
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you shouldn't say in a lift",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1044
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Embarrassing autocorrect disasters",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1045
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that should stay in the group chat",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1048
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate to hear through a bedroom wall",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1051
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Questions to avoid asking your boss",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1053
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate to see on a shared screen",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1054
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that sound suspicious when whispered",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1055
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Tattoos that age badly",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1057
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things not to say at a nudist beach",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1058
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that ruin a sexy voice note",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1059
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a smart speaker should never repeat",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1060
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to say in bed and at the gym",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1061
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Names for an adult shop",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1062
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you shouldn't shout during a massage",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1063
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Terrible names for intimate products",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1064
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that sound filthy in a cooking show",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1065
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for accidentally liking a revealing photo",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1066
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Awful things to hear at a waxing salon",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1068
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that sound wrong in a hotel corridor",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1069
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to make a hot tub awkward",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1070
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that sound suggestive at a DIY shop",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1071
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to whisper to ruin a romantic moment",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1072
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Inappropriate names for a yoga pose",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1073
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Unsexy safe words with three syllables",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1074
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Terrible first lines for a best man’s speech",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1075
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Double entendres involving fruit",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1076
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Lines for both the bedroom and an MOT test",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1077
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Innuendos involving garden tools",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1078
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Three-word phrases that ruin pillow talk",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1079
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you do when the boss leaves",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1103
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you pretend to understand",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1105
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you pretend you've read",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1112
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you do when the camera is off",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1113
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Small lies that save you effort",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1115
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you say you bought for someone else",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1118
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for watching one more episode",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1120
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you could blame on the dog",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1121
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you do to seem busy at work",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1125
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate your smart speaker to repeat",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1126
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Embarrassing things to have on a loyalty card",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1127
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate your bank statement to say aloud",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1133
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things people pretend are self-care",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1134
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you would do for the last biscuit",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1135
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Guilty pleasures disguised as job titles",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1136
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Embarrassing hobbies described in corporate jargon",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1137
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Fake health benefits of your favourite junk foods",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1138
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Excuses for buying two of something useless",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1139
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to do on your last day on Earth",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 1159
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Bad songs for a funeral",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1161
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate on your gravestone",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1162
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to say at the gates of hell",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1163
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons a ghost might get evicted",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1166
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a zombie would complain about",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1167
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Terrible last words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1168
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to fake your own funeral in a film",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1169
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to be turned away from heaven",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1171
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a grim reaper might say on a date",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1172
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Inappropriate funeral outfits",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1173
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to ask a skeleton",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1175
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a demon would take on holiday",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1177
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Jobs that would be easier as a ghost",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1178
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd sell your soul for",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1179
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to fire a guardian angel",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1180
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Expenses a ghost could claim, with a reason",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1181
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to leave your enemy in a will",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1184
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things you'd hate to hear at your own wake",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1185
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to complain about reincarnation",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1186
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Awful prizes in an afterlife raffle",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1187
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Dating red flags in a vampire",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1188
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things to include in hell's welcome pack",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1189
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things that could make a zombie lose its appetite",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1190
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Things a psychic should never predict at a wedding",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1191
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reasons to demand a refund from a medium",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1192
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Places a ghost would hate to be trapped",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1193
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Ways to upset a haunted doll",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1194
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Reviews of terrible trips to the underworld",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Hard",
+    "source": 1195
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Epitaphs that sound like restaurant reviews",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1196
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Job adverts for the underworld in five words",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1197
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Lines for both a funeral and a roast dinner",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1198
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Rhyming slogans for haunted businesses",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1199
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Write a four-word warning for a haunted object",
+    "task": "Give one example in character. Let the next player try a different take if they want.",
+    "instruction": "Make up a short line or act out the idea. Use fictional people and situations.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1200
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Terrible names for a pet spider",
+    "task": "Give the group one short example.",
+    "instruction": "Make it up on the spot.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 400
+  },
+  {
+    "type": "Act It Out",
+    "title": "Clap, tap, tap, clap, snap, clap",
+    "task": "Perform the rhythm twice, then ask the group to copy it.",
+    "instruction": "Lead the room in a rhythm.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 1285
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Bad places to propose",
+    "task": "Give the group one short example.",
+    "instruction": "Make it up on the spot.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Easy",
+    "source": 975
+  },
+  {
+    "type": "Scenes from a Hat",
+    "title": "Invent a fictional villain’s embarrassing secret in exactly six words",
+    "task": "Give the group one short example.",
+    "instruction": "Make it up on the spot.",
+    "adult": true,
+    "secret": false,
+    "difficulty": "Extreme",
+    "source": 1080
+  },
+  {
+    "type": "Questions Only",
+    "title": "Two burglars have picked the same house",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "A customer wants a refund for an invisible coat",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "Two astronauts have lost Earth",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "The wrong couple arrive at a wedding rehearsal",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "A dentist recognises an old rival",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "You both claim the last seat on the train",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "An airport detective inspects a talking suitcase",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Questions Only",
+    "title": "A babysitter interviews the baby",
+    "task": "",
+    "instruction": "Speak only in questions. Keep the scene moving. If you slip, jump straight back in.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A chef deep-fries a Christmas dinner",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A pilot lands in a swimming pool",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A dog walker loses control of six leads",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A magician starts a faulty lawnmower",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A knight sneaks past a sleeping dragon",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A driver takes an ancient car through a car wash",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A hairdresser tries a new machine",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sound Effects",
+    "title": "A tour guide opens a haunted wardrobe",
+    "task": "",
+    "instruction": "The lead acts the scene. The partner makes all the sound effects. React to each new noise.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "Returning a haunted toaster",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "Winning a prize nobody wants",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "A first driving lesson on the Moon",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "A job interview at a zoo",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "Two neighbours try to assemble a shed",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "A wedding photographer loses the camera",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "A lifeguard interviews a mermaid",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Switch It Up",
+    "title": "A detective questions a talking plant",
+    "task": "",
+    "instruction": "Act together. Keep the same story going and change style whenever a new cue appears.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "How we accidentally bought a zoo",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "Why we were late for work",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "Our apology for ruining a wedding",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "An emergency message from the moon",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "A recipe for the worst sandwich",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "How the school disappeared",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "The day we met our future selves",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "One Word at a Time",
+    "title": "A speech for a prize we did not deserve",
+    "task": "",
+    "instruction": "Build one story together. Alternate after each word. Keep going until the timer ends.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "An astronaut who took a chicken into space",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A mayor who outlawed Mondays",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A chef who set fire to an ice cube",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A goalkeeper who fell asleep during a penalty",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A magician who made the audience disappear",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A singer who lost their voice on stage",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A dentist who only treats sharks",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Press Conference",
+    "title": "A billionaire who bought the wrong planet",
+    "task": "",
+    "instruction": "The guest must look away. The reporter reads the secret, then asks leading questions without naming it. The guest answers in character and guesses the secret.",
+    "adult": false,
+    "secret": true,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "Pigeons have closed central London",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "Gravity stops for five minutes",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "A supermarket bans all customers",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "A dog wins a baking contest",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "A town elects a traffic cone as mayor",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "An escaped penguin joins a football match",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "A lift refuses to stop at normal floors",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Breaking News",
+    "title": "Squirrels have taken over the bank",
+    "task": "",
+    "instruction": "Report live. Give the headline, interview an imaginary witness and sign off.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sing It",
+    "title": "A washing machine eats a favourite sock",
+    "task": "",
+    "instruction": "Make up a short song about the scene. Use your own tune and words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sing It",
+    "title": "A pirate runs out of tea",
+    "task": "",
+    "instruction": "Make up a short song about the scene. Use your own tune and words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sing It",
+    "title": "You miss the last bus",
+    "task": "",
+    "instruction": "Make up a short song about the scene. Use your own tune and words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sing It",
+    "title": "A knight loses a sword in a supermarket",
+    "task": "",
+    "instruction": "Make up a short song about the scene. Use your own tune and words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sing It",
+    "title": "A birthday cake rolls down a hill",
+    "task": "",
+    "instruction": "Make up a short song about the scene. Use your own tune and words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  },
+  {
+    "type": "Sing It",
+    "title": "Your phone has one percent battery",
+    "task": "",
+    "instruction": "Make up a short song about the scene. Use your own tune and words.",
+    "adult": false,
+    "secret": false,
+    "difficulty": "Medium",
+    "source": 0
+  }
+];
+
+"use strict";
+const stageTypes=[...new Set(IMPROV_CARDS.map(c=>c.type))];
+const pairedActs=["Questions Only","Sound Effects","Switch It Up","One Word at a Time","Press Conference"];
+const stylesOnCue=["Slow motion","Horror film","Sports commentary","Whisper","Soap opera","Sing your lines","Silent film","Breaking news","Rewind"];
+let performanceRun=null;
+function stageSetup(){
+  return `<div id="stageSetup" hidden>
+   <p>Choose your audience, then pick the games to shuffle.</p>
+   <div class="cp-row"><button id="familyActs">Family friendly</button><button id="adultActs">Include 18+</button></div>
+   <p id="stageAudience"></p>
+   <div class="cp-row"><button id="allActs">Select all</button><button id="clearActs">Clear</button></div>
+   <div id="actOptions">${stageTypes.map((t,i)=>'<button type="button" id="actPick'+i+'">'+t+'</button>').join("")}</div>
+   <button id="startActs" class="go-play">Start Improv</button></div>`;
+}
+function paintActs(){
+  const d=setupDraft;
+  const mark=(id,on)=>getElement(id).setAttribute("aria-pressed",String(on));
+  mark("familyActs",!d.adult);mark("adultActs",d.adult);
+  setText("stageAudience",d.adult?"Only for adult groups. Includes adult Scenes from a Hat.":"No adult prompts. You can pass on any scene.");
+  stageTypes.forEach((type,i)=>mark("actPick"+i,d.acts.has(type)));
+  setButtonDisabled("startActs",!d.acts.size);
+  setText("startActs","Start Improv · "+d.acts.size+" games");
+}
+function installImprov(){
+  const scene=document.createElement("section");
+  scene.id="screenImprov";scene.classList.add("screen");
+  scene.innerHTML=`<header class="bo-nav"><button id="actHome">Home</button><strong>Improv</strong><button id="actPause">Pause</button></header>
+   <article id="actPanel" class="setup-surface">
+    <small id="actType"></small><h2 id="actName"></h2><p id="actRoles"></p>
+    <div id="actPrompt"><p id="actRule"></p><h2 id="actTitle"></h2><p id="actTask"></p></div>
+    <div id="actStyle" role="status"></div><strong id="actTime" role="timer"></strong>
+    <button class="primary-btn" id="actGo"></button>
+    <div class="cp-row"><button id="actNew">New challenge</button><button id="actPass">Pass</button></div>
+   </article>
+   <dialog id="actExit"><h2>Improv paused</h2><button class="primary-btn" id="actBack">Resume</button><button id="actLeave">Quit to Home</button></dialog>`;
+  (document.querySelector(".app-shell")||document.body).appendChild(scene);
+  const style=document.createElement("style");style.textContent=stageCSS;document.head.appendChild(style);
+  bindClick("familyActs",()=>{setupDraft.adult=false;paintActs()});
+  bindClick("adultActs",()=>{setupDraft.adult=true;setupDraft.acts.add("Scenes from a Hat");paintActs()});
+  bindClick("allActs",()=>{setupDraft.acts=new Set(stageTypes);paintActs()});
+  bindClick("clearActs",()=>{setupDraft.acts.clear();paintActs()});
+  stageTypes.forEach((t,i)=>bindClick("actPick"+i,()=>{
+    const set=setupDraft.acts;if(set.has(t))set.delete(t);else set.add(t);
+    if(t==="Scenes from a Hat"&&!set.has(t))setupDraft.adult=false;
+    paintActs();
+  }));
+  bindClick("startActs",()=>{
+    const d=setupDraft;
+    if(d?.mode!=="improv"||d.page!==2||!d.acts.size)return;
+    showBrief("improv",()=>{
+      players=d.people.slice(0,d.count).map((p,i)=>({...p,name:p.name.trim()||"Player "+(i+1)}));
+      gameMode="group";savePartyPrefs();startImprov(d);
+    });
+  });
+  bindClick("actGo",()=>{
+    const r=performanceRun;
+    if(!r||r.paused)return;
+    if(r.phase==="ready"){
+      clearStep();r.phase="count";r.start=Date.now()+3000;
+      paintActClock();r.timer=setInterval(paintActClock,100);
+    }else if(r.phase==="play"||r.phase==="done")nextAct(true);
+  });
+  bindClick("actPass",()=>nextAct(true));bindClick("actNew",()=>nextAct(false));
+  bindClick("actHome",pauseAct);bindClick("actPause",pauseAct);
+  bindClick("actLeave",()=>{getElement("actExit").close();endImprov();backToHome()});
+  bindClick("actBack",resumeAct);
+  getElement("actExit").oncancel=e=>{e.preventDefault();resumeAct()};
+}
+function startImprov(d){
+  stopAllTimers();resetTutorial("improv");setupRun=null;
+  const pools=new Map([...d.acts].map(t=>[t,IMPROV_CARDS.filter(c=>c.type===t&&(!c.adult||d.adult))]));
+  performanceRun={pools,bags:new Map(),order:[],turn:0,paused:false};
+  activePlayMode="improv";showScreen("screenImprov");nextAct(false);
+}
+function endImprov(){
+  clearInterval(performanceRun?.timer);performanceRun=null;
+}
+function pauseAct(){
+  const r=performanceRun;if(!r||r.paused)return;
+  r.paused=true;r.pauseAt=Date.now();refreshMusic();getElement("actExit").showModal();
+}
+function resumeAct(){
+  const r=performanceRun;if(!r||!r.paused)return;
+  if(r.start)r.start+=Date.now()-r.pauseAt;
+  r.paused=false;getElement("actExit").close();refreshMusic();focusLesson();
+}
+function nextAct(advance){
+  const r=performanceRun;if(!r||r.paused)return;
+  clearInterval(r.timer);r.timer=null;r.start=0;r.last=null;
+  if(advance)r.turn++;
+  if(!r.order.length){
+    r.order=shuffleArray([...r.pools.keys()]);
+    if(r.order.length>1&&r.order.at(-1)===r.card?.type)r.order.unshift(r.order.pop());
+  }
+  const type=r.order.pop();
+  let bag=r.bags.get(type);
+  if(!bag?.length){
+    bag=shuffleArray(r.pools.get(type));r.bags.set(type,bag);
+    if(bag.length>1&&bag.at(-1)===r.card)bag.unshift(bag.pop());
+  }
+  const c=r.card=bag.pop(),i=r.turn%players.length;
+  const partner=players[(i+1+Math.floor(r.turn/players.length)%(players.length-1))%players.length].name;
+  const press=type==="Press Conference";
+  r.seconds=pairedActs.includes(type)?60:30;r.cues=shuffleArray(stylesOnCue);r.phase="ready";
+  setText("actType","Pass the phone to");
+  setText("actName",players[i].name);
+  setText("actRoles",press?"You report. "+partner+" is the guest and must look away.":pairedActs.includes(type)?"Your partner · "+partner:c.secret?"Keep the answer hidden from the group.":"The room is your audience.");
+  setText("actTitle",type);setText("actRule",c.instruction);setText("actTask","");
+  setText("actStyle","");setText("actTime",r.seconds+" sec");setText("actGo","Ready · Count me in");
+  setButtonDisabled("actGo",false);
+  startLesson(r.turn,i);teach("act","actPanel","Take the stage","Read the instructions. Ready starts a three-second countdown. New challenge keeps your turn. Pass hands over.");
+  refreshMusic();window.scrollTo(0,0);
+}
+function paintActClock(){
+  const r=performanceRun;
+  if(!r||r.paused||!["count","play"].includes(r.phase))return;
+  const elapsed=Date.now()-r.start;
+  const n=Math.ceil((elapsed<0?-elapsed:r.seconds*1000-elapsed)/1000);
+  if(elapsed<0){
+    if(r.last!==n){
+      setButtonDisabled("actGo",true);setText("actTime",String(n));r.last=n;
+      if(activeSkin==="pixel")cueSound("ready"+n);else playSound("tick");
+    }
+    return;
+  }
+  if(r.phase==="count"){
+    r.phase="play";r.last=null;
+    setText("actType",r.card.type);setText("actTitle",r.card.title);setText("actTask",r.card.task);
+    setText("actGo","Completed · Next player");setButtonDisabled("actGo",false);
+    feedback("reveal","actTitle");refreshMusic();
+    teach("act","actPanel","Go for it","Follow the card. Tap Completed when you finish or Pass to move on.");
+    if(lesson?.on)lesson.step.toggle.onclick();
+  }
+  if(n===r.last)return;
+  r.last=n;
+  if(n<=0){
+    clearInterval(r.timer);r.phase="done";
+    setText("actTime","Time’s up!");setText("actGo","Next player");setText("actStyle","");
+    playSound("tick");refreshMusic();return;
+  }
+  if(r.card.type==="Switch It Up"&&(n===60||n%10===0)){
+    setText("actStyle",r.cues.pop());feedback("special","actStyle");
+  }
+  setText("actTime",n+"s");
+  if(n<=10)finalTick(n,"actTime");
+  if(n===10)refreshMusic();
+}
+const stageCSS=`
+#screenImprov{max-width:490px;margin:auto;padding:12px 0;color:white;text-align:center}
+#actPanel,#actExit{border:2px solid #ff96bd;border-radius:24px;background:linear-gradient(150deg,#502451,#171b40);padding:18px;color:#fff}
+#actPanel{margin-top:16px;overflow-wrap:anywhere}
+#actExit{margin:auto;width:min(90vw,380px)}
+#actExit::backdrop{background:#090a25de}
+#actType,#actStyle{font:900 18px/1.3 Arial;color:#ffdd71;text-transform:uppercase;letter-spacing:.06em}
+#actPanel h2{font-size:clamp(23px,6.6vw,33px);line-height:1.15;margin:8px 0}
+#actPanel p{font:600 17px/1.35 Arial;margin:10px 0;text-transform:none}
+#actPanel p:empty{display:none}
+#actPrompt{padding:10px 12px;background:#100e30a6;border-radius:17px;margin:14px 0}
+#actTime{display:block;font-size:32px;margin:8px 0}
+#screenImprov button{border-radius:14px;border:1px solid #866baa;background:#28254d;color:white;padding:10px;font:800 16px/1.25 Arial;min-height:48px}
+#screenImprov #actGo,#actExit button{display:block;background:#ffc754;color:#15132f;width:100%;margin:10px auto}
+#actExit #actLeave{background:#812344;color:white}
+#screenImprov .cp-row,#actOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#actOptions,#screenClassicStart #stageAudience{margin:16px auto}
+#partyHome .party-mode[data-game-mode=improv]{--tint:#ffb9de;--a:#882f64;--b:#622576;--rim:#a74273}
+.pixel-party #actPanel,.pixel-party #actExit{border:4px solid #141337;background:#382c81;box-shadow:0 6px #171038;border-radius:12px}
+.pixel-party.pixel-art-ready #partyHome nav button.party-mode[data-game-mode=improv]::after{content:"★  IMPROV  ★";width:94%;margin:3% auto;box-sizing:border-box;padding:6% 0;background:#ef4789;color:white;text-shadow:var(--pp-outline);font:400 clamp(23px,7vw,35px)/1 var(--pp-font);border:4px solid #131533;border-radius:12px;box-shadow:inset 0 -7px #a81d63,inset 0 6px #ff90b4,0 5px #131533}
+`;
+
+"use strict";
+const CHALLENGES = [
   {
     "type": "🧠 Memory",
     "title": "MARKET BAG",
@@ -2160,14 +6708,6 @@ const CHALLENGES = [
   },
   {
     "type": "🧠 Memory",
-    "title": "DRUM KIT",
-    "difficulty": "Medium",
-    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
-    "task": "Clap, tap, tap, clap, snap, clap",
-    "memory": true
-  },
-  {
-    "type": "🧠 Memory",
     "title": "PACKING LIST",
     "difficulty": "Medium",
     "instruction": "Study for six seconds. Say every item in order once the list disappears.",
@@ -2232,26 +6772,10 @@ const CHALLENGES = [
   },
   {
     "type": "🧠 Memory",
-    "title": "ODD NUMBERS",
-    "difficulty": "Hard",
-    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
-    "task": "Nine, three, five, one, seven, three, nine, five",
-    "memory": true
-  },
-  {
-    "type": "🧠 Memory",
     "title": "ANIMAL PARADE",
     "difficulty": "Hard",
     "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Dog, bat, hen, fox, cat, ant, pig, rat",
-    "memory": true
-  },
-  {
-    "type": "🧠 Memory",
-    "title": "POSTCODE",
-    "difficulty": "Hard",
-    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
-    "task": "K, four, P, two, B, eight, J, six",
     "memory": true
   },
   {
@@ -2261,712 +6785,6 @@ const CHALLENGES = [
     "instruction": "Study for six seconds. Say every item in order once the list disappears.",
     "task": "Moon, nail, lamp, pie, egg, gum, milk, key, yak",
     "memory": true
-  },
-  {
-    "type": "🧠 Memory",
-    "title": "RAINBOW REMIX",
-    "difficulty": "Extreme",
-    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
-    "task": "Blue, red, pink, gold, red, green, pink, blue, gold",
-    "memory": true
-  },
-  {
-    "type": "🧠 Memory",
-    "title": "TICKET NUMBER",
-    "difficulty": "Extreme",
-    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
-    "task": "Six, one, nine, zero, two, seven, five, zero, three, eight",
-    "memory": true
-  },
-  {
-    "type": "🧠 Memory",
-    "title": "TEN TINY THINGS",
-    "difficulty": "Extreme",
-    "instruction": "Study for six seconds. Say every item in order once the list disappears.",
-    "task": "Pin, pea, coin, seed, bead, nail, ring, crumb, ant, dot",
-    "memory": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "UMBRELLA",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say rain, wet. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "PIZZA",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say cheese, slice. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "TOOTHBRUSH",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say teeth, paste. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "BANANA",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say yellow, fruit. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "PENGUIN",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say bird, ice. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "BIRTHDAY",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say cake, party. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "BICYCLE",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say wheel, ride. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "CASTLE",
-    "difficulty": "Easy",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say king, queen. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "KARAOKE",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say sing, song, microphone. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "POPCORN",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say cinema, butter, film. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "SUITCASE",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say holiday, luggage, clothes. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "MERMAID",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say fish, sea, tail. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "SNEEZE",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say nose, bless, cold. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "PILLOW",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say bed, head, sleep. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "VOLCANO",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say lava, mountain, erupt. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "TELESCOPE",
-    "difficulty": "Medium",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say stars, space, see. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "ROUNDABOUT",
-    "difficulty": "Hard",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say car, circle, road, drive. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "VENTRILOQUIST",
-    "difficulty": "Hard",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say puppet, voice, mouth, dummy. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "PASSWORD",
-    "difficulty": "Hard",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say login, secret, computer, forget. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "REHEARSAL",
-    "difficulty": "Hard",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say practice, show, play, actor. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "ESCALATOR",
-    "difficulty": "Hard",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say stairs, steps, moving, shopping. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "DÉJÀ VU",
-    "difficulty": "Hard",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say again, before, French, feeling, happened. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "PROCRASTINATION",
-    "difficulty": "Extreme",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say delay, later, time, avoid, tomorrow. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "AUTOCORRECT",
-    "difficulty": "Extreme",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say phone, spelling, text, mistake, typing. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🤫 Missing words",
-    "title": "GRAVITY",
-    "difficulty": "Extreme",
-    "instruction": "Get someone to guess the bold answer. Avoid the banned words and any part of the answer.",
-    "task": "Do not say fall, down, earth, force, apple. One slip ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "WALKING A DOG THAT DRAGS YOU",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "EATING BURNING HOT PIZZA",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "BRUSHING YOUR TEETH WITH SOAP",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "OPENING A SHAKEN FIZZY DRINK",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "PUTTING ON SHOES THAT ARE TOO SMALL",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "CATCHING A HUGE FISH",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "FLYING A KITE IN A STORM",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "HOLDING A BABY WHO STARTS CRYING",
-    "difficulty": "Easy",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A BARBER CUTTING OFF TOO MUCH HAIR",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A CHEF CHASING A LOBSTER",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A ROBOT LEARNING BALLET",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A PIRATE FINDING AN EMPTY CHEST",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A VAMPIRE APPLYING SUN CREAM",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A WAITER DROPPING A BIRTHDAY CAKE",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A SPY HIDING BEHIND A TINY TREE",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A LIFEGUARD RESCUING A RUBBER DUCK",
-    "difficulty": "Medium",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A MAGICIAN LOSING A RABBIT",
-    "difficulty": "Hard",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A DRUMMER FIGHTING A MOSQUITO",
-    "difficulty": "Hard",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A GOALKEEPER SAVING A WATERMELON",
-    "difficulty": "Hard",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A GHOST AFRAID OF THE DARK",
-    "difficulty": "Hard",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "AN ASTRONAUT TRYING TO EAT SOUP",
-    "difficulty": "Hard",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A DENTIST WORKING ON A CROCODILE",
-    "difficulty": "Hard",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A SUPERHERO IRONING A CAPE",
-    "difficulty": "Extreme",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A WIZARD RETURNING A FAULTY WAND",
-    "difficulty": "Extreme",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎬 Silent scenes",
-    "title": "A DETECTIVE QUESTIONING A MIRROR",
-    "difficulty": "Extreme",
-    "instruction": "Act this out in silence. Someone must guess the action and the twist.",
-    "task": "No props, words or sounds. Close guesses count if both ideas are right.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "GIRAFFE",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "SNOWMAN",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "PANCAKE",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "RABBIT",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "RAINBOW",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "FOOTBALL",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "SPIDER",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "POPSTAR",
-    "difficulty": "Easy",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "ASTRONAUT",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "BACKPACK",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "MERMAID COSTUME",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "WASHING MACHINE",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "ROLLER SKATES",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "SANDCASTLE",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "FIRE ENGINE",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "TOFFEE APPLE",
-    "difficulty": "Medium",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "SURPRISE PARTY",
-    "difficulty": "Hard",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "VENDING MACHINE",
-    "difficulty": "Hard",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "ESCAPE ROOM",
-    "difficulty": "Hard",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "HAUNTED HOTEL",
-    "difficulty": "Hard",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "TALENT SHOW",
-    "difficulty": "Hard",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "UNDERCOVER DETECTIVE",
-    "difficulty": "Hard",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "TIME TRAVEL",
-    "difficulty": "Extreme",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "REALITY TELEVISION",
-    "difficulty": "Extreme",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "💬 Tiny clues",
-    "title": "ARTIFICIAL INTELLIGENCE",
-    "difficulty": "Extreme",
-    "instruction": "Give clues using only one-syllable words. Someone must guess the answer.",
-    "task": "No parts of the answer or gestures. A longer word ends the turn.",
-    "groupOnly": true,
-    "secret": true
-  },
-  {
-    "type": "🎯 Under Pressure",
-    "title": "COUNT DOWN",
-    "difficulty": "Easy",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Count backwards from twenty to one without a mistake."
   },
   {
     "type": "🎯 Under Pressure",
@@ -2984,13 +6802,6 @@ const CHALLENGES = [
   },
   {
     "type": "🎯 Under Pressure",
-    "title": "ANIMAL NOISES",
-    "difficulty": "Easy",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Name five animals and make each sound."
-  },
-  {
-    "type": "🎯 Under Pressure",
     "title": "SHOPPING TRIP",
     "difficulty": "Easy",
     "instruction": "Finish the task before the clock runs out.",
@@ -3005,13 +6816,6 @@ const CHALLENGES = [
   },
   {
     "type": "🎯 Under Pressure",
-    "title": "TINY TALE",
-    "difficulty": "Easy",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Tell a story using the words moon, biscuit and shoe."
-  },
-  {
-    "type": "🎯 Under Pressure",
     "title": "NAME GAME",
     "difficulty": "Easy",
     "instruction": "Finish the task before the clock runs out.",
@@ -3023,13 +6827,6 @@ const CHALLENGES = [
     "difficulty": "Medium",
     "instruction": "Finish the task before the clock runs out.",
     "task": "Name six foods starting with six different letters."
-  },
-  {
-    "type": "🎯 Under Pressure",
-    "title": "QUICK SUMS",
-    "difficulty": "Medium",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Count from three to thirty in threes without a mistake."
   },
   {
     "type": "🎯 Under Pressure",
@@ -3050,7 +6847,7 @@ const CHALLENGES = [
     "title": "OPPOSITES",
     "difficulty": "Medium",
     "instruction": "Finish the task before the clock runs out.",
-    "task": "Give six pairs of opposite adjectives."
+    "task": "Say six pairs of opposites."
   },
   {
     "type": "🎯 Under Pressure",
@@ -3061,17 +6858,10 @@ const CHALLENGES = [
   },
   {
     "type": "🎯 Under Pressure",
-    "title": "MAP TEST",
+    "title": "COUNTRY SPRINT",
     "difficulty": "Medium",
     "instruction": "Finish the task before the clock runs out.",
-    "task": "Name five countries and their capitals."
-  },
-  {
-    "type": "🎯 Under Pressure",
-    "title": "NO REPEATS",
-    "difficulty": "Medium",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Count to twenty, replacing every multiple of three with a clap."
+    "task": "Name five countries without using the same starting letter twice."
   },
   {
     "type": "🎯 Under Pressure",
@@ -3084,7 +6874,7 @@ const CHALLENGES = [
     "type": "🎯 Under Pressure",
     "title": "WORD LADDER",
     "difficulty": "Hard",
-    "instruction": "Finish the task before the clock runs out.",
+    "instruction": "Say seven different words in a chain. For example, cat → train → nose.",
     "task": "Chain seven distinct words. Start each with the last letter of the previous word."
   },
   {
@@ -3103,20 +6893,6 @@ const CHALLENGES = [
   },
   {
     "type": "🎯 Under Pressure",
-    "title": "REVERSE SPELLING",
-    "difficulty": "Hard",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Spell table, train and garden backwards aloud."
-  },
-  {
-    "type": "🎯 Under Pressure",
-    "title": "LUCKY SEVEN",
-    "difficulty": "Hard",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Subtract seven from seventy repeatedly until you reach zero."
-  },
-  {
-    "type": "🎯 Under Pressure",
     "title": "NO E",
     "difficulty": "Extreme",
     "instruction": "Finish the task before the clock runs out.",
@@ -3127,14 +6903,77 @@ const CHALLENGES = [
     "title": "SPLIT FOCUS",
     "difficulty": "Extreme",
     "instruction": "Finish the task before the clock runs out.",
-    "task": "Count from one to ten, saying the matching letter A to J after each number."
+    "task": "Count from one to ten. Say the next letter of the alphabet after each number, starting with A."
   },
   {
     "type": "🎯 Under Pressure",
-    "title": "RAPID RECALL",
+    "title": "ODD NUMBERS",
+    "difficulty": "Hard",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name five odd numbers below twenty."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "TOWN TRAIL",
+    "difficulty": "Hard",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name five different towns beginning with five different letters."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "COLOUR MIX",
     "difficulty": "Extreme",
-    "instruction": "Finish the task before the clock runs out.",
-    "task": "Name four countries, their capitals and one language spoken in each."
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name six things that come in more than one colour."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "TICKETS PLEASE",
+    "difficulty": "Extreme",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name four kinds of transport that need a ticket."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "TINY THINGS",
+    "difficulty": "Extreme",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name six things smaller than a coin."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "BACKWARDS",
+    "difficulty": "Hard",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Spell three different four-letter words backwards."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "SEVENS",
+    "difficulty": "Hard",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name seven different numbers containing the digit seven."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "WORLD TOUR",
+    "difficulty": "Extreme",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name four countries beginning with four different letters."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "COUNT DOWN",
+    "difficulty": "Easy",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Count down from twenty to zero in twos."
+  },
+  {
+    "type": "🎯 Under Pressure",
+    "title": "PAIR UP",
+    "difficulty": "Medium",
+    "instruction": "Complete the task before time runs out.",
+    "task": "Name five things sold in pairs."
   }
 ];
 
@@ -3241,6 +7080,7 @@ function syncPartyAudio(){
 }
 function partyArt(mode) {
   const art={
+    improv:`<path d="M20 52Q60 67 96 45L96 78Q65 133 24 89Z" fill="url(#pimprov)"/><path d="M34 73 Q43 64 51 73 M68 72 Q76 62 83 70 M44 84 Q58 104 77 81" stroke="#3e1345" fill="none" stroke-width="6"/><path d="M25 42V13L42 27 61 6 74 27 93 15V39Q63 52 25 42" fill="#ffcc60"/>`,
     classic:`<path d="M38 30H14q1 37 34 38M82 30h24Q105 67 72 68" fill="none" stroke="#ffc43e" stroke-width="9"/>
       <path d="M53 68h14v20l12 7H41l12-7z" fill="#efa222"/>
       <path d="M31 22h58c-1 34-9 55-29 55S32 56 31 22" fill="url(#pclassic)"/>
@@ -3258,7 +7098,7 @@ function partyArt(mode) {
       <path d="M57 59 92 24" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
       <path d="M81 34 85 14 101 2 100 19 117 22 102 34z" fill="#ffdc61"/>`
   };
-  const stops={classic:["#fff6ac","#ffca32","#ed8a12"],challenge:["#e5ffff","#6de8ff","#2bafff"],swipe:["#fff3ff","#e3baff","#bc71ff"]}[mode];
+  const stops={improv:["#fff","#ffa0d9","#ff59a4"],classic:["#fff6ac","#ffca32","#ed8a12"],challenge:["#e5ffff","#6de8ff","#2bafff"],swipe:["#fff3ff","#e3baff","#bc71ff"]}[mode];
   return `<svg class="party-art" aria-hidden="true" viewBox="0 0 120 120"><defs><linearGradient id="p${mode}" x2="1" y2=".65">${stops.map((c,i)=>'<stop offset="'+i/2+'" stop-color="'+c+'"/>').join("")}</linearGradient></defs>
     <path fill="currentColor" d="m20 4 2 6 6 2-6 2-2 6-2-6-6-2 6-2zm82 74 3 8 8 3-8 3-3 8-3-8-8-3 8-3zM15 81l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
     <g transform="rotate(9 60 60)">${art[mode]}</g></svg>`;
@@ -3266,11 +7106,12 @@ function partyArt(mode) {
 const partyModes=[
   ["classic","Classic","2–12 players","Outbid your friends. Prove it."],
   ["challenge","Beat the Bet","1–12 players","Take the target or double down."],
-  ["swipe","Quickfire","No setup","You make the rules, we bring the cards"]
+  ["swipe","Quickfire","No setup","You make the rules, we bring the cards"],
+  ["improv","Improv","2–12 players","Think fast. Act ridiculous."]
 ];
 function partyMarkup(){
   return `<div id="partyHome">
-  <div class="party-top"><span>ONE PHONE · THREE WAYS TO PLAY</span>
+  <div class="party-top"><span>ONE PHONE · FOUR WAYS TO PLAY</span>
     <button id="partySound" type="button" aria-label="Audio"></button>
     <button type="button" data-party-panel="settings" aria-label="Settings">${partyIcon("settings")}</button>
   </div>
@@ -3286,7 +7127,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v3.9.0</div>
+  <div class="party-version">BET ON IT! · v4.0.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -3294,7 +7135,7 @@ function partyMarkup(){
 }
 function partyLibrary(){
   const content=getElement("partyContent");
-  content.innerHTML=`<p>Browse all 1,400 cards. Preview settings stay separate from your game.</p>
+  content.innerHTML=`<p>Browse all ${TOTAL_CATEGORY_CARDS+CHALLENGE_CARDS.length+IMPROV_CARDS.length} cards. Preview settings stay separate from your game.</p>
     <label><input id="partyAdult" type="checkbox"> Show 18+ themes here</label>
     <select id="partyPack" aria-label="Choose a deck"></select>
     <select id="partyLevel" aria-label="Difficulty"><option value="">All difficulties</option>${DIFFICULTIES.map(d=>'<option>'+d+'</option>').join("")}</select>
@@ -3312,7 +7153,7 @@ function partyLibrary(){
       const row=document.createElement("article"),title=document.createElement("small");
       title.textContent=(c.type||c.theme)+" · "+c.difficulty;
       title.style.color=LEVEL_COLOURS[c.difficulty];
-      row.append(title,c.task?c.title+" — "+c.instruction+" "+c.task:c.category+" — "+explain(c));
+      row.append(title,c.type?c.title+" — "+c.instruction+" "+(c.task||""):c.category+" — "+explain(c));
       row.appendChild(ratingPicker(c));
       list.appendChild(row);
       shown++;
@@ -3321,7 +7162,7 @@ function partyLibrary(){
   }
   function filter(){
     const q=search.value.trim().toLowerCase();
-    rows=[...(adult.checked?THEMES:CATEGORIES).flatMap(p=>ALL_CATEGORIES[p.name]),...CHALLENGE_CARDS]
+    rows=[...(adult.checked?THEMES:CATEGORIES).flatMap(p=>ALL_CATEGORIES[p.name]),...CHALLENGE_CARDS,...IMPROV_CARDS.filter(c=>!c.adult||adult.checked)]
       .filter(c=>!ratingFilter.value||(ratingFilter.value==="any"?ratings.has(cardKey(c)):ratings.get(cardKey(c))===Number(ratingFilter.value)))
       .filter(c=>(!pack.value || (c.type||c.theme)===pack.value) && (!level.value||level.value===c.difficulty)
         && [c.type,c.theme,c.title,c.task,c.category].join(" ").toLowerCase().includes(q));
@@ -3333,7 +7174,7 @@ function partyLibrary(){
   function populate(){
     pack.replaceChildren(new Option("All decks",""));
     for(const p of adult.checked?THEMES:CATEGORIES)pack.add(new Option(p.icon+" "+p.name,p.name));
-    for(const type of new Set(CHALLENGE_CARDS.map(c=>c.type)))pack.add(new Option(type,type));
+    for(const type of new Set([...CHALLENGE_CARDS,...IMPROV_CARDS].map(c=>c.type)))pack.add(new Option(type,type));
     filter();
   }
   adult.onchange=populate;
@@ -3496,6 +7337,7 @@ function setupMarkup(){
     </section>
     <section class="setup-surface" id="cpChoice" hidden>
       <p id="cpFacts" class="cp-facts">Party · First to 20 · 30 seconds<br>Automatic scoring · Easy to Extreme</p>
+      ${stageSetup()}
       <div id="cpPresets">
       ${preset("cpStandard","★","Standard","All 15 regular categories, including Extreme. No 18+ or Wild cards.")}
       ${preset("cpWithWild","⚡","Standard with Wild cards","All 15 categories and Extreme, plus surprise challenges. No 18+.")}
@@ -3533,10 +7375,15 @@ function openSetupPage(page,initial=false){
   setupPanels.forEach((id,i)=>getElement("cp"+id).hidden=i!==page);
   const {mode,rounds}=setupDraft;
   const beat=mode==="challenge";
+  const improv=mode==="improv";
+  getElement("stageSetup").hidden=!improv;
+  getElement("cpPresets").hidden=improv;
+  getElement("cpFacts").hidden=improv;
+  if(improv&&page===2)paintActs();
   const title=partyModes.find(row=>row[0]===mode)[1];
   setText("classicMenu",page>0?"← Back":"← Home");
   setText("cpStep",title+" · "+["Players","Names","Play","Custom 1 of 2","Custom 2 of 2"][page]);
-  setText("cpTitle",page===4?"Game settings":setupTitles[page]);
+  setText("cpTitle",improv&&page===2?"Choose your games":page===4?"Game settings":setupTitles[page]);
   if(page===2)setText("cpFacts",beat?(rounds?rounds+" turns each":"Endless")+" · 30 seconds · Easy to Extreme":"First to 20 · 30 seconds · Easy to Extreme");
   if(page===1)renderPlayerSetup("cpRoster",setupDraft.people.slice(0,setupDraft.count));
   if(page===3)paintPacks();
@@ -3554,11 +7401,12 @@ function resetSetupDraft(mode,editCount){
   const beat=mode==="challenge";
   setupDraft={mode,people:players.map(p=>({...p})),count:0,packs:new Set(),adult:false,extreme:false,Goal:20,Clock:30,Chance:25,Tasks:0,
     rounds:5,Seconds:30,Specials:15,Wilds:0};
+  if(mode==="improv")setupDraft.acts=new Set(stageTypes);
   for(const id of ["cpN1","beatLength","beatCustom"])getElement(id).hidden=!beat;
   getElement("classicCustom").hidden=beat;
   getElement("cpHarder").hidden=false;
   setText("cpCountHelp",beat?"Pick Solo or count each person or team once.":"Count each person or team once.");
-  setText("cpNameHelp",beat?"Tap a name to edit it or keep the numbers. Play in this order.":"Go left around the group. Player 1 hosts first. Tap an avatar to change it.");
+  setText("cpNameHelp",mode==="improv"?"Enter names in turn order. The game picks partners automatically.":beat?"Tap a name to edit it or keep the numbers. Play in this order.":"Go left around the group. Player 1 hosts first. Tap an avatar to change it.");
   setText("cpStandardName","Standard");
   setText("cpStandardInfo","All 15 regular categories, including Extreme. No 18+ or Wild cards.");
   setText("cpCustomName","Customise game");
@@ -3920,7 +7768,7 @@ function launchCallout(index,target){
   classicCallout=run;
   refreshMusic();
   setText("stageName",players[index].name);
-  setText("stageCategory",currentCard.category);
+  setText("stageCategory",classicSpecial?.id==="blind"?"Topic revealed at zero":currentCard.category);
   setText("stageTerms",bidTerms(target));
   setText("stageExtra",[classicSpecial?.name,specialNote].filter(Boolean).join(" · "));
   stage.showModal();
@@ -3989,23 +7837,25 @@ const calloutCSS=`
 "use strict";
 // Phase 4 • one ledger entry per Classic turn, including judge corrections.
 let manualClassic=false;
-let liveRound=null;
+let liveRound=null,contest=null;
 function automaticClassic(){return !manualClassic;}
 
 function difficultyPoints(level){
   return ({Easy:2,Medium:3,Hard:4,Extreme:5})[level]??2;
 }
 function roundAward(target,count,id,forbidden=false,level=currentCard?.difficulty){
+  if(id==="sudden"&&forbidden)return {points:["Hard","Extreme"].includes(level)?-2:-1,reason:"MISTAKE",hit:false};
   if(id==="ban" && forbidden)return {points:0,reason:"FORBIDDEN WORD",hit:false};
   if(count<target){
-    const points=id==="lock"?0:["Hard","Extreme"].includes(level)?-2:-1;
+    const points=id==="lock"?0:(["Hard","Extreme"].includes(level)?-2:-1)*(id==="risk"?2:1);
     return {points,reason:(target-count===1?"ONE":target-count)+" SHORT!",hit:false};
   }
   const bonus=count>=target+5;
-  return {points:difficultyPoints(level)*(id==="double"?2:1)+(bonus?1:0),reason:bonus?"BONUS EARNED!":"TARGET HIT!",hit:true};
+  return {points:difficultyPoints(level)*(["double","risk"].includes(id)?2:1)+(bonus?1:0),reason:bonus?"BONUS EARNED!":"TARGET HIT!",hit:true};
 }
 function signedScore(n){return (n>0?"+":"")+n;}
 function stakesLine(id){
+  if(id==="duel")return "Most answers wins +"+difficultyPoints(currentCard.difficulty)+" · Ties score zero";
   const hit=roundAward(1,1,id).points;
   const miss=roundAward(1,0,id).points;
   return "Hit +"+hit+" · Miss "+signedScore(miss)+" · Five extra +1";
@@ -4042,9 +7892,14 @@ function setupLiveRound(){
     <span id="answerCaption">+1 VALID ANSWER</span></button>
     <div id="judgeStatus" role="status"></div>
     <div class="judge-actions"><button type="button" id="undoAnswer">↶ Undo</button>
+    ${round.id==="sudden"?'<button type="button" id="suddenStop">Mistake · End turn</button>':""}
     ${round.id==="ban"?'<button type="button" id="wordFlag" aria-pressed="false">Forbidden word</button>':""}</div>`;
   getElement("addAnswer").onclick=()=>changeAnswer(round,1);
   getElement("undoAnswer").onclick=()=>changeAnswer(round,-1);
+  if(round.id==="sudden")getElement("suddenStop").onclick=()=>{
+    if(liveRound!==round||round.closed||!timerRunning)return;
+    round.forbidden=true;showRoundScoreEntry();
+  };
   if(round.id==="ban")getElement("wordFlag").onclick=()=>{
     if(round!==liveRound||round.closed||!challengeActive)return;
     round.forbidden=!round.forbidden;
@@ -4079,6 +7934,7 @@ function paintJudge(){
   setText("answerCaption",timerRunning?"Tap once per valid answer":"PAUSED");
   getElement("answerFill").style.transform="scaleX("+Math.min(1,r.count/r.target)+")";
   let message=ahead<0?(-ahead)+" to go":ahead<5?"Target hit! "+(5-ahead)+" more for +1":"Bonus earned! +1";
+  if(r.id==="duel")message=contest?"Beat "+contest.first.count+" answers":"Set the score to beat";
   if(r.id==="ban"){
     getElement("wordFlag").setAttribute("aria-pressed",String(r.forbidden));
     setText("wordFlag",r.forbidden?"Undo forbidden word":"Forbidden word");
@@ -4101,6 +7957,7 @@ function settleRound(panel){
     <details><summary>Correct the count</summary><div class="judge-actions">
       <button type="button" id="correctDown">−1 answer</button>
       <button type="button" id="correctUp">+1 answer</button></div>
+      ${r.id==="sudden"?'<button type="button" id="correctMistake"></button>':""}
       ${r.id==="ban"?'<button type="button" id="correctWord"></button>':""}
     </details></div>`;
   offerRating("turnRating",currentCard);
@@ -4109,7 +7966,24 @@ function settleRound(panel){
     if(liveRound!==r||!r.closed)return;
     r.count=Math.max(0,r.count+delta);
     if(toggle)r.forbidden=!r.forbidden;
-    const result=roundAward(r.target,r.count,r.id,r.forbidden,r.level);
+    let result=roundAward(r.target,r.count,r.id,r.forbidden,r.level);
+    const duel=r.id==="duel",steal=r.id==="steal";
+    const first=contest?.first;
+    r.follow=!first&&(duel||(steal&&!result.hit));
+    if(duel){
+      const pts=difficultyPoints(r.level);
+      const difference=first?r.count-first.count:0;
+      result={hit:difference>0,points:difference>0?pts:0,reason:!first?"SCORE TO BEAT":difference===0?"TIE":(difference>0?r:first).player.name+" wins"};
+      if(first){
+        first.player.score=first.base+(difference<0?pts:0);
+        recapTurns.set(roundNum,{player:first.player,card:currentCard,target:first.target,count:first.count,hit:difference<0,points:difference<0?pts:0});
+      }
+    }
+    if(steal&&first){
+      result.points=result.hit?difficultyPoints(r.level):0;
+      result.reason=result.hit?"STOLEN!":"NO STEAL";
+    }
+    if(r.id==="sudden")setText("correctMistake",r.forbidden?"Undo mistake":"Mark mistake");
     r.player.score=r.base+result.points;
     setText("resultOutcome",result.reason);
     setText("resultAnswers",r.count+" valid · Target "+r.target);
@@ -4118,6 +7992,16 @@ function settleRound(panel){
     getElement("resultPoints").style.color=result.hit?"#6aefbd":"#ff9aab";
     setButtonDisabled("correctDown",!r.count);
     if(r.id==="ban")setText("correctWord",r.forbidden?"Undo forbidden word":"Mark forbidden word");
+    if(duel&&first){
+      setText("resultName",first.player.name+" · "+first.count+" vs "+r.player.name+" · "+r.count);
+      setText("resultPoints",first.count===r.count?"0 POINTS":"+"+difficultyPoints(r.level)+" POINTS");
+      setText("resultTotal",first.player.name+" · "+first.player.score+" / "+r.player.name+" · "+r.player.score);
+    }
+    if(duel&&!first)setText("resultPoints","Second player goes next");
+    if(!first&&(duel||steal)){
+      const other=players[(selectedPlayerIndex+1)%players.length];
+      setText("continueNextRoundBtn",r.follow?(duel?"Challenge · ":"Steal · ")+other.name:"Next round");
+    }
     renderScoreboard();
     recordClassic(result.points,r.count,result.hit,r.forbidden);
     checkMatch();
@@ -4125,18 +8009,36 @@ function settleRound(panel){
   }
   getElement("correctDown").onclick=()=>apply(-1);
   getElement("correctUp").onclick=()=>apply(1);
+  if(r.id==="sudden")getElement("correctMistake").onclick=()=>apply(0,true);
   if(r.id==="ban")getElement("correctWord").onclick=()=>apply(0,true);
   getElement("continueNextRoundBtn").onclick=()=>{
-    if(r!==liveRound)return;
+    if(r!==liveRound||classicCallout)return;
+    if(r.follow){
+      const other=(selectedPlayerIndex+1)%players.length;
+      contest={first:r};
+      specialNote=r.id==="duel"?"Beat "+r.count+" answers":"Steal the points · no penalty";
+      clearStep();
+      panel.style.display="none";
+      const hand=getElement("playerTurnPanel");
+      hand.style.display="";
+      hand.innerHTML='<h2 id="rivalName"></h2><p id="rivalInfo"></p><button class="primary-btn" id="rivalStart">Ready · Start</button>';
+      setText("rivalName",players[other].name);
+      setText("rivalInfo",specialNote+" · "+duration+" seconds");
+      getElement("rivalStart").onclick=()=>{
+        if(classicCallout||liveRound!==r)return;
+        launchCallout(other,r.id==="duel"?r.count+1:r.target);
+      };
+      return;
+    }
     if(!goalReached())selectedPlayerIndex=-1;
     nextRound();
   };
   const result=apply();
-  resultSound(result.hit);
+  if(!r.follow)resultSound(result.hit);
   if(matchEnded||tieRun)return;
   glowCue("resultPoints",result.hit?"#67efbd":"#ff718c");
   pulseDevice(result.hit?12:45);
-  teachNext();
+  if(r.follow)teach("result","roundScorePanel","Next challenger","Confirm the count and tap the named player to pass the phone.");else teachNext();
   if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
 }
 const scoringCSS=`
@@ -4241,7 +8143,8 @@ function bidMatchHint(index){
   const needed=matchGoal-players[index].score;
   if(needed<=0)return "";
   if(!automaticClassic())return needed+" points to win";
-  const hit=difficultyPoints(currentCard?.difficulty)*(classicSpecial?.id==="double"?2:1);
+  if(classicSpecial?.id==="duel")return needed+" points to win";
+  const hit=difficultyPoints(currentCard?.difficulty)*(["risk","double"].includes(classicSpecial?.id)?2:1);
   if(needed<=hit)return "MATCH POINT · Hit the target to win";
   if(needed===hit+1)return "MATCH POINT · Beat the bid by five to win";
   return needed+" points to win";
@@ -4644,7 +8547,7 @@ function unlockMusic(){
 function installMusic(){
   try{window.Sound?.setMusic?.(false);}catch{}
   for(const action of ["pointerdown","keydown","click"])document.addEventListener(action,unlockMusic,{capture:true,passive:true});
-  document.addEventListener("visibilitychange",()=>{if(document.hidden)stopChipCues();refreshMusic();syncWake();});
+  document.addEventListener("visibilitychange",()=>{if(document.hidden&&performanceRun)pauseAct();if(document.hidden)stopChipCues();refreshMusic();syncWake();});
   window.addEventListener?.("pagehide",()=>{fadeMusic();stopResult();stopChipCues();});
   window.addEventListener?.("pageshow",refreshMusic);
 }
@@ -4657,6 +8560,11 @@ function musicPlan(){
       if(classicCallout)return null;
       if(timerRunning){deadline=timerDeadline;base=roundSeconds(duration,classicSpecial);}
       else if(challengeActive)return null;
+      break;
+    case "screenImprov":
+      if(!performanceRun||performanceRun.paused||performanceRun.phase==="count")return null;
+      bed="swipe";
+      if(performanceRun.phase==="play"){base=performanceRun.seconds;deadline=performanceRun.start+base*1000;}
       break;
     case "screenSwipe":
       bed="swipe";
@@ -4806,7 +8714,7 @@ function offerRating(id,card){
 }
 function recordClassic(points,count=null,hit=null,forbidden=false){
   if(!currentCard||!players[selectedPlayerIndex])return;
-  recapTurns.set(roundNum,{card:currentCard,player:players[selectedPlayerIndex],target:promisedAnswers,count,hit,points,forbidden});
+  recapTurns.set(contest?roundNum+".second":roundNum,{card:currentCard,player:players[selectedPlayerIndex],target:promisedAnswers,count,hit,points,forbidden});
 }
 function gameAwards(turns,challenge){
   const summary=players.map(player=>{
@@ -4905,7 +8813,7 @@ function installRecap(){
 // Active play owns one wake lock. A denied request never blocks a game.
 let pauseState=null, screenLock=null, requestingLock=false;
 function wantsLock(){
-  return !pauseState && !document.hidden && (["screenPlay","screenSwipe","screenTiebreak"].includes(musicScreen) ||
+  return !pauseState && !document.hidden && (["screenPlay","screenSwipe","screenTiebreak","screenImprov"].includes(musicScreen) ||
     (musicScreen==="screenChallengeCards" && !challengeFinished));
 }
 async function syncWake(){
@@ -5084,16 +8992,7 @@ body .screen .bo-nav button,body #screenPlay .bo-nav #showScoreboardBtn,#screenT
 "use strict";
 // A target is a playability estimate, not a count of all possible answers.
 // These caps apply even on the longest clock.
-const promptLimits = new Map([
-  ["US states",10],["World capitals",9],["Countries",12],["European cities",10],
-  ["Famous inventors",5],["TV detectives",5],["Actions a referee or umpire takes",5],
-  ["Things in a superhero costume",5],["Things that measure time",5],
-  ["Sports or games with a net",5],["Instruments you blow into",6],
-  ["Named planets, moons, asteroids or comets",6],["Pairs of anagrams",3],
-  ["Words with two pairs of double letters",2],["Best Picture winners",4],
-  ["Five-syllable words beginning with a vowel",2],["Pairs of homophones",5],
-  ["Fruit",12],["Vegetables",12],["Sports",12],["Phone apps",12]
-]);
+const promptLimits=new Map(Object.entries(CARD_LIMITS));
 function numberRange(card,seconds){
   const [low,high]={Easy:[4,9],Medium:[3,7],Hard:[2,5],Extreme:[1,3]}[card.difficulty];
   const text=card.category;
@@ -5182,11 +9081,11 @@ function prepareBeatTurn(){
     if(!beatPool.length)beatPool=shuffleArray(cardsFor("challenge"));
     card=beatPool.pop();
     if(Math.random()*100<beatSpecials){
-      const options=["Lightning","Sing it","Clap twice","Breaking news"];
+      const options=["Lightning","Time Bonus","Sudden Death"];
       if(players.length>1)options.push("Tag Team");
       modifier=options[Math.floor(Math.random()*options.length)];
     }
-    const seconds=modifier==="Lightning"?Math.ceil(beatSeconds/2):beatSeconds;
+    const seconds=modifier==="Lightning"?Math.ceil(beatSeconds/2):modifier==="Time Bonus"?beatSeconds+10:beatSeconds;
     let [lo,hi]=numberRange(card,seconds);
     if(modifier==="Lightning"){hi=Math.max(2,Math.floor(hi*.7));lo=Math.min(lo,hi-1);}
     base=lo+Math.floor(Math.random()*(hi-lo));
@@ -5199,7 +9098,7 @@ function offerTurn(){
   const t=beatTurn;
   challengeCurrentCard=null;
   challengeCardJudged=true;
-  challengeModeDuration=wildClassic?duration:t.modifier==="Lightning"?Math.ceil(beatSeconds/2):beatSeconds;
+  challengeModeDuration=wildClassic?duration:t.modifier==="Lightning"?Math.ceil(beatSeconds/2):t.modifier==="Time Bonus"?beatSeconds+10:beatSeconds;
   for(const id of ["ccGame","ccResults"])getElement(id).hidden=true;
   const round=1+Math.floor(challengeCardIndex/players.length);
   setText("ccMode",wildClassic?"Wild card":"Beat the Bet");
@@ -5212,7 +9111,7 @@ function offerTurn(){
   setText("passNext",wildClassic?"Pass to play a normal round":p.score+" pts"+(players.length>1&&(!beatRounds||challengeCardIndex+1<beatRounds*players.length)?" · Next up · "+next.name:""));
   const rules={Lightning:"Half the normal time. The target is already lower.",
     "Tag Team":"Pick a helper and alternate answers. Only you score.",
-    "Sing it":performanceRules.sing,"Clap twice":performanceRules.clap,"Breaking news":performanceRules.news};
+    "Time Bonus":"Ten extra seconds are already on your clock.","Sudden Death":"First repeat or wrong answer ends the turn. Mark Failed immediately."};
   const twist=t.modifier?t.modifier+" · "+rules[t.modifier]:"";
   t.twist=twist;
   const secret=t.wild&&t.card.secret;
@@ -5455,6 +9354,13 @@ const specificHelp={
 };
 function explain(card){
   const q=card.category;
+  if(CARD_FAMILIES[q]){
+    if(q.startsWith("Name films"))return "Say one film title per answer. Sequels count separately.";
+    if(q.startsWith("Name songs"))return "Say song titles. Count each song once, even if it has several versions.";
+    if(q.startsWith("Name characters"))return "Name different characters, not the actors who play them.";
+    if(q.startsWith("Name footballers"))return "Current and former players count. One name per player.";
+    return "Each different menu item counts once. Sizes do not count separately.";
+  }
   if(specificHelp[q])return specificHelp[q];
   if(/paired with|and their |pairs of|with their |and what they|with a named/i.test(q))return "Give both parts together. Each complete pair counts once.";
   if(/syllable/i.test(q))return "Say the word aloud. Count the beats to check it fits.";
@@ -5815,7 +9721,7 @@ function spotlightReading(){
 }
 function paintSpot(step){
   step.read.hidden=!step.reading&&!step.more;
-  step.heading.textContent=step.reading?"Read this card aloud":step.title;
+  step.heading.textContent=step.reading?(classicSpecial?.id==="blind"?"Read the theme aloud":"Read this card aloud"):step.title;
   step.copy.textContent=step.reading?
     (players.length===1?"Think of a target.":classicSpecial?.group&&step.stage==="special"?
       "Follow the special rule for this round.":"Ask “How many can you name?” Take bids out loud."):step.tip;
@@ -5887,9 +9793,9 @@ const ruleBook={
     ["Make a bid","Say how many different answers you can give before time runs out. A bid is a promise to reach that number.","For “Animals”, Jo bids 4 and Sam bids 6. Sam must name at least 6 animals."],
     ["Start the attempt","Tap the highest bidder, enter their number and tap Bet On It. After the countdown, the bidder answers aloud.","If the host wins the bid, give someone else the phone to count."],
     ["Count each answer once","Tap the counter for each different correct answer. Repeats don’t count. Use Undo for a mistake.","The game adds or subtracts points automatically."],
-    ["Reach the bid","Only the bidder scores. Match the bid or beat it to earn the points shown on the card.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Give 5 more answers than promised for 1 bonus point."],
+    ["Reach the bid","On a normal round only the bidder scores. Match the bid or beat it to earn the points shown on the card.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Give 5 more answers than promised for 1 bonus point."],
     ["Miss the bid","Fall short and you lose 1 point on Easy or Medium, or 2 points on Hard and Extreme.","On Medium, a bid of 6 earns 3 points for 6 correct answers. Give only 5 and you lose 1 point."],
-    ["Watch for twists","Special cards change a rule for one round. Read the pop-up before bidding. With Wilds on, a task can replace a bid after round one.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
+    ["Watch for twists","Modifiers can change the clock, the stakes or who plays. Read the pop-up before bidding. With Wilds on, a task can replace a bid after round one.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
     ["Win the game","Reach the winning score first. Standard is 20 points. In Endless, use Home to finish. If leaders tie when the game ends, they play a tiebreaker.","Standard rounds last 30 seconds. Custom games can change the clock and goal."]
   ],
   challenge:[
@@ -5901,6 +9807,11 @@ const ruleBook={
     ["Handle a surprise","Follow any special rule shown before you choose. A Wild card gives you a task instead of a number.","On a Wild card, Double Down halves your time. The reward and penalty are still 4 points for success and a loss of 2 for failure."],
     ["Record the result","When the attempt ends, agree whether the player did it. Tap Success or swipe right if they did. Tap Failed or swipe left if they didn’t.","The clock doesn’t score the turn. The game updates the score when you choose the result."],
     ["Pass it on","Hand the phone to the next named player. Everyone gets the same number of turns in a fixed game. The highest score wins and tied leaders share the win.","Playing solo? Try to beat your own score. In Endless, use Home to finish."]
+  ],
+  improv:[
+    ["Take turns in order","Enter names in seating order. Select your games and choose family friendly or adult prompts.","There are no scores. Everyone can pass. Each new turn has a different lead player."],
+    ["Check the roles","Pass the phone to the named player. The screen assigns partners. The reporter keeps the answer hidden in Press Conference.","For guessing games, only the player giving clues should see the phone."],
+    ["Take the stage","Tap Ready for a three-second countdown. Play the scene for 30 seconds, or 60 for a paired scene.","In Switch It Up, follow a new style every ten seconds. New challenge keeps the same lead. Pass and Completed rotate players."]
   ],
   swipe:[
     ["You make the rules, we bring the cards","Imagine pulling a card from a shuffled box. You decide how to play in person.","All regular categories and difficulties are mixed together. Only add 18+ cards if everyone is an adult."],
@@ -6008,6 +9919,7 @@ function showBrief(mode,start,options){
   const count=setupDraft?.mode===mode?setupDraft.count:players.length;
   const turns=setupDraft?.mode===mode?setupDraft.rounds:beatRounds;
   const lines={
+    improv:["Pass the phone to the named player. Check who else is performing.","Keep secret answers private. Tap Ready to reveal the scene after three seconds.","No scores. Completed or Pass moves on. New challenge gives you another card."],
     classic:[
       "Pick a difficulty and read the card aloud. Everyone bids how many different answers they can give.",
       "Enter the highest bid and bidder. Someone else taps once per correct answer before time runs out.",
@@ -6029,7 +9941,7 @@ function showBrief(mode,start,options){
   box.id="gameBrief";
   box.setAttribute("aria-labelledby","briefTitle");
   box.innerHTML=`<small>HOW TO PLAY</small><h2 id="briefTitle">${partyModes.find(m=>m[0]===mode)[1]}</h2>
-    ${mode==="swipe"?"":'<p>'+facts+(mode==="challenge"?(turns?" · "+turns+" turns each":" · Endless"):"")+'</p>'}
+    ${mode==="improv"?(setupDraft.adult?"<p>Includes 18+ prompts</p>":""):mode==="swipe"?"":'<p>'+facts+(mode==="challenge"?(turns?" · "+turns+" turns each":" · Endless"):"")+'</p>'}
     <ol>${lines.map(line=>"<li>"+line+"</li>").join("")}</ol>
     ${mode==="swipe"?'<label class="box-adult"><input type="checkbox" id="boxAdult"> Include 18+ cards · Adults only</label>':""}
     <p>Need help? You can always tap <strong>Show tutorial</strong> at the bottom of your turn.</p>
@@ -6172,6 +10084,7 @@ function installSetup(){
   screen.innerHTML=setupMarkup();
   bindClick("classicGuide",()=>openRules(setupRun.mode,"review"));
   installSetupButtons();
+  installImprov();
 }
 function enterSetup(mode,editCount=0){
   setupRun={mode,active:false};
@@ -6196,10 +10109,13 @@ function setupSteps(page){
   if(page!=="screenClassicStart"||!setupDraft)return [];
   const {mode,page:index}=setupDraft;
   const beat=mode==="challenge";
+  if(mode==="improv"&&index===2)return [
+    ["stageSetup","Set the scene","Play all games or pick your favourites. Only include 18+ if everyone is an adult."],
+    ["startActs","Start the show","Tap Start Improv. Pass the phone to the named player."]];
   const steps=[
     [["classicCountBox","Who’s playing?",beat?"Choose Solo or count each person or team once.":"Count each person or team once."],
      ["cpToNames","Add names","Continue with the number shown."]],
-    [["cpRoster","Who goes first?",beat?"Tap each name to edit it. Choose how many turns each player gets below the names, or pick Endless.":"Enter names going left around the group. Keep the numbered names if you like."],["cpToChoice","Choose your game","Your names stay in this order."]],
+    [["cpRoster","Who goes first?",mode==="improv"?"Enter each name in turn order. The game pairs players automatically.":beat?"Tap each name to edit it. Choose how many turns each player gets below the names, or pick Endless.":"Enter names going left around the group. Keep the numbered names if you like."],["cpToChoice","Choose your game","Your names stay in this order."]],
     [["cpPresets","Choose one","Both Standard buttons take you to a quick rules recap. Customise lets you pick categories first."]],
     [["cpTools","Build your deck","Add all includes every visible pack. Show 18+ packs only for an adult group."+" Extreme adds harder cards."],["cpRegular","Pick your favourites","Tap one or more tiles, then "+("Next.")]],
     [...(beat?[["cpClock","Choose the timer","Pick the usual length of each turn."],["cpModifiers","Special cards","These change a normal bet. Choose how often they appear."]]:[["cpTime","Set the clock","Pick the usual number of seconds per bid."],["cpGoal","How long?","Choose a winning score, or Endless to finish from Home."],["cpChance","Modifiers","Choose how often a bid gets a twist. 100% means every normal card."]]),
@@ -6328,7 +10244,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 3.9.0. Activate five times for themes">BET ON IT! · v3.9.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.0.0. Activate five times for themes">BET ON IT! · v4.0.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -6846,20 +10762,18 @@ function categoryKey(card) {
 }
 
 // Special cards modify one reveal. Keep base timer settings intact.
-const performanceRules={
-  sing:"Sing each answer to a tune you make up. Spoken answers don’t count.",
-  clap:"Clap twice before each answer. Only answers after two claps count.",
-  news:"Start each answer with “Breaking news!” Only answers with the intro count."
-};
 const specialCards = [
   {id:"fast",name:"⚡ HALF TIME",rule:"You get half the normal time. Check the clock before bidding."},
   {id:"double",name:"×2 DOUBLE DOWN",rule:"Meet your bid to double the card’s points. Miss it and lose the usual amount."},
-  {id:"sing",name:"♫ SING IT",rule:performanceRules.sing},
+  {id:"extra",name:"TIME BONUS",rule:"You get ten extra seconds. Bid with the longer clock in mind."},
   {id:"team",name:"★ TAG TEAM",group:true,rule:"The highest bidder picks a helper. Take turns answering. Only the bidder scores."},
-  {id:"clap",name:"CLAP TWICE",rule:performanceRules.clap},
+  {id:"risk",name:"DOUBLE OR NOTHING",rule:"Double the reward or double the loss. The five-extra bonus stays at one point."},
   {id:"lock",name:"ONE SHOT",rule:"Everyone bids once. Highest bid plays. First bid wins a tie. Miss and score zero."},
   {id:"ban",name:"FORBIDDEN WORD",group:true,rule:"After bidding, the group bans one word. Say it and score zero."},
-  {id:"news",name:"BREAKING NEWS",rule:performanceRules.news}
+  {id:"sudden",name:"SUDDEN DEATH",rule:"An invalid or repeated answer ends the attempt. Tap Mistake to stop and lose the bid."},
+  {id:"blind",name:"BLIND BID",rule:"Bid using only the theme and difficulty. The topic appears when the bid is locked."},
+  {id:"steal",group:true,name:"STEAL",rule:"If the bidder misses, the next player can try the same target. They earn the card points on a hit and lose nothing on a miss."},
+  {id:"duel",group:true,name:"HEAD TO HEAD",rule:"The highest bidder plays first, then the next player tries the same card. Most answers wins the card points. Ties score zero."}
 ];
 let classicChance = 25;
 let classicSpecial = null;
@@ -6870,12 +10784,12 @@ let specialNote = "";
 
 function rollSpecial(swipe) {
   if (swipe || Math.random()*100 >= classicChance) return null;
-  const pool=specialCards.filter(s=>players.length>1||!s.group);
+  const pool=specialCards.filter(s=>(players.length>1||!s.group)&&(automaticClassic()||!["steal","duel","blind"].includes(s.id)));
   return pool[Math.floor(Math.random()*pool.length)];
 }
 
 function roundSeconds(base, special) {
-  return special?.id === "fast" ? Math.ceil(base/2) : base;
+  return special?.id === "fast" ? Math.ceil(base/2) : special?.id==="extra"?base+10:base;
 }
 
 function specialBanner(s) {
@@ -7079,6 +10993,7 @@ function resetRoundState() {
   cancelCallout();
   promisedAnswers=0;
   specialBidPending=false;
+  contest=null;
   classicSpecial=null;
   specialTarget=0;
   specialNote="";
@@ -7212,8 +11127,8 @@ function dealCard() {
         card.icon+" "+card.theme.toUpperCase() + " · " +
         card.difficulty.toUpperCase()
       );
-      setText("categoryDisplay", card.category);
-      setText("cardInstruction",explain(card));
+      setText("categoryDisplay",classicSpecial?.id==="blind"?"Topic hidden":card.category);
+      setText("cardInstruction",classicSpecial?.id==="blind"?"Bid on the theme above.":explain(card));
       colourCard("activeCard",card);
       setText("cardHint", "");
 
@@ -7246,7 +11161,7 @@ function skipCategory() {
     return;
   }
 
-  if (specialBidPending) {
+  if (specialBidPending||contest) {
     showToast("A BID HAS BEEN PLACED — FINISH THIS ROUND FIRST");
     return;
   }
@@ -7321,6 +11236,7 @@ function startPlayerSelection() {
 }
 
 function startChallenge(playerIndex) {
+  if(classicSpecial?.id==="blind")setText("categoryDisplay",currentCard.category);
   selectedPlayerIndex = playerIndex;
   challengeActive = true;
    getElement("screenPlay")
@@ -7340,7 +11256,7 @@ function startChallenge(playerIndex) {
   }
 
   setText("challengePlayerName", challenger.name.toUpperCase());
-  setText("challengeInstruction",promisedAnswers?"TARGET · "+bidTerms(promisedAnswers):"TAKE ON THE CATEGORY!");
+  setText("challengeInstruction",classicSpecial?.id==="duel"?(contest?specialNote:"Set the score to beat"):promisedAnswers?"TARGET · "+bidTerms(promisedAnswers):"TAKE ON THE CATEGORY!");
   let live=getElement("liveSpecial");
   if (!live) {
     live=document.createElement("div");
@@ -8486,7 +12402,7 @@ function bindModeSelection() {
 
       playSound("select");
 
-      chooseMode(mode==="classic"||mode==="swipe"?mode:"challenge");
+      chooseMode(partyModes.some(([id])=>id===mode)?mode:"challenge");
     });
 
     button.dataset.gameBound = "true";
@@ -8498,6 +12414,7 @@ function bindModeSelection() {
    ========================================================= */
 
 function stopAllTimers() {
+  if(performanceRun)endImprov();
   cancelReady();
   cancelCallout();
   stopClassicTimer();
@@ -8639,9 +12556,9 @@ function initialiseGame() {
     " themes."
   );
 
-  if (TOTAL_CATEGORY_CARDS !== 1200) {
+  if (TOTAL_CATEGORY_CARDS !== 1299) {
     console.warn(
-      "Category library check: expected 1200 cards, found " +
+      "Category library check: expected 1299 cards, found " +
       TOTAL_CATEGORY_CARDS
     );
   }
