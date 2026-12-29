@@ -1,4 +1,4 @@
-# Bet On It! · v4.1.0
+# Bet On It! · v4.2.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 

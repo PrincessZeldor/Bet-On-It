@@ -6553,8 +6553,8 @@ function templateFor(mode,level,all){
 function personalised(mode,level,judge,hot=false){
  const all=judge===-1;
  const c=templateFor(mode,level,all);
- const subject=all?"Everyone":mode==="swipe"?["the person on your left","the person on your right"][friends.position++%2]:players[judge].name;
- const rule=all?"Count an answer only if everyone agrees.":subject+" decides which answers count.";
+ const subject=all?"Everyone":mode==="swipe"?["the person on your left","the person on your right"][friends.position++%2]:seatName(judge);
+ const rule=all?"Count an answer only if everyone agrees.":"Judge · "+subject+" decides which answers count.";
  return {category:c.text.replace(/@/g,()=>subject),template:c.text,personal:true,judge,subject,rule,hot,
    theme:hot?"Hot Seat":all?"Everyone Knows":"It’s Personal!",difficulty:level,icon:all?"★":"♛",colour:"#ffacd9",adult:c.adult};
 }
@@ -6586,8 +6586,8 @@ function quickPack(){
 }
 function castScene(c,i,partner){
  if(!c.personal)return c;
- const target=pairedActs.includes(c.type)?partner:players[pickSubject(i)].name;
- return {...c,template:c.title,title:c.title.replace(/[@#]/g,k=>k==="@"?target:players[i].name)};
+ const target=pairedActs.includes(c.type)?partner:seatName(pickSubject(i));
+ return {...c,template:c.title,title:c.title.replace(/[@#]/g,k=>k==="@"?target:seatName(i))};
 }
 function showJudge(card){
  announce(card.theme,card.subject,card.rule+(card.judge<0?" Everyone may bid.":" The judge sits out bidding."),"Let’s play");
@@ -6616,6 +6616,135 @@ body #screenPlay #classicCardPicker.hot-seat button{min-height:58px;height:auto;
 #skipPersonalBeat,#cpPersonal{width:100%;margin:8px auto}
 @media(prefers-reduced-motion:no-preference){body.pixel-party [data-personal=yes] :is(#actType,#categoryBadge,#ccCounter,#swipeCardTheme):before{content:"♥ ";display:inline-block;animation:heartPop .65s ease-in-out 3 alternate}
 @keyframes heartPop{to{transform:translateY(-4px) scale(1.2)}}}`;
+
+"use strict";
+// Each type has a public handover and a separate live prompt.
+const formats={
+ "Forbidden Words":["Gives clues","Guesses","Give clues until someone guesses the secret answer. Don’t say any part of it or any word in red.","Give clues without saying the answer, any part of it, or the red words. If you slip, tap Pass."],
+ "Tiny clues":["Gives clues","Guesses","Use words with one beat, like “big” or “red”. No gestures or parts of the answer.","Use one syllable per word. No gestures or parts of the answer. Longer word? Tap Pass."],
+ "Silent scenes":["Mimes","Guesses","Act without talking, making noises or using props. They need to guess both parts.","Mime the action and the twist. Both guesses can be close. Stay silent and use no props."],
+ "Sound check":["Makes sounds","Guesses","Make noises so the others can guess what’s happening. No words or gestures.","Sounds only. No words or gestures. A close guess about who or what and what happens counts."],
+ "Who Am I?":["Imitates","Guesses who","Copy someone in the room. Let the others guess who. Keep the name secret.","Copy their voice or habits. No names or clues about looks."],
+ "Press Conference":["Reporter","Guest","Ask questions that hint at the secret. The guest answers and guesses their identity and what happened.","Ask questions without saying the secret. The guest answers in character and guesses both parts."],
+ "Breaking News":["Newsreader","","Pretend you’re live on TV. Announce the headline, invent what a witness saw, then sign off. You play both parts.","1. Read the headline like a TV reporter.\n2. Switch voices. Say what a witness saw.\n3. Finish with “Back to you!”"],
+ "Sound Effects":["Actor","Makes noises","The actor starts the scene. The other player makes every sound. Act out what you hear.","Act out the scene. Make a noise for each action. Let each new noise change what happens."],
+ "Questions Only":["Asks first","Replies next","Have a conversation using only questions. If you slip, just keep going.","Take turns. Reply to every question with another question."],
+ "One Word at a Time":["First word","Second word","Tell one story together. Take turns saying just one word each. Keep going until time runs out.","Take turns adding one word to the story until time runs out."],
+ "Switch It Up":["Starts scene","Joins in","Act out one scene together. Every 10 seconds, both of you switch to the style on screen.","Keep the same story. Both players follow each new style."],
+ "Starring You":["Starts scene","Co-star","Read your parts aloud after the countdown. Play the two characters together.","Read your parts aloud, then act out what happens next."],
+ "After Dark":["Starts scene","Co-star","Read your parts and play the scene together. Fictional adults only. Words only, no contact.","Play your parts with words only. No contact. Either player can pass."],
+ "Impressions":["Performer","","Copy how a friend talks or moves. Be kind. They can tell you how close you got.","Copy their voice or habits. Let them say how close you got."],
+ "The Life of…":["Narrator","","Invent a story about a friend. Tell it like a TV presenter.","Make up details as you go. Tell it like it’s happening right now."],
+ "The Roast":["Speaker","","Check your friend is happy to be teased. Make up the story. End with a compliment.","Ask first. If they agree, keep it fictional and finish with a compliment. Otherwise pass."],
+ "Sing It":["Singer","","Turn the topic into a short song. Make up your own words and tune.","Make up a short song about this. Use your own tune and words."],
+ "Act It Out":["Performer","","Follow the actions on the next card in order. Finish when you’ve done them all.",""],
+ "Sell it":["Salesperson","","Pretend you’re selling a silly product on TV. Invent a brand name and a reason to buy it.","Give it a brand name and one ridiculous benefit. Try to sell it to the room."],
+ "Scenes from a Hat":["Performer","","Imagine the situation on the next card. Say one funny line or act out a short scene.","Give one example in character or act it out. Use made-up people."]
+};
+const interviewOpeners={
+ "An astronaut who took a chicken into space":"Did the clucking bother you during lift-off?",
+ "A mayor who outlawed Mondays":"How do voters feel about going straight from Sunday to Tuesday?",
+ "A chef who set fire to an ice cube":"How did something from your freezer set off the kitchen smoke alarm?",
+ "A goalkeeper who fell asleep during a penalty":"Did the referee’s whistle wake you before the ball hit the net?",
+ "A magician who made the audience disappear":"After your trick, why was there nobody left to clap?",
+ "A singer who lost their voice on stage":"Why did the crowd have to finish your last song?",
+ "A dentist who only treats sharks":"How do you check so many rows of teeth underwater?",
+ "A billionaire who bought the wrong planet":"Can you get your billions back if you ordered Mars but received Venus?"
+};
+const newsLeads={
+ "Pigeons have closed central London":"“The birds have taken over Trafalgar Square…”",
+ "Gravity stops for five minutes":"“We’re live above the city, and so is my desk…”",
+ "A supermarket bans all customers":"“The shelves are full but the doors are locked…”",
+ "A dog wins a baking contest":"“The winner has just eaten the trophy…”",
+ "A town elects a traffic cone as mayor":"“The new mayor has made a very short speech…”",
+ "An escaped penguin joins a football match":"“The referee has just booked a penguin…”",
+ "A lift refuses to stop at normal floors":"“We pressed three and arrived at the beach…”",
+ "Squirrels have taken over the bank":"“Customers can now withdraw only nuts…”"
+};
+const cueMeaning={"Slow motion":"Move and talk very slowly","Horror film":"Act terrified","Sports commentary":"Describe every move like a match","Whisper":"Speak as quietly as you can","Soap opera":"Gasp and make everything dramatic","Sing your lines":"Make up a tune as you speak","Silent film":"Use gestures instead of words","Breaking news":"Report the scene live","Rewind":"Act the last few seconds backwards"};
+function seatName(i){
+ const name=players[i].name;
+ return players.some((p,j)=>j!==i&&p.name.trim().toLowerCase()===name.trim().toLowerCase())?name+" · Seat "+(i+1):name;
+}
+function actGuide(r,live){
+ const c=r.card,t=c.type,[lead,other,ready,action]=formats[t];
+ const a=r.lead,b=r.partner,press=t==="Press Conference";
+ const paired=pairedActs.includes(t),guess=c.secret&&!press;
+ const second=paired?b:guess?(players.length===2?b:"Everyone else"):"";
+ const label=paired||players.length===2?other:t==="Who Am I?"?"Guess who":"Guessers";
+ let prompt=c.title,rule=live?action:ready,tip="",bans=[];
+ let heading=c.secret?"Secret answer":t==="Breaking News"?"Headline":t==="One Word at a Time"?"Story topic":t==="Sell it"?"Your product":t==="Act It Out"?"Your task":"Your prompt";
+ if(!live){
+  if(t==="Tiny clues")tip="For “dog”, try “It barks and has four legs.”";
+  if(t==="Questions Only")tip="“Where are we?” → “Didn’t you bring a map?”";
+  if(t==="One Word at a Time")tip=a+" “We” → "+b+" “found” → "+a+" “a”";
+  if(t==="Breaking News")rule=a+", you play both the newsreader and a witness. "+action;
+  if(t==="Sound Effects")rule=a+", act out the scene. "+b+", make all the noises. "+a+", react to what you hear.";
+  if(t==="Sound Effects")tip=a+" opens a door. "+b+" makes it creak.";
+  if(t==="Forbidden Words")tip="If the answer is “cat” and “meow” is banned, try “This pet purrs.”";
+  if(tip)tip="Example · "+tip;
+  if(press)rule=a+", ask questions that hint at the secret without saying it.\n"+b+", answer in character, then guess who you are and what you did.";
+ }else if(press){
+  heading="Guest’s secret · Don’t read aloud";
+  tip="Ask first · “"+interviewOpeners[c.title]+"”";
+  rule=a+", ask questions that give clues.\n"+b+", answer as the guest and guess who you are and what happened.";
+ }else if(t==="Forbidden Words"){
+  bans=c.task.match(/^Do not say (.+?)\./)[1].split(/,\s*/);
+ }else if(t==="Breaking News"){
+  tip="Try starting with "+newsLeads[c.title];
+ }else if(t==="Act It Out"){
+  rule=c.task;
+  if(c.title==="ANIMAL NOISES")rule="Name an animal, then make its sound. Do this with five different animals.";
+  if(c.title==="NO REPEATS")rule="Count from 1 to 20. Clap instead of saying 3, 6, 9, 12, 15 or 18.";
+  if(c.title==="REMOTE CONTROL")rule="Mime a goal. Let the group call “rewind” then “slow motion”. Replay it both ways without talking.";
+ }else if(t==="Sound Effects"){
+  rule=a+", act it out and react to the noises. "+b+", make every sound.";
+ }else if(t==="One Word at a Time"||t==="Questions Only"){
+  rule=a+" starts. "+rule;
+ }
+ return {lead,second,label,rule,tip,bans,heading:live?heading:"How to play",prompt:live?prompt:"",
+  privacy:!c.secret?"":press?b+", look away. Only "+a+" sees the screen.":"Only "+a+" may look at the screen.",
+  guessed:guess||press};
+}
+function paintDirections(r,live){
+ const d=actGuide(r,live),panel=getElement("actPanel");
+ panel.dataset.phase=live?"live":"ready";
+ setText("actType",r.card.type);
+ setText("actHand",live?"":"Pass the phone to "+r.lead);
+ setText("actName",r.lead);
+ setText("actLead",d.lead);
+ setText("actRoles",d.second);
+ setText("actPartner",d.label);
+ getElement("actSecond").hidden=!d.second;
+ setText("actPrivate",d.privacy);
+ setText("actLabel",d.heading);
+ setText("actTitle",d.prompt);
+ setText("actRule",d.rule);
+ setText("actTask",d.tip);
+ const list=getElement("actBanList");
+ list.innerHTML="";
+ getElement("actBans").hidden=!d.bans.length;
+ d.bans.forEach(word=>{
+   const chip=document.createElement("span");
+   chip.textContent=word;list.appendChild(chip);
+ });
+ setText("actGo",live?(d.guessed?"Guessed!":"Done")+" · Next is "+r.next:"Ready · Start in 3");
+ setText("actNew","New card for "+r.lead);
+ setText("actPass","Pass to "+r.next);
+ panel.dataset.secret=r.card.secret?"yes":"no";
+}
+function countingSeat(i){
+ const host=(roundNum-1)%players.length;
+ if(currentCard?.judge>=0)return currentCard.judge;
+ const options=players.map((_,offset)=>(host+offset)%players.length).filter(j=>j!==i);
+ return options.find(j=>classicSpecial?.id!=="team"||classicSpecial.helper!==j)??options[0]??i;
+}
+function countingTip(i){
+ if(players.length===1)return "Count your answers. ";
+ const who=seatName(countingSeat(i));
+ if(currentCard?.judge>=0)return who+" judges and counts. ";
+ return (currentCard?.judge===-1?"Everyone judges. ":"")+who+" counts. ";
+}
 
 "use strict";
 IMPROV_CARDS.push(...personalActs);
@@ -6651,9 +6780,20 @@ function installImprov(){
   scene.id="screenImprov";scene.classList.add("screen");
   scene.innerHTML=`<header class="bo-nav"><button id="actHome">Home</button><strong>Improv</strong><button id="actPause">Pause</button></header>
    <article id="actPanel" class="setup-surface">
-    <small id="actType"></small><h2 id="actName"></h2><p id="actRoles"></p>
-    <div id="actPrompt"><p id="actRule"></p><h2 id="actTitle"></h2><p id="actTask"></p></div>
-    <div id="actStyle" role="status"></div><strong id="actTime" role="timer"></strong>
+    <header class="act-top"><h2 id="actType"></h2><strong id="actTime" role="timer"></strong></header>
+    <div class="act-track"><i id="actBar"></i></div>
+    <div id="actHand"></div>
+    <div class="act-people">
+      <div><small id="actLead"></small><strong id="actName"></strong></div>
+      <div id="actSecond"><small id="actPartner"></small><strong id="actRoles"></strong></div>
+    </div>
+    <div id="actPrivate"></div>
+    <section id="actPrompt">
+      <small id="actLabel"></small><h2 id="actTitle"></h2>
+      <div id="actBans" hidden><strong>Do not say</strong><div id="actBanList"></div></div>
+      <p id="actRule"></p><p id="actTask"></p>
+      <div id="actStyle" role="status"></div>
+    </section>
     <button class="primary-btn" id="actGo"></button>
     <div class="cp-row"><button id="actNew">New challenge</button><button id="actPass">Pass</button></div>
    </article>
@@ -6681,7 +6821,7 @@ function installImprov(){
     const r=performanceRun;
     if(!r||r.paused)return;
     if(r.phase==="ready"){
-      clearStep();r.phase="count";r.start=Date.now()+3000;
+      clearStep();r.phase="count";getElement("actPanel").dataset.phase="count";window.scrollTo(0,0);r.start=Date.now()+3000;
       paintActClock();r.timer=setInterval(paintActClock,100);
     }else if(r.phase==="play"||r.phase==="done")nextAct(true);
   });
@@ -6699,15 +6839,16 @@ function startImprov(d){
 }
 function endImprov(){
   clearInterval(performanceRun?.timer);performanceRun=null;
+  for(const id of ["actTitle","actTask","actRule","actBanList","actPrivate"])setText(id,"");
 }
 function pauseAct(){
   const r=performanceRun;if(!r||r.paused)return;
-  r.paused=true;r.pauseAt=Date.now();refreshMusic();getElement("actExit").showModal();
+  r.paused=true;getElement("actPanel").dataset.paused="yes";r.pauseAt=Date.now();refreshMusic();getElement("actExit").showModal();
 }
 function resumeAct(){
   const r=performanceRun;if(!r||!r.paused)return;
   if(r.start)r.start+=Date.now()-r.pauseAt;
-  r.paused=false;getElement("actExit").close();refreshMusic();focusLesson();
+  r.paused=false;getElement("actPanel").dataset.paused="no";getElement("actExit").close();refreshMusic();focusLesson();
 }
 function nextAct(advance){
   const r=performanceRun;if(!r||r.paused)return;
@@ -6724,19 +6865,18 @@ function nextAct(advance){
     if(bag.length>1&&bag.at(-1)===r.card)bag.unshift(bag.pop());
   }
   const i=r.turn%players.length;
-  const partner=players[(i+1+Math.floor(r.turn/players.length)%(players.length-1))%players.length].name;
+  const partner=seatName((i+1+Math.floor(r.turn/players.length)%(players.length-1))%players.length);
+  r.lead=seatName(i);r.partner=partner;r.next=seatName((i+1)%players.length);
   const c=r.card=castScene(bag.pop(),i,partner);
+  getElement("actPanel").dataset.paused="no";
   getElement("actPanel").dataset.personal=c.personal?"yes":"no";
-  const press=type==="Press Conference";
   r.seconds=pairedActs.includes(type)?60:30;r.cues=shuffleArray(stylesOnCue);r.phase="ready";
-  setText("actType","Pass the phone to");
-  setText("actName",players[i].name);
-  setText("actRoles",press?"You report. "+partner+" is the guest and must look away.":pairedActs.includes(type)?"Your partner · "+partner:c.secret?"Keep the answer hidden from the group.":"The room is your audience.");
-  if(type==="Starring You"||type==="After Dark")setText("actRoles",players[i].name+" and "+partner+" · Read your parts together when the card appears.");
-  setText("actTitle",type);setText("actRule",c.instruction);setText("actTask","");
-  setText("actStyle","");setText("actTime",r.seconds+" sec");setText("actGo","Ready · Count me in");
+  r.cueIndex=-1;
+  setText("actStyle","");setText("actTime",r.seconds+"s");
+  getElement("actBar").style.width="100%";
+  paintDirections(r,false);
   setButtonDisabled("actGo",false);
-  startLesson(r.turn,i);teach("act","actPanel","Take the stage","Read the instructions. Ready starts a three-second countdown. New challenge keeps your turn. Pass hands over.");
+  startLesson(r.turn,i);teach("act","actPanel","Take the stage","Read your role. Ready starts a 3-second countdown. New card keeps your turn. Pass changes players.");
   refreshMusic();window.scrollTo(0,0);
 }
 function paintActClock(){
@@ -6746,28 +6886,30 @@ function paintActClock(){
   const n=Math.ceil((elapsed<0?-elapsed:r.seconds*1000-elapsed)/1000);
   if(elapsed<0){
     if(r.last!==n){
-      setButtonDisabled("actGo",true);setText("actTime",String(n));r.last=n;
+      setButtonDisabled("actGo",true);setText("actGo","Starting in "+n+"…");setText("actTime",String(n));r.last=n;
       if(activeSkin==="pixel")cueSound("ready"+n);else playSound("tick");
     }
     return;
   }
   if(r.phase==="count"){
     r.phase="play";r.last=null;
-    setText("actType",r.card.type);setText("actTitle",r.card.title);setText("actTask",r.card.task);
-    setText("actGo","Completed · Next player");setButtonDisabled("actGo",false);
+    paintDirections(r,true);setButtonDisabled("actGo",false);
     if(r.card.personal)cueSound("personal");else feedback("reveal","actTitle");refreshMusic();
-    teach("act","actPanel","Go for it","Follow the card. Tap Completed when you finish or Pass to move on.");
+    teach("act","actPanel",r.lead+"’s turn",actGuide(r,true).rule+" Tap the yellow button to finish.");
     if(lesson?.on)lesson.step.toggle.onclick();
   }
   if(n===r.last)return;
-  r.last=n;
+  r.last=n;getElement("actBar").style.width=Math.max(0,100*n/r.seconds)+"%";
   if(n<=0){
     clearInterval(r.timer);r.phase="done";
-    setText("actTime","Time’s up!");setText("actGo","Next player");setText("actStyle","");
+    getElement("actPanel").dataset.phase="done";setText("actTime","Time’s up");setText("actGo","Next · "+r.next);setText("actStyle","");
     playSound("tick");refreshMusic();return;
   }
-  if(r.card.type==="Switch It Up"&&(n===60||n%10===0)){
-    setText("actStyle",r.cues.pop());feedback("special","actStyle");
+  const cueIndex=Math.floor((r.seconds-n)/10);
+  if(r.card.type==="Switch It Up"&&r.cueIndex!==cueIndex){
+    r.cueIndex=cueIndex;
+    const cue=r.cues[cueIndex];
+    setText("actStyle",cue+" · "+cueMeaning[cue]);feedback("special","actStyle");
   }
   setText("actTime",n+"s");
   if(n<=10)finalTick(n,"actTime");
@@ -6779,13 +6921,44 @@ const stageCSS=`
 #actPanel{margin-top:16px;overflow-wrap:anywhere}
 #actExit{margin:auto;width:min(90vw,380px)}
 #actExit::backdrop{background:#090a25de}
-#actType,#actStyle{font:900 18px/1.3 Arial;color:#ffdd71;text-transform:uppercase;letter-spacing:.06em}
-#actPanel h2{font-size:clamp(23px,6.6vw,33px);line-height:1.15;margin:8px 0}
-#actPanel p{font:600 17px/1.35 Arial;margin:10px 0;text-transform:none}
-#actPanel p:empty{display:none}
-#actPrompt{padding:10px 12px;background:#100e30a6;border-radius:17px;margin:14px 0}
-#actTime{display:block;font-size:32px;margin:8px 0}
-#screenImprov button{border-radius:14px;border:1px solid #866baa;background:#28254d;color:white;padding:10px;font:800 16px/1.25 Arial;min-height:48px}
+#screenImprov #actPanel{margin:10px auto 0;padding:clamp(12px,3.6vw,18px);text-align:left;background:linear-gradient(150deg,#49244b,#171931 70%);font:500 16px/1.34 Arial,sans-serif}
+#actPanel [hidden],#actPanel :is(h2,p,div):empty{display:none!important}
+#actPanel .act-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:0}
+#actPanel #actType{margin:0;font:900 clamp(19px,5.3vw,24px)/1.15 Arial;color:#ffdf78;text-transform:uppercase;letter-spacing:.015em}
+#actTime{flex:none;font:800 20px/1.1 Arial;font-variant-numeric:tabular-nums;background:#070d27a6;color:white;padding:6px 9px;border-radius:10px}
+#actPanel[data-phase=count] #actTime,#actPanel[data-phase=done] #actTime{color:#ffe177;background:#401638}
+.act-track{height:5px;background:#ffffff29;border-radius:6px;overflow:hidden;margin:10px 0 12px}
+#actBar{display:block;height:100%;background:#ffdb70}
+#actHand{font:700 15px/1.3 Arial;color:white;margin:0 0 8px}
+.act-people{display:flex;gap:8px}
+.act-people>div{flex:1;min-width:0;border-left:4px solid #69eadb;padding:8px 10px;border-radius:6px 12px 12px 6px;background:#0b132e99}
+.act-people>div+div{border-color:#eab5ff}
+#actPanel small,#actBans>strong{display:block;font:800 12px/1.3 Arial;text-transform:uppercase;letter-spacing:.07em;color:#89f8e5;margin:0 0 3px}
+#actPanel #actPartner{color:#efc1ff}
+.act-people strong{display:block;font:800 clamp(18px,5vw,23px)/1.15 Arial;color:#fff}
+#actPrivate{margin-top:9px;padding:7px 9px;color:#ffe1a2;background:#33172f;border-radius:9px;font:700 15px/1.28 Arial}
+#actPrompt{background:#090e26d9;padding:13px;border-radius:14px;margin:10px 0;color:white}
+#actPanel #actLabel{color:#ffdc71}
+#actPanel #actTitle{margin:4px 0 8px;font:900 clamp(22px,6.1vw,30px)/1.13 Arial;letter-spacing:-.02em;color:#fff;text-transform:none;text-wrap:pretty}
+#actPanel :is(#actRule,#actTask){font:600 16px/1.35 Arial;text-transform:none;color:#f0f3ff;margin:4px 0 0;letter-spacing:0;text-align:left}
+#actPanel #actRule{white-space:pre-line}
+#actPanel #actTask{padding-top:8px;margin-top:9px;border-top:1px solid #ffffff38;color:#a9eee9;font-weight:500}
+#actPanel #actStyle{border-radius:9px;padding:9px;margin-top:10px;color:#201432;background:#ffdb63;font:800 17px/1.25 Arial}
+#actPanel #actBans>strong{color:#ffb9be}
+#actBans{padding:9px;background:#49192c;border-radius:10px;margin:9px 0}
+#actBanList{display:flex;gap:5px;flex-wrap:wrap}
+#actBanList span{font-weight:800;background:#7e233d;color:white;border:1px solid #ff879d;border-radius:8px;padding:4px 7px;line-height:1.15}
+#actPanel[data-secret=yes][data-paused=yes] #actPrompt{visibility:hidden}
+#screenImprov #actPanel .cp-row button{min-width:0;font-size:15px;padding:9px 6px}
+body.pixel-party #screenImprov #actPanel{background:#392c7e;box-shadow:0 5px #15102d}
+body.pixel-party #actPanel :is(.act-people>div,#actPrompt,#actBans,#actTime,#actStyle){border-radius:3px}
+body.pixel-party #actPanel #actType{font-family:var(--pp-font),monospace;font-weight:400;text-shadow:0 3px #1e133a}
+body #screenPlay #challengePanel .challenge-heading .eyebrow{display:block!important;color:#91f5e1;font:800 15px/1.25 Arial;text-transform:none;letter-spacing:0;overflow-wrap:anywhere}
+body #screenPlay #challengePanel #challengePlayerName::before{content:"Playing · ";font-size:.76em;color:#ffda70}
+body #screenPlay #activeCard[data-personal=yes] #cardInstruction{display:block!important}
+body #screenChallengeCards #ccCard[data-personal=yes] #ccRule{font-weight:800;color:#ffdf84}
+@media(max-height:680px){#screenImprov #actPanel{padding:10px}#actPrompt{margin:8px auto;padding:10px}.act-track{margin:7px 0}#actPanel #actTitle{font-size:22px}}
+#screenImprov button{overflow-wrap:anywhere;white-space:normal;border-radius:14px;border:1px solid #866baa;background:#28254d;color:white;padding:10px;font:800 16px/1.25 Arial;min-height:48px}
 #screenImprov #actGo,#actExit button{display:block;background:#ffc754;color:#15132f;width:100%;margin:10px auto}
 #actExit #actLeave{background:#812344;color:white}
 #screenImprov .cp-row,#actOptions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -7290,7 +7463,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v4.1.0</div>
+  <div class="party-version">BET ON IT! · v4.2.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -7316,7 +7489,10 @@ function partyLibrary(){
       const row=document.createElement("article"),title=document.createElement("small");
       title.textContent=(c.type||c.theme)+" · "+c.difficulty;
       title.style.color=LEVEL_COLOURS[c.difficulty];
-      row.append(title,c.type?c.title+" — "+c.instruction+" "+(c.task||""):c.category+" — "+explain(c));
+      if(Object.hasOwn(formats,c.type)){
+        const d=actGuide({card:c,lead:"Alex",partner:"Sam"},true);
+        row.append(title,c.title+" — "+d.rule+(d.bans.length?" Avoid · "+d.bans.join(", "):"")+(d.tip?" "+d.tip:""));
+      }else row.append(title,c.type?c.title+" — "+c.instruction+" "+(c.task||""):c.category+" — "+explain(c));
       row.appendChild(ratingPicker(c));
       list.appendChild(row);
       shown++;
@@ -7875,8 +8051,8 @@ function prepareCallout(index){
       <small id="judgeTip"></small>
       ${editable?'<button type="button" id="editBidPlayer">← Change player</button>':""}
     </div>`;
-  setText("bidName",players[index].name);
-  const judge=players.length===1?"Count your answers. ":classicHost()===players[index]?"Give the phone to another player to count. ":"Keep the phone to count. ";
+  setText("bidName",seatName(index));
+  const judge=countingTip(index);
   setText("judgeTip",(automaticClassic()?judge:"")+"Tap Bet On It to start the countdown.");
   const hint=bidMatchHint(index);
   setText("bidMatch",hint);
@@ -9285,7 +9461,7 @@ function offerTurn(){
   setText("ccRound",wildClassic?"Round "+roundNum:"Round "+round+(beatRounds?" / "+beatRounds:""));
   setText("passLabel",players.length===1?"Your turn":"Pass the phone to…");
   const p=players[t.i];
-  setText("passName",p.name);
+  setText("passName",seatName(t.i));
   getElement("passAvatar").src=p.avatar;
   const next=players[(t.i+1)%players.length];
   setText("passNext",wildClassic?"Pass to play a normal round":p.score+" pts"+(players.length>1&&(!beatRounds||challengeCardIndex+1<beatRounds*players.length)?" · Next up · "+next.name:""));
@@ -9329,7 +9505,7 @@ function showChallengeCard(){
   const t=beatTurn, c=t.card, player=players[t.i];
   challengeCurrentCard=c;
   challengeCardJudged=false;
-  setText("ccPlayer",player.name);
+  setText("ccPlayer",seatName(t.i));
   getElement("ccAvatar").src=player.avatar;
   setText("ccScore",player.score+" PTS");
   setText("ccCounter",t.wild?"WILD CHALLENGE":c.icon+" "+c.theme);
@@ -9337,9 +9513,9 @@ function showChallengeCard(){
   getElement("ccLevel").style.color=LEVEL_COLOURS[c.difficulty];
   setText("ccType",(t.double?"DOUBLE DOWN · ":"")+(t.wild?c.type:"NAME "+t.target));
   setText("ccTitle",c.title||c.category);
-  setText("ccRule",t.wild?c.instruction:t.twist||"Different answers only");
+  setText("ccRule",t.wild?c.instruction:t.twist||"Give different answers. Repeats don’t count.");
   getElement("skipPersonalBeat").hidden=!c.personal;
-  setText("ccTask",c.personal?"Different answers only":t.wild?c.task:explain(c));
+  setText("ccTask",c.personal?"Say "+t.target+" different answers before time runs out.":t.wild?c.task:explain(c));
   colourCard("ccCard",c);
   setText("ccFeedback",(wildClassic?"Success earns 3 points. A miss costs 1.":t.double?"Success earns 4 points. A miss costs 2.":"Success earns 2 points. A miss costs 1.")+" Swipe right for success or left for a miss.");
   const card=getElement("ccCard");
@@ -9942,8 +10118,7 @@ function teachBid(index,ready){
   step.ready=ready;
   const solo=players.length===1;
   step.title=ready?"Start the countdown":solo?"Choose a target":"Enter "+players[index].name+"’s bid";
-  const count=automaticClassic()?(solo?"Tap once for each answer. ":classicHost()===players[index]?
-    "Hand the phone to someone else to count. ":"Keep the phone to count. "):"Keep count aloud. ";
+  const count=automaticClassic()?countingTip(index):"Keep count aloud. ";
   step.tip=ready?count+"Tap Bet On It.": "Type how many answers "+(solo?"you promise.":"they promised.");
   if(!step.reading)paintSpot(step);
 }
@@ -9999,8 +10174,8 @@ const ruleBook={
   improv:[
     ["Take turns in order","Enter names in seating order. Select your games and choose family friendly or adult prompts.","There are no scores. Everyone can pass. Each new turn has a different lead player."],
     ["Play as friends","For Who Am I? hide the screen and let the group guess who you are copying. Check before teasing someone in The Roast.","Pass any scene. After Dark is for adults and uses words only."],
-    ["Check the roles","Pass the phone to the named player. The screen assigns partners. The reporter keeps the answer hidden in Press Conference.","For guessing games, only the player giving clues should see the phone."],
-    ["Take the stage","Tap Ready for a three-second countdown. Play the scene for 30 seconds, or 60 for a paired scene.","In Switch It Up, follow a new style every ten seconds. New challenge keeps the same lead. Pass and Completed rotate players."]
+    ["Check the roles","Pass the phone to the named player. The screen assigns partners. In Press Conference the reporter asks questions. The guest guesses who they are and what happened.","For guessing games, only the player giving clues should see the phone."],
+    ["Take the stage","Tap Ready for a three-second countdown. Play the scene for 30 seconds, or 60 for a paired scene.","In Switch It Up, follow a new style every ten seconds. New card keeps the same player. Pass or finish to hand over."]
   ],
   swipe:[
     ["You make the rules, we bring the cards","Imagine pulling a card from a shuffled box. You decide how to play in person.","All regular categories and difficulties are mixed together. Only add 18+ cards if everyone is an adult."],
@@ -10108,7 +10283,7 @@ function showBrief(mode,start,options){
   const count=setupDraft?.mode===mode?setupDraft.count:players.length;
   const turns=setupDraft?.mode===mode?setupDraft.rounds:beatRounds;
   const lines={
-    improv:["Pass the phone to the named player. Check who else is performing.","Keep secret answers private. Tap Ready to reveal the scene after three seconds.","No scores. Completed or Pass moves on. New challenge gives you another card."],
+    improv:["Pass the phone to the named player. Check who else is performing.","Keep secret answers private. Tap Ready to reveal the scene after three seconds.","No scores. No judge. Finish or pass to change players. New card keeps your turn."],
     classic:[
       "Pick a difficulty and read the card aloud. Everyone bids how many different answers they can give.",
       "Enter the highest bid and bidder. Someone else taps once per correct answer before time runs out.",
@@ -10434,7 +10609,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.1.0. Activate five times for themes">BET ON IT! · v4.1.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.2.0. Activate five times for themes">BET ON IT! · v4.2.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -10999,7 +11174,7 @@ function specialSetup(panel) {
       const b=document.createElement("button");
       b.type="button";
       b.className="primary-btn player-turn-btn";
-      b.textContent=p.name;
+      b.textContent=seatName(i);
       b.addEventListener("click",()=>done(i));
       getElement("specialChoices").appendChild(b);
     });
@@ -11045,7 +11220,8 @@ function specialSetup(panel) {
     pick("Bid aloud. Who bid highest?",-1,i=>{
       if(s.id==="team") {
         pick(players[i].name+", choose your helper",i,j=>{
-          specialNote="Helper · "+players[j].name+" · Alternate answers";
+          classicSpecial={...s,helper:j};
+          specialNote="Helper · "+seatName(j)+" · Alternate answers";
           prepareCallout(i);
         });
       } else if(s.id==="ban") {
@@ -11441,7 +11617,7 @@ function startPlayerSelection() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "primary-btn player-turn-btn";
-    button.textContent = player.name;
+    button.textContent = seatName(index);
 
     button.addEventListener("click", () => {
       if (selectedPlayerIndex !== -1 || challengeActive) return;
@@ -11476,7 +11652,11 @@ function startChallenge(playerIndex) {
     return;
   }
 
-  setText("challengePlayerName", challenger.name.toUpperCase());
+  setText("challengePlayerName",seatName(playerIndex));
+  const counter=countingSeat(playerIndex);
+  const guide=getElement("challengePanel").querySelector?.(".challenge-heading .eyebrow");
+  if(guide)guide.textContent=players.length===1?"Your turn":(currentCard?.judge===-1?"Everyone judges · ":"")+(currentCard?.judge>=0?"Judge and counter · ":"Counting · ")+seatName(counter);
+  
   setText("challengeInstruction",classicSpecial?.id==="duel"?(contest?specialNote:"Set the score to beat"):promisedAnswers?"TARGET · "+bidTerms(promisedAnswers):"TAKE ON THE CATEGORY!");
   let live=getElement("liveSpecial");
   if (!live) {
