@@ -1,6 +1,7 @@
 "use strict";
 const pixelSheets=["assets/menu.webp","assets/choose.webp","assets/winners.webp"];
 const pixelCSS="/* sprite(sheet,x,y,width,height) is compiled to responsive background coordinates. */\n@font-face{font-family:BlockParty;src:url(data:font/woff;base64,d09GRgABAAAAAAhkAAoAAAAAU1AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRWRF+WNtYXAAAAG4AAAAVQAAAG4BrAI7Z2x5ZgAAAmwAAASiAABNbO8ExXZoZWFkAAAA9AAAADYAAAA2MJcJbmhoZWEAAAEsAAAAIAAAACQG2ALjaG10eAAAAZQAAAAkAAAAsnReBzhsb2NhAAACEAAAAFwAAABcx2zcOW1heHAAAAFMAAAAGAAAACAAdAEabmFtZQAABxAAAACYAAABCHF75Phwb3N0AAAHqAAAALoAAAHUb+deMwABAAAAAQAAj0soA18PPPUAAwRMAAAAAOdYYjUAAAAA51hiNQAsAAACpAPAAAAAAwACAAAAAAAAeJxjYGRgYGH7v4uBgekCgw6DDtMSBqAICtABAF0aA8J4nGNgZGBg0GWUYHBjAAEmBjQAAA3cAJB4nGNgZprNOIGBlYGFgTBgRObYAwGQUmCIYmH7v4uBgYWNwQ1NvQIDAwDW6gTlAAB4nGP8wsDAGMfAwHSBQQcfZvyAX54UTIxZjALYxRh0AAgJKel4nGNgYGBiYGBgBmIRIMkIplkYooC0ABCCxBUZtBn0GSwZrBjsGaL+/weKKABFdBkMwCKOIJH/f4H4zf9P/1/8Pwg0QwCsGwEYGdQYNIF6tAAFIhHdAAAAAAAAAAAAASICJgLcA/4EugVwBm4HrghlCUcKgws0DK4OFQ83EBERWBJ4EzQT5RUlFmIX6hkpGjYa8xwVHMwdiB5EHzcf8yDTIYciiyNrJAskzCVSJX8mMCZtJrZ4nO1cO2gUQRj+JgcmmECKEFMomuAjix4qLBpBUFHQwsLCwsLCgIUHFhYWCgoGLAxYWFh4YMBCwcLCwsIDCwUFCwsLCwMWFgoWFhYWHkhON/fY9+zOvzuv1QzMzC23e3v3/9///Y+ZPexFHRh6VHuFGoYxinFMYAobsQVbMYtd2AMXcziIwziGEziJUziNMziLcziPC7iIS7iMK7iGG7iJW7iNO7iLe7iPB3iIx3iCp3iG53iBl4C7z52c8fp2ZfMMp8v5nHqLjbRWFsuPQ1fTO+HaNmt2GkGfNtmwUymGPNyo1as0fAyNrLQjna7XRSnXdrt+HGyWgoNMfc9K6emfvxTTX2CXAm1gl5p0AK28LctuzPB/KbuUzvlmbTSCIWP2Kuf8OtePhu0yrvt+T7HdWK+A3OXwHlnuXA60UNaViU3cSbd/negsx7eJMJjDmrmjOV/I1f1+bT7yNd7iHd7jAz5WKc+hzVbkP/mjdpzxWo/n2Rvb42Fu3BTNMf2+LBAOd5bTL1YnbOxQYu2Z0nd95qbPZbWzxBxPyEFv+N622RIYrFBaQokWM3bSC8d1mvU+BUO0+xRj7CZzgtGHheMd+2Or0+gOPg4GWOsfB2dErguBLHSPKjB1FSoX6V0oExJo6gSMo0Ys+xM+4wu+4Tt+4Cd+4Tf+sBob1hGj9SzWVfY6QJebOWuK6TwicIpMA6QyZ5U+0ifL2YPXcMgKzBf0bmXndMzKnaV4P4Exku2G0cuaodFpksaKoXqt4iyeiS9F42ejFWerVgq3SceQ1CqonFViTpO6OqivooYDxrxYlwfyPAElj6JEWnp4wvE8RzsxBvF7ODfj+KDY9G8xRrzp9ULmqgJymEhC9l9R1uLiR3GmT63i8SsDHJ2m6yPsZ4L3/OiDvw6nbb+CJLnPkL29nFo4GyOWUjzLSa3JqJOwsdppVWJ12mxFDF+l1S5D+IszAj8mpFXGTM8+4yQr7t0oMbc+9v8g77gVdbZ+bZmNsnE2waZ68WP2SmAUqepqxaaznxiztkIrRwNE++xasI6sKieyEO95zeZV1Lw8Js7QPHvRyfTkNZIIOydXUpcVkLppzPkN2K0FfeRMwJa4gJtJ6PLz5qChbZU9novTjrn1lKxV9t7uiJbIS94GOHWCX1u7Ea+aWZH3WViJtXU3I0+PiT0yBXYzRjbYhfrgfXXCtu3ZDKr0Cc9mBNroHYfP0F5Dtq0+TJc7uT5sh9wVP6dRPFpM2k2ZXb95M7vOoaLADyUsSmi/b9qgTJtcLVtmXVQWFLEujuWYfQpKyb4LWXGeHN2UituEdBbzVhpjMntWz4plTvmrZ5YkSpV5WlDt58iwpXb5a43lPTr5sojPUqDj1Cgw/iRvVf6pBJtW9YevJfRXYF9huc7dN5jTEj9+vrz4MC0N/wSfk+dbiuE83fdw/E1JLJcXva+CDZ4GFjwNHCFpAHlVFHq01esJKfL2t3QasRMXystiHerMk8VQVBaYoNUeWPKb6Psnhmxs5x8LcgahCp3JIbIasL7HxCwdx8Ism8aOOXceW7UgzwfwLQhznLvViBy9kLg9m09+o7862+h2AAB4nG2MuwqDQBBFjw8MSSBFCKktrAP+wpLGSvEPRBYLRWFZAzb59ozrghaZgdkz995Z4MKXgLUCrm6uFXKSbeOIu/TG8SGTyG0mbhCfRXny8hxy4+05kkTtOT5kEh581DC1fVo1xi617uahMUrbciysM5ye74hiYKKlJ6WiwWBZ5HdNxyzeqijZLCUjhbz7xZ7P/6k/gk4mqXicfY/JTkJBFAUpQFEccMBZVFQGUZNnX67DEgf+xY07/18Ti62ddCrpRVWfWr32/7n/vQ3qNGiyxDItVlilzRrrbLBJhy222WGXLnvsc8AhRxxzwik9zjjngj6XXHHNgCEjxtww4Za71vfXZ1VNH2SRIacy5aN8ks/yRc7kq3yT7/JDzv+YlbSf9tN+2k/7aT/tp/20n/ZDb+gNvaE39Ibe0Bt6Q2/oLQuP/y7uK+4qi3f3xewHyLZfkwAA) format(\"woff\");font-display:swap}\n#partyContent #vaultKey{touch-action:manipulation;user-select:none;-webkit-user-select:none;min-height:44px;background:transparent!important;color:#c1d5ff!important;letter-spacing:1.6px;font:700 12px Arial!important;border:0!important;box-shadow:none!important}\n#themeVault{padding:16px 0 0;text-align:center;border-top:1px solid #7281ad}\n#themeVault[hidden],.pixel-podium{display:none}\n.vault-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n#themeVault .vault-grid button{display:grid;gap:8px;align-content:start;padding:8px;font:bold 15px Arial}\n#themeVault .vault-grid button[aria-pressed=true]{outline:3px solid #ffdc53;outline-offset:1px}\n#themeVault i{display:grid;place-items:center;height:60px;border-radius:6px;background:linear-gradient(140deg,#553795,#11172e);color:#ffd651;font:900 32px Arial}\n#themeVault [data-skin=pixel] i{background:linear-gradient(#238cf2,#83e7ff);text-shadow:0 3px #be5500,0 5px #090f36;-webkit-text-stroke:1px #080f32}\n#partyContent #vaultStatus{font-size:14px;margin:14px auto 0}\n\nbody.pixel-party{\n --pp-menu:url(SHEET0);--pp-choose:url(SHEET1);--pp-winners:url(SHEET2);\n --pp-ink:#080e31;--pp-night:#18296c;--pp-cream:#fff8df;--pp-gold:#ffda35;\n --pp-font:BlockParty,\"Arial Black\",Arial,sans-serif;\n --pp-outline:1px 0 #070b28,-1px 0 #070b28,0 -1px #070b28,0 2px #070b28,1px 2px #070b28,-1px 2px #070b28;\n --pp-slab:inset 0 3px #ffffff42,inset 3px 0 #ffffff17,inset -3px -4px #03074938,0 4px #090f38;\n --pp-blue:linear-gradient(#168aff,#0054e0);\n --pp-green:linear-gradient(#41d80b,#09a32a);\n --pp-red:linear-gradient(#ff5144,#ed1430);\n --pp-yellow:linear-gradient(#ffe44e,#ffb314);\n --pp-panel:linear-gradient(155deg,#293f90,#15245d);\n background:#308ef5;isolation:isolate;overflow-x:hidden;\n padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));\n}\n#pixelSky{position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#218af4,#86e5fa);overflow:hidden;contain:strict}\n#pixelSky i{position:absolute;left:0;max-width:330px;animation:ppDrift linear infinite;will-change:transform}\n#pixelSky svg{display:block;width:100%;height:auto}\n@keyframes ppDrift{from{transform:translateX(104.1667vw)}to{transform:translateX(-100%)}}\nbody.party-still #pixelSky i{animation-play-state:paused;will-change:auto}\n@media(prefers-reduced-motion:reduce){#pixelSky i{animation-play-state:paused;will-change:auto}}\n.pixel-party .app-shell{background:none;min-height:calc(100svh - 32px)}\n.pixel-party .screen{--accent:#ffdd4d;--gold:#ffdf4a;--bo-panel:var(--pp-panel);--surface:var(--pp-panel);--face:var(--pp-panel);--soft:#ecf5ff;--line:#081134}\n.pixel-party :is(.screen,dialog) :is(h1,h2,h3),.pixel-party :is(#roundDisplay,#stageBeat,#stageHeadline,#answerCount,#timerDisplay,#tieClock,#passBeat,#swipeTimerDisplay,#ccTime,#winnerName,#ccWinner,#passName,#noticeTitle,#tieTask,#answerCaption,#resultPoints,#winnerScore,#bidName,.bo-nav strong){\n font-family:var(--pp-font)!important;font-style:normal!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;line-height:1.18!important;text-transform:uppercase;text-shadow:var(--pp-outline)!important;overflow-wrap:anywhere\n}\n.pixel-party .screen h1::before,.pixel-party #roundScorePanel h2::before{content:none!important}\n.pixel-party :is(.screen,dialog) :is(button,input,select,summary):focus-visible{outline:3px solid white!important;outline-offset:3px}\n.pixel-party :is(.screen,dialog) button:not(.cycle-avatar):not(#vaultKey){\n --paint:var(--pp-blue);background:var(--paint)!important;border:3px solid var(--pp-ink)!important;\n border-radius:10px!important;box-shadow:var(--pp-slab)!important;color:var(--pp-cream)!important;\n text-transform:uppercase;text-shadow:var(--pp-outline)!important;font-family:var(--pp-font)!important;font-weight:400!important;\n font-synthesis:none;letter-spacing:.015em!important;font-style:normal!important;line-height:1.25!important;\n text-decoration:none!important;touch-action:manipulation;overflow-wrap:anywhere;transition:filter .12s,translate .12s;\n}\n.pixel-party :is(.screen,dialog) button:not(:disabled):active{translate:0 3px;filter:brightness(.94)}\n.pixel-party :is(.screen,dialog) :is(button.primary-btn,.go-play,.resume,#helpContinue,#ruleNext,#noticeOK,#callBid,#tieGo,#ccYes,#ccAgain,#swipeStartTimerBtn,#startTimerBtn,#continueNextRoundBtn,#playAgainBtn){--paint:var(--pp-green)!important}\n.pixel-party :is(.screen,dialog) :is(#ccNo,#finishRoundBtn,#swipeEndTurnBtn,.danger,#wordFlag[aria-pressed=true]){--paint:var(--pp-red)!important}\n.pixel-party :is(.screen,dialog) :is(button.selected,button[aria-pressed=true],#raiseBet,#tieCount,#addAnswer,.finish,#bidPlus){--paint:var(--pp-yellow)!important;color:var(--pp-ink)!important;text-shadow:none!important}\n.pixel-party :is(.screen,dialog) :is(.go-custom,button.text-btn,.turn-help,#rulePrev,#ccChange,#skipCardBtn,#editBidPlayer,.q-times button:not(.selected),#helpBack,.player-turn-btn,.classic-theme-btn:not(.selected),.start-nav button,#partyClose){\n --paint:var(--pp-panel)!important\n}\n.pixel-party :is(.screen,dialog) :is(.go-custom,#passReady,#raiseBet,#editBidPlayer,#ccChange,#helpBack,.turn-help,.classic-theme-btn,.player-turn-btn,#vaultKey,[data-skin],#partyMore){\n font-family:Arial,sans-serif!important;font-weight:800!important;text-transform:none;text-shadow:none!important;line-height:1.3!important\n}\n.pixel-party .screen :is(button.text-btn,.turn-help,#skipCardBtn,#editBidPlayer,#ccChange,#reviewWin){padding:9px 14px!important;margin-block:10px!important;min-height:42px}\n.pixel-party .screen :is(.setup-surface,.setup-panel,.options-panel,.confirmation-panel,.screen-heading,.bidding-panel,#challengePanel,#roundScorePanel,#roundResultPanel,#scoreboardPanel,.winner-card,.cc-player,#ccResults>.cc-card,#handover,.tie-shell article,.match-highlights:not(:empty)),\n.pixel-party :is(#modeHelp,#partyPanel,#boPause,#turnNotice,#ruleReader,.modal-content){\n background:var(--pp-panel)!important;border:4px solid var(--pp-ink)!important;border-radius:15px!important;box-shadow:var(--pp-slab)!important;color:#fff8e6!important\n}\n.pixel-party :is(.screen,dialog) :is(select,input:not([type=checkbox],[type=range],[type=radio])){\n background:#0c1945!important;border:2px solid #5272c3!important;border-radius:7px!important;color:white!important;box-shadow:inset 0 3px #070e2f!important\n}\n.pixel-party :is(.screen,dialog) :is(summary,.section-label,.eyebrow){color:#ffe66e!important}\n.pixel-party :is(.screen,dialog) :is(.player-setup-item,.confirmation-item,.confirm-player,.score-player,#finalStandingsList>*,#partyList article,.match-highlights article,.advanced-option-block){border-radius:8px!important;background:#101d54!important;border:2px solid #080f36!important;color:white}\n.pixel-party .screen :is(.score-player.rank-1,#finalStandingsList>:first-child){color:#ffdc45!important;border-color:#ffc617!important}\n.pixel-party .screen :is(.screen-actions,.celebration-actions,.q-controls,.cc-grid,.start-nav,.timer-controls,.player-turn-choices){gap:12px!important}\n.pixel-party .screen :is(.start-nav button,.bo-nav button,.turn-help){font-size:clamp(11px,3.3vw,15px)!important}\n.pixel-party .mode-setup header h1,.pixel-party .tie-shell>h1{color:#ffdd36!important;text-shadow:0 4px #e65900,0 7px var(--pp-ink),2px -2px var(--pp-ink),-2px -2px var(--pp-ink)!important}\n.pixel-party .mode-setup header small,.pixel-party :is(#swipeHint,#swipeTimerMessage,#ccFeedback,#tieInfo,#tieSeries,#tieScores,#matchReason,.party-version){color:var(--pp-ink)!important;font-weight:900!important;text-shadow:0 1px #ffffff4f}\n.pixel-party .winner-card #matchReason{color:white!important;text-shadow:none}\n.pixel-party .screen :is(.setup-surface,.setup-panel,.options-panel,.confirmation-panel){padding:clamp(14px,4.6vw,23px)!important}\n.pixel-party .mode-setup .setup-note{color:#f3f8ff}\n.pixel-party :is(#partyPanel,.modal-content) .party-bar{background:#10205c;border-bottom:3px solid #080f32}\n.pixel-party #partyPanel .party-bar h2{font-size:clamp(16px,5vw,22px)}\n.pixel-party dialog::backdrop{background:#071d529c!important;backdrop-filter:blur(4px)}\n.pixel-party #modeHelp label b,.pixel-party #modeHelp label b::before{border-radius:5px;border:2px solid var(--pp-ink)}\n.pixel-party #modeHelp input:checked+b{background:#71f255}\n.pixel-party #ruleReader article{background:#123588;border-radius:9px;box-shadow:inset 0 3px #467ff7}\n.pixel-party #ruleTrack i{border-radius:0;height:9px}\n.pixel-party #turnSpot .spot-tip,.pixel-party #turnSpot .spot-tip::before{background:#132565;border-color:#ffda30;border-radius:6px}\n.pixel-party #turnSpot .spot-ring{border-radius:12px;border:3px solid #ffed42}\n.pixel-party #turnSpot .spot-read{border-radius:7px;box-shadow:0 3px #ac6005}\n.pixel-party #bidStage{background:radial-gradient(ellipse at center,#2474d7,#102268)!important}\n.pixel-party #stageTerms{border-radius:8px;border:3px solid #0a1039;box-shadow:var(--pp-slab)}\n.pixel-party :is(#stageName,#stageExtra,#stageCategory){text-shadow:var(--pp-outline);color:white}\n.pixel-party #turnNotice[data-kind=special]{background:linear-gradient(#8027cf,#36177a)!important;border-color:#ffdb34!important}\n.pixel-party .screen :is(.special-banner,#offerRule:not(:empty)){background:#562696!important;border:3px solid #ffde28!important;border-radius:9px!important}\n\n/* Menu uses independent native buttons, each with its own artwork. */\n.pixel-party #screenWelcome #partyHome {position:relative;max-width:clamp(280px,58svh,480px);width:100%;margin:auto}\n.pixel-party #screenWelcome.active {padding-bottom:0;min-height:calc(100svh - 32px);display:flex;align-items:center}\n.pixel-party #partyHome .party-brand :is(div,p),.pixel-party #partyHome .party-top span,.pixel-party #partyHome footer [data-party-panel=settings]{display:none}\n.pixel-party #partyHome .party-top {justify-content:space-between}\n.pixel-party #partyHome .party-brand h1 {color:#ffd241;white-space:normal}\n.pixel-party #partyHome .party-copy small,.pixel-party #partyHome .party-copy span,.pixel-party #partyHome .party-copy b{display:none}\n.pixel-party #partyHome .party-copy strong{font:400 clamp(18px,5vw,25px) var(--pp-font);letter-spacing:0}\n.pixel-party #partyHome nav button.party-mode{min-height:74px;animation:none}\n.pixel-party #partyHome footer{gap:10px}\n.pixel-party #partyHome .party-version{font-size:10px;letter-spacing:1px;margin:6px auto 0}\n.pixel-party.pixel-art-ready #partyHome .party-top{position:absolute;inset:0 3% auto;height:auto;z-index:2;pointer-events:none}\n.pixel-party.pixel-art-ready #partyHome .party-brand{padding:0;aspect-ratio:992/510;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 0.9302325581395349%}\n.pixel-party.pixel-art-ready #partyHome :is(.party-top button,nav button.party-mode,footer button){\n position:relative;min-width:0;min-height:0;padding:0;box-shadow:none!important;border:none!important;background:transparent!important;\n color:transparent!important;text-shadow:none!important;overflow:hidden;font-size:0!important;border-radius:10px!important;\n}\n.pixel-party.pixel-art-ready #partyHome :is(.party-top button,nav button,footer button)>*,\n.pixel-party.pixel-art-ready #partyHome .party-brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}\n.pixel-party.pixel-art-ready #partyHome .party-top button{width:18%;aspect-ratio:1;pointer-events:auto;margin-top:3%;min-height:44px}\n.pixel-party.pixel-art-ready #partyHome #partySound[aria-label=\"Restore audio\"]::after{content:\"\";position:absolute;width:86%;height:8%;background:#ff4143;rotate:-45deg;border:2px solid #060c33;border-radius:6px}\n.pixel-party.pixel-art-ready #partyHome nav{gap:0;grid-template-columns:100%}\n.pixel-party.pixel-art-ready #partyHome nav .party-mode:before{content:none}\n.pixel-party.pixel-art-ready #partyHome nav button.party-mode{width:100%;height:auto;margin:0}\n.pixel-party.pixel-art-ready #partyHome :is(nav button.party-mode,footer button)::after{content:\"\";display:block;width:100%;flex:none}\n.pixel-party.pixel-art-ready #partyHome [data-game-mode=classic]::after{aspect-ratio:992/301;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 41.1993769470405%}\n.pixel-party.pixel-art-ready #partyHome [data-game-mode=challenge]::after{aspect-ratio:992/299;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 64.5412130637636%}\n.pixel-party.pixel-art-ready #partyHome [data-game-mode=swipe]::after{aspect-ratio:992/261;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 85.27190332326283%}\n.pixel-party.pixel-art-ready #partyHome footer{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}\n.pixel-party.pixel-art-ready #partyHome footer button{display:block;width:100%}\n.pixel-party.pixel-art-ready #partyHome footer [data-party-panel=guide]::after{aspect-ratio:496/183;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:200% auto;background-position:0% 99.14407988587732%}\n.pixel-party.pixel-art-ready #partyHome footer [data-party-panel=library]::after{aspect-ratio:496/183;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:200% auto;background-position:100% 99.14407988587732%}\n@media(max-height:500px){.pixel-party #screenWelcome #partyHome{max-width:320px}}\n@media(forced-colors:active){#pixelSky{display:none}}\n\n/* Mode headers, difficulty picker, topic cards and live controls. */\nbody.pixel-party .screen .bo-nav{padding:4px 0 0;background:none;border:0;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);margin-bottom:20px}\n.pixel-party .bo-nav>:is(div,strong),.pixel-party #passTarget{\n background:var(--pp-yellow)!important;border:3px solid var(--pp-ink)!important;\n color:var(--pp-ink)!important;box-shadow:var(--pp-slab);border-radius:11px;padding:8px 3px;text-shadow:none!important\n}\n.pixel-party #screenPlay #roundDisplay{color:white;font-size:clamp(16px,5vw,23px)}\n.pixel-party .bo-nav #matchProgress{color:#0a0e2d;font-weight:900}\n.pixel-party .bo-nav #ccRound{color:#080e31;font-weight:900}\n.pixel-party .bo-nav :is(#ccMode,#swipeTitle){font-size:clamp(12px,3.8vw,18px)!important;text-shadow:none!important}\n.pixel-party #screenPlay #cardHint:has(+ #classicCardPicker:not(:empty)){\n margin:clamp(18px,7svh,78px) auto 18px;font-size:0;line-height:0;letter-spacing:0;color:white\n}\n.pixel-party #screenPlay #cardHint:has(+ .four-levels:not(:empty)){margin-top:12px}\n.pixel-party #screenPlay #cardHint:not(:empty)::before{\n display:block;content:attr(data-host);background:var(--pp-panel);border:3px solid var(--pp-ink);color:#fffce3;\n border-radius:9px;padding:8px 12px;width:fit-content;max-width:100%;margin:0 auto 14px;box-shadow:var(--pp-slab);\n font:400 clamp(15px,4.6vw,23px)/1.2 var(--pp-font);text-shadow:var(--pp-outline)\n}\n.pixel-party #screenPlay #cardHint:not(:empty)::after{content:\"Pick a card\";font:400 clamp(25px,9vw,44px)/1.2 var(--pp-font);color:#ffdc2f;text-shadow:var(--pp-outline)}\n.pixel-party.pixel-art-ready #screenPlay #cardHint:not(:empty){padding-top:min(21vw,104px);position:relative}\n.pixel-party.pixel-art-ready #screenPlay #cardHint:not(:empty)::after{display:block;content:\"\";width:96%;margin:auto;aspect-ratio:890/164;background-image:var(--pp-choose);background-repeat:no-repeat;background-size:111.46067415730337% auto;background-position:50% 44.936708860759495%}\n.pixel-party.pixel-art-ready #screenPlay #cardHint:not(:empty)::before{position:relative}\n.pixel-party #screenPlay #classicCardPicker{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.8vw,10px);padding:0 2px}\n.pixel-party #screenPlay #classicCardPicker.four-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}\n.pixel-party :is(.choice-easy,[data-difficulty=Easy]){--level:#07b530;--edge:#83ff58;--base:#006721}\n.pixel-party :is(.choice-medium,[data-difficulty=Medium]){--level:#0075f7;--edge:#64c6ff;--base:#003396}\n.pixel-party :is(.choice-hard,[data-difficulty=Hard]){--level:#f51a37;--edge:#ff8792;--base:#ac052d}\n.pixel-party :is(.choice-extreme,[data-difficulty=Extreme]){--level:#9128e3;--edge:#e5a6ff;--base:#511089}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card,\n.pixel-party .screen :is(#activeCard,#ccCard,#swipeActiveCard)[data-difficulty]{\n border-radius:14px!important;border:4px solid var(--pp-ink)!important;background:linear-gradient(160deg,var(--level) 45%,var(--base) 132%)!important;\n box-shadow:inset 0 5px var(--edge),inset 4px 0 #ffffff35,inset -4px -6px var(--base),0 4px var(--pp-ink)!important;\n color:#fff9e3!important\n}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card{\n display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:clamp(128px,38vw,204px);height:auto;padding:16px 3px;gap:10px;\n}\n.pixel-party #screenPlay #classicCardPicker.four-levels button.classic-choice-card{min-height:120px;padding:12px 4px;gap:6px}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card strong{font-size:0;line-height:1;text-shadow:none}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card strong::before{content:attr(data-stars);color:#ffdf21;font:900 clamp(18px,6.6vw,34px)/1 Arial;-webkit-text-stroke:1px #080e31;text-shadow:0 3px #8c4900,0 4px #0a0f33;letter-spacing:-.08em}\n.pixel-party #screenPlay #classicCardPicker button.choice-easy strong::before{font-size:clamp(27px,10vw,50px)}\n.pixel-party #screenPlay #classicCardPicker button.choice-medium strong::before{font-size:clamp(22px,8vw,42px)}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:first-child{\n order:3;color:#0a1039;background:#fff0ac;border:2px solid var(--pp-ink);border-radius:7px;padding:5px 3px;font:400 clamp(11px,3.3vw,17px)/1.2 var(--pp-font);text-shadow:none;width:92%\n}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:last-child{font:400 clamp(13px,4.3vw,22px)/1.2 var(--pp-font);letter-spacing:0;color:#fffbdf}\n.pixel-party #screenPlay .card-shadow{display:none}\n.pixel-party .screen :is(#swipeCardTheme,#ccCounter,#ccType,#categoryBadge,#ccRule,#cardInstruction,#ccTask){color:white!important;text-shadow:var(--pp-outline);font-weight:800!important}\n.pixel-party .screen :is(#categoryBadge,#ccLevel,#qLevel){color:#fff!important;background:#0a153f!important;border:2px solid #070c32!important;border-radius:6px!important}\n.pixel-party .screen :is(#categoryDisplay,#swipeCardContent,#ccTitle){font:400 clamp(22px,6.5vw,32px)/1.2 var(--pp-font)!important;text-transform:uppercase;letter-spacing:0!important;color:#fffbe8!important;text-shadow:var(--pp-outline)!important;overflow-wrap:anywhere}\n.pixel-party #screenPlay.challenge-live-layout #categoryDisplay{font-size:clamp(18px,5.6vw,26px)!important}\n.pixel-party #screenPlay #timerDisplay::before,.pixel-party #screenPlay #timerDisplay::after,.pixel-party :is(#qTrack,#ccTrack,.judge-meter){border-radius:2px;height:12px}\n.pixel-party :is(#ccTrack,#qTrack,.judge-meter){position:relative;background:#0a1435}\n.pixel-party :is(#ccTrack,#qTrack,.judge-meter)::after{content:\"\";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#090e31 calc(10% - 3px) 10%)}\n.pixel-party :is(#ccClock,#qClock){background:#101943;border:2px solid #050a25;border-radius:8px;padding:8px 10px}\n.pixel-party #screenPlay #addAnswer{--paint:var(--pp-yellow)!important}\n.pixel-party #screenPlay #addAnswer.judge-hit{--paint:var(--pp-green)!important}\n.pixel-party #screenPlay :is(#answerCount,#answerCaption){color:white!important}\n.pixel-party #screenPlay #answerFill{background:#99fa26}\n.pixel-party #screenPlay #answerCaption{font-size:13px}\n.pixel-party .screen :is(#passName,#ccWinner,#winnerName){font-size:clamp(23px,7.4vw,36px)!important}\n.pixel-party #screenChallengeCards #passReady,.pixel-party #screenChallengeCards #raiseBet{padding:12px 8px;white-space:pre-line}\n.pixel-party #screenChallengeCards #passReady::first-line,.pixel-party #screenChallengeCards #raiseBet::first-line{font:400 18px/1.5 var(--pp-font);text-transform:uppercase}\n.pixel-party .screen :is(#passAvatar,.cc-player img,.player-setup-avatar){border-radius:10px;border:3px solid #0a1031;background:#6aceff}\n.pixel-party.pixel-art-ready #screenPlay #cardHint i{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(30vw,149px);aspect-ratio:304/211;background-image:var(--pp-choose);background-repeat:no-repeat;background-size:326.3157894736842% auto;background-position:48.54651162790697% 22.472727272727273%}\n.pixel-party .pixel-podium{display:flex;align-items:end;justify-content:center;gap:3px;margin:12px auto 24px;padding-top:clamp(94px,34vw,165px);max-width:430px}\n.pixel-party .pixel-podium>div{--medal:#ff9340;flex:1;max-width:45%;min-width:0;position:relative;text-align:center;padding:5px 2px 13px;color:white;background:var(--medal);box-shadow:var(--pp-slab);border:3px solid #060c32;border-radius:11px;text-shadow:var(--pp-outline);text-transform:uppercase;overflow-wrap:anywhere}\n.pixel-party .pixel-podium>div[data-rank=\"2\"]{--medal:#a9b7ec;padding-top:17px}\n.pixel-party .pixel-podium>div[data-rank=\"1\"]{--medal:#ffbe09;padding-top:28px}\n.pixel-party .pixel-podium>div:nth-child(2){order:-1}\n.pixel-party .pixel-podium :is(strong,b,span){display:block;font:400 clamp(12px,3.8vw,18px)/1.25 var(--pp-font)}\n.pixel-party .pixel-podium b{font-size:clamp(24px,8vw,38px)}\n.pixel-party .pixel-podium strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}\n.pixel-party .pixel-podium i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:80%;max-width:106px}\n.pixel-party .pixel-podium .pet-0{width:107%;max-width:152px;aspect-ratio:406/352;background-image:var(--pp-winners);background-repeat:no-repeat;background-size:244.33497536945814% auto;background-position:52.73037542662116% 25.790754257907544%;clip-path:polygon(0 0,100% 0,100% 100%,15% 100%,14% 92%,0 79%)}\n.pixel-party .pixel-podium .pet-1{aspect-ratio:240/232;background-image:var(--pp-winners);background-repeat:no-repeat;background-size:413.3333333333333% auto;background-position:15.292553191489361% 42.49815225424982%;clip-path:polygon(0 0,75% 0,100% 38%,100% 65%,87% 70%,87% 94%,62% 96%,61% 92%,54% 92%,54% 100%,27% 100%,17% 93%,17% 79%,0 74%)}\n.pixel-party .pixel-podium .pet-2{aspect-ratio:195/187;background-image:var(--pp-winners);background-repeat:no-repeat;background-size:508.71794871794873% auto;background-position:82.55959849435382% 45.493562231759654%;clip-path:polygon(0 0,100% 0,100% 85%,91% 87%,91% 100%,5% 100%,5% 86%,0 82%)}\n.pixel-party .winner-card .winner-trophy{display:none}\n.pixel-party #screenCelebration .winner-card{padding:18px 12px}\n.pixel-party #screenCelebration #winnerScore{color:#ffdc2f}\n.pixel-party .match-highlights:not(:empty){padding:12px;margin:16px auto}\n@media(max-height:705px){\n .pixel-party #screenPlay #cardHint:has(+ #classicCardPicker:not(:empty)){margin-top:16px}\n .pixel-party .screen .bo-nav{margin-bottom:13px}\n .pixel-party #screenPlay #activeCard{padding:13px}\n}\n@media(max-width:350px){\n .pixel-party .screen :is(#passReady,#raiseBet,#ccNo,#ccYes,.q-controls button){font-size:12px!important}\n .pixel-party #screenPlay #classicCardPicker button.classic-choice-card{padding-inline:1px;border-width:3px!important}\n .pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:first-child{font-size:10px}\n .pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:last-child{font-size:12px}\n .pixel-party #screenPlay #classicCardPicker button.choice-hard strong::before{font-size:18px}\n}\n.pixel-party #screenPlay #activeCard :is(.card-topline,.card-bottomline){display:none!important}\n.pixel-party #screenPlay #cardStackContainer:has(#activeCard[data-difficulty]){height:auto;max-height:none;overflow:visible}\n.pixel-party #screenPlay #activeCard[data-difficulty]{position:relative;inset:auto;max-height:none;height:auto}\n.pixel-party #screenPlay #classicCardPicker .classic-choice-card{overflow:visible}\n.pixel-party :is(#screenPlay,#screenSwipe,#screenChallengeCards) button{min-width:0}\n.pixel-party #partyPanel :is(.rule-link, #testCue, #partyMore){font:800 16px/1.3 Arial!important;text-transform:none}\n.pixel-party #partyPanel #themeVault button[data-skin][aria-pressed=true]{color:#091036!important;text-shadow:none!important}\n.pixel-party #partyPanel #themeVault button:focus-visible{outline:3px dashed #fff!important;outline-offset:3px!important}\n.pixel-party #screenPlay #timerDisplay::after{border-radius:0}\n.pixel-party .screen .bo-nav :is(#classicHome,#swipeHomeBtn,#challengeHomeBtn,#showScoreboardBtn,#undoCard){padding:4px 2px}\n".replace(/SHEET([0-2])/g,(_,i)=>pixelSheets[i]);
+const sampleShell="<!DOCTYPE html>\n<html data-sample=\"yes\" lang=\"en-GB\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#101831\">\n  <meta name=\"description\" content=\"Play Classic, Beat the Bet, Quickfire and Improv with friends on one phone.\">\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n\n  <title>BET ON IT!</title>\n\n  <link rel=\"manifest\" href=\"manifest.webmanifest\">\n  <link rel=\"icon\" href=\"bet-192.png\">\n  <link rel=\"apple-touch-icon\" href=\"bet-180.png\">\n  <link rel=\"stylesheet\" href=\"style.css\">\n<style>html{overflow:hidden!important}*,*:before,*:after{animation:none!important;transition:none!important}</style></head>\n\n<body>\n\n<div class=\"app-shell\">\n  <section id=\"screenWelcome\" class=\"screen active\" aria-label=\"Bet On It\">\n    <div class=\"launch\">\n      <img src=\"assets/logo.png\" width=\"922\" height=\"142\" alt=\"Bet On It!\">\n      <noscript>Turn on JavaScript to play Bet On It!</noscript>\n    </div>\n  </section>\n\n  <!-- CLASSIC GAME -->\n  <section id=\"screenPlay\" class=\"screen\">\n    <div id=\"scoreboardPanel\" class=\"scoreboard-panel\">\n      <div class=\"scoreboard-title\">\n        <h2>LEADERBOARD</h2>\n        <button id=\"closeScoreboardBtn\" type=\"button\" class=\"close-btn\" aria-label=\"Close scoreboard\">✕</button>\n      </div>\n      <div id=\"gamePlayerGrid\" class=\"game-player-grid\"></div>\n    </div>\n\n    <div class=\"game-content\">\n      <div class=\"card-area\">\n        <div class=\"card-stack-container\" id=\"cardStackContainer\">\n          <div class=\"card-shadow card-shadow-back\"></div>\n          <div class=\"card-shadow card-shadow-middle\"></div>\n\n          <article id=\"activeCard\" class=\"game-card\">\n            <div class=\"card-topline\">\n              <span class=\"card-brand\">BET ON IT!</span>\n              <span class=\"card-star\">★</span>\n            </div>\n\n            <div class=\"card-content\">\n              <div id=\"categoryBadge\" class=\"category-badge\">CATEGORY</div>\n              <h2 id=\"categoryDisplay\">READY?</h2>\n              <p id=\"cardInstruction\" class=\"card-instruction\">GET READY TO BID!</p>\n            </div>\n\n            <div class=\"card-bottomline\">\n              <span>THINK FAST</span><span>★</span><span>PLAY SMART</span>\n            </div>\n          </article>\n        </div>\n\n        <div id=\"cardHint\" class=\"card-hint\">REVEAL YOUR NEXT CATEGORY</div>\n      </div>\n\n      <div class=\"card-controls\">\n        <button id=\"nextCardBtn\" class=\"primary-btn\" type=\"button\">REVEAL CATEGORY</button>\n        <button id=\"skipCardBtn\" class=\"secondary-btn\" type=\"button\">SKIP CATEGORY</button>\n      </div>\n\n      <section id=\"challengePanel\" class=\"challenge-panel\">\n        <div class=\"challenge-heading\">\n          <span class=\"eyebrow\">THE CHALLENGE IS ON</span>\n          <h2 id=\"challengePlayerName\">PLAYER</h2>\n          <p id=\"challengeInstruction\">NAME AT LEAST 1 ANSWER!</p>\n        </div>\n\n        <div id=\"timerDisplay\" class=\"timer-display\">30</div>\n        <div class=\"timer-label\">SECONDS REMAINING</div>\n\n        <div class=\"timer-controls\">\n          <button id=\"startTimerBtn\" class=\"primary-btn\" type=\"button\">START TIMER</button>\n          <button id=\"pauseTimerBtn\" class=\"secondary-btn\" type=\"button\">PAUSE</button>\n          <button id=\"finishRoundBtn\" class=\"secondary-btn\" type=\"button\">FINISH ROUND</button>\n        </div>\n\n        <div id=\"timerMessage\" class=\"timer-message\">GET READY!</div>\n\n      </section>\n    </div>\n  </section>\n\n  <section id=\"screenSwipe\" class=\"screen\"></section>\n  <section id=\"screenChallengeCards\" class=\"screen\"></section>\n\n  <!-- CELEBRATION -->\n  <section id=\"screenCelebration\" class=\"screen\">\n    <div class=\"celebration-content\">\n      <div class=\"celebration-stars\">✦ ★ ✦</div>\n      <div class=\"eyebrow\">GAME OVER</div>\n      <h1 id=\"winnerHeading\">WE HAVE A WINNER!</h1>\n      <div class=\"winner-trophy\" aria-hidden=\"true\">\n        <svg width=\"94\" height=\"94\" viewBox=\"0 0 128 128\" fill=\"none\">\n          <defs>\n            <linearGradient id=\"victoryGold\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".42\">\n              <stop stop-color=\"#ffae28\"/><stop offset=\".36\" stop-color=\"#fff5a2\"/>\n              <stop offset=\".64\" stop-color=\"#ffdb43\"/><stop offset=\"1\" stop-color=\"#ed8b1d\"/>\n            </linearGradient>\n          </defs>\n          <g stroke=\"#ffbd32\" stroke-width=\"7\" stroke-linejoin=\"round\">\n            <path d=\"M35 29H12Q13 62 45 64M93 29h23Q115 62 83 64\"/>\n          </g>\n          <path fill=\"#ef9621\" d=\"M56 70h16v17l14 8H42l14-8z\"/>\n          <path fill=\"url(#victoryGold)\" d=\"M30 18h68q-1 62-34 62T30 18Z\"/>\n          <path d=\"M38 26q1 29 14 40\" stroke=\"#fff9c1\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n          <rect x=\"26\" y=\"13\" width=\"76\" height=\"10\" rx=\"5\" fill=\"#ffe586\"/>\n          <path d=\"m64 29 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z\" fill=\"#aa530e\"/>\n          <rect x=\"38\" y=\"92\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#ffdf61\"/>\n          <rect x=\"29\" y=\"100\" width=\"70\" height=\"17\" rx=\"5\" fill=\"#995623\"/>\n          <rect x=\"34\" y=\"100\" width=\"60\" height=\"12\" rx=\"3\" fill=\"url(#victoryGold)\"/>\n          <path fill=\"#ffef92\" d=\"m12 1 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm94 68 4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM20 75l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z\"/>\n        </svg>\n      </div>\n\n      <div class=\"winner-card\">\n        <div class=\"winner-label\" id=\"winnerLabel\">CHAMPION</div>\n        <div id=\"winnerName\" class=\"winner-name\">PLAYER 1</div>\n        <div id=\"winnerScore\" class=\"winner-score\">0 POINTS</div>\n      </div>\n\n      <div class=\"final-standings\">\n        <h2>FINAL STANDINGS</h2>\n        <div id=\"finalStandingsList\" class=\"final-standings-list\"></div>\n      </div>\n\n      <div class=\"celebration-actions\">\n        <button id=\"playAgainBtn\" class=\"primary-btn large-btn\" type=\"button\">PLAY AGAIN</button>\n        <button id=\"backToHomeBtn\" class=\"secondary-btn\" type=\"button\">BACK TO HOME</button>\n      </div>\n    </div>\n  </section>\n\n  <!-- CONFIRMATION MODAL -->\n  <div id=\"gameModal\" class=\"game-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"modalTitle\" aria-describedby=\"modalMessage\">\n    <div class=\"modal-box\">\n      <div id=\"modalIcon\" class=\"modal-icon\">!</div>\n      <h2 id=\"modalTitle\">ARE YOU SURE?</h2>\n      <p id=\"modalMessage\">Do you want to continue?</p>\n      <div class=\"modal-actions\">\n        <button id=\"modalConfirmBtn\" class=\"primary-btn\" type=\"button\">CONFIRM</button>\n        <button id=\"modalCancelBtn\" class=\"secondary-btn\" type=\"button\">CANCEL</button>\n      </div>\n    </div>\n  </div>\n\n  <!-- ACCESSIBLE STATUS MESSAGE -->\n  <div id=\"toastMessage\" class=\"toast-message\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>\n\n</div>\n\n<!-- Keep sound.js before app.js so audio functions are available to the game. -->\n\n<script src=\"app.js\"></script>\n\n</body>\n</html>\n";
 "use strict";
 const CATEGORIES = [{"name":"Around the World","icon":"🌍","colour":"#5ddac6","cards":{"Easy":["Countries","European cities","Languages","US states","Things in a suitcase","Places to stay overnight","Beach activities","Things at an airport","Famous landmarks","Cities in Britain","Countries with beaches","Holiday souvenirs","Modes of transport","Things on a campsite","Islands","Cities with famous landmarks","Things marked on a theme park map","Things in a hotel room","Places to buy food at an airport","Things you take on a plane"],"Medium":["African countries","Currencies","Countries with red on their flag","International airlines","Landmarks in London","Places to visit in Italy","Things you might see in Paris","Countries containing the letter U","Things you can order at a hotel reception","Things you see on a train platform","Things you see on a sightseeing bus","Things people wear in the snow","Things that travel on water","Things you can do in a national park","Things you see at a harbour","Islands people visit on holiday","Things you take to the beach","Cities in Asia","Things you can see from a beach","Spanish holiday destinations","Countries with mountains","Things a train passes on a journey","Things you buy at a campsite"],"Hard":["Cities you can spell without an A","Countries beginning with A","Things in a hotel that cost extra","Things you might cross on a bridge","British seaside towns","Countries with five letters or fewer","Famous buildings in films","Things that can delay a flight","Things you buy in a duty-free shop","Things you see in a desert","Holiday items starting with B, M or S","Things on a cruise ship","Things sold at a train station","Countries with blue on their flag","Things you hear at an airport","Cities with a beach","Things written on a passport","Cities in the USA"],"Extreme":["Holiday destinations ending in a vowel","Countries beginning with S","Countries ending in A","Holiday activities starting with S","Cities beginning with L","Countries without the letter E","Things at an airport with a four-letter name","Things in a suitcase with no A in the name"]}},{"name":"Screen Time","icon":"🎬","colour":"#ff92af","cards":{"Easy":["Disney films","Animated characters","TV comedies","Film stars","Superheroes","TV presenters","Things in a cinema","Film villains","Reality shows","Cartoons","Action films","Christmas films","Films with animals","Cooking shows","Fictional families","Things in a superhero costume","Film genres","TV game shows","TV police shows","Animals in Disney films"],"Medium":["Films set on a ship or boat","Animated sidekicks","Horror films","Film directors","Fictional schools","Films based on books","Sci-fi TV shows","Films with sequels","Movie robots","Actors who played superheroes","Fictional pubs or cafés","Musical films","Films set in space","Films featuring time travel","Films named after a character","Movie monsters","Talent shows","TV shows set in hospitals","Name films starring Tom Hanks","Name films starring Jim Carrey","Name films starring Will Smith","Name films starring Dwayne Johnson","Name films starring Adam Sandler","Name films starring Eddie Murphy","Name characters from The Simpsons","Name characters from Harry Potter","Name characters from Toy Story","Name characters from The Lion King","Name characters from Friends","Name characters from Shrek","British sitcoms"],"Hard":["Films with numbers in their titles","Actors who played real people","Films set in London","Animated films outside Disney","Film remakes","Films set on islands","Film characters who wear a mask","Films with a wedding scene","TV shows with a family in the title","Actors who have played a villain","Actors in action films","Films with a place in the title","Animated animals that talk","Name films starring Jennifer Aniston","Name films starring Leonardo DiCaprio","Name films starring Sandra Bullock","Name films starring Julia Roberts","Name films starring Jack Black","Name films starring Harrison Ford","Name films starring Cameron Diaz","Name films starring Tom Cruise","Name films starring Ryan Reynolds","Name films starring Emma Watson","Name films starring Keanu Reeves","Name films starring Will Ferrell","Name films directed by Steven Spielberg","Name films directed by Tim Burton","Name characters from The Office (US)","Name characters from The Avengers","Name characters from The Incredibles","Name characters from The Big Bang Theory","Name characters from Finding Nemo","Name characters from The Wizard of Oz"],"Extreme":["Films about winning a competition","Films based on children’s books","Name films directed by Christopher Nolan","Name films directed by Quentin Tarantino","Name films directed by Martin Scorsese","Name films directed by James Cameron","Name films directed by Alfred Hitchcock","Films with a colour in the title"]}},{"name":"On Repeat","icon":"🎧","colour":"#c79aff","cards":{"Easy":["Singers","Bands","Musical instruments","Music genres","Places to hear music","Songs about love","Things at a concert","Pop stars","Songs to dance to","Rappers","Songs with names in the title","Karaoke favourites","Songs from films","Instruments you blow into","Things at a festival","Things a singer uses on stage","British singers or bands","American singers or bands","Percussion instruments","Things sold at a band’s merchandise stand"],"Medium":["Artists with one-word names","Rock bands","Girl groups","Songs with colours in the title","String instruments","Christmas songs","Bands or solo acts with numbers in their names","DJs","Music festivals","Songs that mention a place in the lyrics","Bands fronted by women","Musical theatre shows","Songs with animals in their titles","Artists who also act","Instruments in a rock band","Instruments with keys","Singers from countries outside the UK and USA","Things in a drum kit","Name songs by Taylor Swift","Name songs by Queen","Name songs by ABBA","Name songs by The Beatles","Name songs by Ed Sheeran","Name songs by Rihanna","Songs recorded as duets"],"Hard":["Singers who left a group","Artists with stage names","Songs featuring a day of the week","Bands with an animal in their name","Name songs by Elton John","Songs with a place in the title","Film theme songs","Bands that play at festivals","Jobs in the music industry","Name songs by Eminem","Name songs by Adele","Name songs by Oasis","Name songs by Bruno Mars","Name songs by Lady Gaga","Name songs by Beyoncé","Name songs by Michael Jackson","Name songs by Coldplay","Name songs by Elvis Presley","Name songs by Katy Perry","Name songs by Justin Bieber","Name songs by Ariana Grande","Name songs by Britney Spears","Songs with a weather word in the title","Name songs by Spice Girls","Songs with a number in the title","Songs mentioning food in the title"],"Extreme":["Name songs by Dua Lipa","Name songs by Harry Styles","Name songs by Fleetwood Mac","Name songs by The Killers","Bands with a colour in their name","Name songs by One Direction","Name songs by George Michael","Songs with a question in the title","Name songs by David Bowie"]}},{"name":"Game On","icon":"🏆","colour":"#80df88","cards":{"Easy":["Sports","Football clubs","Olympic events","Sports equipment","Ball games","Famous athletes","Things at a stadium","Water sports","Team sports","Sportswear brands","Actions a referee or umpire takes","Sports played outdoors","Reasons to stop a match","Things in a gym","Sports or games with a net","Things fans shout","Sports played indoors","Types of places where people play sport","Things a goalkeeper wears","Exercises you can do at home"],"Medium":["Sports where the fastest time wins","Tennis players","Winter Olympic events","Combat sports","Football managers","Events in athletics","Sports that use wheels","Rugby teams","NBA teams","Football competitions","Boxers","Sports with judges","Sports that use a stick or bat","Sports involving cars or bikes","Sports you can play in a park","Sports that use gloves","English football stadiums","Sports played at the Summer Olympics","Things on a golf course","Sports played on sand"],"Hard":["Women's international footballers","Things used in tennis","Positions in a football team","Cities with football clubs","Equipment used by swimmers","Things you see at a racecourse","Countries that play in the football World Cup","Name footballers who have played for Real Madrid","Things used in cricket","Sports where players aim at a target","Name footballers who have played for Barcelona","Things worn by cyclists","Sports where people perform to music","Name footballers who have played for England","Name footballers who have played for Manchester United","Name footballers who have played for Liverpool","Name footballers who have played for Arsenal","Name footballers who have played for Chelsea","Name footballers who have played for Manchester City"],"Extreme":["Football clubs named after a city","Sports played without shoes","Name footballers who have played for Tottenham Hotspur","Name footballers who have played for France","Name footballers who have played for Brazil","Name footballers who have played for Spain"]}},{"name":"Food Fight","icon":"🍔","colour":"#ffac60","cards":{"Easy":["Fruit","Vegetables","Pizza toppings","Ice cream flavours","Sandwich fillings","Breakfast foods","Sweets","Takeaway dishes","Cakes","Soft drinks","Foods eaten with your hands","Things in a fridge","Crisp flavours","Cooking utensils","Things on toast","Biscuits","Foods served hot","Red foods","Things on a barbecue","Things you’d dip in chocolate"],"Medium":["Foods beginning with C","Types of cheese","Herbs and spices","Foods that grow underground","Italian dishes","Baked goods","Foods made with eggs","Indian dishes","Salad ingredients","Types of bread","Foods served on a stick","Foods made from potatoes","Japanese dishes","Foods with a filling","Soups","Seafood dishes","Cooking techniques","Types of beans","Things you can pickle","Name menu items sold at McDonald’s","Name menu items sold at KFC","Name menu items sold at Greggs","Name menu items sold at Subway","Meats used as pizza toppings"],"Hard":["French desserts","Cuts of meat","Edible seeds","Types of chilli","Middle Eastern dishes","Foods ending in E","Foods kept in jars","Foods with place names in their names","Fruits that grow on trees","Types of food on a vegetarian menu","Foods served in British pubs","Sauces you put on chips","Pasta shapes","Foods with double letters","Name menu items sold at Nando’s","Name menu items sold at Costa Coffee","Name menu items sold at Starbucks","Name menu items sold at Burger King","Name menu items sold at Domino’s","Foods sold in tins"],"Extreme":["Vegetables with exactly six letters","Takeaway dishes containing rice","Cheeses beginning with C or M","Pasta dishes starting with S or P","Vegetables with no letter A or E"]}},{"name":"How Things Work","icon":"🧠","colour":"#85baff","cards":{"Easy":["Things in space","School subjects","Body parts","Things that float","Shapes","Things powered by electricity","Things made of metal","Things that produce light","Weather words","Jobs in a hospital","Things that grow in a garden","Things that measure time","Things that melt","Objects with magnets","Things that spin","Things that make a bang","Things you use to fix a bike","Jobs that involve making things","Things with buttons","Things that make heat","Things in a wash bag","Things passengers do on a long flight"],"Medium":["Dinosaurs","Things that make bubbles","Things people used before electricity","Things measured in minutes","Things people used before cars","People who wear a uniform at work","Things tested at a hospital","Things found at a castle","Things worn by royalty","Materials used to make jewellery","Things with numbers on them","Things powered by sunlight","Body parts that bend","Things with switches","Things you can recharge","Things that stretch","Things that use water","Things you can freeze","Things you measure with a ruler","Body parts above the shoulders","Things that protect your body","Things seen through a magnifying glass","Things that fly without wings"],"Hard":["Objects made of copper or steel","Things you see in the night sky","Things shaped like a tin can","Things astronauts wear","Things kept behind glass in museums","Things that set off an alarm","Things built out of stone","Tools with handles","Things with a thermostat","Things you can control with a remote","Things that need oil to work","Machines used to lift things","Kitchen items with blades","Things that show a temperature","Things with an engine but no wheels","Things that switch on when you move","Parts of a smartphone","Things with a digital display"],"Extreme":["Household items with a motor and a plug","Machines with a screen and a keypad","Things with both a battery and a speaker","Battery-powered objects with a screen","Machines with a door and a motor","Electrical items with five-letter names","Electrical gadgets beginning with S"]}},{"name":"Absolutely Random","icon":"🤪","colour":"#ff8ac6","cards":{"Easy":["Things that smell bad","Things that wobble","Noisy things","Things that roll","Things that stick together","Things you can squeeze","Things that go pop","Things with holes","Things you can bounce","Things that get tangled","Things that come in pairs","Things that are slimy","Things that tickle","Things in a junk drawer","Things with wheels","Things you can juggle","Things that drip","Things you can wave","Things that squeak","Types of headwear"],"Medium":["Things on a bed","Things in a picnic basket","Objects with a face or dial","Things used in races","Places to keep spare keys","Waterproof clothing","Things carried by postal workers","Foods you can toast","Things in a hiking backpack","Things you wind up","Things with a zip","Things you can inflate","Things with stripes","Things you open with a key","Things that can rust","Things with a handle","Things that come on a roll","Things that come in a tube","Things you shake before using","Things that buzz","Things with a lid","Things made from rubber","Things you fold","Things with feathers","Things found in a laundry basket","Items removed from blocked drains"],"Hard":["Things that are both round and noisy","Things with laces","Things made from both wood and fabric","Things that have both numbers and letters","Things you can roll up","Objects with a built-in mirror","Things you can see through","Things with a warning label","Things with a padlock","Things with a rubber grip","Things that come in sheets","Things people wear in pairs","Things fastened with a buckle"],"Extreme":["Waterproof objects you can fold","Things with wheels beginning with C","Things with handles starting with S","Things with a zip and a strap","Five-letter names of things you can fold"]}},{"name":"Everyday Chaos","icon":"🏠","colour":"#ffd86b","cards":{"Easy":["Kitchen items","Bathroom items","Things you wear","Things in a supermarket","Garden tools","Things in your bag","Bedroom furniture","Things in a classroom","Chores","Things people lose","Things on a desk","Things in a car","Things you plug in","Things you buy every week","Things in a wardrobe","Things in a park","Things you clean","Things in a toolbox","Things in a street","Things a vacuum cleaner picks up","Things on the floor"],"Medium":["Things people forget to charge","Things with expiry dates","Reasons the doorbell rings","Things under a sofa","Reasons neighbours complain","Things you might borrow","Things with replaceable batteries","Things that need ironing","Things you run out of at the worst moment","Jobs around the house nobody wants","Things people leave on trains","Things you keep in the freezer","Things you can recycle","Things on a noticeboard","Things people do before breakfast","Things you hear when calling a business","Places to keep shoes","Items on a bathroom shelf","Things you replace every year","Things labelled with a name at school","Things sold with an instruction manual"],"Hard":["Household objects with springs","Things in a kitchen without handles","Jobs to do before moving house","Things with adjustable settings","Things a landlord might inspect","Things with hidden compartments","Reasons to return a parcel","Things people buy in refill packs","Things people own but never use","Objects with both glass and metal","Things that are shared in a block of flats","Items in a first aid kit","Things you can unlock with a code","Things people clean in a bathroom","Things with a plug in the kitchen","Things in a bedside table","Items with a wash label"],"Extreme":["Household objects with exactly two syllables","Things in a hallway beginning with S","Things with a lid and a printed date","Chores beginning with S","Things on a desk starting with P","Kitchen utensils with six letters"]}},{"name":"Chronically Online","icon":"📱","colour":"#6ccffc","cards":{"Easy":["Phone apps","Things people post photos of","Emojis","Websites","Things you can buy online","Things people unbox","Things people search for","Things on a phone screen","Reasons to send a message","Things you can stream","Things that go viral","Things you can do on a laptop","Things you can order for delivery","Things in a group chat","Types of online adverts","Things people review","Online games","Types of video on YouTube","Details on a social media profile","Things you can do on a phone without internet","Shopping apps","Ways to contact someone online"],"Medium":["Internet slang","Famous memes","Video creators","Online shopping sites","Social media platforms","Apps for editing photos or videos","Podcast titles","Ways to finish an email","Things in a morning routine video","Places with terrible Wi-Fi","Things you can change in a photo editor","Symbols you can type on a keyboard","Things people share in short videos","Products advertised by influencers","Online platforms for chatting with friends","Topics discussed in online forums","Things you can do in a video call","Parts of an email","Things in a phone settings menu","Things you can download","Places you can use public Wi-Fi","Kinds of online tutorial","Things you can do in a messaging app"],"Hard":["Things people put behind a paywall","Tools for creators","Things people include in a username","Common text abbreviations","Ways to communicate before smartphones","Things attached to emails","Things found on a search results page","Buttons on a web browser","Reasons a post gets reported","Words that appear on social media buttons","Types of emoji face","Reasons a video call cuts out","Apps that use a location","Sites for booking a holiday","Things a phone can scan","Symbols on a phone status bar","Types of post on a social network"],"Extreme":["Apps with a single word as their name","Apps with blue logos","Apps with a face in the logo","Apps with a green logo","Four-letter names of apps","Websites beginning with A"]}},{"name":"Throwback","icon":"📼","colour":"#ffada2","cards":{"Easy":["Playground games","Childhood toys","School dinner foods","Fairy tales","Things in a school bag","Party games","Things at a funfair","Children's books","Things at a sleepover","Things in a school stationery cupboard","Things in a sweet shop","Childhood fears","Birthday party themes","Things at a school disco","Things kids collect","Board games","Things you traded at school","Cartoons shown before 2010","Things found in a grandparent’s photo album","Things in a playground","Games played with a ball at school","Things carried by a teacher"],"Medium":["2000s pop stars","1990s films","TV shows watched after school","Toys with batteries","Things in a video rental shop","Things in a 1990s bedroom","Retro fashion trends","Things people used to send by post","Songs from school assemblies","Classic arcade games","Things at a seaside arcade","Characters from children’s books","Things you did on a family road trip","Things people used before smartphones","Consoles sold before 2010","Ways to listen to music before streaming","Names of fairy tale characters","Sweets sold in pick and mix","Things you did at break time","Things in a pencil case","School clubs","Things printed in a school yearbook"],"Hard":["1980s bands","Old mobile phone brands","Things replaced by phone apps","TV shows with puppets","Things you had to rewind","Songs from the 1990s","Clothes popular in the 2000s","British children’s TV programmes","Characters on cereal boxes","Shops on a traditional high street","Games played before computers","TV shows with a live audience","Things you could find in a school computer room","Characters on children’s TV","Things in an old record shop","Childhood toys made of wood","Things you find in a school hall","Handheld games"],"Extreme":["Toys with names starting with B or S","Children’s programmes with an animal in the title","Songs from animated films","Video games with a number in the title","Cartoon characters whose names begin with B","Films with a child’s name in the title"]}},{"name":"Wild Things","icon":"🦁","colour":"#a4dc76","cards":{"Easy":["Animals","Birds","Pets","Insects","Sea creatures","Animals with fur","Flowers","Animals on a farm","Animals with tails","Animals that swim","Things in a forest","Nocturnal animals","Things in a pond","Animals that fly","Animals you might see in a garden","Animals with spots","Animals with claws","Animals you can recognise by their sound","Animals smaller than a shoebox","Things found in the sea","Farm birds","Types of tree"],"Medium":["African animals","Reptiles","Animals that lay eggs","Birds of prey","Animals that live underground","Animals with stripes","Wild animals in Britain","Animals that eat fish","Animals that live in groups","Animals from Australia","Animals with shells","Poisonous or venomous animals","Creatures with more than six legs","Animals with horns or antlers","Animals that migrate","Types of shark","Dog breeds","Animals living in deserts","Animals with long necks","Animals with wings that are not birds"],"Hard":["Flightless birds","Extinct animals","Animals that climb trees to find food","Animals beginning with C","Freshwater fish","Animals with camouflage","British garden birds","Animals found in the Arctic","Animals that can travel on land and in water","Animals found in trees","Animals that sleep through winter","Sea animals with fins","Animals that change colour","Things birds eat","Animals with a colour in their name","Animals with a pouch","Animals with flippers","Animals seen on safari","Animals with a mane"],"Extreme":["Animals with exactly five letters","Animals with a double letter in their name","Animals with six letters and no A","Birds with four-letter names","Animals ending in Y","Animals with two-word names","Names for baby animals"]}},{"name":"Press Start","icon":"🎮","colour":"#a892ff","cards":{"Easy":["Video game titles","Video game characters","Game consoles","Things a player collects","Game villains","Things in a fantasy world","Things in a gaming setup","Ways to lose a life in a game","Games on phones","Things a player can ride","Things hidden in treasure chests","Game genres","Things that restore health in games","Things you can customise in a game","Enemies in a platform game","Places in an adventure game","Obstacles in racing games","Multiplayer video games","Sports you can play in video games","Things in a castle in a game","Game controllers","Things in a football game","Power-ups in video games"],"Medium":["PlayStation games","PC games","Fighting game characters","Games with crafting","Racing games","Pokémon species","Games with a survival mode","Games based on films","Games with open worlds","Games featuring robots","Games where you play as an animal","Puzzle games","Games featuring dragons","Games with split-screen play","Games with character creation","Companies that make video games","Things you can build in a game","Things you can unlock in a game","Games made by Nintendo","Building materials in video games","Games with a sequel"],"Hard":["Games set in space","Strategy games","Games with fishing","Games adapted for TV or film","Name characters from the Mario Kart games","Games where you can build a home","Name characters from the Super Mario games","Name characters from the Sonic games","Name characters from Pokémon","Name characters from the Zelda games","Name characters from the Grand Theft Auto games","Games where you fly","Games with a non-human hero","Games that feature a dog","Games with a story mode","Games you control with your body","Named locations in video games","Games played with a joystick","Things you spend coins on in games","Games where you can buy a vehicle"],"Extreme":["Name characters from the Street Fighter games","Name characters from the Mortal Kombat games","Name characters from the Animal Crossing games","Games with a colour in the title"]}},{"name":"Money Talks","icon":"💸","colour":"#73d8aa","cards":{"Easy":["High street shops","Clothing brands","Car brands","Expensive hobbies","Things on a shopping list","Fast food chains","Things people save up for","Jobs","Things on sale at Christmas","Things you rent","Things in a shopping centre","Things you buy second-hand","Phone brands","Things sold at markets","Places to spend pocket money","Things people buy on impulse","Things people insure","Items sold at a pound shop","Ways to earn money","Shops selling food","Bills paid monthly"],"Medium":["Designer labels","Supermarket chains","Banks","Chocolate brands","Companies with red logos","Coffee chains","Brands named after people","Things sold in vending machines","Things you pay for by the hour","Ways to raise money for charity","Subscription services","Brands with animals in their logos","Products advertised by celebrities","Things sold at auction","Ways to pay in a shop or online","Things kept in a wallet","Offers seen on supermarket shelves","Things sold in a petrol station","Things shops put behind a locked display case","Types of insurance","Things you can pay for in instalments","Things sold in a charity shop"],"Hard":["Brands with initials as names","Things you pay a deposit for","Companies that make both clothes and shoes","Products with famous mascots","Brands with green logos","Businesses with loyalty schemes","Brands with a place in their name","Things sold under a supermarket’s own brand","Watch brands","Things sold in packs of ten or more","Things printed on a shop receipt","Chocolate bars with nuts in them","Competing brands of fizzy drinks","Items sold at a car dealership","Things sold by weight","Things you pay to repair","Shoe brands","Car brands with a badge showing an animal","Brands of household appliances"],"Extreme":["Clothing brands with a person’s name in them","Shops with one-word names starting with S","Brands with a crown or a star in the logo","Car models starting with F or C","Shops with a colour in the name","Brands beginning with the letter R"]}},{"name":"Word Play","icon":"💬","colour":"#83d2ff","cards":{"Easy":["Words starting with S","Words ending in T","Words for colours","Words starting with B","Four-letter words","Words describing feelings","Words beginning with a vowel","Words ending in ING","Words for sounds","Words that rhyme with cat, dog or fish","Words with double letters","Words describing people","Words with three letters","Words you see on signs","Words ending in Y","Words that mean big","Things you can read","Words describing height","Words for actions","Two-syllable words"],"Medium":["Words starting with SH","Words ending in LY","Pairs of opposites","Compound words","Words with a silent letter","Words that rhyme with light","Words starting with TR","Words containing Q","Words beginning and ending with the same letter","Words ending in TION","Words with no E","Words beginning with UN","Words describing how food tastes","Words that rhyme with cake","Words containing PH","Words ending in ER","Words with a double L","Words that mean fast","Words with a double T","Three-syllable words","Word pairs that sound the same but have different spellings"],"Hard":["Words with a silent first letter","Words containing X","Words containing both Z and E","Words ending in OUS","Words ending in MENT","Six-letter words starting with C","Words with a double S","Words ending in two vowels","Words ending in a double L","Words with three different vowels","Words beginning with CH","Words you can spell using the letters in BREAKFAST","Words starting with KN","Five-letter words ending in T","Things you can spell with three letters","Words starting with two consonants","Words that rhyme with blue","Words with double O in the middle","Four-syllable words","Words that read the same backwards","Words that rhyme with air"],"Extreme":["Words with Y as their only vowel","Five-letter words beginning with a vowel","Words ending in ABLE","Six-letter words with no repeated letters","Words that start and end in S","Words starting with a silent W"]}},{"name":"Out & About","icon":"🎲","colour":"#ffbb62","cards":{"Easy":["Things to do on a rainy day","Reasons to celebrate","Places for a surprise party","Places to store a suitcase","Things on a tropical island","Types of live entertainment","Things kept in a museum","Outdoor activities for children","Things made from cardboard","Things you see at a birthday party","Places to go at the weekend","Things to do in a park","Places to take children","Things at a swimming pool","Places to buy lunch","Things at a zoo","Things you need for a walk","People who work outdoors","Things in a town centre","Things on a pavement","Things you queue for","Places you buy tickets for","Things in a public garden","Things at a bus stop","Places you can sit outside","Things you take on a day trip","Jobs in tourism"],"Medium":["Foods sold from an ice cream van","Rooms in a house","Places you use a towel","Things to do at the seaside on a rainy day","Animals in a pet shop","Places open on Sundays","Things in a leisure centre","Things at a bowling alley","Things you see on a parade float","Things in a public library","Types of public transport","Things you can do at a holiday park","Things you take to an outdoor cinema","Places you can walk a dog","Things in a skate park","Types of fairground ride","Things at a train station","Places with free entry","Things on a pier","Types of outdoor event"],"Hard":["Ways to cross a river","Things inside an aquarium","Places with a ticket machine","Things sold at a car boot sale","Things in a public square","Things on a walking trail","Things you see in a nature reserve","Places with a gift shop","Things in a hotel lobby","Things you need to go fishing","Things in a changing room","Things at a village fair","Places with a reception desk","Things you can rent by the hour","Things at a wedding venue","Free outdoor activities"],"Extreme":["Outdoor objects beginning with B","Things in a park with five letters","Places ending in the word station","Things at the seaside beginning with S","Activities that require a helmet"]}}];
 "use strict";
@@ -122,7 +123,7 @@ function beatPersonal(i){
 }
 function skipPersonalBeat(){
  if(activePlayMode!=="challenge"||pauseState||readyRun||challengeFinished||!beatTurn?.card.personal||challengeCardJudged)return;
- clearStep();stopChallengeModeTimer();challengeCardJudged=true;
+ stopChallengeModeTimer();challengeCardJudged=true;
  prepareBeatTurn(true);
 }
 function quickPack(){
@@ -228,14 +229,8 @@ function actGuide(r,live){
  let prompt=c.title,rule=live?action:ready,tip="",bans=[];
  let heading=c.secret?"Secret answer":t==="Breaking News"?"Headline":t==="One Word at a Time"?"Story topic":t==="Sell it"?"Your product":t==="Act It Out"?"Your task":"Your prompt";
  if(!live){
-  if(t==="Tiny clues")tip="For “dog”, try “It barks and has four legs.”";
-  if(t==="Questions Only")tip="“Where are we?” → “Didn’t you bring a map?”";
-  if(t==="One Word at a Time")tip=a+" “We” → "+b+" “found” → "+a+" “a”";
   if(t==="Breaking News")rule=a+", you play both the newsreader and a witness. "+action;
   if(t==="Sound Effects")rule=a+", act out the scene. "+b+", make all the noises. "+a+", react to what you hear.";
-  if(t==="Sound Effects")tip=a+" opens a door. "+b+" makes it creak.";
-  if(t==="Forbidden Words")tip="If the answer is “cat” and “meow” is banned, try “This pet purrs.”";
-  if(tip)tip="Example · "+tip;
   if(press)rule=a+", ask questions that hint at the secret without saying it.\n"+b+", answer in character, then guess who you are and what you did.";
  }else if(press){
   heading="Guest’s secret · Don’t read aloud";
@@ -260,6 +255,7 @@ function actGuide(r,live){
 }
 function paintDirections(r,live){
  const d=actGuide(r,live),panel=getElement("actPanel");
+ getElement("actExample").hidden=live;
  panel.dataset.phase=live?"live":"ready";
  setText("actType",r.card.type);
  setText("actHand",live?"":"Pass the phone to "+r.lead);
@@ -346,10 +342,10 @@ function installImprov(){
       <p id="actRule"></p><p id="actTask"></p>
       <div id="actStyle" role="status"></div>
     </section>
-    <button class="primary-btn" id="actGo"></button>
+    <button type="button" id="actExample">See an example</button><button class="primary-btn" id="actGo"></button>
     <div class="cp-row"><button id="actNew">New challenge</button><button id="actPass">Pass</button></div>
    </article>
-   <dialog id="actExit"><h2>Improv paused</h2><button class="primary-btn" id="actBack">Resume</button><button id="actLeave">Quit to Home</button></dialog>`;
+   <dialog id="actExit"><h2>Improv paused</h2><button class="primary-btn" id="actBack">Resume</button><button id="actRules">Quick rules</button><button id="actLeave">Quit to Home</button></dialog>`;
   (document.querySelector(".app-shell")||document.body).appendChild(scene);
   const style=document.createElement("style");style.textContent=stageCSS;document.head.appendChild(style);
   bindClick("familyActs",()=>{setupDraft.adult=false;setupDraft.acts.delete("After Dark");paintActs()});
@@ -364,16 +360,14 @@ function installImprov(){
   bindClick("startActs",()=>{
     const d=setupDraft;
     if(d?.mode!=="improv"||d.page!==2||!d.acts.size)return;
-    showBrief("improv",()=>{
       players=d.people.slice(0,d.count).map((p,i)=>({...p,name:p.name.trim()||"Player "+(i+1)}));
       gameMode="group";savePartyPrefs();startImprov(d);
-    });
   });
   bindClick("actGo",()=>{
     const r=performanceRun;
     if(!r||r.paused)return;
     if(r.phase==="ready"){
-      clearStep();r.phase="count";getElement("actPanel").dataset.phase="count";window.scrollTo(0,0);r.start=Date.now()+3000;
+      r.phase="count";getElement("actPanel").dataset.phase="count";window.scrollTo(0,0);r.start=Date.now()+3000;
       paintActClock();r.timer=setInterval(paintActClock,100);
     }else if(r.phase==="play"||r.phase==="done")nextAct(true);
   });
@@ -381,10 +375,11 @@ function installImprov(){
   bindClick("actHome",pauseAct);bindClick("actPause",pauseAct);
   bindClick("actLeave",()=>{getElement("actExit").close();endImprov();backToHome()});
   bindClick("actBack",resumeAct);
+  bindClick("actRules",()=>quickRules("improv"));bindClick("actExample",showActExample);
   getElement("actExit").oncancel=e=>{e.preventDefault();resumeAct()};
 }
 function startImprov(d){
-  resetFriends();stopAllTimers();resetTutorial("improv");setupRun=null;
+  resetFriends();stopAllTimers();setupRun=null;
   const pools=new Map([...d.acts].map(t=>[t,IMPROV_CARDS.filter(c=>c.type===t&&(!c.adult||d.adult))]));
   performanceRun={pools,bags:new Map(),lastScenes:new Map(),order:[],turn:0,paused:false};
   activePlayMode="improv";showScreen("screenImprov");nextAct(false);
@@ -400,7 +395,7 @@ function pauseAct(){
 function resumeAct(){
   const r=performanceRun;if(!r||!r.paused)return;
   if(r.start)r.start+=Date.now()-r.pauseAt;
-  r.paused=false;getElement("actPanel").dataset.paused="no";getElement("actExit").close();refreshMusic();focusLesson();
+  r.paused=false;getElement("actPanel").dataset.paused="no";getElement("actExit").close();refreshMusic();
 }
 function nextAct(advance){
   const r=performanceRun;if(!r||r.paused)return;
@@ -436,7 +431,6 @@ function nextAct(advance){
   getElement("actBar").style.width="100%";
   paintDirections(r,false);
   setButtonDisabled("actGo",false);
-  startLesson(r.turn,i);teach("act","actPanel","Take the stage","Read your role. Ready starts a 3-second countdown. New card keeps your turn. Pass changes players.");
   refreshMusic();window.scrollTo(0,0);
 }
 function paintActClock(){
@@ -455,8 +449,6 @@ function paintActClock(){
     r.phase="play";r.last=null;
     paintDirections(r,true);setButtonDisabled("actGo",false);
     if(r.card.personal)cueSound("personal");else feedback("reveal","actTitle");refreshMusic();
-    teach("act","actPanel",r.lead+"’s turn",actGuide(r,true).rule+" Tap the yellow button to finish.");
-    if(lesson?.on)lesson.step.toggle.onclick();
   }
   if(n===r.last)return;
   r.last=n;getElement("actBar").style.width=Math.max(0,100*n/r.seconds)+"%";
@@ -575,34 +567,11 @@ const finishCSS=`
 /* Support upgrades where an earlier stylesheet is still cached. */
 #screenPlay #classicCardPicker .classic-choice-card{opacity:1}
 
-#turnNotice #skipHostGuide[hidden]{display:none!important}
-#turnNotice #skipHostGuide,#turnSpot[data-intro=yes] .spot-tip button.spot-close{
-  box-sizing:border-box;position:static;display:flex;align-items:center;justify-content:center;
-  min-height:48px;width:100%;border:1px solid #ff9191!important;border-radius:12px;
-  padding:10px 8px;margin:10px 0 2px;cursor:pointer;background:linear-gradient(#d62744,#b01230)!important;
-  box-shadow:0 3px #730f28!important;color:#fff!important;font:900 16px/1.2 Arial!important;
-  text-transform:none;letter-spacing:normal;text-shadow:none!important;
-}
-#turnNotice #skipHostGuide{margin-top:14px;min-height:52px}
-#turnSpot[data-intro=yes] .spot-tip{padding:13px}
-#turnSpot[data-intro=yes] button.spot-read{width:100%}
-#turnSpot[data-intro=yes].brief .spot-tip{padding:8px 10px}
-#turnSpot[data-intro=yes].brief button.spot-close{min-height:44px;margin-top:7px}
-#turnSpot[data-intro=yes].short-tip .spot-tip{display:block}
-#turnSpot[data-intro=yes].compact .spot-tip{display:flex;align-items:center;gap:6px}
-#turnSpot[data-intro=yes].compact button.spot-close,#turnSpot[data-intro=yes].compact button.spot-read{font-size:14px!important;margin:0;min-height:44px;padding:5px}
-.pixel-party #turnNotice #skipHostGuide,.pixel-party #turnSpot[data-intro=yes] button.spot-close{border:3px solid #2d0821!important;border-radius:6px!important;background:#c81838!important}
-#turnSpot[data-intro=yes] .spot-tip button.spot-close:active,#turnNotice #skipHostGuide:active{filter:brightness(.88)}
 #turnNotice[data-kind=pass] #noticeTitle{line-height:1.1;overflow-wrap:anywhere}
 #turnNotice[data-kind=pass] #noticeBody{margin-bottom:15px}
 body:not(.pixel-party) #partyHome .party-brand{padding-bottom:16px}
 body:not(.pixel-party) #partyHome .party-brand h1{font-size:clamp(37px,12.6vw,62px)}
 body:not(.pixel-party) #partyHome .party-brand p{font:700 14px Arial;color:#cbd6f9;letter-spacing:.4px}
-body:not(.pixel-party) #partyHome #firstGame{
-  background:linear-gradient(112deg,#92ffe2,#54e6cd 60%,#70deff);
-  border:1px solid #bfffee;box-shadow:0 4px #158679,0 6px 22px #49ffdf22;
-  font-size:clamp(16px,4.6vw,20px);margin-bottom:17px
-}
 body:not(.pixel-party) #partyHome nav{gap:13px}
 body:not(.pixel-party) #partyHome nav button.party-mode{
   min-height:105px;padding:14px 5%;border-radius:20px;border:1px solid var(--rim);
@@ -667,152 +636,12 @@ body:not(.pixel-party) #screenCelebration #winnerScore{font:900 25px Arial;lette
 `;
 
 "use strict";
-const openingTopics=new Set(["Things in a suitcase","Sports","Fruit","Pizza toppings","Ice cream flavours","Breakfast foods","Things in a fridge","Animals"]);
-let starterTransfer=null;
-function installFirstGame(){
-  const style=document.createElement("style");
-  style.textContent=firstGameCSS;
-  document.head.appendChild(style);
-  const box=document.createElement("dialog");
-  box.id="firstSetup";
-  box.setAttribute("aria-labelledby","firstTitle");
-  box.innerHTML=`<div class="first-head"><strong>CLASSIC · QUICK START</strong>
-    <button id="firstCancel" type="button" aria-label="Back to menu">×</button></div>
-    <h2 id="firstTitle">How many are playing?</h2>
-    <div id="firstCount" role="group" aria-label="Players or teams">
-      ${Array.from({length:11},(_,i)=>'<button id="firstN'+(i+2)+'" type="button">'+(i+2)+'</button>').join("")}
-    </div>
-    <button type="button" id="firstNames" aria-expanded="false" aria-controls="firstRoster"></button>
-    <div id="firstRoster" hidden></div>
-    <section class="first-rules">
-      <h3>How to play</h3>
-      <p><b>1</b><span id="firstHost"></span></p>
-      <p><b>2</b><span>Bid aloud. “I can name five!” “I can name seven!” The highest bidder has 30 seconds to prove it.</span></p>
-      <p><b>3</b><span>Tap the bidder, enter the bid and start. Someone else taps for each correct answer.</span></p>
-      <small id="firstGoal"></small>
-    </section>
-    <label><input type="checkbox" id="firstGuide"> Guide each host’s first turn</label>
-    <button type="button" id="firstPlay"></button>
-    <button type="button" id="firstFull">Full setup &amp; detailed rules →</button>`;
-  document.body.appendChild(box);
-  let roster=[],size=4;
-  box.onclose=()=>{if(!box.open){roster=[];getElement("firstRoster").replaceChildren();}};
-  function summary(){
-    const name=roster[0].name.trim()||"Player 1";
-    setText("firstHost",name+" reads the card aloud. Pass left each round.");
-    setText("firstGoal","Hit your bid to earn points. Miss and lose points. First to 20 or highest after "+partyLength(size)+" rounds wins.");
-    setText("firstPlay","Deal first card · "+size+" players →");
-    setText("firstNames",getElement("firstRoster").hidden?(roster.slice(0,size).some((p,i)=>p.name.trim()&&p.name.trim()!=="Player "+(i+1))?"Edit names":"Add names · optional")+"  +":"Done editing names ✓");
-  }
-  function fields(){
-    const list=getElement("firstRoster");
-    list.replaceChildren();
-    if(list.hidden)return;
-    roster.slice(0,size).forEach((p,i)=>{
-      const label=document.createElement("label"),input=document.createElement("input");
-      label.textContent=String(i+1);
-      input.type="text";input.maxLength=20;input.autocomplete="off";
-      input.placeholder="Player "+(i+1);
-      input.value=p.name===input.placeholder?"":p.name;
-      input.setAttribute("aria-label","Name for player "+(i+1));
-      input.oninput=()=>{p.name=input.value;summary();};
-      label.appendChild(input);list.appendChild(label);
-    });
-  }
-  function choose(n){
-    size=n;
-    for(let i=2;i<=12;i++)getElement("firstN"+i).setAttribute("aria-pressed",String(i===n));
-    fields();summary();
-  }
-  for(let n=2;n<=12;n++)getElement("firstN"+n).onclick=()=>choose(n);
-  getElement("firstGame").onclick=()=>{
-    if(box.open||pendingMode||activeBrief||musicScreen!=="screenWelcome")return;
-    roster=Array.from({length:12},(_,i)=>players[i]?{...players[i]}:{name:"Player "+(i+1),avatar:AVATARS[i%AVATARS.length]});
-    getElement("firstGuide").checked=helpFor("classic").tutorials;
-    getElement("firstRoster").hidden=true;
-    getElement("firstNames").setAttribute("aria-expanded","false");
-    choose(players.length>=2?players.length:4);
-    box.showModal();box.scrollTop=0;
-    getElement("firstN"+size).focus({preventScroll:true});
-  };
-  getElement("firstNames").onclick=()=>{
-    const list=getElement("firstRoster");
-    list.hidden=!list.hidden;
-    getElement("firstNames").setAttribute("aria-expanded",String(!list.hidden));
-    fields();summary();
-    if(!list.hidden)list.querySelector("input").focus();
-  };
-  getElement("firstCancel").onclick=()=>box.close();
-  getElement("firstFull").onclick=()=>{
-    if(!box.open)return;
-    starterTransfer=roster.slice(0,size).map(p=>({...p}));
-    box.close();chooseMode("classic");
-    getElement("helpTutorials").checked=getElement("firstGuide").checked;
-    paintHelpChoice();
-  };
-  getElement("firstPlay").onclick=()=>{
-    if(!box.open||musicScreen!=="screenWelcome")return;
-    box.close();
-    players=roster.slice(0,size).map((p,i)=>({...p,name:p.name.trim()||"Player "+(i+1)}));
-    gameMode="group";
-    deckSettings.classic={starter:true,guide:getElement("firstGuide").checked,personal:false,adult:false,extreme:false};
-    selectedThemes=["ALL"];
-    manualClassic=false;standardPace=true;customGoal=20;duration=30;
-    frequency.classic=classicChance=0;
-    savePartyPrefs();
-    beginGame();
-  };
-}
-const firstGameCSS=`
-#partyHome #firstGame{width:100%;margin:0 0 14px;min-height:52px;gap:10px;border-radius:16px;border:1px solid #7bffe1;background:linear-gradient(115deg,#6af6d6,#54dacc);color:#092034;font:900 19px Arial;box-shadow:0 4px #187b78}
-#partyHome #firstGame span{font:700 15px Arial;border-right:1px solid #12475466;padding-right:11px}
-#firstSetup{box-sizing:border-box;width:min(94vw,420px);max-height:94vh;max-height:94dvh;overflow:auto;overscroll-behavior:contain;margin:auto;padding:0 clamp(14px,4.5vw,22px) 6px;border:1px solid #657fb8;border-radius:24px;background:linear-gradient(155deg,#233965,#10162e 75%);color:#fff;font:500 16px/1.32 Arial;text-align:left;box-shadow:0 18px 50px #0009}
-#firstSetup::backdrop{background:#040719ca;backdrop-filter:blur(6px)}
-#firstSetup [hidden]{display:none!important}
-#firstSetup button{cursor:pointer;display:flex;align-items:center;justify-content:center;box-sizing:border-box;width:100%;min-height:44px;margin:0;padding:4px;border:0;background:transparent;color:#dceaff;box-shadow:none;font:700 15px Arial;letter-spacing:0;text-transform:none}
-#firstSetup .first-head{display:flex;align-items:center;justify-content:space-between;color:#66f0d9;font:900 12px Arial;letter-spacing:1.6px;margin-top:4px}
-#firstSetup #firstCancel{width:44px;font-size:27px}
-#firstSetup h2{font:900 clamp(22px,6.2vw,27px)/1.15 Arial;letter-spacing:-.6px;color:white;margin:0 0 13px;text-align:left}
-#firstCount{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
-#firstCount button{font-size:17px;border-radius:11px;background:#334979;border:1px solid #637aac}
-#firstCount button[aria-pressed=true]{color:#071f39;background:#67edd5;border-color:#a0ffdf;box-shadow:0 3px #1a817a}
-#firstSetup #firstNames{color:#91f2e3}
-#firstSetup #firstRoster{display:grid;gap:6px;padding-bottom:12px}
-#firstSetup label{min-height:46px;display:flex;gap:10px;align-items:center;font-weight:700;font-size:15px}
-#firstRoster input{min-width:0;flex:1;padding:10px;background:#101934;color:white;border-radius:10px;border:1px solid #7793c6;font:16px Arial}
-#firstRoster input::placeholder{color:#becbea}
-#firstSetup .first-rules{background:#0b1432aa;border-radius:16px;padding:13px;overflow-wrap:anywhere}
-#firstSetup h3{font:900 18px Arial;color:#ffda60;text-align:left;margin:0 0 7px}
-#firstSetup p{display:flex;gap:9px;font:500 15px/1.3 Arial;color:white;text-align:left;margin:7px 0}
-#firstSetup p b{border-radius:50%;background:#354677;color:#fff;flex:none;text-align:center;width:21px;height:21px;line-height:21px}
-#firstSetup small{display:block;border-top:1px solid #ffffff38;padding-top:8px;font:600 14px/1.35 Arial;color:#bbcff7}
-#firstSetup #firstGuide{width:21px;height:21px;accent-color:#55ead4;margin:0}
-#firstSetup #firstPlay{background:#ffda60;color:#161f39;border-radius:13px;box-shadow:0 4px #b57220;font:900 18px Arial;min-height:50px;margin-bottom:6px}
-#firstSetup :focus-visible,#partyHome #firstGame:focus-visible{outline:3px solid white;outline-offset:2px}
-.pixel-party #partyHome #firstGame,.pixel-party #firstSetup #firstPlay,.pixel-party #firstSetup #firstCount button{font-family:var(--pp-font),Arial;border:3px solid #0a1234;border-radius:4px;box-shadow:0 4px #101634}
-.pixel-party #firstSetup{border-radius:5px;border:4px solid #101634;background:#edfaff;color:#101634}
-.pixel-party #firstSetup .first-head,.pixel-party #firstSetup h2,.pixel-party #firstSetup button,.pixel-party #firstSetup #firstNames{color:#101634}
-.pixel-party #firstSetup .first-rules{background:#192958;border-radius:4px}
-.pixel-party #firstSetup #firstCount button{background:#bfdbff}
-.pixel-party #firstSetup #firstCount button[aria-pressed=true]{background:#ffdb51}
-.pixel-party #firstSetup :focus-visible{outline-color:#1767ad}
-.pixel-party #firstSetup #firstTitle{font:900 23px/1.17 Arial!important;text-shadow:none!important;text-transform:none}
-.pixel-party #firstSetup #firstPlay,.pixel-party #partyHome #firstGame{--paint:var(--pp-yellow)!important}
-.pixel-party #firstSetup :is(#firstFull,#firstNames,#firstPlay),.pixel-party #partyHome #firstGame{font-family:Arial!important;font-weight:900!important;text-transform:none;text-shadow:none!important}
-.pixel-party #firstSetup #firstPlay,.pixel-party #partyHome #firstGame{color:#121e45!important}
-.pixel-party #firstSetup :is(#firstNames,#firstPlay,#firstFull){margin:6px 0 10px}
-.pixel-party #firstCount{gap:9px 4px}
-.pixel-party #firstSetup :focus-visible{outline:3px solid #067591!important}
-@media(max-height:700px){#firstSetup .first-rules{padding:10px}#firstSetup p{margin:5px 0;font-size:14px}#firstSetup h2{margin-bottom:8px}#firstSetup .first-head{margin:0}}
-@media(max-width:350px){#firstCount{gap:4px}#firstSetup{padding-inline:11px}#firstSetup #firstPlay{font-size:16px}}
-`;
-
-"use strict";
 // Phase 1 • home and local preferences. No external assets required.
 const partyPrefsKey="betonit.party.v2";
 let rememberGroup=true;
 let restoredAudio=null;
 function savePartyPrefs(){
+  if(inSample)return;
   try {
     localStorage.setItem(partyPrefsKey,JSON.stringify({
       musicEnabled,sfxEnabled,musicVolume,rememberGroup,hapticOn,motionOn,
@@ -895,10 +724,10 @@ function partyArt(mode) {
     <g transform="rotate(9 60 60)">${art[mode]}</g></svg>`;
 }
 const partyModes=[
-  ["classic","Classic","2–12 players","Bid high. Beat the clock."],
-  ["challenge","Beat the Bet","1–12 players","Take the bet or double down."],
+  ["classic","Classic","2–12 players","Outbid your friends. Prove it in 30 seconds."],
+  ["challenge","Beat the Bet","1–12 players","Hit your target or risk double points."],
   ["swipe","Quickfire","No setup","You make the rules, we bring the cards"],
-  ["improv","Improv","2–12 players","Act it out. Make them laugh."]
+  ["improv","Improv","2–12 players","Act out scenes, give clues and make it up."]
 ];
 function partyMarkup(){
   return `<div id="partyHome">
@@ -910,16 +739,15 @@ function partyMarkup(){
     <div aria-hidden="true"><i>★</i><i>★</i><i>★</i></div>
     <h1>BET <em>ON IT!</em></h1><p>Big talk. Bigger pressure.</p>
   </header>
-  <button type="button" id="firstGame" aria-haspopup="dialog"><span>New here?</span> Start Classic ${partyIcon("next")}</button>
   <nav aria-label="Choose a game">${partyModes.map(([key,name,count,description])=>`
     <button type="button" data-game-mode="${key}" class="party-mode">
       ${partyArt(key)}
       <span class="party-copy"><small>${count}</small><strong>${name}</strong><span>${description}</span>
-      <b>${key==="classic"?"Full setup":"Play"} ${partyIcon("next")}</b></span>
+      <b>${key==="classic"?"Recommended":"Play"} ${partyIcon("next")}</b></span>
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v4.7.0</div>
+  <div class="party-version">BET ON IT! · v4.8.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -1016,14 +844,13 @@ function partyPanelOpen(which){
   panel.scrollTop=0;
 }
 function installPartyHome(){
-  installWebApp();
+  if(!inSample)installWebApp();
   const screen=getElement("screenWelcome");
   if(!screen || !screen.replaceChildren)return;
   const style=document.createElement("style");
   style.textContent=partyCSS+finishCSS;
   document.head.appendChild(style);
   screen.innerHTML=partyMarkup();
-  installFirstGame();
   screen.querySelectorAll("[data-party-panel]").forEach(b=>b.onclick=()=>partyPanelOpen(b.dataset.partyPanel));
   getElement("partyClose").onclick=()=>getElement("partyPanel").close();
   getElement("partyPanel").onclose=()=>getElement("partyContent").replaceChildren();
@@ -1035,7 +862,7 @@ function installPartyHome(){
     applyPartyAudio(true);
     savePartyPrefs();
   };
-  restorePartyPrefs();
+  if(!inSample)restorePartyPrefs();
   applyPartyAudio();
 }
 
@@ -1168,7 +995,7 @@ function setupMarkup(){
     </section>`;
 }
 function openSetupPage(page,initial=false){
-  setupDraft.page=page;
+  setupDraft.page=page;setText("classicGuide",page>=3?"Custom guide":"How to play");
   setupPanels.forEach((id,i)=>getElement("cp"+id).hidden=i!==page);
   const {mode,rounds}=setupDraft;
   const beat=mode==="challenge";
@@ -1191,7 +1018,7 @@ function openSetupPage(page,initial=false){
   }
   if(!initial){
     showScreen("screenClassicStart");
-    if(!lesson?.on)getElement("cpTitle").focus?.({preventScroll:true});
+    getElement("cpTitle").focus?.({preventScroll:true});
   }
 }
 function resetSetupDraft(mode,editCount){
@@ -1270,7 +1097,7 @@ function launchSetupGame(custom,wild){
     specials:custom?draft.Chance:25, wilds:custom?draft.Tasks:wild?10:0, extreme
   }:{seconds:custom?draft.Seconds:30,specials:custom?draft.Specials:15,wilds:custom?draft.Wilds:wild?10:0,extreme};
   settings.personal=personal;
-  showBrief(mode,()=>{
+  {
     if(mode!=="classic"){
       deckSettings[mode]={personal,packs:new Set(chosen.map(p=>p.name)),adult:chosen.some(p=>ADULT.includes(p)),extreme};
 
@@ -1292,7 +1119,7 @@ function launchSetupGame(custom,wild){
     classicChance=settings.specials;
     savePartyPrefs();
     beginGame();
-  },settings);
+  }
 }
 function installSetupButtons(){
   const style=document.createElement("style");
@@ -1304,23 +1131,16 @@ function installSetupButtons(){
     if(key==="Turns")setupDraft.turnsPicked=true;
     setupDraft[key==="Turns"?"rounds":key]=v;
     paintField(key);
-    const anchor={Clock:"cpTime",Goal:"cpGoal",Chance:"cpChance",Tasks:"cpWildRate",Turns:"beatLength",Seconds:"cpClock",Specials:"cpModifiers",Wilds:"cpTasks"}[key];
-    if(lesson?.step?.target===getElement(anchor))nextSetupStep();
   });
   for(let n=1;n<=12;n++)bindClick("cpN"+n,()=>{
     pickCount(n);
     if(setupDraft.mode==="challenge")return openSetupPage(1);
-    if(lesson?.step?.target===getElement("classicCountBox"))nextSetupStep();
-  });
-  getElement("cpRoster").addEventListener("focusin",()=>{
-    const step=lesson?.step;
-    if(step?.target===getElement("cpRoster")&&lesson.on&&!step.released)step.read.onclick();
   });
   bindClick("cpToNames",()=>openSetupPage(1));
   bindClick("cpToChoice",()=>openSetupPage(2));
   bindClick("cpStandard",()=>launchSetupGame(false,false));
   bindClick("cpWithWild",()=>launchSetupGame(false,true));
-  bindClick("cpCustom",()=>openSetupPage(3));
+  bindClick("cpCustom",()=>{openSetupPage(3);if(!readBefore(setupDraft.mode,"custom"))openBook(setupDraft.mode,"custom");});
   bindClick("cpAdult",()=>{
     setupDraft.adult=!setupDraft.adult;
     if(!setupDraft.adult)ADULT.forEach(p=>setupDraft.packs.delete(p.name));
@@ -1441,7 +1261,7 @@ function initialiseQuickTimes(){
       try{localStorage.setItem(timerKey,JSON.stringify(quickTimes));}catch{}
       dialog.close();
       resetSwipeTimer();
-      teachQuick();
+      
     };
     dialog.showModal();
   });
@@ -1527,12 +1347,11 @@ function prepareCallout(index){
     const str=String(field.value).trim();
     return /^\d+$/.test(str)&&Number.isSafeInteger(Number(str))?Number(str):0;
   }
-  teach("bid","playerTurnPanel",fixed?"Check the winning bid":"Enter the bid","");
   function refresh(){
     minus.disabled=fixed||value()<=1;
     plus.disabled=fixed||value()>=Number.MAX_SAFE_INTEGER;
     panel.dataset.bidReady=String(value()>0);
-    teachBid(index,value()>0);
+    
     field.setAttribute("aria-invalid","false");
     setText("bidProblem","");
   }
@@ -1564,7 +1383,7 @@ function prepareCallout(index){
     }
     launchCallout(index,n);
   });
-  if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
+  panel.scrollIntoView?.({block:"nearest"});
 }
 
 function cancelCallout(){
@@ -1834,7 +1653,7 @@ function settleRound(panel){
       const other=(selectedPlayerIndex+1)%players.length;
       contest={first:r};
       specialNote=r.id==="duel"?"Beat "+r.count+" answers":"Steal the points · no penalty";
-      clearStep();
+      
       panel.style.display="none";
       const hand=getElement("playerTurnPanel");
       hand.style.display="";
@@ -1855,8 +1674,7 @@ function settleRound(panel){
   if(matchEnded||tieRun)return;
   glowCue("resultPoints",result.hit?"#67efbd":"#ff718c");
   pulseDevice(result.hit?12:45);
-  if(r.follow)teach("result","roundScorePanel","Next challenger","Confirm the count and tap the named player to pass the phone.");else teachNext();
-  if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
+  panel.scrollIntoView?.({block:"nearest"});
 }
 const scoringCSS=`
 #screenOptions #classicScoring {width:100%;border-radius:12px;background:#142143;color:white;font:bold 16px Arial;padding:12px;margin-bottom:8px;border:1px solid #6176aa}
@@ -2676,7 +2494,7 @@ function wantsLock(){
     (musicScreen==="screenChallengeCards" && !challengeFinished));
 }
 async function syncWake(){
-  if(!window.navigator?.wakeLock)return;
+  if(inSample||!window.navigator?.wakeLock)return;
   if(!wantsLock()){
     const old=screenLock;
     screenLock=null;
@@ -2730,10 +2548,11 @@ function pausePage(action){
     `<small>${challenge?(wildClassic?"Wild challenge":"Beat the Bet"):swipe?"Quickfire":"Classic"}</small><h2 id="pauseTitle">Game paused</h2>
      <button class="resume" data-choice="resume">Resume game</button>
      ${swipe||tieRun?"":'<button class="finish" data-choice="end">End game</button>'}
-     <button data-choice="settings">Settings</button><button class="danger" data-choice="quit">Quit to home</button>`;
+     <button data-choice="rules">Quick rules</button><button data-choice="settings">Settings</button><button class="danger" data-choice="quit">Quit to home</button>`;
   panel.onclick=e=>{
     const choice=e.target.dataset.choice;
     if(!choice)return;
+    if(choice==="rules")return quickRules(wildClassic?"classic":activePlayMode);
     if(choice==="settings")return partyPanelOpen("settings");
     if(choice==="back")return pausePage();
     if(choice==="resume"||choice===action)return leavePause(choice);
@@ -2913,10 +2732,6 @@ function updateMemoryTask(){
   const study=challengeModeTimeLeft>challengeModeDuration-6;
   if(getElement("ccCheck").hidden!==study){
     getElement("ccCheck").hidden=study;
-    if(!study && lesson?.step?.stage==="attempt"){
-      lesson.step.heading.textContent="Recite the list";
-      lesson.step.copy.textContent="Tap Check List to stop the clock and compare your answer.";
-    }
     setText("ccTask",study?challengeCurrentCard.task:"Recite the list from memory. Checking ends the timer.");
   }
 }
@@ -2997,10 +2812,6 @@ function offerTurn(){
   if(!pauseState)playSound("select");
   window.scrollTo(0,0);
   getElement("passReady").focus({preventScroll:true});
-  startLesson(wildClassic?roundNum:challengeCardIndex,t.i);
-  teach("offer","passReady",wildClassic?"Take the challenge?":"Choose your bet",
-    wildClassic?"Tap Take it to play after 3 seconds. Pass to pick a regular card instead.":
-    "Tap Accept or Double down. Your card appears after 3 seconds.");
   if(t.card.personal)cueSound("personal");
   if(t.wild)announce("Wild challenge",t.card.type,(secret?"Only the player should see the screen. ":"")+t.card.instruction+(wildClassic?" Take it or pass.":" Double down for half the time."));
   else if(t.modifier)announce("Special card",t.modifier,rules[t.modifier]);
@@ -3013,7 +2824,7 @@ function commitBet(double){
   t.target=double?t.raised:t.base;
   if(double && t.wild)challengeModeDuration=Math.ceil(beatSeconds/2);
   setText("passTarget",t.wild?"Wild challenge · "+challengeModeDuration+"s":"Name "+t.target+" in "+challengeModeDuration+"s");
-  clearStep();
+  
   startReady();
 }
 function showChallengeCard(){
@@ -3041,14 +2852,14 @@ function showChallengeCard(){
   void card.offsetWidth;
   card.classList.add("cc-enter");
   resetChallengeModeTimer();
-  teachChallenge();
+  
 }
 function startChallengeCardsMode(){
   resetFriends();
   if(!players.length)return;
   stopAllTimers();
   activePlayMode="challenge";
-  resetTutorial("challenge");
+  
   challengeFinished=wildClassic=false;
   challengeCardIndex=challengeModeScore=0;
   recapTurns.clear();
@@ -3082,7 +2893,7 @@ function returnToClassic(played){
 }
 function judgeChallengeCard(success){
   if(pauseState||activePlayMode!=="challenge"||challengeFinished||!challengeCurrentCard||challengeCardJudged)return;
-  clearStep();
+  
   challengeCardJudged=true;
   stopChallengeModeTimer();
   const t=beatTurn,player=players[t.i];
@@ -3152,29 +2963,21 @@ function bindResultSwipe(){
 let notice, handedRound=0;
 function installGuide(){
   const css=document.createElement("style");
-  css.textContent=guideCSS+tutorialCSS+spotlightCSS+personalCSS;
+  css.textContent=guideCSS+personalCSS;
   document.head.appendChild(css);
   notice=document.createElement("dialog");
   notice.id="turnNotice";
   notice.setAttribute("aria-labelledby","noticeTitle");
   notice.setAttribute("aria-describedby","noticeBody");
   notice.innerHTML=`<small id="noticeLabel"></small><h2 id="noticeTitle"></h2>
-    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button><button type="button" id="skipHostGuide" hidden>I’m not new · Skip guide</button>`;
+    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button>`;
   document.body.appendChild(notice);
   notice.oncancel=e=>e.preventDefault();
-  bindClick("skipHostGuide",()=>{
-    if(!notice.open||getElement("skipHostGuide").hidden||!lesson?.on)return;
-    notice.close();
-    lesson.step?.toggle.onclick();
-  });
-  bindClick("noticeOK",()=>{notice.close();focusLesson();});
+  bindClick("noticeOK",()=>{notice.close();});
 }
 function announce(label,title,detail,button="Got it"){
   if(!notice?.showModal || notice.open)return;
   notice.dataset.kind=button==="I've got the phone"?"pass":"special";
-  const guided=notice.dataset.kind==="pass"&&activePlayMode==="classic"&&lesson?.on;
-  getElement("skipHostGuide").hidden=!guided;
-  if(guided)button="Show me how to play";
   setText("noticeLabel",label);
   setText("noticeTitle",title);
   setText("noticeBody",detail);
@@ -3186,7 +2989,7 @@ function classicHost(){
   return players[(roundNum-1)%players.length];
 }
 function passClassic(){
-  startLesson(roundNum,(roundNum-1)%players.length);
+  
   const hostName=seatName((roundNum-1)%players.length);
   setText("cardHint",hostName+" · Pick one difficulty");
   const hint=getElement("cardHint");
@@ -3200,7 +3003,7 @@ function passClassic(){
   handedRound=roundNum;
   window.scrollTo(0,0);
   announce(lastClassicRound()?"Final round · Highest score wins":roundNum===1?"Round 1 · First host":"Round "+roundNum+" · Pass the phone left",hostName,
-    lesson?.on?"You’re hosting. We’ll guide you through this round. You can bid too.":"Your turn to host. Pick a difficulty and read the card aloud.",
+    "Your turn to host. Pick a difficulty and read the card aloud.",
     "I've got the phone");
 }
 function specialText(s){
@@ -3298,579 +3101,435 @@ body.party-still #turnNotice[open]{animation:none}
 `;
 
 "use strict";
-// The guide is a separate, fixed layer. No game element is moved, cloned,
-// resized or restyled. Measurements use the visual viewport on mobile.
-function spotBounds(nodes){
-  const boxes=nodes.filter(Boolean).map(n=>n.getBoundingClientRect())
-    .filter(b=>b.width>0&&b.height>0);
-  if(!boxes.length)return null;
-  const edge=(key,fn)=>fn(...boxes.map(box=>box[key]));
-  return {left:edge("left",Math.min),right:edge("right",Math.max),
-    top:edge("top",Math.min),bottom:edge("bottom",Math.max)};
+const bookMemory=new Set();
+let bookBox,bookState=null;
+const bookName=mode=>partyModes.find(row=>row[0]===mode)?.[1];
+function bookKey(mode,kind){return "betonit.book.v1."+mode+"."+kind;}
+function readBefore(mode,kind="guide"){
+ const key=bookKey(mode,kind);
+ try{if(localStorage.getItem(key)==="1")return true;}catch{}
+ return bookMemory.has(key);
 }
-function spotRegion(step){
-  const el=getElement;
-  const group=(...ids)=>ids.map(el);
-  if(step.reading)return currentCard?.personal?group("cardStackContainer","skipCardBtn"):group("cardStackContainer");
-  if(step.stage==="setup"&&step.target.id==="cpRegular")return Array.from(step.target.children).slice(0,2);
-  if(step.stage==="setup"&&["playerSetupList","cpRoster"].includes(step.target.id))return [step.target.firstElementChild||step.target];
-  switch(step.stage){
-    case "choose":return group("playerTurnChoices");
-    case "special":return step.target.querySelector("#specialValue")?
-      group("specialQuestion","specialValue","specialSubmit"):group("specialQuestion","specialChoices");
-    case "bid":return [el("bidTarget").closest(".bid-step"),el("bidProblem"),step.ready&&el("callBid")];
-    case "live":return group("activeCard","challengePanel");
-    case "score":return group("roundScoreInput","saveRoundScoreBtn");
-    case "result":return [el("resultOutcome")||el("earnedPoints"),el("continueNextRoundBtn")];
-    case "offer":return group("passLabel","passName","passTarget","raiseBet");
-    case "judge":case "attempt":return beatTurn?.card.personal?group("ccCard","ccDecision","skipPersonalBeat"):group("ccCard","ccDecision");
-    case "quick":return group("swipeActiveCard","swipeStartTimerBtn","swipeEndTurnBtn");
-    default:return [step.target];
-  }
+function enterSetup(mode,editCount=0){
+ if(mode==="swipe"){deckSettings.swipe={adult:false,extreme:true};return startSwipeMode();}
+ setupRun={mode};
+ resetSetupDraft(mode,editCount);
+ showScreen(setupScreen);
 }
-// On a short screen keep the most useful part of a tall group in view.
-// No sticky panel should cover the clock or the answer buttons.
-function spotCore(step){
-  const group=(...ids)=>ids.map(getElement);
-  if(step.reading)return group("categoryDisplay","cardInstruction");
-  switch(step.stage){
-    case "live":return group("timerDisplay",liveRound?"answerJudge":"finishRoundBtn");
-    case "offer":return group("passName","passTarget","raiseBet");
-    case "result":return group("resultPoints","continueNextRoundBtn");
-    case "judge":return group("ccDecision");
-    case "attempt":return group("ccPrompt","ccClock");
-    case "quick":return group("swipeCardContent","swipeEndTurnBtn");
-    default:return [];
-  }
+const walks={
+ classic:[
+ ["scores","Win the table","Reach 20 points first in Standard. If the rounds run out, the highest score wins. Tied leaders play sudden death.","Watch the scores"],
+ ["names","Gather your players","Choose 2–12 players or teams. Enter names in seating order, tap Next, then Standard. Alex hosts first.","Add names in order"],
+ ["level","Alex picks a difficulty","Read the topic aloud. Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. A miss costs 1 on Easy or Medium and 2 on Hard or Extreme.","Choose one card"],
+ ["topic","Who can name the most?","Bid aloud. How many pizza toppings can you name in 30 seconds? The biggest bid wins the attempt.","Read the topic"],
+ ["bid","Lock in Sam’s 10","Tap Sam, enter 10 and tap Bet On It! The countdown starts. Pass the phone to the named counter.","Try it · Tap Sam"],
+ ["count","Count each answer","Alex counts for Sam. Tap once per valid answer. Skip repeats and use Undo for mistakes. Try counting ham, cheese and olives.","Try it · Count three"],
+ ["won","Score and pass left","Sam named 10 and earns 2 points. Check the count, then tap Next Round. Jamie hosts next.","Check the result","Custom games let you pick categories, time and twists."]
+ ],
+ challenge:[
+ ["target","Beat the target","Choose players, names and turns each, then Standard. The game sets a number to reach. There’s no bidding.","Find the target"],
+ ["pass","Pass to Jamie","Jamie holds the phone. Sam is next, so Sam counts aloud. Check the names before choosing a bet.","Who plays next?"],
+ ["risk","Choose the risk","Accept 6 for +2 if you succeed or −1 if you miss. Double down raises it to 8 for +4 or −2. Either choice starts a 3-second countdown.","Choose before the reveal"],
+ ["beat","Count out loud","Jamie accepted. Name six different answers before time runs out. Sam counts. Swipe right for success or left for a miss, or tap the matching button.","Mark the result"],
+ ["ranks","Take equal turns","Pass to the next person after each result. After everyone’s last turn, the highest score wins. Solo? Try to beat your best.","Compare scores","Custom games let you choose topics, timing and surprises."]
+ ],
+ swipe:[
+ ["deck","You make the rules","We bring the cards. Draw a random topic and play however you like. No setup, scoring or modifiers.","Read the card"],
+ ["swipe","Swipe either way","Drag left or right to draw a new card. Both directions do the same thing. Tap Undo if you go too far.","←   Next card   →"],
+ ["clock","Want a clock?","Choose a time and tap Start Timer. The defaults are 30, 45 and 60 seconds. End it early or swipe for a fresh card. The next timer waits for you.","Start when ready","Customise times lets you change all three shortcuts."]
+ ],
+ improv:[
+ ["games","Choose your games","Enter names and tap Start Improv with the default mix. Act, guess and tell stories. Nobody keeps score.","Choose a mix"],
+ ["roles","Who does what?","Read the roles aloud. In Sound Effects, Alex acts and Jamie makes the noises. Everyone else watches.","Check both names"],
+ ["scene","Start the scene","Tap Ready for a 3-second countdown. Alex acts out the prompt. Jamie adds a sound for each move. Alex reacts to the sounds.","Follow the prompt"],
+ ["secret","Keep the answer hidden","For Forbidden Words, only the clue giver looks. Get the group to guess without saying any part of the answer or the red words. Slip up? Tap Pass.","Clue giver only"],
+ ["swap","Finish, swap or pass","Done moves to the next player. New card gives you another challenge. Pass hands over your turn. Try See an example before you start.","Choose what happens next","Customise your mix by choosing games during setup."]
+ ]};
+function customWalk(mode){
+ const classic=mode==="classic";
+ return [
+ ["packs","Pick your categories","Tap at least one tile or Add all. Tap again to remove a topic. Next takes you to game settings.","Choose your favourites"],
+ ["options","Set your limits","Extreme adds tougher cards. Show 18+ reveals adult packs for adult groups. Select a pack to include it. You can switch personalised cards off on the next screen.","Check before adding all"],
+ ["twist","Choose your surprises","Modifiers change a normal turn. Wild challenges replace one. Choose Off for none, or a percentage for how often they appear.","Pick a frequency"],
+ ["start","Ready to play?",classic?"Choose the timer and score goal. Endless runs until you end the game. Tap Start Classic when ready.":"Choose the timer. Turns per player are set on the names page. Check your choices and tap Start Beat the Bet.","Check your settings"]];
 }
-function spotView(){
-  const v=window.visualViewport;
-  const left=v?.offsetLeft||0,top=v?.offsetTop||0;
-  const width=v?.width||window.innerWidth,height=v?.height||window.innerHeight;
-  return {left,top,width,height,right:left+width,bottom:top+height};
-}
-// Plan a non-overlapping placement. Scroll only on a new step. A manual
-// scroll always wins, even if it takes the entire spotlight off screen.
-function spotPlan(box,view,height,allowScroll){
-  const gap=16,margin=12;
-  const above=box.top-view.top,below=view.bottom-box.bottom;
-  const need=height+gap+margin;
-  let up=above>=need || (below<need&&above>below);
-  if(below>=need&&above>=need)up=above>below;
-  const span=box.bottom-box.top;
-  const fits=span+need+margin<=view.height;
-  let scroll=0;
-  if(allowScroll){
-    if(fits){
-      const min=view.top+(up?need:margin);
-      const max=view.bottom-(up?margin:need);
-      scroll=Math.min(0,box.top-min)||Math.max(0,box.bottom-max);
-    }else if(above<0||below<0)scroll=box.top-view.top-margin;
-  }
-  const y=up?box.top-height-gap:box.bottom+gap;
-  return {up,y,scroll,room:Math.max(above,below)-gap-margin};
-}
-function stopSpot(step){
-  step.dispose?.();
-  step.dispose=null;
-  step.layer.remove?.();
-}
-function mountSpot(step){
-  if(step.dispose||!window.requestAnimationFrame)return;
-  const {layer,shade,ring,coach}=step;
-  document.body.appendChild(layer);
-  let frame=0,auto=true,until=0;
-  const listeners=[];
-  let dragging=false;
-  function listen(target,event,handler,capture=false){
-    if(!target)return;
-    target.addEventListener(event,handler,{passive:true,capture});
-    listeners.push(()=>target.removeEventListener(event,handler,capture));
-  }
-  function schedule(){
-    if(!frame)frame=window.requestAnimationFrame(layout);
-  }
-  function align(){
-    auto=true;
-    until=performance.now()+680;
-    schedule();
-  }
-  function layout(){
-    frame=0;
-    if(lesson?.step!==step || !lesson.on)return;
-    const editingSetup=step.stage==="setup" && (step.screen.querySelector("details[open]") ||
-      document.activeElement?.matches(".player-name-field"));
-    const modal=editingSetup||readingRules||notice?.open||pauseState||classicCallout||document.querySelector("#gameModal.show")||
-      (step.screen.id==="screenPlay" && getElement("scoreboardPanel")?.style.display==="block");
-    if(modal||dragging){layer.style.display="none";return;}
-    layer.style.display="";
-    const view=spotView();
-    const typing=document.activeElement?.matches("input,textarea");
-    const box=spotBounds(spotRegion(step))||spotBounds([step.target]);
-    if(!box){layer.style.display="none";return;}
-    const w=Math.min(370,view.width-24);
-    coach.style.width=w+"px";
-    coach.style.left=(view.left+(view.width-w)/2)+"px";
-    // When a phone keyboard is up, leave the field and all native controls accessible.
-    layer.classList.remove("compact","short-tip");
-    const brief=view.height<520||typing;
-    layer.classList.toggle("brief",brief);
-    let height=coach.offsetHeight;
-    const span=box.bottom-box.top;
-    if(span+height+40>view.height){
-      layer.classList.add("brief");
-      height=coach.offsetHeight;
-    }
-    const tall=span+height+40>view.height;
-    const core=tall?spotBounds(spotCore(step)):null;
-    const place=core||box;
-    let plan=spotPlan(place,view,height,auto&&!typing);
-    auto=false;
-    if(Math.abs(plan.scroll)>1){
-      window.scrollBy({top:plan.scroll,behavior:"instant"});
-      schedule();
-      return;
-    }
-    if(box.bottom<=view.top+4||box.top>=view.bottom-4){
-      layer.style.display="none";
-      return;
-    }
-    const x=Math.max(3,box.left-5),y=box.top-5;
-    const r=Math.min(window.innerWidth-3,box.right+5),b=box.bottom+5;
-    // Cut a hole through a single frosted sheet. The outline is independent
-    // of the masked layer so it cannot add a border to the actual control.
-    const path="polygon(0 0,100% 0,100% 100%,0 100%,0 0,"+
-      x+"px "+y+"px,"+x+"px "+b+"px,"+r+"px "+b+"px,"+r+"px "+y+"px,"+x+"px "+y+"px)";
-    shade.style.clipPath=path;
-    Object.assign(ring.style,{left:x+"px",top:y+"px",width:(r-x)+"px",height:(b-y)+"px"});
-    // If scrolling is clamped at the end of the page, try a shorter
-    // prompt. When even that won't fit, keep the controls clear.
-    if(plan.room<height){
-      layer.classList.add("brief");
-      height=coach.offsetHeight;
-      plan=spotPlan(place,view,height,false);
-    }
-    if(plan.room<height&&!step.reading){
-      layer.classList.add("short-tip");
-      height=coach.offsetHeight;
-      plan=spotPlan(place,view,height,false);
-    }
-    const compact=plan.room<height;
-    layer.classList.toggle("compact",compact);
-    coach.style.visibility=!compact||step.reading||step.more?"visible":"hidden";
-    coach.dataset.edge=plan.up?"bottom":"top";
-    coach.style.top=(compact?view.bottom-coach.offsetHeight-9:plan.y)+"px";
-    layer.style.visibility="visible";
-    if(performance.now()<until)schedule();
-  }
-  step.align=align;
-  step.dispose=()=>{
-    if(frame)window.cancelAnimationFrame(frame);
-    for(const off of listeners)off();
-    observer?.disconnect();
-    step.align=null;
-  };
-  const observer=window.ResizeObserver?new ResizeObserver(schedule):null;
-  for(const el of [step.screen,step.target,coach])observer?.observe(el);
-  listen(window,"scroll",schedule,true);
-  listen(window,"resize",align);
-  listen(window.visualViewport,"resize",align);
-  listen(window.visualViewport,"scroll",schedule);
-  listen(document,"focusin",schedule);
-  listen(document,"focusout",align);
-  listen(document,"pointerdown",e=>{
-    if(e.target.closest?.("#ccCard,#swipeActiveCard")){dragging=true;layer.style.display="none";}
-  },true);
-  const released=()=>{dragging=false;schedule();};
-  listen(document,"pointerup",released,true);
-  listen(document,"pointercancel",released,true);
-  listen(document,"animationend",schedule,true);
-  listen(document,"transitionend",schedule,true);
-  listen(document,"close",align,true);
-  if(step.stage==="setup")listen(document,"toggle",align,true);
-  listen(document,"keydown",e=>{
-    if(e.key==="Escape"&&!document.querySelector("dialog[open]")&&!e.defaultPrevented)step.toggle.onclick();
-  });
-  align();
-}
-const spotlightCSS=`
-#turnSpot{position:fixed;inset:0;z-index:900;visibility:hidden;pointer-events:none;overflow:hidden}
-#turnSpot .spot-shade{position:absolute;inset:0;background:rgba(4,8,25,.56);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-#turnSpot .spot-ring{position:absolute;box-sizing:border-box;border:2px solid #ffdf73;border-radius:18px;box-shadow:0 0 0 3px #ffdc541f,0 0 24px #ffce353d}
-#turnSpot .spot-tip{pointer-events:auto;box-sizing:border-box;position:absolute;background:linear-gradient(120deg,#243458,#131d39);border:1px solid #ffdc74;border-radius:17px;box-shadow:0 8px 32px #0307158c;padding:14px 44px 14px 16px;color:#fff;text-align:left;text-transform:none;letter-spacing:normal;overflow-wrap:anywhere;outline:none}
-#turnSpot .spot-tip::before{content:"";position:absolute;left:calc(50% - 6px);width:12px;height:12px;transform:rotate(45deg);background:#1c2949;border:solid #ffdc74}
-#turnSpot [data-edge=top]::before{top:-7px;border-width:1px 0 0 1px}
-#turnSpot [data-edge=bottom]::before{bottom:-7px;border-width:0 1px 1px 0}
-#turnSpot strong{display:block;font:900 18px/1.2 Arial;color:#ffde71}
-#turnSpot span{display:block;margin-top:4px;font:600 16px/1.32 Arial;color:#f3f6ff}
-#turnSpot button{pointer-events:auto;cursor:pointer;min-height:44px;height:auto;width:auto;border:0;box-shadow:none;margin:0;padding:0;font:800 15px Arial;text-transform:none;letter-spacing:normal}
-#turnSpot button:focus-visible{outline:3px solid white;outline-offset:2px}
-#turnSpot button.spot-close{position:absolute;top:0;right:0;width:44px;color:#e1e8ff;background:none;font:600 26px Arial}
-#turnSpot button.spot-read{padding:8px 18px;margin-top:10px;background:#ffda56;color:#111932;border-radius:12px}
-#turnSpot button[hidden]{display:none}
-#turnSpot.brief .spot-tip{padding:9px 42px 9px 12px}
-#turnSpot.brief strong{font-size:16px}
-#turnSpot.brief span{font-size:14px}
-#turnSpot.short-tip span{display:none}
-#turnSpot.short-tip .spot-tip{min-height:44px;display:flex;align-items:center}
-@supports not (clip-path:polygon(0 0,100% 0,0 100%)){#turnSpot .spot-shade{display:none}}
-#turnSpot.compact .spot-tip{padding:4px 44px 4px 8px;text-align:center}
-#turnSpot.compact .spot-tip::before,#turnSpot.compact .spot-text{display:none}
-#turnSpot.compact button.spot-read{margin:0}
-body:has(dialog[open],#gameModal.show,#swipeActiveCard.is-dragging,#swipeActiveCard[data-swiping]) #turnSpot{display:none}
-@media(prefers-reduced-transparency:reduce){#turnSpot .spot-shade{backdrop-filter:none;-webkit-backdrop-filter:none;background:#060920bf}}
-`;
-
-"use strict";
-// A seat owns the tutorial regardless of who wins the bid. A rematch
-// resets the seats while keeping the mode’s automatic guidance setting.
-let lesson=null;
-function resetTutorial(mode){
-  clearStep();
-  lesson={mode,automatic:helpFor(mode).tutorials,seen:new Set(),turn:null,seat:null,on:false,step:null};
-}
-function clearStep(){
-  const step=lesson?.step;
-  if(!step)return;
-  delete step.screen.dataset.lesson;
-  stopSpot(step);
-  step.toggle.remove?.();
-  lesson.step=null;
-}
-function startLesson(turn,seat){
-  if(!lesson || lesson.turn===turn)return; // Redraw or decline a Wild.
-  clearStep();
-  lesson.turn=turn;
-  lesson.seat=seat;
-  lesson.on=lesson.automatic&&!lesson.seen.has(seat);
-  lesson.seen.add(seat);
-}
-
-// Always point at the real controls. Rendering a prompt never changes
-// the scoring, card markup, bid, player, countdown or timer.
-function teach(stage,anchor,title,tip){
-  if(!lesson)return;
-  const screen=getElement(musicScreen),target=getElement(anchor);
-  if(!target||!screen)return;
-  clearStep();
-  const make=(tag,cls)=>{
-    const node=document.createElement(tag);
-    node.className=cls;
-    return node;
-  };
-  const layer=make("div","spot-layer");
-  layer.id="turnSpot";
-  const shade=make("div","spot-shade"),ring=make("div","spot-ring");
-  const coach=make("aside","spot-tip");
-  coach.tabIndex=-1;
-  const text=make("div","spot-text");
-  text.setAttribute("role","status");
-  text.setAttribute("aria-atomic","true");
-  const heading=make("strong","spot-title"),copy=make("span","spot-copy");
-  text.append(heading,copy);
-  const close=make("button","spot-close");
-  close.type="button";
-  close.textContent="×";
-  close.setAttribute("aria-label",stage==="setup"?"Hide setup guide":"Hide tutorial for this turn");
-  const read=make("button","spot-read");
-  read.type="button";
-  read.textContent="I’ve read it →";
-  const toggle=make("button","turn-help");
-  toggle.type="button";
-  // Classic can start straight on a card or a Wild task, without a handover.
-  const intro=lesson.mode==="classic"&&["pick","choose","offer","setup"].includes(stage);
-  if(intro){
-    layer.dataset.intro="yes";
-    close.textContent=stage==="setup"?"Skip setup guide":"I’m not new · Skip guide";
-    close.setAttribute("aria-label",close.textContent);
-  }
-  coach.append(text,read,close);
-  layer.append(shade,ring,coach);
-  const step=lesson.step={screen,target,stage,layer,shade,ring,coach,toggle,heading,copy,read,close,title,tip,reading:false};
-  close.onclick=()=>{if(lesson?.step===step&&lesson.on)toggle.onclick();};
-  read.onclick=()=>{
-    if(lesson?.step!==step||!step.reading)return;
-    step.reading=false;
-    paintSpot(step);
-    focusLesson();
-  };
-  toggle.onclick=()=>{
-    if(lesson?.step!==step)return;
-    if(stage==="setup"&&(!lesson.on||step.released)){
-      lesson.on=true;
-      return guideSetupPage();
-    }
-    lesson.on=!lesson.on;
-    step.reading=false;
-    renderLesson(true);
-  };
-  screen.appendChild(toggle);
-  renderLesson(false);
-}
-function spotlightReading(){
-  const step=lesson?.step;
-  if(!step||!lesson.on)return;
-  step.reading=true;
-  paintSpot(step);
-}
-function paintSpot(step){
-  step.read.hidden=!step.reading&&!step.more;
-  if(step.layer.dataset.intro==="yes"&&step.stage!=="setup")
-    step.read.textContent=step.reading&&step.stage==="choose"?"We’ve got a bid →":"I’ve read it →";
-  step.heading.textContent=step.reading?(classicSpecial?.id==="blind"?"Read the theme aloud":"Read this card aloud"):step.title;
-  step.copy.textContent=step.reading?
-    (currentCard?.personal?currentCard.rule+" Skip freely before bidding.":players.length===1?"Think of a target.":classicSpecial?.group&&step.stage==="special"?
-      "Follow the special rule for this round.":deckSettings.classic.starter&&roundNum===1?"Start with “I can name five!” Anyone can offer more. Stop when nobody raises.":"Ask “How many can you name?” Take bids out loud."):step.tip;
-  step.align?.();
-}
-function renderLesson(fromButton){
-  const step=lesson.step;
-  const {screen,target,stage,toggle}=step;
-  if(stage==="setup")toggle.textContent=lesson.on?"Hide setup guide":"Show setup guide";
-  else toggle.textContent=lesson.on?"Hide tutorial":"?  Show tutorial for this turn";
-  toggle.setAttribute("aria-expanded",String(lesson.on));
-  if(lesson.on){
-    screen.dataset.lesson=stage;
-    paintSpot(step);
-    mountSpot(step);
-    if(!notice?.open)focusLesson();
-  }else{
-    delete screen.dataset.lesson;
-    stopSpot(step);
-    if(fromButton)target.scrollIntoView?.({block:"nearest"});
-  }
-}
-function focusLesson(){
-  const step=lesson?.step;
-  if(!lesson?.on||!step||step.screen!==getElement(musicScreen))return;
-  step.align?.();
-  if(step.stage==="quick")step.target.focus?.({preventScroll:true});
-}
-function teachBid(index,ready){
-  const step=lesson?.step;
-  if(step?.stage!=="bid"||step.ready===ready)return;
-  step.ready=ready;
-  const solo=players.length===1;
-  step.title=ready?"Start the countdown":solo?"Choose a target":"Enter "+seatName(index)+"’s bid";
-  const count=automaticClassic()?countingTip(index):"Keep count aloud. ";
-  step.tip=ready?count+"Tap Bet On It.": "Type how many answers "+(solo?"you promise.":"they promised.");
-  if(!step.reading)paintSpot(step);
-}
-function teachChallenge(done=false){
-  const t=beatTurn;
-  if(!t)return;
-  const title=done?"How did it go?":t.wild?"Do the challenge":"Name "+t.target+" before time runs out";
-  const tip=t.card.personal?"Use the judge’s decision or skip this card without penalty.":done?"Tap Success if you did it or Failed if you missed.":t.card.memory?
-    "Study the list for 6 seconds. Recite it, then tap Check List.":t.card.secret?
-    "Hide the screen. When the group guesses, tap Success.":"Tap Success or Failed when done.";
-  teach(done?"judge":"attempt",done?"ccDecision":"ccCard",title,tip);
-}
-function teachQuick(){
-  teach("quick","swipeActiveCard",swipeTurnComplete?"Next card":swipeTimerRunning?"Timer running":"Your card, your rules",
-    swipeTurnComplete?"Swipe left or right to keep playing.":swipeTimerRunning?
-    "Tap End Timer to stop early or swipe for a new card.":"Swipe either way. For a clock, pick a time below and tap Start Timer.");
-}
-const tutorialCSS=`
-body .screen button.turn-help{display:block;box-sizing:border-box;min-height:44px;width:fit-content;max-width:100%;margin:14px auto max(8px,env(safe-area-inset-bottom));padding:8px 14px;font:700 14px/1.3 Arial;text-transform:none;letter-spacing:0;text-decoration:underline;text-underline-offset:4px;background:none;color:#c1d1ff;border:none;box-shadow:none;cursor:pointer;grid-column:1/-1}
-`;
-function teachNext(){
-  if(lastClassicRound())return teach("result","roundScorePanel","Final round","Check the count, then tap Show Results. Tied leaders play a tiebreaker.");
-  teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+seatName(roundNum%players.length)+".");
-}
-
-"use strict";
-// One shared rule reader for the home menu and all three setup pages.
-// The examples describe normal cards. Live special rules take priority.
-const ruleBook={
-  classic:[
-    ["Set up your group","Choose 2–12 players or teams. Add names in seating order going left, or keep the numbered names.","Player 1 will host the first round."],
-    ["Pick how to play","Standard uses all 15 regular categories. Standard with Wild cards adds surprise tasks. Both include Extreme and exclude 18+ cards.","Customise lets you mix categories and set the clock, winning score, modifiers and Wild challenges. Only show 18+ packs if everyone is an adult."],
-    ["Pass the phone left","Player 1 hosts the first round. The host picks a difficulty and reads the card aloud. Pass the phone left after each round.","The host can bid too."],
-    ["Make a bid","Say how many different answers you can give before time runs out. A bid is a promise to reach that number.","For “Animals”, Jo bids 4 and Sam bids 6. Sam must name at least 6 animals."],
-    ["Start the attempt","Tap the highest bidder, enter their number and tap Bet On It. After the countdown, the bidder answers aloud.","If the host wins the bid, give someone else the phone to count."],
-    ["Count each answer once","Tap the counter for each different correct answer. Repeats don’t count. Use Undo for a mistake.","The game adds or subtracts points automatically."],
-    ["Reach the bid","On a normal round only the bidder scores. Match the bid or beat it to earn the points shown on the card.","Easy earns 2 points, Medium 3, Hard 4 and Extreme 5. Earn 1 bonus point by beating your bid by 5 on Easy or Medium, 4 on Hard or 3 on Extreme."],
-    ["Miss the bid","Fall short and you lose 1 point on Easy or Medium, or 2 points on Hard and Extreme.","On Medium, a bid of 6 earns 3 points for 6 correct answers. Give only 5 and you lose 1 point."],
-    ["It’s Personal!","With three or more players, the named judge sits out bidding and decides which answers count. In Hot Seat they choose the topic too.","Everyone Knows needs the whole room to agree. Skip uncomfortable prompts before bidding. Custom games can switch personalised rounds off."],
-    ["Watch for twists","Modifiers can change the clock, the stakes or who plays. Read the pop-up before bidding. With Wilds on, a task can replace a bid after round one.","Complete a Wild task to earn 3 points. Fail and lose 1. Pass to play a normal round."],
-    ["Win the game","Standard ends at 20 points or after the rounds shown. Highest score wins. Tied leaders play a tiebreaker. In Endless, use Home to finish.","Standard rounds last 30 seconds. Custom games have no round limit. Choose a points goal or Endless."]
-  ],
-  challenge:[
-    ["Choose your group","Tap Solo or a player count, then enter names in turn order. We suggest 3 turns each for groups of 5 or more and 5 for smaller groups. You can choose 3, 5, 8 or Endless.","Both Standard options include Extreme. Customise lets you switch it off."],
-    ["See your target","Pass the phone to the player named on screen. You’ll see how many different answers you need and how much time you have. The topic stays hidden.","For example, you might need to name 5 things in 30 seconds."],
-    ["Accept the bet","Tap Accept to play for the number shown. Reach it in time to earn 2 points. Miss it and you lose 1 point.","If the target is 5, give 5 or more correct answers to earn 2 points. Give only 4 and you lose 1."],
-    ["Or double down","Tap Double Down to take the higher target shown. Reach it to earn 4 points. Fall short and you lose 2 points.","If you raise the target from 5 to 7, giving 6 answers loses 2 points. Your original target no longer counts."],
-    ["Know your friends","In personalised rounds, the named friend judges. For Everyone Knows, the group must agree.","Skip a personal card without losing your turn or points. Solo play uses regular rounds."],
-    ["Beat the clock","After you choose, the game counts down from 3. The card appears and the timer starts. Say your answers aloud.","Count different correct answers only. Saying “dog” twice still counts as one answer."],
-    ["Handle a surprise","Follow any special rule shown before you choose. A Wild card gives you a task instead of a number.","On a Wild card, Double Down halves your time. The reward and penalty are still 4 points for success and a loss of 2 for failure."],
-    ["Record the result","When the attempt ends, agree whether the player did it. Tap Success or swipe right if they did. Tap Failed or swipe left if they didn’t.","The clock doesn’t score the turn. The game updates the score when you choose the result."],
-    ["Pass it on","Hand the phone to the next named player. Everyone gets the same number of turns in a fixed game. The highest score wins and tied leaders share the win.","Playing solo? Try to beat your own score. In Endless, use Home to finish."]
-  ],
-  improv:[
-    ["Take turns in order","Enter names in seating order. Select your games and choose family friendly or adult prompts.","There are no scores. Everyone can pass. Each new turn has a different lead player."],
-    ["Play as friends","For Who Am I? hide the screen and let the group guess who you are copying. Check before teasing someone in The Roast.","Pass any scene. After Dark is for adults and uses words only."],
-    ["Check the roles","Pass the phone to the named player. The screen assigns partners. In Press Conference the reporter asks questions. The guest guesses who they are and what happened.","For guessing games, only the player giving clues should see the phone."],
-    ["Take the stage","Tap Ready for a three-second countdown. Play the scene for 30 seconds, or 60 for a paired scene.","In Switch It Up, follow a new style every ten seconds. New card keeps the same player. Pass or finish to hand over."]
-  ],
-  swipe:[
-    ["You make the rules, we bring the cards","Imagine pulling a card from a shuffled box. You decide how to play in person.","All regular categories and difficulties are mixed together. Only add 18+ cards if everyone is an adult."],
-    ["Swipe either way","Draw another card whenever you like. Undo brings back the previous card.","No modifiers, scores or set turns. When you run out, the deck shuffles again."],
-    ["Want a clock?","Pick 30, 45 or 60 seconds and tap Start Timer. Customise times changes all three buttons.","Swipe to reset the clock. Leave it stopped if you prefer."]
-  ]
+const shortRules={
+ classic:["The host picks a difficulty. Bid aloud. Tap the highest bidder, enter the bid and tap Bet On It!","The named counter taps once per different valid answer. Check the count before continuing.","Easy, Medium, Hard and Extreme earn 2, 3, 4 and 5. Misses cost 1, 1, 2 and 2. Follow any special card.","Pass left. Reach the goal or lead at the round limit. End an endless game from Pause."],
+ challenge:["Pass to the named player. Choose before the reveal.","Accept earns 2 or loses 1. Double down earns 4 or loses 2 with a harder target. Wild cards halve the time on Double Down.","Count different answers aloud. Mark Success or Failed. Take equal turns. Highest score wins."],
+ swipe:["Read a topic and play your way. Swipe left or right for another. Undo goes back one card.","Pick a length and tap Start Timer if you like. Swipe to reset it. Home opens the exit menu."],
+ improv:["Pass to the named player. Read the roles and keep secret prompts private.","Ready starts a 3-second countdown. Follow the card. No scoring.","New card keeps your turn. Pass or Done moves to the next person."]};
+const examples={
+ "Forbidden Words":"For ‘umbrella’, avoid ‘rain’ and ‘wet’. Try “I open this above my head when the sky turns grey.”",
+ "Tiny clues":"For ‘rabbit’, say “Long ears. Hops. Eats veg.” Each word has one beat.",
+ "Silent scenes":"Mime brushing your teeth on a bumpy bus. Scrub, wobble and grab a rail. Stay silent.",
+ "Sound check":"A car won’t start. Make a few splutters, a long whine, then a loud engine roar.",
+ "Who Am I?":"Copy a friend’s favourite greeting and familiar wave. Let the others guess who.",
+ "Press Conference":"The guest secretly lost the moon. Ask “Why is it so dark tonight?” They reply “I put it down somewhere!” and guess what happened.",
+ "Breaking News":"“A duck has won the race!” Switch to a witness voice. “It flew past me!” Then sign off. “Back to you!”",
+ "Sound Effects":"Alex opens a door. Jamie squeaks. Alex tiptoes inside. Jamie growls. Alex runs!",
+ "Questions Only":"Alex asks “Why are you in my shoes?” Jamie replies “Where else should I put my feet?” Alex asks “What happened to yours?”",
+ "One Word at a Time":"Alex says “We”. Jamie says “lost”. Alex says “our”. Jamie says “penguin”. Keep taking turns.",
+ "Switch It Up":"Order a pizza. At ‘Horror film’, scream at the toppings. At ‘Slow motion’, stretch out each bite.",
+ "Starring You":"Alex is a pilot. Jamie is a nervous passenger. “Is that your first landing?” “Only in this plane!”",
+ "After Dark":"Two fictional adults meet on a blind date. “You look familiar.” “I was your last blind date.” Words only.",
+ "Impressions":"Copy a friend telling a long story with their usual hand gestures. Keep it kind.",
+ "The Life of…":"“Here we see Jamie in the wild, bravely approaching the last biscuit.”",
+ "The Roast":"Ask permission. “Alex takes so long to get ready we celebrate two birthdays. Worth the wait, though!”",
+ "Sing It":"Invent a little tune about your breakfast. Start with the toast popping up.",
+ "Act It Out":"Lost your keys? Pat your pockets, search under a cushion, then find them in your hand.",
+ "Sell it":"“Meet the Pocket Cloud! Never water a houseplant again!”",
+ "Scenes from a Hat":"A terrible thing to hear on a plane? “Has anyone here landed one of these before?”"
 };
-let readingRules=null;
-function installRuleReader(){
-  const style=document.createElement("style");
-  style.textContent=readerCSS+setupCSS;
-  document.head.appendChild(style);
-  const book=document.createElement("dialog");
-  book.id="ruleReader";
-  book.setAttribute("aria-labelledby","ruleMode");
-  book.innerHTML=`<header><strong id="ruleMode"></strong><button type="button" id="ruleExit">Home</button></header>
-    <div id="ruleTrack" aria-hidden="true"></div>
-    <article aria-live="polite" aria-atomic="true">
-      <small id="ruleCount"></small><h2 id="ruleTitle"></h2>
-      <p id="ruleText"></p><p id="ruleExample"></p>
-    </article>
-    <button type="button" id="ruleNext"></button>
-    <button type="button" id="rulePrev">← Previous rule</button>`;
-  document.body.appendChild(book);
-  book.oncancel=e=>{e.preventDefault();leaveRules(false);};
-  bindClick("ruleExit",()=>leaveRules(false));
-  bindClick("rulePrev",()=>moveRule(-1));
-  bindClick("ruleNext",()=>moveRule(1));
-  return book;
+function installBook(){
+ const style=document.createElement("style");
+ style.textContent=setupCSS+bookCSS;
+ document.head.appendChild(style);
+ bookBox=document.createElement("dialog");
+ bookBox.id="playbook";
+ bookBox.setAttribute("aria-labelledby","bookTitle");
+ document.body.appendChild(bookBox);
+ bookBox.oncancel=e=>{e.preventDefault();closeBook(false);};
+ let start;
+ bookBox.addEventListener("pointerdown",e=>{start=e.isPrimary?[e.clientX,e.clientY]:null});
+ bookBox.addEventListener("pointercancel",()=>start=null);
+ bookBox.addEventListener("pointerup",e=>{
+   if(!start||!bookState?.pages)return;
+   const dx=e.clientX-start[0],dy=e.clientY-start[1];start=null;
+   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.4){
+     bookBox.suppressClickUntil=Date.now()+180;
+     turnPage(dx<0?1:-1);
+   }
+ });
+ bookBox.onkeydown=e=>{
+   if(e.key==="Escape")e.stopPropagation();
+   if(!bookState?.pages||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+   e.preventDefault();turnPage(e.key==="ArrowRight"?1:-1);
+ };
+ bookBox.onclick=e=>{
+   if(Date.now()<bookBox.suppressClickUntil)return;
+   const action=e.target.closest?.("[data-book]")?.dataset.book;
+   if(!action||!bookState)return;
+   const {mode}=bookState;
+   if(action==="more")return openBook(mode,"guide",bookState.entry);
+   if(action==="play"){const adult=mode==="swipe"&&!!getElement("boxAdult")?.checked;closeBook(false);if(mode==="swipe"){deckSettings.swipe={adult,extreme:true};startSwipeMode();}else enterSetup(mode);return;}
+   if(action==="skip")return closeBook(true);
+   if(action==="close")return closeBook(false);
+   if(action==="next")return turnPage(1);
+   if(action==="back")return turnPage(-1);
+   if(action==="try")practice();
+ };
 }
-let ruleDialog;
-function openRules(mode,origin){
-  if(readingRules||!ruleBook[mode])return;
-  readingRules={mode,origin,index:0};
-  ruleDialog.showModal();
-  paintRule();
+function bookButton(key,label,cls=""){
+ return '<button type="button" class="'+cls+'" data-book="'+key+'">'+label+'</button>';
 }
-function paintRule(){
-  const {mode,index,origin}=readingRules;
-  const rules=ruleBook[mode],last=index===rules.length-1;
-  const [title,body,example]=rules[index];
-  setText("ruleMode",partyModes.find(row=>row[0]===mode)[1]+" · Rules");
-  setText("ruleCount","Rule "+(index+1)+" of "+rules.length);
-  setText("ruleTitle",title);
-  setText("ruleText",body);
-  setText("ruleExample",example);
-  setHTML("ruleTrack",rules.map((_,i)=>'<i class="'+(i<=index?'lit':'')+'"></i>').join(""));
-  setText("ruleExit",origin==="first"?"← Home":"Close");
-  setText("ruleNext",last?(origin!=="first"?"Got it · Done":readingRules.mode==="swipe"?"Got it · Cards →":"Got it · Set up game →"):"Got it · Next rule →");
-  getElement("rulePrev").disabled=index===0;
-  getElement("ruleNext").focus?.({preventScroll:true});
-  ruleDialog.scrollTop=0;
+function displayBook(html){
+ bookBox.innerHTML=html;
+ if(!bookBox.open)bookBox.showModal();
+ bookBox.scrollTop=0;
+ getElement("bookTitle")?.focus?.({preventScroll:true});
 }
-function moveRule(delta){
-  const r=readingRules;
-  if(!r||r.index+delta<0)return;
-  if(r.index+delta===ruleBook[r.mode].length)return leaveRules(true);
-  r.index+=delta;
-  paintRule();
+function cardDialog(mode,label,title,body,actions){
+ bookState={mode};
+ displayBook('<small>'+label+'</small><h2 id="bookTitle" tabindex="-1">'+title+'</h2>'+body+actions);
 }
-function leaveRules(finished){
-  if(!readingRules)return;
-  const {mode,origin}=readingRules;
-  readingRules=null;
-  ruleDialog.close();
-  if(origin==="first"){
-    if(!finished)return showScreen("screenWelcome");
-    startSetupGuide();
-  }else if(origin==="review")focusLesson();
+function chooseMode(mode){
+ if(!bookName(mode)||bookState)return;
+ if(!readBefore(mode))return openBook(mode,"guide",true);
+ modeCard(mode);
+}
+function modeCard(mode){
+ const [,name,count,about]=partyModes.find(row=>row[0]===mode);
+ cardDialog(mode,count,name,'<p>'+about+'</p>'+(mode==="swipe"?'<label class="box-adult"><input type="checkbox" id="boxAdult"> Include 18+ cards · Adults only</label>':""),bookButton("play","Play game","gold")+bookButton("more","How to play")+bookButton("close","Back to menu","plain"));
+ bookState.entry=true;
+}
+function quickRules(mode){
+ cardDialog(mode,bookName(mode),"Quick rules",shortRules[mode].map(line=>'<p>'+line+'</p>').join(""),bookButton("close","Back to pause","gold")+bookButton("more","How to play"));
+}
+function showActExample(){
+ if(performanceRun?.phase!=="ready"||performanceRun.paused)return;
+ const type=performanceRun.card.type;
+ cardDialog("improv","Example · Improv",type,'<p>'+examples[type]+'</p>',bookButton("close","Got it","gold"));
 }
 function ruleMenu(content){
-  content.innerHTML=partyModes.map(([id,title])=>'<button class="rule-link" type="button" id="learn'+id+'">'+title+' <span>→</span></button>').join("");
-  for(const [id] of partyModes) getElement("learn"+id).onclick=()=>openRules(id,"menu");
+ content.innerHTML=partyModes.map(([id,title])=>'<button class="rule-link" type="button" id="learn'+id+'">'+title+' →</button>').join("");
+ for(const [id] of partyModes)getElement("learn"+id).onclick=()=>openBook(id);
 }
-const readerCSS=`
-#ruleReader{width:min(92vw,450px);box-sizing:border-box;max-height:90vh;max-height:90dvh;margin:auto;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#202f56,#10162f 70%);border:1px solid #6374a1;border-radius:24px;padding:clamp(14px,4vw,23px);color:white;box-shadow:0 24px 65px #0009;text-align:left;font:600 16px/1.4 Arial}
-#ruleReader::backdrop{background:#04071bc9;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#ruleReader header,#partyPanel #partyContent .rule-link{display:flex;justify-content:space-between;align-items:center;gap:8px}
-#ruleReader button,#partyPanel #partyContent .rule-link{border:none;cursor:pointer;background:none;font:800 15px Arial;letter-spacing:normal;color:#d2dfff;padding:6px;min-height:44px;width:auto;box-shadow:none}
-#partyPanel #partyContent .rule-link{width:100%;background:#22335b;margin:8px 0;padding:16px;border-radius:14px;font-size:18px;color:white}
-#ruleReader header strong{color:#f2f6ff;font:900 17px Arial}
-#ruleTrack{display:flex;gap:5px;margin:8px 0 18px}
-#ruleTrack i{flex:1;height:6px;background:#405076;border-radius:6px}
-#ruleTrack i.lit{background:#ffda5e}
-#ruleReader article{background:linear-gradient(140deg,#293f70,#141e3c);border:2px solid #ffdc6b;padding:clamp(14px,4vw,21px);border-radius:18px;box-shadow:0 0 18px #ffdc6b19}
-#ruleCount{color:#ffde75;font:900 13px Arial;letter-spacing:1.4px;text-transform:uppercase}
-#ruleReader h2{font:900 clamp(24px,7vw,32px)/1.1 Arial;margin:10px 0;color:white;letter-spacing:-.6px}
-#ruleReader p{font:500 18px/1.4 Arial;margin:12px 0;color:#f7f9ff}
-#ruleReader #ruleExample{font:600 16px/1.4 Arial;margin:16px 0 0;padding-top:14px;color:#a4f1dc;border-top:1px solid #57698d}
-#ruleReader #ruleNext{background:#ffdc5b;color:#151c35;border-radius:14px;min-height:54px;width:100%;margin:18px 0 5px;box-shadow:0 4px #bc801d;font:900 17px Arial}
-#ruleReader #rulePrev{width:100%;margin:4px 0 0}
-#rulePrev:disabled{visibility:hidden}
-#ruleReader button:focus-visible{outline:3px solid #80edff;outline-offset:3px}
+function openBook(mode,kind="guide",launch=false){
+
+ bookState={mode,kind,launch,index:0,pages:kind==="custom"?customWalk(mode):walks[mode],tries:0};
+ paintBook();
+}
+function closeBook(remember){
+ const s=bookState;
+ if(!s)return;
+ if(remember&&s.pages){
+  const key=bookKey(s.mode,s.kind);bookMemory.add(key);
+  try{localStorage.setItem(key,"1")}catch{}
+ }
+ s.detach?.();
+ bookState=null;
+ bookBox.close();
+ bookBox.innerHTML="";
+ if(s.launch){if(!remember||s.mode==="swipe")modeCard(s.mode);else enterSetup(s.mode);}
+}
+function turnPage(delta){
+ const s=bookState;
+ if(!s?.pages||s.index+delta<0)return;
+ if(s.index+delta>=s.pages.length)return closeBook(true);
+ s.index+=delta;s.tries=0;paintBook();
+}
+function paintBook(){
+ bookState.detach?.();
+ const s=bookState,[id,title,copy,hint,extra]=s.pages[s.index],last=s.index===s.pages.length-1;
+ const next=last?(s.launch?s.mode==="swipe"?"Continue":"Let’s play":s.kind==="custom"?"Choose settings":"Done"):"Next →";
+ const dots=s.pages.map((_,i)=>'<i class="'+(i===s.index?"here":"")+'"></i>').join("");
+ const speech=id==="topic"?'<div class="bids"><b>Alex · 5</b><b>Jamie · 8</b><b>Sam · 10!</b></div>':"";
+ displayBook('<div class="bk-top"><small>'+bookName(s.mode)+' · '+(s.index+1)+' / '+s.pages.length+'</small>'+bookButton("skip","Skip tutorial","skip")+'</div>'+
+ '<h2 id="bookTitle" tabindex="-1">'+title+'</h2><div id="bkShot"></div>'+
+ '<div id="bkHint" aria-live="polite">'+hint+'</div>'+speech+'<p>'+copy+'</p>'+(extra?'<p class="bk-extra">'+extra+'</p>':"")+
+ '<div class="bk-pages" aria-hidden="true">'+dots+'</div><div class="bk-nav">'+bookButton(s.index?"back":"close",s.index?"← Back":"Close")+bookButton("next",next,"gold")+'</div>');
+ drawShot(s,id);
+}
+function practice(){
+ bookState.detach?.();
+ const s=bookState,id=s?.pages?.[s.index]?.[0];
+ if(id!=="bid"&&id!=="count")return;
+ s.tries=Math.min(3,s.tries+1);
+ const hints=id==="bid"?["Tap Sam","Now tap the box to enter 10","Tap Bet On It!","Bet locked · Alex counts next"]:["Tap the counter","Ham! Now count cheese","Cheese! Now count olives","3 counted · 7 more to hit 10"];
+ setText("bkHint",hints[s.tries]);
+ if(s.tries===3&&id==="bid")return turnPage(1);
+ drawShot(s,id);
+}
+const bookCSS=`
+#playbook .box-adult{display:flex;align-items:center;gap:10px;min-height:50px;font-weight:700}
+#bkShot[aria-busy=true]:before{content:"Loading example…";display:grid;place-items:center;height:100%;color:#bdcce8}
+#playbook .bk-nav{padding-bottom:4px}
+.pixel-party.pixel-art-ready #partyHome [data-game-mode=classic]::before{content:"Recommended";display:block;position:absolute;right:4%;top:3%;z-index:3;background:#ffda60;color:#101e45;padding:4px 7px;font:bold 11px Arial;border:2px solid #11183f}
+
+#playbook{box-sizing:border-box;width:min(94vw,435px);max-height:95vh;max-height:95dvh;overflow:auto;overscroll-behavior:contain;margin:auto;text-align:left;padding:clamp(14px,4vw,22px);border:1px solid #7484b8;border-radius:24px;color:#fff;background:linear-gradient(145deg,#243761,#101831 68%);box-shadow:0 24px 80px #03071caa;touch-action:pan-y pinch-zoom;font:600 16px/1.38 Arial}
+#playbook::backdrop{background:#04091fd9;backdrop-filter:blur(5px)}
+#playbook h2{font:900 clamp(24px,6.8vw,31px)/1.08 Arial;letter-spacing:-.6px;color:white;margin:10px 0 15px;text-transform:none;outline:0}
+#playbook p{font:500 17px/1.4 Arial;letter-spacing:normal;text-transform:none;text-align:left;color:#f6f8ff;margin:12px 0}
+#playbook small,#bkHint{color:#ffdc71;font:800 14px/1.3 Arial;letter-spacing:.4px}
+#playbook .bk-top,#playbook .bk-nav,#playbook .bids,#playbook .bk-pages{display:flex;align-items:center;justify-content:space-between;gap:7px}
+#playbook button,#partyPanel .rule-link,#actPanel #actExample{display:block;width:100%;text-transform:none;letter-spacing:0;min-height:46px;border:1px solid #7189ba;border-radius:13px;background:#253961;color:white;padding:9px;margin:8px 0 0;font:800 16px/1.2 Arial;cursor:pointer}
+#actPanel #actExample[hidden]{display:none!important}
+#playbook button.gold{background:#ffda60;color:#141a37;border-color:#ffe8a2;box-shadow:0 3px #ac7324;flex:1.6}
+#playbook .bk-nav button:first-child{flex:1}
+#playbook button.skip{width:auto;background:#962441;color:#fff;border-color:#fc8e9e;font-size:14px;margin:0}
+#playbook button.plain{background:none;border:none}
+#playbook .bk-extra{font-size:15px;color:#8ff3d4;border-left:3px solid;padding-left:10px}
+#playbook .bids b{font:700 14px Arial;background:#314877;border-radius:14px;padding:7px 9px}
+#playbook .bids b:last-child{background:#64edc7;color:#081c35}
+#playbook .bk-pages{justify-content:center;margin:16px 0 6px}
+#playbook i{display:block;border-radius:6px;width:8px;height:8px;background:#6679a3}
+#playbook i.here{width:23px;background:#ffda60}
+#bkShot{overflow:hidden;position:relative;background:#0a1027;border:1px solid #536991;border-radius:15px;height:clamp(146px,30svh,248px)}
+#bkShot iframe,#bkShot img{position:absolute;top:0;left:0;pointer-events:none;display:block;max-width:none;max-height:none;border:0;transform-origin:0 0;margin:0;padding:0}
+#bkHint{text-align:center;margin:9px 0}
+#playbook #bkShot .bk-focus{position:absolute;box-sizing:border-box;border:3px solid #ffdc5f;background:transparent;box-shadow:0 0 0 600px #02082055;border-radius:12px;margin:0;padding:0;min-height:0;pointer-events:none}
+#playbook #bkShot button.bk-focus{pointer-events:auto;cursor:pointer}
+#playbook #bkShot button.bk-focus:focus-visible{outline:3px solid white}
+#playbook #bkShot .bk-focus:before{content:"▼";position:absolute;left:50%;top:-18px;color:#ffdc5f;text-shadow:0 2px #111;font:900 18px Arial}
+.pixel-party #playbook{background:#1b3780;border:4px solid #080e31;border-radius:3px;box-shadow:inset 0 0 0 3px #65bdfc,0 6px #080e31}
+.pixel-party #playbook h2{font-family:var(--pp-font);font-weight:400;letter-spacing:0;text-shadow:2px 3px #091434}
+.pixel-party #playbook button,.pixel-party #bkShot{border-radius:2px}
+@media(max-height:600px){#playbook .bk-nav{position:sticky;bottom:0;background:#121d3e;padding:3px 0 7px}}
 `;
 
-// Keep the first deal, tutorial and countdown behind one explicit confirmation.
-let activeBrief=null;
-function showBrief(mode,start,options){
-  const cfg=options??(mode==="classic"?
-    {seconds:duration,goal:customGoal,limit:roundLimit,specials:classicChance,wilds:frequency.classic,extreme:deckSettings.classic.extreme}:
-    {seconds:beatSeconds,specials:beatSpecials,wilds:frequency.challenge,extreme:deckSettings.challenge.extreme});
-  const hasWild=cfg.wilds>0;
-  const facts=[cfg.seconds+" sec",cfg.extreme?"Easy to Extreme":"Easy to Hard","Modifiers "+(cfg.specials?cfg.specials+"%":"off"),"Wilds "+(hasWild?cfg.wilds+"%":"off")].join(" · ");
-  if(activeBrief)return;
-  const count=setupDraft?.mode===mode?setupDraft.count:players.length;
-  const turns=setupDraft?.mode===mode?setupDraft.rounds:beatRounds;
-  const lines={
-    improv:["Pass the phone to the named player. Check who else is performing.","Keep secret answers private. Tap Ready to reveal the scene after three seconds.","No scores. No judge. Finish or pass to change players. New card keeps your turn."],
-    classic:[
-      "Pick a difficulty and read the card aloud. Everyone bids how many different answers they can give.",
-      "Enter the highest bid and bidder. Another player taps once per valid answer. Everyone checks for repeats.",
-      "Hit the bid to earn points. Miss it and lose points. Pass left each round. "+(cfg.limit?"First to 20 or highest score after "+cfg.limit+" rounds wins.":cfg.goal?"First to "+cfg.goal+" wins.":"Endless play ends from Home.")
-    ],
-    challenge:[
-      (count===1?"Check your target.":"Pass to the named player.")+(hasWild?" After the countdown, reach the target with different answers or complete the Wild task in time.":" After the countdown, name that many different answers before time runs out."),
-      "Accept earns 2 points if you succeed or costs 1 if you miss.",
-      "Double Down raises the target"+(hasWild?" or halves your time on Wild tasks":"")+". Win 4 points or lose 2.",
-      "Mark Success or Failed. "+(count===1?"Try to beat your best score.":turns?"Highest score wins.":"Use Home to end the game.")
-    ],
-    swipe:[
-      "You make the rules, we bring the cards",
-      "Draw from a shuffled box of prompts. No modifiers, set turns or scores. Play your way in person.",
-      "Swipe either way. Some cards refer to neighbours or the whole group. Skip freely. The timer is optional."
-    ]
-  }[mode];
-  const box=activeBrief=document.createElement("dialog");
-  box.id="gameBrief";
-  box.setAttribute("aria-labelledby","briefTitle");
-  box.innerHTML=`<small>HOW TO PLAY</small><h2 id="briefTitle">${partyModes.find(m=>m[0]===mode)[1]}</h2>
-    ${cfg.personal?"<p>♛ Personal cards · The named friend judges"+(mode==="classic"?" and sits out bidding":"")+". Everyone Knows needs a group yes. Skip freely.</p>":""}
-    ${mode==="improv"?(setupDraft.adult?"<p>Includes 18+ prompts</p>":""):mode==="swipe"?"":'<p>'+facts+(mode==="challenge"?(turns?" · "+turns+" turns each":" · Endless"):"")+'</p>'}
-    <ol>${lines.map(line=>"<li>"+line+"</li>").join("")}</ol>
-    ${mode==="swipe"?'<label class="box-adult"><input type="checkbox" id="boxAdult"> Include 18+ cards · Adults only</label>':""}
-    <p>Need help? You can always tap <strong>Show tutorial</strong> at the bottom of your turn.</p>
-    <button type="button" class="primary-btn" autofocus>Got it · Let’s play</button>`;
-  document.body.appendChild(box);
-  box.oncancel=e=>e.preventDefault();
-  box.querySelector("button").onclick=()=>{
-    if(activeBrief!==box)return;
-    if(mode==="swipe")deckSettings.swipe={adult:!!box.querySelector("#boxAdult").checked,extreme:true};
-    box.close();
-    box.remove();
-    activeBrief=null;
-    start();
-  };
-  box.showModal();
+// Only the isolated example document deals these hands. It has no sound,
+// persistence, running clock or control over the real players.
+const inSample=document.documentElement?.dataset?.sample==="yes";
+function prepareSample(mode,id,n,skin){
+ const g=getElement;
+ applySkin(skin);
+ motionOn=musicEnabled=sfxEnabled=hapticOn=false;applyMotion();
+ players=["Alex","Jamie","Sam","Charlie"].map((name,i)=>({...createPlayer(name),avatar:AVATARS[i]}));
+ gameMode="group";activePlayMode=mode;
+ const topic=name=>Object.values(ALL_CATEGORIES).flat().find(c=>c.category===name);
+ const card=topic("Pizza toppings");
+ if(["names","games","packs","options","twist","start"].includes(id)){
+  enterSetup(mode);
+  setupDraft.packs.add(CATEGORIES[0].name);
+  openSetupPage(({names:1,games:2,packs:3,options:3,twist:4,start:4})[id]);
+  return ({names:["#cpRoster"],games:["#actOptions"],packs:["#cpRegular","#cpPack0"],options:["#cpTools","#cpAdult"],twist:mode==="classic"?["#cpChance,#cpWildRate","#cpWildRate"]:["#cpModifiers,#cpTasks","#cpTasks"],start:[(mode==="classic"?"#cpWildRate":"#cpTasks")+",#cpStart","#cpStart"]})[id];
+ }
+ if(mode==="classic"){
+  classicChance=frequency.classic=0;
+  deckSettings.classic={personal:false,extreme:true,adult:false};
+  selectedThemes=CATEGORIES.map(c=>c.name);
+  standardPace=true;customGoal=20;duration=30;
+  beginGame();
+  if(notice.open)notice.close();
+  if(id==="scores"){
+   players.forEach((p,i)=>p.score=[12,17,20,10][i]);toggleScoreboard();
+   return ["#gamePlayerGrid",".score-player"];
+  }
+  if(id==="level")return ["#classicCardPicker",".classic-choice-card"];
+  revealClassic(g("classicCardPicker"),card,null,false);
+  if(id==="topic")return ["#activeCard","#categoryDisplay"];
+  if(id==="bid"){
+   if(!n)return ["#playerTurnChoices",".player-turn-btn:nth-child(3)"];
+   prepareCallout(2);
+   if(n===2){g("bidTarget").value="10";g("bidTarget").dispatchEvent(new Event("input"));}
+   return ["#bidTarget,#callBid",n===1?"#bidTarget":"#callBid"];
+  }
+  promisedAnswers=10;startChallenge(2);timerRunning=true;
+  liveRound.count=id==="won"?10:n;paintJudge();
+  if(id==="count")return ["#answerJudge","#addAnswer"];
+  timerRunning=false;showRoundScoreEntry();
+  return ["#resultName,#resultOutcome,#resultAnswers,#resultPoints,#resultTotal","#resultPoints"];
+ }
+ if(mode==="swipe"){
+  showScreen("screenSwipe");applyQuickTimes([30,45,60]);
+  swipeDeck=[id==="deck"?card:topic("Things in a fridge")];swipeDealNextCard();
+  return id==="clock"?[".q-times,.q-controls","#swipeStartTimerBtn"]:["#swipeActiveCard","#swipeCardContent"];
+ }
+ if(mode==="challenge"){
+  showScreen("screenChallengeCards");
+  challengeCardIndex=1;
+  beatTurn={i:1,card:topic("Fast food chains"),wild:false,modifier:"",base:6,raised:8,target:6,double:false};
+  offerTurn();
+  if(id==="ranks"){
+   players.forEach((p,i)=>p.score=[4,8,6,2][i]);challengeCardIndex=20;
+   finishChallengeCardsMode();return ["#ccRanks"];
+  }
+  if(id==="beat"){
+   g("handover").hidden=true;g("ccGame").hidden=false;
+   showChallengeCard();return ["#ccPrompt,#ccDecision","#ccDecision"];
+  }
+  return id==="risk"?["#passReady,#raiseBet","#raiseBet"]:["#passLabel,#passName,#passTarget",id==="pass"?"#passName":"#passTarget"];
+ }
+ showScreen("screenImprov");
+ const type=id==="secret"?"Forbidden Words":"Sound Effects";
+ const c=IMPROV_CARDS.find(v=>v.type===type&&!v.adult);
+ paintDirections({lead:"Alex",partner:"Jamie",next:"Jamie",card:c},id==="scene"||id==="secret");
+ setText("actTime",c.secret?"30s":"60s");
+ return ({roles:[".act-people","#actSecond"],scene:["#actPrompt","#actTitle"],secret:["#actTitle,#actBans","#actBans"],swap:["#actGo,#actNew","#actNew"]})[id];
 }
+function drawShot(s,id){
+ const box=getElement("bkShot");
+ if(!box?.replaceChildren||typeof window.requestAnimationFrame!=="function")return;
+ box.replaceChildren();
+ const frame=document.createElement("iframe");
+ frame.title="Game example";
+ frame.inert=true;
+ frame.tabIndex=-1;
+ frame.style.cssText="width:380px;height:840px;opacity:0";
+ const n=s.tries;
+ box.setAttribute("aria-busy","true");
+ const valid=()=>box.isConnected&&frame.isConnected&&s===bookState&&s.tries===n;
+ frame.onload=async()=>{
+  if(!valid())return;
+  try{
+   const w=frame.contentWindow,d=frame.contentDocument;
+   const [region,focus]=w.prepareSample(s.mode,id,n,activeSkin);
+   await Promise.all(Array.from(d.querySelectorAll(".screen.active img[src]"),img=>img.decode?.().catch(()=>{})));
+   if(d.fonts)await d.fonts.ready;
+   if(!valid())return;
+   const nodes=[...d.querySelectorAll(region)].filter(el=>el.getBoundingClientRect().height);
+   if(!nodes.length)throw Error("Empty "+region);
+   const ring=document.createElement((id==="bid"||id==="count"&&n<3)?"button":"div");
+   ring.className="bk-focus";
+   if(ring.tagName==="BUTTON"){
+    ring.dataset.book="try";ring.type="button";ring.setAttribute("aria-label",getElement("bkHint").textContent);
+   }
+   box.appendChild(ring);
+   const bottom=Math.max(...nodes.map(el=>el.getBoundingClientRect().bottom));
+   if(bottom>816)w.scrollBy(0,bottom-804);
+   const layout=()=>{
+    const rects=nodes.map(el=>el.getBoundingClientRect());
+    const l=Math.min(...rects.map(r=>r.left)),t=Math.min(...rects.map(r=>r.top)),r=Math.max(...rects.map(r=>r.right)),b=Math.max(...rects.map(r=>r.bottom));
+    const highlight=d.querySelector(focus||region).getBoundingClientRect();
+    const height=Math.min(b-t,270);
+    const top=Math.max(t,Math.min(b-height,highlight.top+(highlight.height-height)/2));
+    const k=Math.min((box.clientWidth-24)/(r-l),(box.clientHeight-31)/height,1.2);
+    const left=(box.clientWidth-(r+l)*k)/2,up=(box.clientHeight-height*k)/2+5-top*k;
+    frame.style.transform="translate("+left+"px,"+up+"px) scale("+k+")";
+    const photo=box.querySelector("img");
+    if(photo)photo.style.transform=frame.style.transform;
+    else frame.style.opacity="1";
+    const y=Math.max(16,up+highlight.top*k);
+    Object.assign(ring.style,{left:(left+highlight.left*k-3)+"px",top:(y-3)+"px",width:(highlight.width*k+6)+"px",height:(Math.min(box.clientHeight-4,up+highlight.bottom*k)-y+6)+"px"});
+   };
+   layout();box.removeAttribute("aria-busy");
+   captureShot(w,nodes,box,ring,valid).catch(()=>{ /* Keep the rendered frame. */ });
+   if(typeof ResizeObserver!=="undefined"){
+    const observer=new ResizeObserver(()=>{if(valid())layout();else observer.disconnect()});
+    observer.observe(box);nodes.forEach(node=>observer.observe(node));
+    s.detach=()=>observer.disconnect();
+   }
+  }catch(error){
+   if(valid()){
+    box.removeAttribute("aria-busy");
+    box.innerHTML="";
+    const hint=getElement("bkHint").textContent;
+    if(id==="bid"||id==="count"&&n<3)box.innerHTML=bookButton("try",hint,"gold");
+    else box.textContent=hint;
+    console.warn("Example unavailable",id,error);
+   }
+  }
+ };
+ frame.srcdoc=sampleShell.replace('src="app.js"','src="app.js?book=4.8.0"').replace('href="style.css"','href="style.css?book=4.8.0"');
+ box.appendChild(frame);
+}
+// Capture a self-contained SVG screenshot of the selected controls from the
+// rendered example. The cropped document underneath is also the fallback for
+// browsers which block embedded HTML in SVG images.
+async function captureShot(w,nodes,box,ring,valid){
+ const d=w.document;
+ const photos=nodes.flatMap(el=>Array.from(el.querySelectorAll("img")));
+ await Promise.all(photos.map(img=>img.decode()));
+ if(!valid())return;
+ const out=document.createElement("div");
+ out.style.cssText="position:relative;width:380px;height:840px";
+ const style=document.createElement("style");
+ style.textContent=pixelCSS.match(/@font-face[^}]+}/)?.[0]||"";
+ out.appendChild(style);
+ const props=("display box-sizing margin padding border border-radius border-spacing box-shadow background color text-shadow font-family font-weight font-size font-style line-height letter-spacing text-align text-transform word-spacing white-space overflow-wrap text-overflow vertical-align overflow opacity visibility position top right bottom left width height flex flex-flow justify-content align-items align-content align-self gap grid-template-columns grid-template-rows grid-column grid-row justify-items object-fit transform transform-origin z-index appearance").split(" ");
+ for(const node of nodes){
+  const rect=node.getBoundingClientRect(),copy=node.cloneNode(true);
+  if(rect.bottom>840||rect.top<0||node.scrollHeight>320||node.querySelector("strong[data-stars]"))throw Error("Use cropped frame");
+  const originals=[node,...node.querySelectorAll("*")];
+  [copy,...copy.querySelectorAll("*")].forEach((el,i)=>{
+   const src=originals[i],cs=w.getComputedStyle(src);
+   if(cs.backgroundImage.includes("url("))throw Error("Use live artwork");
+   if(el.tagName==="INPUT")el.setAttribute("value",src.value);
+   if(el.tagName==="IMG"){
+    const canvas=document.createElement("canvas");
+    canvas.width=canvas.height=112;
+    canvas.getContext("2d").drawImage(src,0,0,112,112);
+    el.src=canvas.toDataURL();
+   }
+   el.removeAttribute("style");
+   for(const key of props)el.style.setProperty(key,cs.getPropertyValue(key));
+   // A scrollbar in the source viewport must not shrink a static image.
+   if(cs.display==="none")el.style.display="none";
+  });
+  Object.assign(copy.style,{position:"absolute",top:rect.top+"px",left:rect.left+"px",margin:"0",right:"auto",bottom:"auto",transform:"none"});
+  out.appendChild(copy);
+ }
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="380" height="840"><foreignObject width="380" height="840">'+new XMLSerializer().serializeToString(out)+'</foreignObject></svg>';
+ const shot=new Image();
+ shot.alt="";
+ shot.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+ await shot.decode();
+ if(!valid())return;
+ // Some mobile image decoders report success but draw an empty SVG.
+ const check=document.createElement("canvas");
+ check.width=76;check.height=168;
+ const ctx=check.getContext("2d");
+ ctx.drawImage(shot,0,0,76,168);
+ if(!ctx.getImageData(0,0,76,168).data.some((v,i)=>i%4===3&&v>80))return;
+ shot.style.transform=box.querySelector("iframe").style.transform;
+ shot.style.width="380px";shot.style.height="840px";
+ box.insertBefore(shot,ring);
+ box.querySelector("iframe").style.opacity="0";
+}
+
 const briefCSS=`
-#gameBrief .box-adult{display:flex;align-items:center;gap:10px;min-height:46px;color:#ffde71}
 #boxAdult{width:22px;height:22px}
 
-#gameBrief{box-sizing:border-box;width:min(92vw,430px);max-height:90dvh;overflow:auto;margin:auto;padding:clamp(16px,5vw,26px);border:2px solid #6888c6;border-radius:24px;background:linear-gradient(155deg,#223863,#0e162e);color:white;font:600 16px/1.38 Arial;text-align:left;box-shadow:0 16px 60px #0008}
-#gameBrief::backdrop{background:#050920bf;backdrop-filter:blur(5px)}
-#gameBrief small,#gameBrief li::marker{font-weight:900;color:#ffde71;letter-spacing:1px}
-#gameBrief h2{font-size:28px;line-height:1.1;margin:5px 0 16px;color:white}
-#gameBrief ol{padding-left:23px;margin:0}
-#gameBrief li{margin:0 0 12px;padding-left:4px}
-#gameBrief p{font-size:15px;color:#d8e5ff;border-top:1px solid #ffffff40;padding-top:12px}
-#gameBrief button{display:block;width:100%;min-height:52px;background:#61f0c8;border:none;border-radius:14px;color:#091633;font:900 17px Arial}
-.pixel-party #gameBrief{background:var(--pp-panel)!important;border:4px solid var(--pp-ink)!important;border-radius:9px;box-shadow:0 7px var(--pp-ink)}
 #screenChallengeCards #handover #passLabel{font:900 clamp(19px,5.7vw,26px)/1.2 Arial!important;letter-spacing:.05em;color:#ffdf72;margin:4px auto 8px;text-transform:uppercase}
 #screenChallengeCards #handover #passName{font-size:clamp(30px,9vw,46px)!important;line-height:1.13;overflow-wrap:anywhere}
 .pixel-party #screenChallengeCards #handover #passLabel{font:400 clamp(18px,5vw,24px)/1.25 var(--pp-font)!important;text-shadow:var(--pp-outline)}
@@ -3881,101 +3540,11 @@ const briefCSS=`
 `;
 
 "use strict";
-// Confirmed preferences are per device and per mode. They don't contain
-// player details. If storage is blocked, keep this tab's choices in memory.
-const helpPrefs=new Map();
-const helpKey=mode=>"betonit.help.v1."+mode;
-let helpDialog,pendingMode=null;
-function helpFor(mode){
-  if(!helpPrefs.has(mode)){
-    let saved;
-    try{saved=JSON.parse(localStorage.getItem(helpKey(mode)));}catch{}
-    helpPrefs.set(mode,{rules:saved?.rules!==false,tutorials:saved?.tutorials!==false});
-  }
-  return helpPrefs.get(mode);
-}
-function installHelpChoice(){
-  const style=document.createElement("style");
-  style.textContent=helpCSS;
-  document.head.appendChild(style);
-  helpDialog=document.createElement("dialog");
-  helpDialog.id="modeHelp";
-  helpDialog.setAttribute("aria-labelledby","helpMode helpQuestion");
-  helpDialog.innerHTML=`<small id="helpMode"></small>
-    <h2 id="helpQuestion">How much help?</h2>
-    <label><span><strong id="helpRulesLabel">Detailed rules</strong>
-      <span id="helpRulesHint">Read one rule at a time before setup.</span></span>
-      <input type="checkbox" role="switch" id="helpRules" aria-labelledby="helpRulesLabel" aria-describedby="helpRulesHint">
-      <b aria-hidden="true" id="helpRulesState"></b></label>
-    <label><span><strong id="helpTutorialsLabel">Tutorials</strong>
-      <span id="helpTutorialsHint"></span></span>
-      <input type="checkbox" role="switch" id="helpTutorials" aria-labelledby="helpTutorialsLabel" aria-describedby="helpTutorialsHint">
-      <b aria-hidden="true" id="helpTutorialsState"></b></label>
-    <button type="button" id="helpContinue"></button>
-    <button type="button" id="helpBack">← Back to menu</button>`;
-  document.body.appendChild(helpDialog);
-  for(const id of ["helpRules","helpTutorials"])getElement(id).onchange=paintHelpChoice;
-  bindClick("helpContinue",confirmHelp);
-  bindClick("helpBack",cancelHelp);
-  helpDialog.oncancel=e=>{e.preventDefault();cancelHelp();};
-}
-function chooseMode(mode){
-  if(pendingMode||!partyModes.some(row=>row[0]===mode))return;
-  pendingMode=mode;
-  const prefs=helpFor(mode);
-  setText("helpMode",partyModes.find(row=>row[0]===mode)[1]);
-  setText("helpTutorialsHint",mode==="swipe"?"Guide the first card.":
-    mode==="classic"?"Guide each host once. Anyone can skip their own guide.":"Guide setup and each player’s first turn.");
-  getElement("helpRules").checked=prefs.rules;
-  getElement("helpTutorials").checked=prefs.tutorials;
-  paintHelpChoice();
-  helpDialog.showModal();
-  helpDialog.scrollTop=0;
-}
-function paintHelpChoice(){
-  for(const id of ["helpRules","helpTutorials"])setText(id+"State",getElement(id).checked?"On":"Off");
-  setText("helpContinue",getElement("helpRules").checked?"Read rules →":pendingMode==="swipe"?"Go to cards →":"Go to setup →");
-}
-function cancelHelp(){
-  pendingMode=null;
-  starterTransfer=null;
-  helpDialog.close();
-}
-function confirmHelp(){
-  if(!pendingMode)return;
-  const mode=pendingMode;
-  const prefs={rules:getElement("helpRules").checked,tutorials:getElement("helpTutorials").checked};
-  helpPrefs.set(mode,prefs);
-  try{localStorage.setItem(helpKey(mode),JSON.stringify(prefs));}catch{}
-  const group=starterTransfer;
-  cancelHelp();
-  enterSetup(mode,0,group);
-}
-const helpCSS=`
-#modeHelp{box-sizing:border-box;margin:auto;width:min(92vw,420px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:linear-gradient(145deg,#213158,#10162f 75%);color:white;border:1px solid #6478a5;border-radius:24px;padding:clamp(16px,5vw,24px);text-align:center;box-shadow:0 20px 60px #030718a8;font:600 16px/1.4 Arial}
-#modeHelp::backdrop{background:#04071bca;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-#modeHelp small{font:900 13px Arial;text-transform:uppercase;letter-spacing:2px;color:#ffda5b}
-#modeHelp h2{font:italic 900 clamp(25px,6vw,32px)/1.12 Arial;letter-spacing:-.5px;margin:6px 0 20px;color:white}
-#modeHelp label{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 70px;gap:12px;align-items:center;margin:10px 0;background:#152241;border:1px solid #526993;border-radius:16px;cursor:pointer;padding:14px;text-align:left;text-transform:none;letter-spacing:normal}
-#modeHelp label strong{display:block;color:white;font:900 18px Arial;margin-bottom:4px}
-#modeHelp label span span{display:block;color:#d3e0ff;font:500 15px/1.35 Arial}
-#modeHelp input{position:absolute;opacity:0;width:1px;height:1px;margin:0;padding:0}
-#modeHelp label b{display:flex;align-items:center;justify-content:flex-end;box-sizing:border-box;position:relative;height:36px;background:#394968;color:white;border-radius:30px;font:900 14px Arial;padding:0 9px}
-#modeHelp label b::before{content:"";position:absolute;left:5px;width:26px;height:26px;background:white;border-radius:50%;box-shadow:0 2px 4px #0003}
-#modeHelp input:checked+b{justify-content:flex-start;background:#6fe8bd;color:#0b2830}
-#modeHelp input:checked+b::before{left:auto;right:5px}
-#modeHelp button{display:block;width:100%;border:0;background:none;color:#d1dfff;min-height:44px;box-shadow:none;font:800 15px Arial;margin:8px auto 0;padding:9px;cursor:pointer}
-#modeHelp #helpContinue{background:#ffdc5b;border-radius:14px;color:#111b35;min-height:52px;box-shadow:0 4px #b17b27;margin-top:18px;font:900 17px Arial}
-#modeHelp button:focus-visible,#modeHelp input:focus-visible+b{outline:3px solid white;outline-offset:3px}
-`;
-
-"use strict";
 // All three modes share one set of controls. The current mode determines the steps.
 const setupScreen="screenClassicStart";
 let setupRun=null;
 function installSetup(){
-  installHelpChoice();
-  ruleDialog=installRuleReader();
+  installBook();
   let screen=getElement("screenClassicStart");
   if(!screen){
     screen=document.createElement("section");
@@ -3984,84 +3553,9 @@ function installSetup(){
   }
   screen.classList.add("screen","mode-setup");
   screen.innerHTML=setupMarkup();
-  bindClick("classicGuide",()=>openRules(setupRun.mode,"review"));
+  bindClick("classicGuide",()=>openBook(setupRun.mode,setupDraft.page>=3?"custom":"guide"));
   installSetupButtons();
   installImprov();
-}
-function enterSetup(mode,editCount=0,group=null){
-  setupRun={mode,active:false};
-  if(mode==="swipe"){
-    setupDraft={mode};
-    if(helpFor(mode).rules)return openRules(mode,"first");
-    return startSetupGuide();
-  }
-  resetSetupDraft(mode,editCount);
-  if(mode==="classic"&&group){setupDraft.people=group;pickCount(group.length);}
-  showScreen(setupScreen);
-  if(!editCount&&helpFor(mode).rules)openRules(mode,"first");
-  else startSetupGuide();
-}
-function startSetupGuide(){
-  if(setupRun.mode==="swipe")return showBrief("swipe",startSwipeMode);
-  resetTutorial(setupRun.mode);
-  lesson.on=lesson.automatic;
-  setupRun.active=true;
-  guideSetupPage();
-}
-function setupSteps(page){
-  if(page!=="screenClassicStart"||!setupDraft)return [];
-  const {mode,page:index}=setupDraft;
-  const beat=mode==="challenge";
-  if(mode==="improv"&&index===2)return [
-    ["stageSetup","Set the scene","Play all games or pick your favourites. Only include 18+ if everyone is an adult."],
-    ["startActs","Start the show","Tap Start Improv. Pass the phone to the named player."]];
-  const steps=[
-    [["classicCountBox","Who’s playing?",beat?"Choose Solo or count each person or team once.":"Count each person or team once."],
-     ["cpToNames","Add names","Continue with the number shown."]],
-    [["cpRoster","Who goes first?",mode==="improv"?"Enter each name in turn order. The game pairs players automatically.":beat?"Tap each name to edit it. Choose how many turns each player gets below the names, or pick Endless.":"Enter names going left around the group. Keep the numbered names if you like."],["cpToChoice","Choose your game","Your names stay in this order."]],
-    [["cpPresets","Choose one","Both Standard buttons take you to a quick rules recap. Customise lets you pick categories first."]],
-    [["cpTools","Build your deck","Add all includes every visible pack. Show 18+ packs only for an adult group."+" Extreme adds harder cards."],["cpRegular","Pick your favourites","Tap one or more tiles, then "+("Next.")]],
-    [...(setupDraft.count>1?[["cpPersonal","Play with names","Leave on for rounds about friends or everyone in the room. Tap to switch off."]]:[]),...(beat?[["cpClock","Choose the timer","Pick the usual length of each turn."],["cpModifiers","Special cards","These change a normal bet. Choose how often they appear."]]:[["cpTime","Set the clock","Pick the usual number of seconds per bid."],["cpGoal","How long?","Choose a winning score, or Endless to finish from Home."],["cpChance","Modifiers","Choose how often a bid gets a twist. 100% means every normal card."]]),
-      [beat?"cpTasks":"cpWildRate","Wild challenges",beat?"Wilds replace a bet with a task. Off keeps every turn a normal bet.":"Pick how often a task replaces the bid after round one. Off keeps normal rounds."],
-      ["cpStart","Ready to play?",beat?"Pass the phone to the named player. They choose Accept or Double down.":"Tap Start Classic. The game counts points for you."]]
-  ];
-  return steps[index];
-}
-function guideSetupPage(){
-  if(!setupRun?.active)return;
-  const steps=setupSteps(musicScreen);
-  if(!steps.length)return;
-  setupRun.steps=steps;
-  setupRun.index=0;
-  showSetupStep();
-}
-function showSetupStep(){
-  const {index,steps}=setupRun;
-  const [anchor,title,tip,field]=steps[index];
-  teach("setup",anchor,title,tip);
-  const step=lesson?.step;
-  if(!step)return;
-  step.field=field;
-  step.more=index<steps.length-1;
-  step.read.textContent=field?"Keep selection →":"Next →";
-  step.read.onclick=()=>{if(lesson?.step===step)nextSetupStep();};
-  if(["cpRoster","cpRegular"].includes(anchor)){
-    step.more=true;
-    step.read.textContent=anchor==="cpRoster"?"Enter names":"Pick categories";
-    step.read.onclick=()=>{
-      if(lesson?.step!==step)return;
-      stopSpot(step);
-      step.released=true;
-      step.toggle.textContent="Show setup guide";
-      step.toggle.setAttribute("aria-expanded","false");
-    };
-  }
-  paintSpot(step);
-}
-function nextSetupStep(){
-  if(!setupRun?.active||!lesson?.on||!lesson.step?.more)return;
-  setupRun.index++;
-  showSetupStep();
 }
 const setupCSS=`
 #screenChallengeCards #handover :is(#passReady,#raiseBet){white-space:pre-line;height:auto;padding:12px;line-height:1.35;font-size:15px;text-transform:none}
@@ -4147,7 +3641,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.7.0. Activate five times for themes">BET ON IT! · v4.7.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.8.0. Activate five times for themes">BET ON IT! · v4.8.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -4412,7 +3906,7 @@ function bindClick(id, handler) {
 }
 
 function showScreen(screenId) {
-  clearStep();
+  
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
@@ -4433,7 +3927,6 @@ function showScreen(screenId) {
     refreshMusic();
     window.scrollTo({ top: 0, behavior: "instant" });
     if (screenId==="screenWelcome") syncPartyAudio();
-    if(setupRun?.active)guideSetupPage();
   } else {
     console.warn("BET ON IT!: screen not found:", screenId);
   }
@@ -4706,7 +4199,6 @@ function specialSetup(panel) {
   function pick(prompt, exclude, done) {
     panel.innerHTML = specialBanner(s)+'<h2 id="specialQuestion"></h2><div class="player-turn-choices" id="specialChoices"></div>';
     setText("specialQuestion",prompt);
-    teach("special","playerTurnPanel",prompt,exclude<0?"Ask for bids, then tap the highest bidder.":"Tap one name.");
     players.forEach((p,i)=>{
       if (i===exclude) return;
       const b=document.createElement("button");
@@ -4723,7 +4215,6 @@ function specialSetup(panel) {
       <input id="specialValue" autocomplete="off" ${word?'type="text" maxlength="30"':'type="number" inputmode="numeric" min="1" step="1"'}>
       <button type="button" class="primary-btn" id="specialSubmit">LOCK IN</button>`;
     setText("specialQuestion",prompt);
-    teach("special","playerTurnPanel",prompt,word?"Type the word they must avoid, then tap Lock In.":"Enter one number, then tap Lock In.");
     const input=getElement("specialValue");
     const button=getElement("specialSubmit");
     button.addEventListener("click",()=>{
@@ -4856,8 +4347,7 @@ function beginGame() {
   });
 
   wildClassic=false;wildPool=[];
-  resetTutorial("classic");
-  if(deckSettings.classic.starter)lesson.automatic=deckSettings.classic.guide;
+  
   resetMatch();
   roundNum = 1;
   handedRound=0;
@@ -4890,7 +4380,7 @@ showElement("cardStackContainer");
 
   startMusic();
   playSound("start");
-  dealCard(!!deckSettings.classic.starter);
+  dealCard();
 }
 
 function resetRoundState() {
@@ -4935,7 +4425,7 @@ function resetRoundState() {
   updateClassicDiscardButton();
 }
 
-function dealCard(openEasy=false) {
+function dealCard() {
   if (activePlayMode !== "classic" || matchEnded || tieRun) return;
 
   if (challengeActive) {
@@ -4993,30 +4483,20 @@ function dealCard(openEasy=false) {
   hideElement("skipCardBtn");
 
   if(getElement("cardHint"))picker.before?.(getElement("cardHint"));
-  if(openEasy===true&&deckSettings.classic.starter&&roundNum===1){
-    const index=deck.findIndex(c=>c.difficulty==="Easy"&&openingTopics.has(c.category));
-    if(index>=0){
-      handedRound=1;
-      startLesson(1,0);
-      return revealClassic(picker,deck.splice(index,1)[0],null,false);
-    }
-  }
   const event=classicPersonal();
   const hot=event?.hot;
   picker.classList.toggle("hot-seat",!!hot);
   if(hot){
     handedRound=roundNum;
-    startLesson(roundNum,(roundNum-1)%players.length);
+    
     const name=seatName(event.judge);
     getElement("cardHint").dataset.host=name+" · Hot Seat";
     setText("cardHint","♛ "+name+" · Choose a topic to judge");
     announce("Hot Seat · Pass the phone to",name,"Choose one of three topics. Everyone else bids. You decide what counts.");
     notice.dataset.kind="personal";
     cueSound("personal");
-    teach("pick","classicCardPicker","Choose a topic","You are the judge. Pass the phone back after choosing.");
   }else{
   passClassic();
-  teach("pick","classicCardPicker","Tap one difficulty",players.length===1?"Choose a level, then set your own target.":automaticClassic()?"A harder card earns more points.":"The card you pick sets the topic for this round.");
 
   }
   (hot?choices.slice(0,3):choices).forEach(original => {
@@ -5078,9 +4558,6 @@ function revealClassic(picker,card,event,hot){
   );
   setText("categoryDisplay",classicSpecial?.id==="blind"?"Topic hidden":card.category);
   setText("cardInstruction",classicSpecial?.id==="blind"?"Bid on the theme above.":explain(card));
-  if(deckSettings.classic.starter&&roundNum===1){
-    setText("cardInstruction",seatName(0)+", read this aloud. Ask “How many can you name in 30 seconds?”");
-  }
   colourCard("activeCard",card);
   setText("cardHint", "");
 
@@ -5093,7 +4570,7 @@ function revealClassic(picker,card,event,hot){
 
   hideElement("biddingPanel");
   startPlayerSelection();
-  spotlightReading();
+  
   if(event&&!hot)showJudge(card);else showSpecial(classicSpecial);
   updateClassicDiscardButton();
   if(event)cueSound("personal");else feedback(classicSpecial?"special":"reveal","categoryDisplay");
@@ -5159,7 +4636,6 @@ function startPlayerSelection() {
   `;
 
   if(players.length===1) return prepareCallout(0);
-  teach("choose","playerTurnPanel","Who bid highest?", "Tap the name of the person who offered the most.");
   const choices = getElement("playerTurnChoices");
 
   if(currentCard?.personal){
@@ -5321,7 +4797,6 @@ function showRoundScoreEntry() {
   panel.style.display = "";
 
   setText("scoreNote",[promisedAnswers?"Target · "+promisedAnswers:"",specialNote].filter(Boolean).join(" · "));
-  teach("score","roundScorePanel",specialTarget?"Enter the number of valid answers":"Enter the points earned","Type the score, then tap Save Score.");
   const scoreInput = getElement("roundScoreInput");
 
 panel.querySelectorAll(".quick-score-btn").forEach(button => {
@@ -5371,7 +4846,7 @@ panel.innerHTML = `
   </button>
 `;
 
-    teachNext();
+    
     offerRating("manualRating",currentCard);
     setText("earnedPoints",playerLabel(player)+" · "+(score>0?"+":"")+score+" points this round");
     getElement("continueNextRoundBtn").addEventListener("click", () => {
@@ -5411,7 +4886,6 @@ function startTimer() {
     timeLeft <= 0
   ) return;
 
-  teach("live","challengePanel",liveRound?"Count each answer":"Keep count aloud",liveRound?"Tap the counter once per valid answer.":"Count different answers. Enter the score when time runs out.");
   timerRunning = true;
   timerDeadline = Date.now() + timeLeft * 1000;
     refreshMusic();
@@ -5479,7 +4953,6 @@ function pauseTimer() {
   updateTimerDisplay();
   if(timeLeft<=0)return showRoundScoreEntry();
   paintJudge();
-  teach("live","challengePanel","Timer paused","Tap Resume when everyone is ready.");
   setText("timerMessage", "TIMER PAUSED");
 
   setButtonDisabled("startTimerBtn", timeLeft <= 0);
@@ -5585,7 +5058,6 @@ function toggleScoreboard() {
   panel.style.display = isOpen ? "none" : "block";
 
   if (!isOpen) renderScoreboard();
-  lesson?.step?.align?.();
 }
 
 function closeScoreboard() {
@@ -5752,7 +5224,7 @@ function startSwipeMode(){
   previousSwipe=swipeCurrentCard=null;
   swipeDeck=[];
   try {hintSeen ||= localStorage.getItem(hintKey)==="1";} catch {}
-  resetTutorial("swipe");
+  
   showScreen("screenSwipe");
   swipeDealNextCard();
 }
@@ -5778,7 +5250,7 @@ function swipeDealNextCard(undo=false) {
 
     swipeCurrentCard=swipeDeck.pop();
   }
-  startLesson(swipeCurrentCard,"quick");
+  
   setButtonDisabled("undoCard",!previousSwipe);
   window.scrollTo(0,0);
   getElement("swipeHint").hidden=hintSeen;
@@ -5805,7 +5277,7 @@ function swipeDealNextCard(undo=false) {
   resetSwipeTimer();
   if(swipeCurrentCard.personal)cueSound("personal");else feedback("reveal","swipeCardContent");
 
-  teachQuick();
+  
   card?.focus({ preventScroll: true });
 
 }
@@ -5821,7 +5293,7 @@ function endSwipeTurn() {
 
   setButtonDisabled("swipeEndTurnBtn", true);
   setText("swipeTimerMessage", "Swipe for the next card");
-  teachQuick();
+  
 
   playSound("select");
 }
@@ -5914,7 +5386,7 @@ function selectSwipeDuration(seconds) {
   });
 
   resetSwipeTimer();
-  teachQuick();
+  
   playSound("select");
 }
 
@@ -5945,7 +5417,7 @@ function startSwipeTimer() {
   setButtonDisabled("swipeStartTimerBtn",true);
   swipeTimerRunning = true;
   setButtonDisabled("editTimes",true);
-  teachQuick();
+  
   document.querySelectorAll("#screenSwipe .swipe-duration-btn").forEach(b=>b.disabled=true);
   setButtonDisabled("swipeEndTurnBtn", false);
   swipeTimerDeadline = Date.now() + swipeTimeLeft * 1000;
@@ -5989,7 +5461,7 @@ function startSwipeTimer() {
   updateSwipeTimerDisplay();
 
   setText("swipeTimerMessage", "Time’s up!");
-  teachQuick();
+  
 
   setButtonDisabled("swipeEndTurnBtn", true);
 
@@ -6214,12 +5686,12 @@ function createChallengeCardsScreen() {
     syncChallengeControls();
     getElement("ccCheck").hidden=true;
     setText("ccTask",challengeCurrentCard.task);
-    teachChallenge(true);
+    
   });
   bindResultSwipe();
   bindClick("ccYes",()=>judgeChallengeCard(true));
   bindClick("ccNo",()=>judgeChallengeCard(false));
-  bindClick("ccAgain",()=>showBrief("challenge",startChallengeCardsMode));
+  bindClick("ccAgain",startChallengeCardsMode);
   bindClick("ccChange",()=>{
     const count=players.length;
     
@@ -6282,7 +5754,7 @@ function startChallengeModeTimer() {
     if (!challengeModeTimeLeft) {
       stopChallengeModeTimer();
       paintChallengeClock("TIME'S UP!");
-      teachChallenge(true);
+      
       syncChallengeControls();
       playSound("timeUp");
     } else if (before!==Math.ceil(challengeModeTimeLeft) && challengeModeTimeLeft<=10) finalTick(Math.ceil(challengeModeTimeLeft),"ccTime");
@@ -6306,7 +5778,7 @@ function finishChallengeCardsMode() {
     clearTimeout(challengeAdvance);
     return finishGame();
   }
-  clearStep();
+  
   challengeFinished=true;
   setText("ccRound","Results");
   clearTimeout(challengeAdvance);
@@ -6431,7 +5903,7 @@ function bindEvents() {
   bindClick("showScoreboardBtn", toggleScoreboard);
   bindClick("closeScoreboardBtn", closeScoreboard);
 
-  bindClick("playAgainBtn",()=>showBrief("classic",playAgain));
+  bindClick("playAgainBtn",playAgain);
   bindClick("backToHomeBtn", backToHome);
 
   const gameModal = getElement("gameModal");
@@ -6476,7 +5948,7 @@ function initialiseGame() {
 
   installPartyHome();
   installEffects();
-  installMusic();
+  if(!inSample)installMusic();
   installCallout();
   installScoring();
   installMatch();
