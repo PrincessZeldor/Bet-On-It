@@ -1,3 +1,7 @@
+# Single-phone v6.3.0 — Developer Studio
+
+Read DEVELOPER-STUDIO.md for the configuration update. The following is the existing v6.2.0 gameplay guide.
+
 # Bet On It! · v6.2.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
