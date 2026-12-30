@@ -1,4 +1,4 @@
-# Bet On It! · v5.0.0
+# Bet On It! · v6.2.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
@@ -6,7 +6,7 @@ A pass-the-phone party game for a group or a solo challenge. Choose Original or 
 
 ## Learning the game
 
-Every mode opens its illustrated tutorial each time you select it from Home. Swipe or use Back and Next. Enlarge a picture for a closer look. The full-width Skip Tutorial button goes straight to setup or to the Quickfire deck. Quickfire’s optional 18+ checkbox is off by default.
+Classic, Beat the Bet, Quickfire and Improv open their illustrated tutorials each time you select it from Home. Swipe or use Back and Next. Enlarge a picture for a closer look. The full-width Skip Tutorial button goes straight to setup or to the Quickfire deck. Quickfire’s optional 18+ checkbox is off by default.
 
 The two sets of guide illustrations are built into app.js. They show example controls with the highlights drawn inside each image. Practice bids and counts use fictional players and never affect a real match.
 
@@ -22,6 +22,7 @@ Tap an avatar on the names page to change it or choose a player colour. Choosing
 - **Beat the Bet** · Accept a target or double down for higher stakes. Play solo or take turns.
 - **Quickfire** · Swipe either way to draw another prompt. Use the timer if you like. You make the rules, we bring the cards.
 - **Improv** · Take turns playing scenes, giving clues and doing impressions. Pass freely. There are no scores.
+- **Just for Kids** · A grown-up hosts for 1–12 children. Choose Play Together or Friendly Competition. How to Play explains both on the Toybox menu.
 
 Personalised cards use names from setup. In Quickfire they refer to the people around you. Adult prompts are opt-in and intended for adult groups only.
 
@@ -51,3 +52,15 @@ Open the game online first. On iPhone, use Safari’s Share menu and choose Add 
 This is the ready-to-serve GitHub Pages release. Keep index.html at the publishing root with app.js, sound.js, style.css, manifest.webmanifest, sw.js, the three app icons and the assets directory. No build command is required. Host over HTTPS to enable installation and offline caching.
 
 The game logic and decks are bundled in app.js. Keep both audio scripts and the three Pixel Party WebP sheets in assets/ for online and offline play. The original theme also uses sound.js for effects. Keep avatar filenames in sync with app.js and sw.js. Change the service worker cache version whenever publishing a revised set of assets.
+
+## Just for Kids
+
+Enter nicknames and choose an avatar and age for each child. Each of the 208 topics has targets of two, three or four answers across ages 4–6, 7–9 and 10–12. Hints and example answers are for the adult. Accept other reasonable answers. Use Swap card for an unsuitable prompt. This replaces the current attempt. Finish turn keeps the stars already earned. Skip uses a turn.
+
+In Play Together the rocket goal scales with group size, ages and length. A special task earns the same stars as a full regular turn. Golden Star gives a bonus for a full card. The adventure ends at the goal or the turn limit. Friendly Competition gives everyone the same number of turns, with partial credit rounded to the nearest star out of three. The highest total wins. Use the optional timer, music and challenge controls under Grown-Up Settings.
+
+The family deck is independent of the other modes. Going back to All games returns to the full party menu. This is not a locked child profile. The kids’ roster is kept in memory for this session.
+
+## TV
+
+Use a wide browser with directional keys and Enter for single-screen play. The separate phone controller needs the connected edition running on a computer or web server. Static hosting by itself cannot pair two devices. For private cards use the paired TV view and keep the phone facing the host.

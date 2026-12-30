@@ -2429,3 +2429,85 @@ select option {
   }
 }
 
+
+/* Living room and Toybox */
+#morePlay,#connectPanel:not([hidden]){display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+#morePlay button,#connectPanel :is(button,input),#roomLink,#tvClose{flex:1 1 auto;min-height:46px;padding:10px;border-radius:14px;background:#193465;color:white;border:1px solid #6583bb;font:800 16px Arial}
+#morePlay #openKids{background:#ffdc55;color:#152449;border-color:#ffefac}
+#connectPanel input{color:#152449;background:#fff;min-width:120px;width:40%}
+#roomLink{order:5;background:#263761}
+#kids,#tv{--ink:#101f49;font:700 18px/1.28 "Trebuchet MS",Arial,sans-serif;color:var(--ink);text-align:center;overflow-wrap:anywhere}
+body:has(#kids.active),#tvStage.toyTV{background:radial-gradient(ellipse at 15% 5%,#fffc 0 3%,transparent 3.5%),radial-gradient(ellipse at 88% 14%,#ffffffbc 0 4%,transparent 4.5%),linear-gradient(#65beef,#abecff 75%,#98d664 75%,#6fb23f) fixed}
+#kids article{display:flex;flex-direction:column;align-items:center;gap:clamp(9px,1.6vh,17px);max-width:480px;margin:auto;padding:14px clamp(12px,4vw,26px) 20px;background:linear-gradient(#fffdf2,#fff0d4);border:6px solid #da9350;box-shadow:inset 0 0 0 3px #ffda98,0 6px #ac622d,0 12px 25px #1d36644d;border-radius:32px}
+#kids[data-stage=menu] article{background:transparent;border:none;box-shadow:none;padding:0 5px}
+#kids article>div,#kids label{width:100%;display:flex;justify-content:center;gap:9px;align-items:center}
+#kids label{flex-direction:column}
+#kids article .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+body #kids article :is(button,input){background:linear-gradient(#ffe454,#ffbd06)!important;border:2px solid #fff4a2!important;border-radius:19px!important;color:var(--ink)!important;box-shadow:0 4px #cb7a22,0 6px 8px #50240622!important;min-height:48px;width:100%;padding:10px 7px;font:900 clamp(17px,5vw,23px)/1.15 Arial!important;letter-spacing:0!important;text-transform:none!important;text-shadow:none!important;cursor:pointer}
+body #kids article :is(button.quiet,input){font-size:17px!important;background:#fff9e8!important;border-color:#fff!important;box-shadow:0 3px #dbb884!important}
+body #kids article button.yes{background:linear-gradient(#91e152,#50b724)!important;box-shadow:0 4px #317710!important;color:#122f12!important}
+body #kids article button:active{transform:translateY(3px)}
+body #kids article button.selected{outline:3px solid #318241!important}
+body #kids article>button:first-child{align-self:flex-start;width:auto;padding:8px 17px}
+body #kids article h2{font:1000 clamp(26px,7.3vw,38px)/1.07 Arial!important;letter-spacing:-.7px;color:var(--ink)!important;text-shadow:none!important;margin:5px auto;text-transform:none!important;text-wrap:balance}
+#kids p{margin:4px auto;font-size:17px;color:#344060}
+.kPic{display:block;width:100%;background-repeat:no-repeat;margin:auto;border-radius:18px;flex-shrink:0}
+.kPic.face{width:68px;max-width:100%;border-radius:50%}
+#kids .grid .face{width:min(15vw,78px)}
+#kids .logo{border-radius:34px;max-width:385px}
+#kids .barn{max-width:200px}
+#kids .kStars,#tvStage strong{font-size:clamp(30px,9vw,48px);color:#ffb800;text-shadow:0 2px #a55806;-webkit-text-stroke:1px #bc6b12}
+.kLabel{padding:6px 18px;background:#9cebe2;border-radius:24px;font-size:15px;text-transform:uppercase}
+#kids progress{width:100%;height:26px;accent-color:#ffb300}
+#kids .hint{padding:12px;background:#dff2ff;border-radius:14px}
+#kids .award .face{width:50px;margin:0}
+#kids .journey{background:linear-gradient(#122960,#8858ad,#ffd993);border-radius:22px;position:relative;height:150px}
+.journey i{position:absolute;left:clamp(4px,var(--pct),calc(100% - 65px));bottom:clamp(6px,var(--pct),calc(100% - 64px));font-size:48px;font-style:normal}
+.journey:after{content:"☾";font-size:55px;color:#ffe9a1;position:absolute;right:14px;top:0}
+.kidHidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(100%)}
+#tv.active{position:fixed;inset:0;background:#101938;color:white;overflow:auto;z-index:800;animation:none}
+#tvStage{min-height:100vh;padding:5vh 6vw 10vh;display:flex;flex-direction:column;justify-content:center;gap:4vh;background:radial-gradient(ellipse at top,#283c75,#0f1834);font-size:3vw}
+#tvStage header,#tvStage article{display:flex;align-items:center;gap:2vw}
+#tvStage header b{margin-left:auto}
+#tvStage header .face{margin:0;width:7vw}
+#tvStage article{border-radius:4vw;padding:3vw;min-height:58vh;background:#131f42;border:4px solid #475e96;justify-content:center}
+#tvStage img,.kPic.tvPic{width:30vw;border-radius:2vw;flex-shrink:0}
+body #tvStage article h1{font:900 clamp(25px,5.6vw,124px)/1.08 Arial!important;text-transform:none!important;color:inherit!important;text-shadow:none!important;margin:2vh auto;text-wrap:balance}
+#tvStage p{font-size:clamp(19px,2.4vw,60px);white-space:pre-line;color:inherit}
+#tvStage.toyTV{color:#0b1c46}
+#tvStage.toyTV article,#tvStage.toyTV header{background:#fff7e5;border:.65vw solid #db9446;box-shadow:inset 0 0 0 .25vw #ffdfa1,0 .6vw #996028}
+#tvStage.toyTV header{padding:.4vw 2vw;border-radius:6vw}
+#tvStage strong{display:block;font-size:5vw}
+#tv #tvClose{position:fixed;bottom:1.6vh;right:3vw}
+body :is(button,input,[tabindex]):focus-visible{outline:4px solid #36edff!important;outline-offset:4px}
+@media(min-width:980px) and (orientation:landscape){
+ body .app-shell{max-width:min(92vw,1120px)}
+ body #screenWelcome #partyHome{max-width:950px}
+ body:not(.pixel-party) #partyHome nav{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ body #screenPlay,body #screenChallengeCards,body #screenSwipe,body #screenImprov{max-width:960px;margin:auto}
+ body #screenChallengeCards #ccPrompt h2,body #screenSwipe #swipeCardContent,body #screenImprov #actTitle,body #screenPlay #categoryDisplay{font-size:clamp(36px,4vw,68px)!important}
+ body #kids[data-stage=card] article{max-width:850px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .journey i{animation:liftOff 1.4s ease-out}
+ @keyframes liftOff{from{bottom:3px;left:3px;transform:scale(.6)}}
+ #kids .kStars,#tvStage.winTV article{animation:popStar .45s ease-out}
+ @keyframes popStar{from{opacity:.2;transform:scale(.83)}70%{transform:scale(1.05)}}
+ #tvStage img{animation:floatRoom 4s ease-in-out infinite alternate}
+ @keyframes floatRoom{to{transform:translateY(-1vh)}}
+}
+#partyHome #morePlay button,#partyHome #connectPanel button{border:1px solid #6789c4;padding:10px 15px;border-radius:15px;background:#213860;color:#fff}
+#partyHome #morePlay #openKids{color:#152449;background:#ffdc55;border-color:#ffefac}
+#partyHome #connectPanel #roomStatus{width:100%;font-size:15px;text-align:center}
+#partyHome #connectPanel[hidden],#roomLink[hidden]{display:none!important}
+#kids article .kStars{display:block;letter-spacing:2px}
+#kids article .kPic.logo{aspect-ratio:515/330}
+body #kids #kidName{font-size:20px!important}
+body #kids article .kPic.barn{width:min(45%,170px)}
+body #kids article .kPic.face{box-shadow:0 3px 6px #39240024}
+@media(max-height:760px){
+ body #kids article{gap:10px;padding-top:10px}
+ body #kids[data-stage=card] article>.face{width:46px}
+ body #kids[data-stage=card] article h2{font-size:24px!important}
+ body #kids[data-stage=card] article .barn{max-width:112px}
+}

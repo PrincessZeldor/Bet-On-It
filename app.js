@@ -742,7 +742,7 @@ const partyModes=[
 ];
 function partyMarkup(){
   return `<div id="partyHome">
-  <div class="party-top"><span>ONE PHONE · FOUR WAYS TO PLAY</span>
+  <div class="party-top"><span>FIVE WAYS TO PLAY</span>
     <button id="partySound" type="button" aria-label="Audio"></button>
     <button type="button" data-party-panel="settings" aria-label="Settings">${partyIcon("settings")}</button>
   </div>
@@ -757,8 +757,10 @@ function partyMarkup(){
       <b>${key==="classic"?"Recommended":"Play"} ${partyIcon("next")}</b></span>
     </button>`).join("")}
   </nav>
+  <div id="morePlay"><button id="openKids">🌈 Just for Kids</button><button id="connectTV">▣ Play on TV</button></div>
+  <div id="connectPanel" hidden><button id="startTV">Use this screen as the TV</button><input inputmode="numeric" id="roomNumber" maxlength="6" placeholder="6-digit room code" aria-label="Room code"><button id="joinTV">Join as host</button><p id="roomStatus" role="status">Open the connected edition on both devices.</p></div>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v5.0.0</div>
+  <div class="party-version">BET ON IT! · v6.2.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -2273,6 +2275,7 @@ function musicPlan(){
   if(pauseState||!musicEnabled||document.hidden)return null;
   let deadline=0,base=0,bed="menu";
   switch(musicScreen){
+    case "kids":case "tv":return null;
     case "screenPlay":
       bed="classic";
       if(classicCallout)return null;
@@ -2510,7 +2513,7 @@ function installRecap(){
 // Active play owns one wake lock. A denied request never blocks a game.
 let pauseState=null, screenLock=null, requestingLock=false;
 function wantsLock(){
-  return !pauseState && !document.hidden && (["screenPlay","screenSwipe","screenTiebreak","screenImprov"].includes(musicScreen) ||
+  return !pauseState && !document.hidden && (["screenPlay","screenSwipe","screenTiebreak","screenImprov","kids","tv"].includes(musicScreen) ||
     (musicScreen==="screenChallengeCards" && !challengeFinished));
 }
 async function syncWake(){
@@ -4036,7 +4039,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 5.0.0. Activate five times for themes">BET ON IT! · v5.0.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 6.2.0. Activate five times for themes">BET ON IT! · v6.2.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -4132,6 +4135,556 @@ function pixelPodium(anchor,leaders,ordered){
     root.appendChild(column);
   }
   mount.before(root);
+}
+
+"use strict";
+// The junior deck never reads from the main or adult packs.
+// A row is a spoken topic plus parent-only examples. Three age variants per row.
+const toyThemes=[
+["Animal Kingdom","Think of the zoo, countryside or a pet shop.",`
+animals that live on a farm|sheep, cow
+animals that live in water|seal, shark
+animals with stripes|tiger, zebra
+animals with long ears|rabbit, donkey
+animals with tails|fox, cat
+animals that lay eggs|duck, turtle
+animals with spots|leopard, ladybird
+animals with no legs|snake, worm
+animals with wings|bat, owl
+animals with fur|dog, bear
+animals that jump|kangaroo, frog
+animals you could keep as pets|fish, hamster
+animals with four legs|horse, goat`],
+["Yummy Food","Think about a shopping basket or your last meal.",`
+fruits|apple, mango
+vegetables|pea, carrot
+foods that crunch|toast, crackers
+things to put in a sandwich|cheese, cucumber
+foods you eat with a spoon|soup, yoghurt
+foods served hot|pizza, stew
+ice cream flavours|mint, vanilla
+things to put on a pizza|pepper, mushroom
+foods that grow on trees|pear, plum
+drinks|water, milk
+breakfast foods|cereal, toast
+foods you can peel|banana, potato
+foods you can bake|bread, cake`],
+["Colours & Shapes","Look for a colour or shape on your clothes or around the room.",`
+red things|tomato, fire engine
+yellow things|lemon, sun
+green things|leaf, lime
+blue things|sky, jeans
+white things|snow, milk
+orange things|carrot, pumpkin
+purple things|plum, aubergine
+brown things|mud, chocolate
+things shaped like a circle|coin, plate
+things shaped like a rectangle|door, book
+things shaped like a ball|marble, orange
+things with stripes|scarf, zebra
+things with corners|box, table`],
+["Around the House","Imagine walking through the front door. What do you see?",`
+things in a kitchen|sink, pan
+things in a bedroom|pillow, bed
+things in a bathroom|soap, bath
+things in a living room|sofa, lamp
+things you sit on|bench, chair
+things that open|door, drawer
+things with handles|mug, cupboard
+things that help you clean|brush, mop
+things you hang up|coat, picture
+things made of wood|shelf, desk
+things you can fold|towel, sheet
+things on a dinner table|fork, plate
+things in a fridge|milk, butter`],
+["Toys & Games","Picture a toy cupboard or a playground.",`
+toys with wheels|toy train, little car
+games with a ball|tennis, football
+things children play on outside|slide, swing
+toys you can cuddle|teddy, soft rabbit
+things to build with|bricks, sand
+games you can play with friends|tag, hide and seek
+toys you can take to a park|kite, frisbee
+things you can draw with|chalk, pencil
+things you can make with paper|plane, hat
+games you can play indoors|snap, charades
+things you might dress up as|pirate, astronaut
+things you can collect|shells, stickers
+things you can make with play dough|snake, pizza`],
+["On the Move","Picture a road, a station or a journey.",`
+things with wheels|bike, bus
+ways to travel on water|boat, raft
+things that fly|plane, balloon
+vehicles you see on a road|lorry, car
+things at a train station|clock, track
+things at an airport|suitcase, plane
+places you can walk to|park, shop
+vehicles that carry lots of people|coach, train
+parts of a car|wheel, seat
+things with lights|bike, bus
+ways to move your body|crawl, hop
+things you see from a car window|trees, houses
+things you pack for a journey|snack, book`],
+["Great Outdoors","Imagine a walk through a garden or a park.",`
+things in a park|slide, grass
+things in a garden|flowers, fence
+things you see in a forest|moss, tree
+little creatures outside|ant, beetle
+things you can grow|cress, beans
+things that fall from trees|leaves, apples
+things you see by a pond|duck, reeds
+things you might take on a picnic|blanket, sandwich
+places to play outdoors|garden, field
+things you can hear outdoors|birds, wind
+things you see in spring|blossom, lambs
+things you see in winter|frost, ice
+things you can find under a tree|acorn, twig`],
+["Getting Dressed","Start at your toes and work up to your head.",`
+things you wear in winter|gloves, scarf
+things you wear on your head|hat, crown
+things you wear on your feet|shoes, socks
+clothes for a hot day|shorts, vest
+things you wear in the rain|wellies, coat
+things with pockets|jeans, jacket
+things with buttons|shirt, cardigan
+things that come in pairs|mittens, boots
+things you wear to play sport|trainers, shorts
+things you wear to bed|pyjamas, nightdress
+things you put in a wardrobe|dress, jumper
+things you can tie|lace, tie
+things with zips|bag, coat`],
+["School Days","Think of learning, making things and playtime.",`
+things in a school bag|book, lunchbox
+things in a classroom|chair, board
+things in a pencil case|rubber, pen
+things you can learn|reading, counting
+things to draw|house, person
+things in a library|books, shelves
+things you do at break time|play, chat
+things to put in a lunchbox|sandwich, apple
+things used for crafts|paper, glue
+things you can read|comic, sign
+things you can count|fingers, blocks
+things you find on a desk|ruler, paper
+people who help at school|teacher, cook`],
+["Make Believe","There are many possible answers. Picture a storybook.",`
+things a dragon might do|fly, roar
+things in a castle|tower, throne
+things a pirate might carry|map, compass
+things a wizard could make appear|rabbit, cake
+places a fairy could live|flower, mushroom
+things inside a treasure chest|coins, jewels
+things a giant might eat|huge pie, giant pear
+things a dinosaur might step on|branch, stone
+things a robot might do|dance, clean
+things on a space ship|buttons, seats
+things a mermaid might see|coral, fish
+things a talking dog might say|hello, walk please
+things a monster could look like|furry, purple`],
+["Our World","Imagine looking out of the window in different weather.",`
+things in the sky|cloud, moon
+kinds of weather|rain, snow
+things you see at night|stars, lamps
+things that give light|sun, torch
+things you find in the sea|seaweed, crab
+things that move in the wind|leaves, flag
+places where water collects|lake, puddle
+things you find on a mountain|rock, snow
+things you see in a town|bus, shop
+things that grow in the ground|grass, potato
+things you see after rain|rainbow, puddle
+things you can do in snow|sledging, building
+things made of rock|wall, statue`],
+["Days Out","Imagine a day away from home, even a pretend one.",`
+things you take to a beach|towel, bucket
+things you see at a zoo|giraffe, sign
+things you might buy at a market|flowers, fruit
+things at a playground|seesaw, slide
+places to have a picnic|park, beach
+things to take camping|tent, torch
+things you see at a fair|rides, lights
+things to take swimming|towel, goggles
+things in a museum|fossil, painting
+things at a birthday party|cake, balloons
+things at a cinema|seats, screen
+things to pack in a suitcase|socks, brush
+ways to have fun on a rainy day|drawing, dancing`],
+["Superpowers","Think of something impossible or a way to help someone.",`
+superpowers|flying, shrinking
+things a hero could rescue|cat, toy
+things a hero might wear|cape, boots
+places a hero could hide|cave, tree
+things you could see if you flew|roofs, clouds
+things to lift with super strength|bus, castle
+animals a hero could turn into|bird, tiger
+ways to help a lost puppy|call a grown-up, look for its owner
+things a tiny hero could ride|ant, leaf
+things you could fix with magic|toy, chair
+things to keep in a hero belt|torch, rope
+places to fly to|moon, island
+things an ice hero could make|snowman, rink`],
+["Clever Thinking","Think about what an object does and what it feels like.",`
+things that float|leaf, boat
+things that sink in water|coin, rock
+things that melt|ice, butter
+things that need electricity|lamp, television
+things that bounce|ball, trampoline
+things that roll|wheel, marble
+things that stick|tape, glue
+things that are soft|pillow, wool
+things that are cold|snow, ice cream
+things you can see through|window, glasses
+things that spin|top, fan
+things smaller than your hand|pea, button
+things bigger than a car|house, bus`],
+["Sounds & Noises","Imagine closing your eyes. What might you hear?",`
+things that make a loud noise|drum, thunder
+animals that make loud noises|lion, elephant
+musical instruments|piano, drum
+things that ring|bell, phone
+things that beep|alarm, timer
+sounds you hear in a kitchen|sizzle, bubbling
+things you hear in the morning|alarm, birds
+sounds you can make with your hands|clap, tap
+things that splash|waves, feet
+sounds you hear at a party|music, laughter
+sounds you can make with your mouth|hum, whistle
+things that rustle|paper, leaves
+sounds on a street|engines, footsteps`],
+["Friends & Feelings","Think about small things that make somebody smile.",`
+things that make you happy|playing, sunshine
+kind things to say|thank you, well done
+ways to help a friend|listen, share
+things that make you laugh|jokes, tickles
+things you can share|toys, crayons
+ways to say hello|wave, smile
+things you enjoy doing together|reading, games
+ways to feel calm|rest, breathe slowly
+things you are good at|drawing, helping
+things you want to learn|swimming, singing
+things to make for a friend|picture, card
+things to be thankful for|friends, food
+ways to cheer someone up|smile, kind words`]
+];
+const toyDeck=toyThemes.flatMap(([theme,hint,rows])=>rows.trim().split("\n").map(row=>{
+ const [topic,examples]=row.split("|");return {theme,hint,topic,examples};
+}));
+const toySurprises=[
+ ["Act It Out","Pretend to be @. Can the others guess?", "a waddling penguin|a sleeping cat|a hungry monkey|a robot dancing|a swimming frog|a busy bee|a tall giraffe|a slow snail|a bouncing kangaroo|a sleepy lion"],
+ ["Make That Noise","Make the sound of @.","a train|a tiny mouse|rain|a drum|a car|a duck|a rocket|a trumpet|a squeaky door|a helicopter"],
+ ["Find It!","Stay where you are. Point to something @.","blue|round|shiny|soft|with corners|made of wood|tall|tiny|with writing|stripy"],
+ ["Team Up","With % take turns naming four @.","fruits|animals|games|colours|toys|foods|drinks|things with wheels|things in the sky|things with tails"],
+ ["Silly Voices","Name two @.","foods like a robot|colours in a whisper|animals like a giant|toys like a pirate|fruits like a mouse|places like a duck|drinks like a singer|shapes like a sleepy bear|pets like an alien|games like a newsreader"],
+ ["Freeze!","Everyone dance on the spot. Freeze @ when the sound stops!","like a statue|with jazz hands|like a tree|with a big grin|like a robot|like a star|with a silly face|like a penguin|with hands on your head|like a superhero"],
+ ["Copy Me","Everyone copy %! Start with @, then invent two more moves.","a wink|a wave|a clap|a shoulder wiggle|a funny smile|a nod|a thumbs up|a little bow|a finger wiggle|a pretend yawn"],
+ ["Imagine That!","Invent @. Tell us about it.","a new ice cream|a pet dragon|a flying shoe|a magic door|an underwater house|a silly hat|a new planet|a talking tree|a toy that cooks|a friendly monster"],
+ ["Grown-Up Challenge","Grown-up, @! Kids, you’re the judges!","name five fruits in a robot voice|act like a dancing chicken|make three silly faces|sing about toast|pretend to be a washing machine|name four colours in a squeak|do a penguin dance|tell a joke to a sock|make three animal noises|pretend to eat a giant banana"],
+ ["Believe in Yourself","@","animals|colours|foods|toys|fruits|things at home|foods you love|things outside|ways to travel|things with wheels"]
+].flatMap(([title,pattern,list],type)=>list.split("|").map(item=>({title,type,line:pattern.replace("@",item)})));
+const kidFaces=["Lion","Elephant","Zebra","Monkey","Penguin","Rabbit"],kidAges=["4–6","7–9","10–12"];
+let kids,kAudio,kTimer;
+const kidSafe=x=>String(x).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+function kBtn(action,label,cl=""){return '<button type="button" data-k="'+action+'" class="'+cl+'">'+label+'</button>'}
+function kPic(x,y,w,h,src="box",cls=""){
+ const [a,b]=src==="box"?[1627,967]:[1672,941];
+ return '<span aria-hidden="true" class="kPic '+cls+'" style="aspect-ratio:'+w+'/'+h+';background-image:url(assets/'+src+'.png);background-size:'+a*100/w+'% '+b*100/h+'%;background-position:'+100*x/(a-w)+'% '+100*y/(b-h)+'%"></span>';
+}
+function kFace(i){return kPic([606,752,901][i%3],i<3?350:490,114,114,"box","face")}
+function toyMusic(){
+ if(!kAudio&&typeof Audio!=="undefined"){kAudio=new Audio("assets/toys.mp3");kAudio.loop=true;}
+ if(!kAudio)return;
+ kAudio.volume=musicVolume/140;
+ if(musicScreen==="kids"&&kids.music&&!document.hidden&&!kids.pause&&!kids.frozen)kAudio.play().catch(()=>{});
+ else kAudio.pause();
+}
+function openToys(){
+ kids={phase:"menu",people:[],rounds:5,special:true,grown:true,clock:false,music:musicEnabled,sounds:sfxEnabled,index:0};
+ showScreen("kids");paintKids();toyMusic();
+}
+function startKids(){
+ const k=kids;
+ k.people.forEach(p=>Object.assign(p,{stars:0,skills:{},tries:0}));
+ Object.assign(k,{turn:0,stars:0,bag:shuffleArray([...toyDeck]),fun:[],pause:false,goal:Math.ceil(k.rounds*k.people.reduce((a,p)=>a+p.age+2,0)*.63)});
+ nextKid();
+}
+function nextKid(){
+ const k=kids;
+ k.p=k.people[k.turn%k.people.length];k.s=null;k.golden=false;k.phase="ready";k.hint=0;k.frozen=false;paintKids();
+}
+function kidDraw(plain=false){
+ const k=kids,p=k.p,round=Math.floor(k.turn/k.people.length);
+ k.hint=0;k.count=0;k.frozen=false;k.remaining=0;k.phase="card";
+ if(!k.bag.length)k.bag=shuffleArray([...toyDeck]);
+ const special=!plain&&k.special&&(k.race?round%3===1:k.turn%3===1);
+ if(special&&!k.fun.length)k.fun=shuffleArray(toySurprises.filter(s=>k.grown||s.type!==8));
+ k.s=special?k.fun.pop():null;
+ k.golden=!!(k.special&&!k.s&&!k.race&&!plain&&k.turn%7===4);
+ k.card=k.s||k.bag.pop();k.target=k.s?1:p.age+2;
+ if(k.s?.type===9)k.phase="choose";
+ k.line=k.s?k.s.line.replace("%",()=>k.s.type===6?p.name:k.people.length>1?k.people[(k.turn+1)%k.people.length].name:"a grown-up"):"Name "+k.target+" "+k.card.topic+".";
+ if(k.s?.type===5)k.phase="freeze";
+ if(k.phase==="card")kidClock();paintKids();
+}
+function kidClock(){
+ const k=kids;
+ clearInterval(kTimer);
+ k.remaining=k.phase==="dance"?4+Math.floor(Math.random()*5):k.clock?30:0;
+ if(!k.remaining)return;
+ kTimer=setInterval(()=>{
+  if(k.pause||document.hidden)return;
+  if(k.phase==="dance"&&k.sounds&&!k.music)cueSound(k.remaining%2?"tap":"answer");
+  if(--k.remaining<=0){
+   clearInterval(kTimer);
+   if(k.phase==="dance"){k.frozen=true;k.line="Freeze! Hold that pose.";k.phase="card";toyMusic()}
+   else k.timeUp=true;
+   if(k.sounds)cueSound("end");paintKids();
+  }else setText("kClock",k.remaining+"s");
+ },1000);
+}
+function finishKid(){
+ const k=kids,p=k.p;clearInterval(kTimer);
+ const extra=k.golden&&k.count===k.target?1:0;
+ const earned=extra+(k.race?Math.round(3*k.count/k.target):k.s&&k.s.type!==9?k.count*(p.age+2):k.count);
+ k.gain=earned;p.stars+=earned;k.stars+=earned;p.tries++;
+ if(k.count){const tag=k.s?.title||k.card.theme;p.skills[tag]=(p.skills[tag]||0)+1}
+ if(earned)sparks(false);
+ k.phase="reward";k.timeUp=k.frozen=false;toyMusic();if(k.sounds)cueSound(earned?"target":"tap");paintKids();
+}
+function kidAct(raw){
+ const [a,v]=raw.split("-"),k=kids,n=Number(v);
+ if(k.sounds)cueSound("tap");
+ if(a==="exit"){clearInterval(kTimer);showScreen("screenWelcome");toyMusic();kids=null;return}
+ if(a==="pause"){k.pause=!k.pause;toyMusic()}
+ if(a==="menu"){clearInterval(kTimer);k.pause=k.frozen=k.timeUp=false;k.phase="menu";toyMusic()}
+ if(["rules","options","size"].includes(a))k.phase=a;
+ if(a==="game"){k.race=!!n;k.phase="size"}
+ if(a==="num"){k.people=Array.from({length:n},(_,i)=>({name:"",age:0,face:i%6}));k.index=0;k.phase="name"}
+ if(a==="face"||a==="age")k.people[k.index][a]=n;
+ if(a==="prevEdit")k.phase="name";
+ if(a==="prev"){if(k.index)k.index--;else k.phase="size"}
+ if(a==="next"){
+  const p=k.people[k.index];p.name=p.name.trim()||"Player "+(k.index+1);
+  if(k.index<k.people.length-1)k.index++;else k.phase="brief";
+ }
+ if(a==="set"){k[v]=!k[v];toyMusic()}
+ if(a==="length")k.rounds=n;
+ if(a==="start")return startKids();
+ if(a==="deal"||a==="swap"){clearInterval(kTimer);k.timeUp=k.frozen=false;toyMusic();return kidDraw(a==="swap")}
+ if(a==="dance"){k.phase="dance";kidClock();toyMusic()}
+ if(a==="pick"){k.phase="card";k.target=n;k.line="Name "+n+" "+k.s.line+".";kidClock()}
+ if(a==="help")k.hint=(k.hint+1)%3;
+ if(a==="add"){
+  k.count=Math.min(k.target,k.count+1);
+  if(k.sounds)cueSound(["tap","answer","bonus","target","win"][Math.min(4,k.count)]);
+  if(k.s&&k.s.type!==9)return finishKid();
+ }
+ if(a==="undo")k.count=Math.max(0,k.count-1);
+ if(a==="finish")return finishKid();
+ if(a==="advance"){
+  k.turn++;
+  if(k.turn<k.rounds*k.people.length&&(k.race||k.stars<k.goal))return nextKid();
+  k.phase="end";sparks(true);if(k.sounds)cueSound("win");
+ }
+ paintKids();
+}
+function kidAward(p){
+ const best=Object.keys(p.skills).sort((a,b)=>p.skills[b]-p.skills[a])[0];
+ return ({"Team Up":"Team Star","Animal Kingdom":"Animal Expert","Believe in Yourself":"Brave Explorer","Grown-Up Challenge":"Super Judge","Act It Out":"Drama Star"})[best]||(best?best+" Star":"Adventure Buddy");
+}
+function paintKids(){
+ const k=kids,B=kBtn,E=kidSafe,p=k.p,who=p?E(p.name):"",s=k.s;
+ const stage=k.phase,root=getElement("kids"),menu=B("menu","Back to menu","quiet");
+ const title=x=>'<h2>'+x+'</h2>',picture=kPic(97,449,454,340,"farm","barn");
+ const badge=p?kFace(p.face)+title(who+"’s turn"):"";
+ const meter='<progress max="'+k.goal+'" value="'+k.stars+'"></progress>';
+ const round=Math.floor(k.turn/k.people.length)+1;
+ let html="",back=B("menu","Back","quiet");
+ if(k.pause){html=title("Take a break")+B("pause","Resume")+menu;back=""}
+ else switch(stage){
+ case "menu":
+  back=B("exit","‹ All games","quiet");html=kPic(9,100,515,330,"box","logo")+'<h1 class="kidHidden">Just for Kids</h1>'+B("game-0","Play Together")+B("game-1","Friendly Competition")+B("rules","How to Play","quiet")+B("options","Grown-Up Settings","quiet")+kPic(8,819,520,142);break;
+ case "rules":html=title("How to play")+"<p>Grown-ups hold the phone and read aloud. Choose a name, animal and age for each child. Take turns. Tap once for each different answer. Hints and swaps are free.</p><p>Play Together earns a star per answer. Special tasks earn a whole card’s stars. Reach the Moon as a team!</p><p>In Friendly Competition, each turn is worth up to three stars. Everyone gets equal turns. The highest score wins and ties share the win.</p>"+B("menu","Got it");break;
+ case "options":html=title("Grown-Up Settings")+["special","grown","clock","music","sounds"].map((x,i)=>B("set-"+x,["Surprise cards","Grown-up challenges","30-second timer","Music","Sound effects"][i]+" · "+(k[x]?"On":"Off"),k[x]?"":"quiet")).join("")+"<b>Turns each</b><div>"+[3,5,8].map(x=>B("length-"+x,x,k.rounds===x?"":"quiet")).join("")+"</div>"+B("menu","Done");break;
+ case "size":html=title("How many children?")+'<div class="grid">'+Array.from({length:12},(_,i)=>B("num-"+(i+1),i+1)).join("")+'</div><p>Grown-ups host the game.</p>';break;
+ case "name":{
+  const child=k.people[k.index];back=B("prev","Back","quiet");
+  html=title("Who’s playing?")+'<label>Player '+(k.index+1)+' of '+k.people.length+'<input id="kidName" maxlength="18" placeholder="First name or nickname" value="'+E(child.name)+'"></label><div class="grid">'+kidFaces.map((f,i)=>B("face-"+i,kFace(i)+'<span class="kidHidden">'+f+'</span>',child.face===i?"selected":"quiet")).join("")+'</div><b>Age group</b><div>'+kidAges.map((v,i)=>B("age-"+i,v,child.age===i?"":"quiet")).join("")+'</div>'+B("next","Next");break}
+ case "brief":html=title(k.race?"Friendly Competition":"Play Together")+kPic(575,166,506,270,"moon")+"<p>"+(k.race?"Each turn earns up to three stars. Most stars wins!":"Collect stars together to land the rocket on the moon!")+"</p><p>Read the question aloud. Tap for each correct answer. Everyone can ask for help.</p>"+B("start","Let’s play!");back=B("prevEdit","Edit players","quiet");break;
+ case "ready":html=badge+"<p>Round "+round+" of "+k.rounds+"</p>"+B("deal","Let’s go!");break;
+ case "choose":html=badge+title(s.title)+"<p>How many "+E(s.line)+" can you name?</p>"+[p.age+2,p.age+4].map(x=>B("pick-"+x,"I can name "+x+"!")).join("")+"<small>Every answer counts.</small>";break;
+ case "dance":case "freeze":case "card":{
+  const task=s&&s.type!==9;
+  html=badge+(s?.type===8?kPic(10,162,533,253,"moon"):k.card.topic==="animals that live on a farm"?picture:"")+'<b class="kLabel">'+E(k.golden?"Golden Star · Finish for a bonus star":s?.title||k.card.theme)+'</b>'+title(stage==="dance"?"Dance!":E(k.line))+(k.remaining?'<b id="kClock">'+k.remaining+'s</b>':k.timeUp?"<b>Time’s up! Count the answers.</b>":"");
+  if(stage==="dance")break;
+  if(stage==="freeze"){html+=B("dance","Start dancing");break}
+  if(task)html+=(s.type===8?"<p>Kids, you’re the judges!</p>":"")+B("add","We did it!","yes");
+  else{
+   html+='<div class="kStars" aria-live="polite">'+"★".repeat(k.count)+"☆".repeat(k.target-k.count)+'</div>'+ (k.count===k.target?B("finish","Great job!","yes"):B("add","Correct answer","yes"));
+   if(k.hint)html+='<p class="hint">'+E(k.hint===1?k.card.hint||"Think about things you see every day.":k.card.examples||"Take turns giving clues.")+'</p>';
+   html+='<div>'+B("help",["Hint","Examples","Hide"][k.hint],"quiet")+B("undo","Undo","quiet")+'</div>';
+  }
+  html+='<div>'+B("swap","Swap card","quiet")+B("finish",k.count?"Finish turn":"Skip","quiet")+"</div>";break}
+ case "reward":html=title(k.gain?"Well done, "+who+"!":"Good try, "+who+"!")+'<strong class="kStars">+'+k.gain+' ★</strong>'+(k.race?"<p>"+who+" · "+p.stars+" stars</p>":'<div class="journey" style="--pct:'+Math.min(100,k.stars/k.goal*100)+'%"><i>🚀</i></div>'+meter+"<b>"+k.stars+" / "+k.goal+" stars</b>")+B("advance",(!k.race&&k.stars>=k.goal)||k.turn+1>=k.rounds*k.people.length?"See awards":"Next player");break;
+ case "end":{
+  const high=Math.max(...k.people.map(x=>x.stars));
+  html=title(k.race?k.people.filter(x=>x.stars===high).map(x=>E(x.name)).join(" & ")+" win"+(k.people.filter(x=>x.stars===high).length===1?"s!":"!"):k.stars>=k.goal?"We made it!":"Our team · "+k.stars+" ★")+kPic(1138,147,515,255,"moon")+k.people.map(x=>'<div class="award">'+kFace(x.face)+'<b>'+E(x.name)+' · '+E(kidAward(x))+(k.race?" · "+x.stars+" ★":"")+'</b></div>').join("")+B("start","Play again")+menu;break}
+ }
+ if(["ready","choose","freeze","card","dance","reward"].includes(stage)&&!k.pause)back=B("pause","Pause","quiet");
+ if(stage==="end")back="";
+ root.dataset.stage=stage;
+ const focusAction=document.activeElement?.dataset?.k;
+ root.innerHTML='<article>'+back+html+'</article>';
+ if(focusAction&&root.querySelector){
+   const same=root.querySelector('[data-k="'+focusAction+'"]');
+   const first=root.querySelector('button:not(.quiet)');
+   (same||first)?.focus?.({preventScroll:true});
+ }
+ const input=getElement("kidName");if(input)input.oninput=()=>k.people[k.index].name=input.value;
+ if(!["card","name"].includes(stage))window.scrollTo(0,0);
+}
+
+"use strict";
+let connection=null;
+function publicFrame(){
+ const read=id=>getElement(id)?.textContent||"";
+ const frame=(top,title,detail="",foot="",extra={})=>({top,title,detail,foot,...extra});
+ if(pauseState||kids?.pause||performanceRun?.paused&&musicScreen==="screenImprov")return frame("Bet On It!","Paused");
+ if(musicScreen==="kids"&&kids){
+  const k=kids,p=k.p;
+  const extra={toy:true,face:p?.face,progress:p&&!k.race?k.stars+" / "+k.goal+" ★":""};
+  const name=p?.name+"’s turn";
+  if(["card","dance","freeze","choose"].includes(k.phase)){
+   const what=k.phase==="choose"?"How many "+k.line+" can you name?":k.phase==="dance"?"Dance!":k.line;
+   return frame(name,what,k.golden?"Golden Star":k.s?.title||k.card.theme,k.remaining?k.remaining+"s":"",{...extra,farm:k.card.topic==="animals that live on a farm",stars:k.s&&k.s.type!==9?"":"★".repeat(k.count)+"☆".repeat(k.target-k.count)});
+  }
+  if(k.phase==="ready")return frame(name,"Get ready!","","",extra);
+  if(k.phase==="reward")return frame(p.name,k.gain?"+"+k.gain+" stars":"Good try!","",k.race?p.stars+" ★":"",extra);
+  if(k.phase==="end")return frame("Our team",readKidsEnd(k),k.people.map(x=>x.name+" · "+kidAward(x)+(k.race?" "+x.stars+" ★":"")).join("   ·   "),"",{toy:true,win:true});
+  return frame("Just for Kids","Big fun for little legends!","Your grown-up is setting up the game.","",{toy:true});
+ }
+ const scores=()=>players.map((p,i)=>({name:seatName(i),score:p.score})).sort((a,b)=>b.score-a.score).map(p=>p.name+" · "+p.score).join("     ");
+ switch(musicScreen){
+ case "screenPlay":
+  if(classicCallout)return frame(read("stageName"),read("stageCategory"),read("stageTerms"),read("stageBeat"));
+  if(getElement("bidTarget")?.offsetHeight)return frame("Classic · "+read("bidName"),currentCard?.category||"Choose a bid","Bid · "+(getElement("bidTarget").value||"…"));
+  if(!getElement("scoreboardPanel")?.hidden&&getElement("scoreboardPanel")?.offsetHeight)return frame("Classic","Scores",scores());
+  return frame("Classic · "+read("roundDisplay"),currentCard?.category||"Pick a difficulty",challengeActive?read("challengePlayerName")+" · Name "+promisedAnswers:currentCard?"Bid aloud":"",challengeActive?read("timerDisplay")+"    "+(liveRound?.count||0)+" answers":"");
+ case "screenCelebration":return frame("Classic",read("winnerName"),scores(),"",{win:true});
+ case "screenTiebreak":return frame("Sudden death · "+read("tieWho"),read("tieTask")||"Get ready",read("tieClock"),read("tieCount"));
+ case "screenChallengeCards":{
+  if(challengeFinished)return frame("Final scores",read("ccWinner"),scores(),"",{win:true});
+  const t=beatTurn;
+  if(!t)break;
+  const r=roles(t),who=r.player+"’s turn"+(r.solo?"":" · "+r.judge+(r.group?" records the vote":" judges"));
+  if(t.phase==="pass")return frame("Beat the Bet",who,"Pass the phone to "+r.judge);
+  if(t.phase==="result")return frame(read("beatOutcome"),r.player+"  "+read("beatDelta"),read("beatNext"),read("beatTotal"));
+  if(t.phase==="bet")return frame(who,t.wild?"Wild card":"Name "+t.base+" in "+challengeModeDuration+"s",read("passReady")+"     "+read("raiseBet"),t.modifier);
+  if(t.phase==="locked")return frame(who,read("passBeat"),read("betLead"));
+  return frame(who,t.wild?t.card.memory||t.card.secret?"Watch the host":t.card.task:t.card.category,read("ccType"),read("ccTime")+(t.wild?"":" · "+t.count+" / "+t.target));
+ }
+ case "screenSwipe":return frame("Quickfire",read("swipeCardContent"),read("qLevel"),read("swipeTimerDisplay"));
+ case "screenImprov":{
+  const r=performanceRun;if(!r)break;
+  const privateCard=r.card.secret||r.card.type==="Press Conference";
+  return frame(r.lead+" · "+r.card.type,r.phase==="play"&&!privateCard?read("actTitle"):r.phase==="ready"?"Get ready":privateCard?"Can you guess?":r.card.type,read("actRoles")+" "+read("actPartner"),read("actTime")+"  "+read("actStyle"));
+ }
+ }
+ return frame("Bet On It!","Ready to play?","Choose a game on the phone.");
+}
+function readKidsEnd(k){return k.race?"Top score · "+Math.max(...k.people.map(p=>p.stars)):k.stars>=k.goal?"We made it!":k.stars+" team stars"}
+function showPublic(f){
+ const e=kidSafe,out=getElement("tvStage");
+ const face=Number.isInteger(f.face)&&f.face>=0&&f.face<6?kFace(f.face):"";
+ const pic=f.farm?kPic(75,368,490,423,"farm","tvPic"):f.win&&f.toy?kPic(1138,147,515,255,"moon","tvPic"):"";
+ out.className=(f.toy?"toyTV ":"")+(f.win?"winTV":"");
+ out.innerHTML='<header>'+face+e(f.top)+'<b>'+e(f.progress||"")+'</b></header><article>'+pic+'<div><p>'+e(f.detail)+'</p><h1>'+e(f.title)+'</h1><strong>'+e(f.stars||f.foot)+'</strong>'+(f.stars?'<b>'+e(f.foot)+'</b>':'')+'</div></article>';
+ if(f.win&&!connection.won){sparks(true);cueSound("win");}
+ if(f.stars&&connection.stars&&f.stars!==connection.stars)cueSound("answer");
+ connection.won=f.win;connection.stars=f.stars;
+}
+function roomStatus(msg){setText("roomStatus",msg);setText("roomLink",msg+" · Disconnect")}
+function disconnectRoom(){
+ const c=connection;connection=null;
+ if(c){clearInterval(c.tick);clearTimeout(c.retry);if(c.sock.readyState===1)c.sock.send('{"leave":true}');c.sock.close()}
+ getElement("roomLink").hidden=true;
+ if(musicScreen==="tv")showScreen("screenWelcome");
+}
+function connectRoom(role,code){
+ disconnectRoom();
+ const c=connection={role,code,attempts:0};
+ if(role==="tv"){showScreen("tv");setText("tvStage","Opening a room…")}
+ function connect(){
+  if(connection!==c)return;
+  const url=new URL("/room",location.href);url.protocol=location.protocol==="https:"?"wss:":"ws:";
+  let ws;
+  try{ws=c.sock=new WebSocket(url)}catch{connection=null;showScreen("screenWelcome");GFail();return}
+  function GFail(){getElement("connectPanel").hidden=false;roomStatus("Open the connected server in a browser that supports WebSockets.")}
+  const timeout=setTimeout(()=>{if(ws.readyState===0)ws.close()},8500);
+  ws.onopen=()=>ws.send(JSON.stringify(c.code?{role,code:c.code,key:c.key}:{create:true}));
+  ws.onmessage=ev=>{
+   if(connection!==c)return;
+   const m=JSON.parse(ev.data);
+   if(m.error||m.ended){disconnectRoom();getElement("connectPanel").hidden=false;roomStatus(m.error||"Room closed.");return}
+   if(m.code){
+    c.key=m.key;c.code=m.code;c.attempts=0;
+    if(role==="tv"){
+     const out=getElement("tvStage");out.className="";
+     out.innerHTML='<article><img alt="Scan to join" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(m.svg)+'"><div><p>Scan with your phone or enter this code</p><h1>'+kidSafe(m.code)+'</h1><p>'+kidSafe(m.url)+'</p></div></article>';
+    }else{
+     getElement("roomLink").hidden=false;getElement("connectPanel").hidden=true;roomStatus("Waiting for TV");
+     clearInterval(c.tick);let last="";
+     c.tick=setInterval(()=>{
+      if(ws.readyState!==1)return;
+      const payload=JSON.stringify({frame:publicFrame()});
+      if(payload!==last){ws.send(payload);last=payload}
+     },180);
+    }
+   }
+   if(m.connected!==undefined){
+    if(role==="host")roomStatus(m.connected?"TV linked":"Waiting for TV");
+    else if(!m.connected)setText("tvStage","Reconnecting to the phone…");
+   }
+   if(role==="tv"&&m.frame)showPublic(m.frame);
+  };
+  ws.onclose=()=>{
+   clearTimeout(timeout);
+   if(connection!==c)return;
+   clearInterval(c.tick);
+   if(c.key&&c.attempts++<12){
+    if(role==="tv")setText("tvStage","Reconnecting…");else roomStatus("Reconnecting");
+    c.retry=setTimeout(connect,2000);
+   }else{
+    disconnectRoom();getElement("connectPanel").hidden=false;roomStatus("Pairing needs the connected server. Open its address on both devices.");
+   }
+  };
+ }
+ connect();
+}
+function installLivingRoom(){
+ const G=getElement;
+ G("kids").onclick=e=>{const b=e.target.closest("[data-k]");if(b)kidAct(b.dataset.k)};
+ G("openKids").onclick=openToys;
+ G("connectTV").onclick=()=>{G("connectPanel").hidden=!G("connectPanel").hidden;if(!G("connectPanel").hidden)G("startTV").focus()};
+ G("startTV").onclick=()=>{primeCues();connectRoom("tv")};
+ G("tvClose").onclick=G("roomLink").onclick=disconnectRoom;
+ G("joinTV").onclick=()=>{const code=G("roomNumber").value.trim();if(/^\d{6}$/.test(code))connectRoom("host",code);else roomStatus("Enter all six digits.")};
+ if(typeof location==="undefined"||!document.addEventListener)return;
+ document.addEventListener("visibilitychange",()=>{if(kids)toyMusic()});
+ const match=location.hash.match(/^#join=(\d{6})$/);
+ if(match){history.replaceState(null,"",location.pathname);connectRoom("host",match[1])}
+ document.addEventListener("keydown",e=>{
+  const d=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].indexOf(e.key);
+  if(d<0||e.defaultPrevented||/INPUT|TEXTAREA/.test(e.target.tagName))return;
+  e.preventDefault();
+  const region=document.querySelector("dialog[open]")||document;
+  const list=[...region.querySelectorAll('button:not(:disabled),input,[tabindex="0"]')].filter(el=>el.getClientRects().length);
+  const active=document.activeElement;
+  if(!list.includes(active))return list[0]?.focus();
+  function centre(el){const b=el.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2]}
+  const origin=centre(active),axis=d<2?0:1;
+  const ranked=list.map(el=>{const delta=centre(el).map((x,i)=>x-origin[i]);const ahead=delta[axis]*(d%2?1:-1);return [el,ahead>2?ahead+2*Math.abs(delta[1-axis]):Infinity]}).sort((a,b)=>a[1]-b[1]);
+  if(ranked[0][1]<Infinity)ranked[0][0].focus();
+ });
 }
 
 "use strict";
@@ -6414,7 +6967,7 @@ function initialiseGame() {
   createChallengeCardsScreen();
   installTheme();
 
-  showScreen("screenWelcome");
+  showScreen("screenWelcome");installLivingRoom();
 
   console.log(
     "BET ON IT! ready. " +

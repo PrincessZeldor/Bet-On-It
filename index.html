@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#101831">
-  <meta name="description" content="Play Classic, Beat the Bet, Quickfire and Improv with friends on one phone.">
+  <meta name="description" content="Play Classic, Beat the Bet, Quickfire, Improv and Just for Kids with friends on one phone.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
@@ -19,6 +19,9 @@
 <body>
 
 <div class="app-shell">
+  <section class="screen" id="kids"></section>
+  <section class="screen" id="tv"><div id="tvStage"></div><button id="tvClose">Exit TV</button></section>
+  <button id="roomLink" hidden>Disconnect</button>
   <section id="screenWelcome" class="screen active" aria-label="Bet On It">
     <div class="launch">
       <img src="assets/logo.png" width="922" height="142" alt="Bet On It!">
