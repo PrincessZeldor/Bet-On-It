@@ -1,7 +1,7 @@
 "use strict";
 const root=self.registration.scope;
 const prefix="bet-on-it-"+new URL(root).pathname+"-";
-const version=prefix+"4.8.0-clean-1";
+const version=prefix+"4.9.0-clean-1";
 const url=path=>new URL(path,root).href;
 const assets=["./","app.js","sound.js","assets/logo.png","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
 const media=["assets/original-audio.js","assets/pixel-audio.js","assets/menu.webp","assets/choose.webp","assets/winners.webp"];
@@ -31,7 +31,7 @@ self.addEventListener("fetch",event=>{
   const key=path==="index.html"?root:request.url;
   event.respondWith((async()=>{
     const cache=await caches.open(version);
-    if(media.includes(path)||new URL(request.url).searchParams.get("book")==="4.8.0"){
+    if(media.includes(path)){
       const saved=await cache.match(key,{ignoreSearch:true});
       if(saved)return saved;
     }

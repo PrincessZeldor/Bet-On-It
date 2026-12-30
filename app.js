@@ -1,7 +1,7 @@
 "use strict";
 const pixelSheets=["assets/menu.webp","assets/choose.webp","assets/winners.webp"];
 const pixelCSS="/* sprite(sheet,x,y,width,height) is compiled to responsive background coordinates. */\n@font-face{font-family:BlockParty;src:url(data:font/woff;base64,d09GRgABAAAAAAhkAAoAAAAAU1AAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAABPUy8yAAABZAAAAC4AAABgRWRF+WNtYXAAAAG4AAAAVQAAAG4BrAI7Z2x5ZgAAAmwAAASiAABNbO8ExXZoZWFkAAAA9AAAADYAAAA2MJcJbmhoZWEAAAEsAAAAIAAAACQG2ALjaG10eAAAAZQAAAAkAAAAsnReBzhsb2NhAAACEAAAAFwAAABcx2zcOW1heHAAAAFMAAAAGAAAACAAdAEabmFtZQAABxAAAACYAAABCHF75Phwb3N0AAAHqAAAALoAAAHUb+deMwABAAAAAQAAj0soA18PPPUAAwRMAAAAAOdYYjUAAAAA51hiNQAsAAACpAPAAAAAAwACAAAAAAAAeJxjYGRgYGH7v4uBgekCgw6DDtMSBqAICtABAF0aA8J4nGNgZGBg0GWUYHBjAAEmBjQAAA3cAJB4nGNgZprNOIGBlYGFgTBgRObYAwGQUmCIYmH7v4uBgYWNwQ1NvQIDAwDW6gTlAAB4nGP8wsDAGMfAwHSBQQcfZvyAX54UTIxZjALYxRh0AAgJKel4nGNgYGBiYGBgBmIRIMkIplkYooC0ABCCxBUZtBn0GSwZrBjsGaL+/weKKABFdBkMwCKOIJH/f4H4zf9P/1/8Pwg0QwCsGwEYGdQYNIF6tAAFIhHdAAAAAAAAAAAAASICJgLcA/4EugVwBm4HrghlCUcKgws0DK4OFQ83EBERWBJ4EzQT5RUlFmIX6hkpGjYa8xwVHMwdiB5EHzcf8yDTIYciiyNrJAskzCVSJX8mMCZtJrZ4nO1cO2gUQRj+JgcmmECKEFMomuAjix4qLBpBUFHQwsLCwsLCgIUHFhYWCgoGLAxYWFh4YMBCwcLCwsIDCwUFCwsLCwMWFgoWFhYWHkhON/fY9+zOvzuv1QzMzC23e3v3/9///Y+ZPexFHRh6VHuFGoYxinFMYAobsQVbMYtd2AMXcziIwziGEziJUziNMziLcziPC7iIS7iMK7iGG7iJW7iNO7iLe7iPB3iIx3iCp3iG53iBl4C7z52c8fp2ZfMMp8v5nHqLjbRWFsuPQ1fTO+HaNmt2GkGfNtmwUymGPNyo1as0fAyNrLQjna7XRSnXdrt+HGyWgoNMfc9K6emfvxTTX2CXAm1gl5p0AK28LctuzPB/KbuUzvlmbTSCIWP2Kuf8OtePhu0yrvt+T7HdWK+A3OXwHlnuXA60UNaViU3cSbd/negsx7eJMJjDmrmjOV/I1f1+bT7yNd7iHd7jAz5WKc+hzVbkP/mjdpzxWo/n2Rvb42Fu3BTNMf2+LBAOd5bTL1YnbOxQYu2Z0nd95qbPZbWzxBxPyEFv+N622RIYrFBaQokWM3bSC8d1mvU+BUO0+xRj7CZzgtGHheMd+2Or0+gOPg4GWOsfB2dErguBLHSPKjB1FSoX6V0oExJo6gSMo0Ys+xM+4wu+4Tt+4Cd+4Tf+sBob1hGj9SzWVfY6QJebOWuK6TwicIpMA6QyZ5U+0ifL2YPXcMgKzBf0bmXndMzKnaV4P4Exku2G0cuaodFpksaKoXqt4iyeiS9F42ejFWerVgq3SceQ1CqonFViTpO6OqivooYDxrxYlwfyPAElj6JEWnp4wvE8RzsxBvF7ODfj+KDY9G8xRrzp9ULmqgJymEhC9l9R1uLiR3GmT63i8SsDHJ2m6yPsZ4L3/OiDvw6nbb+CJLnPkL29nFo4GyOWUjzLSa3JqJOwsdppVWJ12mxFDF+l1S5D+IszAj8mpFXGTM8+4yQr7t0oMbc+9v8g77gVdbZ+bZmNsnE2waZ68WP2SmAUqepqxaaznxiztkIrRwNE++xasI6sKieyEO95zeZV1Lw8Js7QPHvRyfTkNZIIOydXUpcVkLppzPkN2K0FfeRMwJa4gJtJ6PLz5qChbZU9novTjrn1lKxV9t7uiJbIS94GOHWCX1u7Ea+aWZH3WViJtXU3I0+PiT0yBXYzRjbYhfrgfXXCtu3ZDKr0Cc9mBNroHYfP0F5Dtq0+TJc7uT5sh9wVP6dRPFpM2k2ZXb95M7vOoaLADyUsSmi/b9qgTJtcLVtmXVQWFLEujuWYfQpKyb4LWXGeHN2UituEdBbzVhpjMntWz4plTvmrZ5YkSpV5WlDt58iwpXb5a43lPTr5sojPUqDj1Cgw/iRvVf6pBJtW9YevJfRXYF9huc7dN5jTEj9+vrz4MC0N/wSfk+dbiuE83fdw/E1JLJcXva+CDZ4GFjwNHCFpAHlVFHq01esJKfL2t3QasRMXystiHerMk8VQVBaYoNUeWPKb6Psnhmxs5x8LcgahCp3JIbIasL7HxCwdx8Ism8aOOXceW7UgzwfwLQhznLvViBy9kLg9m09+o7862+h2AAB4nG2MuwqDQBBFjw8MSSBFCKktrAP+wpLGSvEPRBYLRWFZAzb59ozrghaZgdkz995Z4MKXgLUCrm6uFXKSbeOIu/TG8SGTyG0mbhCfRXny8hxy4+05kkTtOT5kEh581DC1fVo1xi617uahMUrbciysM5ye74hiYKKlJ6WiwWBZ5HdNxyzeqijZLCUjhbz7xZ7P/6k/gk4mqXicfY/JTkJBFAUpQFEccMBZVFQGUZNnX67DEgf+xY07/18Ti62ddCrpRVWfWr32/7n/vQ3qNGiyxDItVlilzRrrbLBJhy222WGXLnvsc8AhRxxzwik9zjjngj6XXHHNgCEjxtww4Za71vfXZ1VNH2SRIacy5aN8ks/yRc7kq3yT7/JDzv+YlbSf9tN+2k/7aT/tp/20n/ZDb+gNvaE39Ibe0Bt6Q2/oLQuP/y7uK+4qi3f3xewHyLZfkwAA) format(\"woff\");font-display:swap}\n#partyContent #vaultKey{touch-action:manipulation;user-select:none;-webkit-user-select:none;min-height:44px;background:transparent!important;color:#c1d5ff!important;letter-spacing:1.6px;font:700 12px Arial!important;border:0!important;box-shadow:none!important}\n#themeVault{padding:16px 0 0;text-align:center;border-top:1px solid #7281ad}\n#themeVault[hidden],.pixel-podium{display:none}\n.vault-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}\n#themeVault .vault-grid button{display:grid;gap:8px;align-content:start;padding:8px;font:bold 15px Arial}\n#themeVault .vault-grid button[aria-pressed=true]{outline:3px solid #ffdc53;outline-offset:1px}\n#themeVault i{display:grid;place-items:center;height:60px;border-radius:6px;background:linear-gradient(140deg,#553795,#11172e);color:#ffd651;font:900 32px Arial}\n#themeVault [data-skin=pixel] i{background:linear-gradient(#238cf2,#83e7ff);text-shadow:0 3px #be5500,0 5px #090f36;-webkit-text-stroke:1px #080f32}\n#partyContent #vaultStatus{font-size:14px;margin:14px auto 0}\n\nbody.pixel-party{\n --pp-menu:url(SHEET0);--pp-choose:url(SHEET1);--pp-winners:url(SHEET2);\n --pp-ink:#080e31;--pp-night:#18296c;--pp-cream:#fff8df;--pp-gold:#ffda35;\n --pp-font:BlockParty,\"Arial Black\",Arial,sans-serif;\n --pp-outline:1px 0 #070b28,-1px 0 #070b28,0 -1px #070b28,0 2px #070b28,1px 2px #070b28,-1px 2px #070b28;\n --pp-slab:inset 0 3px #ffffff42,inset 3px 0 #ffffff17,inset -3px -4px #03074938,0 4px #090f38;\n --pp-blue:linear-gradient(#168aff,#0054e0);\n --pp-green:linear-gradient(#41d80b,#09a32a);\n --pp-red:linear-gradient(#ff5144,#ed1430);\n --pp-yellow:linear-gradient(#ffe44e,#ffb314);\n --pp-panel:linear-gradient(155deg,#293f90,#15245d);\n background:#308ef5;isolation:isolate;overflow-x:hidden;\n padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));\n}\n#pixelSky{position:fixed;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#218af4,#86e5fa);overflow:hidden;contain:strict}\n#pixelSky i{position:absolute;left:0;max-width:330px;animation:ppDrift linear infinite;will-change:transform}\n#pixelSky svg{display:block;width:100%;height:auto}\n@keyframes ppDrift{from{transform:translateX(104.1667vw)}to{transform:translateX(-100%)}}\nbody.party-still #pixelSky i{animation-play-state:paused;will-change:auto}\n@media(prefers-reduced-motion:reduce){#pixelSky i{animation-play-state:paused;will-change:auto}}\n.pixel-party .app-shell{background:none;min-height:calc(100svh - 32px)}\n.pixel-party .screen{--accent:#ffdd4d;--gold:#ffdf4a;--bo-panel:var(--pp-panel);--surface:var(--pp-panel);--face:var(--pp-panel);--soft:#ecf5ff;--line:#081134}\n.pixel-party :is(.screen,dialog) :is(h1,h2,h3),.pixel-party :is(#roundDisplay,#stageBeat,#stageHeadline,#answerCount,#timerDisplay,#tieClock,#passBeat,#swipeTimerDisplay,#ccTime,#winnerName,#ccWinner,#passName,#noticeTitle,#tieTask,#answerCaption,#resultPoints,#winnerScore,#bidName,.bo-nav strong){\n font-family:var(--pp-font)!important;font-style:normal!important;font-weight:400!important;font-synthesis:none;letter-spacing:0!important;line-height:1.18!important;text-transform:uppercase;text-shadow:var(--pp-outline)!important;overflow-wrap:anywhere\n}\n.pixel-party .screen h1::before,.pixel-party #roundScorePanel h2::before{content:none!important}\n.pixel-party :is(.screen,dialog) :is(button,input,select,summary):focus-visible{outline:3px solid white!important;outline-offset:3px}\n.pixel-party :is(.screen,dialog) button:not(.cycle-avatar):not(#vaultKey){\n --paint:var(--pp-blue);background:var(--paint)!important;border:3px solid var(--pp-ink)!important;\n border-radius:10px!important;box-shadow:var(--pp-slab)!important;color:var(--pp-cream)!important;\n text-transform:uppercase;text-shadow:var(--pp-outline)!important;font-family:var(--pp-font)!important;font-weight:400!important;\n font-synthesis:none;letter-spacing:.015em!important;font-style:normal!important;line-height:1.25!important;\n text-decoration:none!important;touch-action:manipulation;overflow-wrap:anywhere;transition:filter .12s,translate .12s;\n}\n.pixel-party :is(.screen,dialog) button:not(:disabled):active{translate:0 3px;filter:brightness(.94)}\n.pixel-party :is(.screen,dialog) :is(button.primary-btn,.go-play,.resume,#helpContinue,#ruleNext,#noticeOK,#callBid,#tieGo,#ccYes,#ccAgain,#swipeStartTimerBtn,#startTimerBtn,#continueNextRoundBtn,#playAgainBtn){--paint:var(--pp-green)!important}\n.pixel-party :is(.screen,dialog) :is(#ccNo,#finishRoundBtn,#swipeEndTurnBtn,.danger,#wordFlag[aria-pressed=true]){--paint:var(--pp-red)!important}\n.pixel-party :is(.screen,dialog) :is(button.selected,button[aria-pressed=true],#raiseBet,#tieCount,#addAnswer,.finish,#bidPlus){--paint:var(--pp-yellow)!important;color:var(--pp-ink)!important;text-shadow:none!important}\n.pixel-party :is(.screen,dialog) :is(.go-custom,button.text-btn,.turn-help,#rulePrev,#ccChange,#skipCardBtn,#editBidPlayer,.q-times button:not(.selected),#helpBack,.player-turn-btn,.classic-theme-btn:not(.selected),.start-nav button,#partyClose){\n --paint:var(--pp-panel)!important\n}\n.pixel-party :is(.screen,dialog) :is(.go-custom,#passReady,#raiseBet,#editBidPlayer,#ccChange,#helpBack,.turn-help,.classic-theme-btn,.player-turn-btn,#vaultKey,[data-skin],#partyMore){\n font-family:Arial,sans-serif!important;font-weight:800!important;text-transform:none;text-shadow:none!important;line-height:1.3!important\n}\n.pixel-party .screen :is(button.text-btn,.turn-help,#skipCardBtn,#editBidPlayer,#ccChange,#reviewWin){padding:9px 14px!important;margin-block:10px!important;min-height:42px}\n.pixel-party .screen :is(.setup-surface,.setup-panel,.options-panel,.confirmation-panel,.screen-heading,.bidding-panel,#challengePanel,#roundScorePanel,#roundResultPanel,#scoreboardPanel,.winner-card,.cc-player,#ccResults>.cc-card,#handover,.tie-shell article,.match-highlights:not(:empty)),\n.pixel-party :is(#modeHelp,#partyPanel,#boPause,#turnNotice,#ruleReader,.modal-content){\n background:var(--pp-panel)!important;border:4px solid var(--pp-ink)!important;border-radius:15px!important;box-shadow:var(--pp-slab)!important;color:#fff8e6!important\n}\n.pixel-party :is(.screen,dialog) :is(select,input:not([type=checkbox],[type=range],[type=radio])){\n background:#0c1945!important;border:2px solid #5272c3!important;border-radius:7px!important;color:white!important;box-shadow:inset 0 3px #070e2f!important\n}\n.pixel-party :is(.screen,dialog) :is(summary,.section-label,.eyebrow){color:#ffe66e!important}\n.pixel-party :is(.screen,dialog) :is(.player-setup-item,.confirmation-item,.confirm-player,.score-player,#finalStandingsList>*,#partyList article,.match-highlights article,.advanced-option-block){border-radius:8px!important;background:#101d54!important;border:2px solid #080f36!important;color:white}\n.pixel-party .screen :is(.score-player.rank-1,#finalStandingsList>:first-child){color:#ffdc45!important;border-color:#ffc617!important}\n.pixel-party .screen :is(.screen-actions,.celebration-actions,.q-controls,.cc-grid,.start-nav,.timer-controls,.player-turn-choices){gap:12px!important}\n.pixel-party .screen :is(.start-nav button,.bo-nav button,.turn-help){font-size:clamp(11px,3.3vw,15px)!important}\n.pixel-party .mode-setup header h1,.pixel-party .tie-shell>h1{color:#ffdd36!important;text-shadow:0 4px #e65900,0 7px var(--pp-ink),2px -2px var(--pp-ink),-2px -2px var(--pp-ink)!important}\n.pixel-party .mode-setup header small,.pixel-party :is(#swipeHint,#swipeTimerMessage,#ccFeedback,#tieInfo,#tieSeries,#tieScores,#matchReason,.party-version){color:var(--pp-ink)!important;font-weight:900!important;text-shadow:0 1px #ffffff4f}\n.pixel-party .winner-card #matchReason{color:white!important;text-shadow:none}\n.pixel-party .screen :is(.setup-surface,.setup-panel,.options-panel,.confirmation-panel){padding:clamp(14px,4.6vw,23px)!important}\n.pixel-party .mode-setup .setup-note{color:#f3f8ff}\n.pixel-party :is(#partyPanel,.modal-content) .party-bar{background:#10205c;border-bottom:3px solid #080f32}\n.pixel-party #partyPanel .party-bar h2{font-size:clamp(16px,5vw,22px)}\n.pixel-party dialog::backdrop{background:#071d529c!important;backdrop-filter:blur(4px)}\n.pixel-party #modeHelp label b,.pixel-party #modeHelp label b::before{border-radius:5px;border:2px solid var(--pp-ink)}\n.pixel-party #modeHelp input:checked+b{background:#71f255}\n.pixel-party #ruleReader article{background:#123588;border-radius:9px;box-shadow:inset 0 3px #467ff7}\n.pixel-party #ruleTrack i{border-radius:0;height:9px}\n.pixel-party #turnSpot .spot-tip,.pixel-party #turnSpot .spot-tip::before{background:#132565;border-color:#ffda30;border-radius:6px}\n.pixel-party #turnSpot .spot-ring{border-radius:12px;border:3px solid #ffed42}\n.pixel-party #turnSpot .spot-read{border-radius:7px;box-shadow:0 3px #ac6005}\n.pixel-party #bidStage{background:radial-gradient(ellipse at center,#2474d7,#102268)!important}\n.pixel-party #stageTerms{border-radius:8px;border:3px solid #0a1039;box-shadow:var(--pp-slab)}\n.pixel-party :is(#stageName,#stageExtra,#stageCategory){text-shadow:var(--pp-outline);color:white}\n.pixel-party #turnNotice[data-kind=special]{background:linear-gradient(#8027cf,#36177a)!important;border-color:#ffdb34!important}\n.pixel-party .screen :is(.special-banner,#offerRule:not(:empty)){background:#562696!important;border:3px solid #ffde28!important;border-radius:9px!important}\n\n/* Menu uses independent native buttons, each with its own artwork. */\n.pixel-party #screenWelcome #partyHome {position:relative;max-width:clamp(280px,58svh,480px);width:100%;margin:auto}\n.pixel-party #screenWelcome.active {padding-bottom:0;min-height:calc(100svh - 32px);display:flex;align-items:center}\n.pixel-party #partyHome .party-brand :is(div,p),.pixel-party #partyHome .party-top span,.pixel-party #partyHome footer [data-party-panel=settings]{display:none}\n.pixel-party #partyHome .party-top {justify-content:space-between}\n.pixel-party #partyHome .party-brand h1 {color:#ffd241;white-space:normal}\n.pixel-party #partyHome .party-copy small,.pixel-party #partyHome .party-copy span,.pixel-party #partyHome .party-copy b{display:none}\n.pixel-party #partyHome .party-copy strong{font:400 clamp(18px,5vw,25px) var(--pp-font);letter-spacing:0}\n.pixel-party #partyHome nav button.party-mode{min-height:74px;animation:none}\n.pixel-party #partyHome footer{gap:10px}\n.pixel-party #partyHome .party-version{font-size:10px;letter-spacing:1px;margin:6px auto 0}\n.pixel-party.pixel-art-ready #partyHome .party-top{position:absolute;inset:0 3% auto;height:auto;z-index:2;pointer-events:none}\n.pixel-party.pixel-art-ready #partyHome .party-brand{padding:0;aspect-ratio:992/510;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 0.9302325581395349%}\n.pixel-party.pixel-art-ready #partyHome :is(.party-top button,nav button.party-mode,footer button){\n position:relative;min-width:0;min-height:0;padding:0;box-shadow:none!important;border:none!important;background:transparent!important;\n color:transparent!important;text-shadow:none!important;overflow:hidden;font-size:0!important;border-radius:10px!important;\n}\n.pixel-party.pixel-art-ready #partyHome :is(.party-top button,nav button,footer button)>*,\n.pixel-party.pixel-art-ready #partyHome .party-brand h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}\n.pixel-party.pixel-art-ready #partyHome .party-top button{width:18%;aspect-ratio:1;pointer-events:auto;margin-top:3%;min-height:44px}\n.pixel-party.pixel-art-ready #partyHome #partySound[aria-label=\"Restore audio\"]::after{content:\"\";position:absolute;width:86%;height:8%;background:#ff4143;rotate:-45deg;border:2px solid #060c33;border-radius:6px}\n.pixel-party.pixel-art-ready #partyHome nav{gap:0;grid-template-columns:100%}\n.pixel-party.pixel-art-ready #partyHome nav .party-mode:before{content:none}\n.pixel-party.pixel-art-ready #partyHome nav button.party-mode{width:100%;height:auto;margin:0}\n.pixel-party.pixel-art-ready #partyHome :is(nav button.party-mode,footer button)::after{content:\"\";display:block;width:100%;flex:none}\n.pixel-party.pixel-art-ready #partyHome [data-game-mode=classic]::after{aspect-ratio:992/301;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 41.1993769470405%}\n.pixel-party.pixel-art-ready #partyHome [data-game-mode=challenge]::after{aspect-ratio:992/299;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 64.5412130637636%}\n.pixel-party.pixel-art-ready #partyHome [data-game-mode=swipe]::after{aspect-ratio:992/261;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:100% auto;background-position:0% 85.27190332326283%}\n.pixel-party.pixel-art-ready #partyHome footer{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:0}\n.pixel-party.pixel-art-ready #partyHome footer button{display:block;width:100%}\n.pixel-party.pixel-art-ready #partyHome footer [data-party-panel=guide]::after{aspect-ratio:496/183;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:200% auto;background-position:0% 99.14407988587732%}\n.pixel-party.pixel-art-ready #partyHome footer [data-party-panel=library]::after{aspect-ratio:496/183;background-image:var(--pp-menu);background-repeat:no-repeat;background-size:200% auto;background-position:100% 99.14407988587732%}\n@media(max-height:500px){.pixel-party #screenWelcome #partyHome{max-width:320px}}\n@media(forced-colors:active){#pixelSky{display:none}}\n\n/* Mode headers, difficulty picker, topic cards and live controls. */\nbody.pixel-party .screen .bo-nav{padding:4px 0 0;background:none;border:0;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr) minmax(0,1fr);margin-bottom:20px}\n.pixel-party .bo-nav>:is(div,strong),.pixel-party #passTarget{\n background:var(--pp-yellow)!important;border:3px solid var(--pp-ink)!important;\n color:var(--pp-ink)!important;box-shadow:var(--pp-slab);border-radius:11px;padding:8px 3px;text-shadow:none!important\n}\n.pixel-party #screenPlay #roundDisplay{color:white;font-size:clamp(16px,5vw,23px)}\n.pixel-party .bo-nav #matchProgress{color:#0a0e2d;font-weight:900}\n.pixel-party .bo-nav #ccRound{color:#080e31;font-weight:900}\n.pixel-party .bo-nav :is(#ccMode,#swipeTitle){font-size:clamp(12px,3.8vw,18px)!important;text-shadow:none!important}\n.pixel-party #screenPlay #cardHint:has(+ #classicCardPicker:not(:empty)){\n margin:clamp(18px,7svh,78px) auto 18px;font-size:0;line-height:0;letter-spacing:0;color:white\n}\n.pixel-party #screenPlay #cardHint:has(+ .four-levels:not(:empty)){margin-top:12px}\n.pixel-party #screenPlay #cardHint:not(:empty)::before{\n display:block;content:attr(data-host);background:var(--pp-panel);border:3px solid var(--pp-ink);color:#fffce3;\n border-radius:9px;padding:8px 12px;width:fit-content;max-width:100%;margin:0 auto 14px;box-shadow:var(--pp-slab);\n font:400 clamp(15px,4.6vw,23px)/1.2 var(--pp-font);text-shadow:var(--pp-outline)\n}\n.pixel-party #screenPlay #cardHint:not(:empty)::after{content:\"Pick a card\";font:400 clamp(25px,9vw,44px)/1.2 var(--pp-font);color:#ffdc2f;text-shadow:var(--pp-outline)}\n.pixel-party.pixel-art-ready #screenPlay #cardHint:not(:empty){padding-top:min(21vw,104px);position:relative}\n.pixel-party.pixel-art-ready #screenPlay #cardHint:not(:empty)::after{display:block;content:\"\";width:96%;margin:auto;aspect-ratio:890/164;background-image:var(--pp-choose);background-repeat:no-repeat;background-size:111.46067415730337% auto;background-position:50% 44.936708860759495%}\n.pixel-party.pixel-art-ready #screenPlay #cardHint:not(:empty)::before{position:relative}\n.pixel-party #screenPlay #classicCardPicker{grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(5px,1.8vw,10px);padding:0 2px}\n.pixel-party #screenPlay #classicCardPicker.four-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}\n.pixel-party :is(.choice-easy,[data-difficulty=Easy]){--level:#07b530;--edge:#83ff58;--base:#006721}\n.pixel-party :is(.choice-medium,[data-difficulty=Medium]){--level:#0075f7;--edge:#64c6ff;--base:#003396}\n.pixel-party :is(.choice-hard,[data-difficulty=Hard]){--level:#f51a37;--edge:#ff8792;--base:#ac052d}\n.pixel-party :is(.choice-extreme,[data-difficulty=Extreme]){--level:#9128e3;--edge:#e5a6ff;--base:#511089}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card,\n.pixel-party .screen :is(#activeCard,#ccCard,#swipeActiveCard)[data-difficulty]{\n border-radius:14px!important;border:4px solid var(--pp-ink)!important;background:linear-gradient(160deg,var(--level) 45%,var(--base) 132%)!important;\n box-shadow:inset 0 5px var(--edge),inset 4px 0 #ffffff35,inset -4px -6px var(--base),0 4px var(--pp-ink)!important;\n color:#fff9e3!important\n}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card{\n display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:clamp(128px,38vw,204px);height:auto;padding:16px 3px;gap:10px;\n}\n.pixel-party #screenPlay #classicCardPicker.four-levels button.classic-choice-card{min-height:120px;padding:12px 4px;gap:6px}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card strong{font-size:0;line-height:1;text-shadow:none}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card strong::before{content:attr(data-stars);color:#ffdf21;font:900 clamp(18px,6.6vw,34px)/1 Arial;-webkit-text-stroke:1px #080e31;text-shadow:0 3px #8c4900,0 4px #0a0f33;letter-spacing:-.08em}\n.pixel-party #screenPlay #classicCardPicker button.choice-easy strong::before{font-size:clamp(27px,10vw,50px)}\n.pixel-party #screenPlay #classicCardPicker button.choice-medium strong::before{font-size:clamp(22px,8vw,42px)}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:first-child{\n order:3;color:#0a1039;background:#fff0ac;border:2px solid var(--pp-ink);border-radius:7px;padding:5px 3px;font:400 clamp(11px,3.3vw,17px)/1.2 var(--pp-font);text-shadow:none;width:92%\n}\n.pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:last-child{font:400 clamp(13px,4.3vw,22px)/1.2 var(--pp-font);letter-spacing:0;color:#fffbdf}\n.pixel-party #screenPlay .card-shadow{display:none}\n.pixel-party .screen :is(#swipeCardTheme,#ccCounter,#ccType,#categoryBadge,#ccRule,#cardInstruction,#ccTask){color:white!important;text-shadow:var(--pp-outline);font-weight:800!important}\n.pixel-party .screen :is(#categoryBadge,#ccLevel,#qLevel){color:#fff!important;background:#0a153f!important;border:2px solid #070c32!important;border-radius:6px!important}\n.pixel-party .screen :is(#categoryDisplay,#swipeCardContent,#ccTitle){font:400 clamp(22px,6.5vw,32px)/1.2 var(--pp-font)!important;text-transform:uppercase;letter-spacing:0!important;color:#fffbe8!important;text-shadow:var(--pp-outline)!important;overflow-wrap:anywhere}\n.pixel-party #screenPlay.challenge-live-layout #categoryDisplay{font-size:clamp(18px,5.6vw,26px)!important}\n.pixel-party #screenPlay #timerDisplay::before,.pixel-party #screenPlay #timerDisplay::after,.pixel-party :is(#qTrack,#ccTrack,.judge-meter){border-radius:2px;height:12px}\n.pixel-party :is(#ccTrack,#qTrack,.judge-meter){position:relative;background:#0a1435}\n.pixel-party :is(#ccTrack,#qTrack,.judge-meter)::after{content:\"\";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 3px),#090e31 calc(10% - 3px) 10%)}\n.pixel-party :is(#ccClock,#qClock){background:#101943;border:2px solid #050a25;border-radius:8px;padding:8px 10px}\n.pixel-party #screenPlay #addAnswer{--paint:var(--pp-yellow)!important}\n.pixel-party #screenPlay #addAnswer.judge-hit{--paint:var(--pp-green)!important}\n.pixel-party #screenPlay :is(#answerCount,#answerCaption){color:white!important}\n.pixel-party #screenPlay #answerFill{background:#99fa26}\n.pixel-party #screenPlay #answerCaption{font-size:13px}\n.pixel-party .screen :is(#passName,#ccWinner,#winnerName){font-size:clamp(23px,7.4vw,36px)!important}\n.pixel-party #screenChallengeCards #passReady,.pixel-party #screenChallengeCards #raiseBet{padding:12px 8px;white-space:pre-line}\n.pixel-party #screenChallengeCards #passReady::first-line,.pixel-party #screenChallengeCards #raiseBet::first-line{font:400 18px/1.5 var(--pp-font);text-transform:uppercase}\n.pixel-party .screen :is(#passAvatar,.cc-player img,.player-setup-avatar){border-radius:10px;border:3px solid #0a1031;background:#6aceff}\n.pixel-party.pixel-art-ready #screenPlay #cardHint i{display:block;position:absolute;top:0;left:50%;transform:translateX(-50%);width:min(30vw,149px);aspect-ratio:304/211;background-image:var(--pp-choose);background-repeat:no-repeat;background-size:326.3157894736842% auto;background-position:48.54651162790697% 22.472727272727273%}\n.pixel-party .pixel-podium{display:flex;align-items:end;justify-content:center;gap:3px;margin:12px auto 24px;padding-top:clamp(94px,34vw,165px);max-width:430px}\n.pixel-party .pixel-podium>div{--medal:#ff9340;flex:1;max-width:45%;min-width:0;position:relative;text-align:center;padding:5px 2px 13px;color:white;background:var(--medal);box-shadow:var(--pp-slab);border:3px solid #060c32;border-radius:11px;text-shadow:var(--pp-outline);text-transform:uppercase;overflow-wrap:anywhere}\n.pixel-party .pixel-podium>div[data-rank=\"2\"]{--medal:#a9b7ec;padding-top:17px}\n.pixel-party .pixel-podium>div[data-rank=\"1\"]{--medal:#ffbe09;padding-top:28px}\n.pixel-party .pixel-podium>div:nth-child(2){order:-1}\n.pixel-party .pixel-podium :is(strong,b,span){display:block;font:400 clamp(12px,3.8vw,18px)/1.25 var(--pp-font)}\n.pixel-party .pixel-podium b{font-size:clamp(24px,8vw,38px)}\n.pixel-party .pixel-podium strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}\n.pixel-party .pixel-podium i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:80%;max-width:106px}\n.pixel-party .pixel-podium .pet-0{width:107%;max-width:152px;aspect-ratio:406/352;background-image:var(--pp-winners);background-repeat:no-repeat;background-size:244.33497536945814% auto;background-position:52.73037542662116% 25.790754257907544%;clip-path:polygon(0 0,100% 0,100% 100%,15% 100%,14% 92%,0 79%)}\n.pixel-party .pixel-podium .pet-1{aspect-ratio:240/232;background-image:var(--pp-winners);background-repeat:no-repeat;background-size:413.3333333333333% auto;background-position:15.292553191489361% 42.49815225424982%;clip-path:polygon(0 0,75% 0,100% 38%,100% 65%,87% 70%,87% 94%,62% 96%,61% 92%,54% 92%,54% 100%,27% 100%,17% 93%,17% 79%,0 74%)}\n.pixel-party .pixel-podium .pet-2{aspect-ratio:195/187;background-image:var(--pp-winners);background-repeat:no-repeat;background-size:508.71794871794873% auto;background-position:82.55959849435382% 45.493562231759654%;clip-path:polygon(0 0,100% 0,100% 85%,91% 87%,91% 100%,5% 100%,5% 86%,0 82%)}\n.pixel-party .winner-card .winner-trophy{display:none}\n.pixel-party #screenCelebration .winner-card{padding:18px 12px}\n.pixel-party #screenCelebration #winnerScore{color:#ffdc2f}\n.pixel-party .match-highlights:not(:empty){padding:12px;margin:16px auto}\n@media(max-height:705px){\n .pixel-party #screenPlay #cardHint:has(+ #classicCardPicker:not(:empty)){margin-top:16px}\n .pixel-party .screen .bo-nav{margin-bottom:13px}\n .pixel-party #screenPlay #activeCard{padding:13px}\n}\n@media(max-width:350px){\n .pixel-party .screen :is(#passReady,#raiseBet,#ccNo,#ccYes,.q-controls button){font-size:12px!important}\n .pixel-party #screenPlay #classicCardPicker button.classic-choice-card{padding-inline:1px;border-width:3px!important}\n .pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:first-child{font-size:10px}\n .pixel-party #screenPlay #classicCardPicker button.classic-choice-card span:last-child{font-size:12px}\n .pixel-party #screenPlay #classicCardPicker button.choice-hard strong::before{font-size:18px}\n}\n.pixel-party #screenPlay #activeCard :is(.card-topline,.card-bottomline){display:none!important}\n.pixel-party #screenPlay #cardStackContainer:has(#activeCard[data-difficulty]){height:auto;max-height:none;overflow:visible}\n.pixel-party #screenPlay #activeCard[data-difficulty]{position:relative;inset:auto;max-height:none;height:auto}\n.pixel-party #screenPlay #classicCardPicker .classic-choice-card{overflow:visible}\n.pixel-party :is(#screenPlay,#screenSwipe,#screenChallengeCards) button{min-width:0}\n.pixel-party #partyPanel :is(.rule-link, #testCue, #partyMore){font:800 16px/1.3 Arial!important;text-transform:none}\n.pixel-party #partyPanel #themeVault button[data-skin][aria-pressed=true]{color:#091036!important;text-shadow:none!important}\n.pixel-party #partyPanel #themeVault button:focus-visible{outline:3px dashed #fff!important;outline-offset:3px!important}\n.pixel-party #screenPlay #timerDisplay::after{border-radius:0}\n.pixel-party .screen .bo-nav :is(#classicHome,#swipeHomeBtn,#challengeHomeBtn,#showScoreboardBtn,#undoCard){padding:4px 2px}\n".replace(/SHEET([0-2])/g,(_,i)=>pixelSheets[i]);
-const sampleShell="<!DOCTYPE html>\n<html data-sample=\"yes\" lang=\"en-GB\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, viewport-fit=cover\">\n  <meta name=\"theme-color\" content=\"#101831\">\n  <meta name=\"description\" content=\"Play Classic, Beat the Bet, Quickfire and Improv with friends on one phone.\">\n  <meta name=\"apple-mobile-web-app-capable\" content=\"yes\">\n  <meta name=\"apple-mobile-web-app-status-bar-style\" content=\"black-translucent\">\n\n  <title>BET ON IT!</title>\n\n  <link rel=\"manifest\" href=\"manifest.webmanifest\">\n  <link rel=\"icon\" href=\"bet-192.png\">\n  <link rel=\"apple-touch-icon\" href=\"bet-180.png\">\n  <link rel=\"stylesheet\" href=\"style.css\">\n<style>html{overflow:hidden!important}*,*:before,*:after{animation:none!important;transition:none!important}</style></head>\n\n<body>\n\n<div class=\"app-shell\">\n  <section id=\"screenWelcome\" class=\"screen active\" aria-label=\"Bet On It\">\n    <div class=\"launch\">\n      <img src=\"assets/logo.png\" width=\"922\" height=\"142\" alt=\"Bet On It!\">\n      <noscript>Turn on JavaScript to play Bet On It!</noscript>\n    </div>\n  </section>\n\n  <!-- CLASSIC GAME -->\n  <section id=\"screenPlay\" class=\"screen\">\n    <div id=\"scoreboardPanel\" class=\"scoreboard-panel\">\n      <div class=\"scoreboard-title\">\n        <h2>LEADERBOARD</h2>\n        <button id=\"closeScoreboardBtn\" type=\"button\" class=\"close-btn\" aria-label=\"Close scoreboard\">✕</button>\n      </div>\n      <div id=\"gamePlayerGrid\" class=\"game-player-grid\"></div>\n    </div>\n\n    <div class=\"game-content\">\n      <div class=\"card-area\">\n        <div class=\"card-stack-container\" id=\"cardStackContainer\">\n          <div class=\"card-shadow card-shadow-back\"></div>\n          <div class=\"card-shadow card-shadow-middle\"></div>\n\n          <article id=\"activeCard\" class=\"game-card\">\n            <div class=\"card-topline\">\n              <span class=\"card-brand\">BET ON IT!</span>\n              <span class=\"card-star\">★</span>\n            </div>\n\n            <div class=\"card-content\">\n              <div id=\"categoryBadge\" class=\"category-badge\">CATEGORY</div>\n              <h2 id=\"categoryDisplay\">READY?</h2>\n              <p id=\"cardInstruction\" class=\"card-instruction\">GET READY TO BID!</p>\n            </div>\n\n            <div class=\"card-bottomline\">\n              <span>THINK FAST</span><span>★</span><span>PLAY SMART</span>\n            </div>\n          </article>\n        </div>\n\n        <div id=\"cardHint\" class=\"card-hint\">REVEAL YOUR NEXT CATEGORY</div>\n      </div>\n\n      <div class=\"card-controls\">\n        <button id=\"nextCardBtn\" class=\"primary-btn\" type=\"button\">REVEAL CATEGORY</button>\n        <button id=\"skipCardBtn\" class=\"secondary-btn\" type=\"button\">SKIP CATEGORY</button>\n      </div>\n\n      <section id=\"challengePanel\" class=\"challenge-panel\">\n        <div class=\"challenge-heading\">\n          <span class=\"eyebrow\">THE CHALLENGE IS ON</span>\n          <h2 id=\"challengePlayerName\">PLAYER</h2>\n          <p id=\"challengeInstruction\">NAME AT LEAST 1 ANSWER!</p>\n        </div>\n\n        <div id=\"timerDisplay\" class=\"timer-display\">30</div>\n        <div class=\"timer-label\">SECONDS REMAINING</div>\n\n        <div class=\"timer-controls\">\n          <button id=\"startTimerBtn\" class=\"primary-btn\" type=\"button\">START TIMER</button>\n          <button id=\"pauseTimerBtn\" class=\"secondary-btn\" type=\"button\">PAUSE</button>\n          <button id=\"finishRoundBtn\" class=\"secondary-btn\" type=\"button\">FINISH ROUND</button>\n        </div>\n\n        <div id=\"timerMessage\" class=\"timer-message\">GET READY!</div>\n\n      </section>\n    </div>\n  </section>\n\n  <section id=\"screenSwipe\" class=\"screen\"></section>\n  <section id=\"screenChallengeCards\" class=\"screen\"></section>\n\n  <!-- CELEBRATION -->\n  <section id=\"screenCelebration\" class=\"screen\">\n    <div class=\"celebration-content\">\n      <div class=\"celebration-stars\">✦ ★ ✦</div>\n      <div class=\"eyebrow\">GAME OVER</div>\n      <h1 id=\"winnerHeading\">WE HAVE A WINNER!</h1>\n      <div class=\"winner-trophy\" aria-hidden=\"true\">\n        <svg width=\"94\" height=\"94\" viewBox=\"0 0 128 128\" fill=\"none\">\n          <defs>\n            <linearGradient id=\"victoryGold\" x1=\"0\" x2=\"1\" y1=\"0\" y2=\".42\">\n              <stop stop-color=\"#ffae28\"/><stop offset=\".36\" stop-color=\"#fff5a2\"/>\n              <stop offset=\".64\" stop-color=\"#ffdb43\"/><stop offset=\"1\" stop-color=\"#ed8b1d\"/>\n            </linearGradient>\n          </defs>\n          <g stroke=\"#ffbd32\" stroke-width=\"7\" stroke-linejoin=\"round\">\n            <path d=\"M35 29H12Q13 62 45 64M93 29h23Q115 62 83 64\"/>\n          </g>\n          <path fill=\"#ef9621\" d=\"M56 70h16v17l14 8H42l14-8z\"/>\n          <path fill=\"url(#victoryGold)\" d=\"M30 18h68q-1 62-34 62T30 18Z\"/>\n          <path d=\"M38 26q1 29 14 40\" stroke=\"#fff9c1\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n          <rect x=\"26\" y=\"13\" width=\"76\" height=\"10\" rx=\"5\" fill=\"#ffe586\"/>\n          <path d=\"m64 29 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z\" fill=\"#aa530e\"/>\n          <rect x=\"38\" y=\"92\" width=\"52\" height=\"8\" rx=\"4\" fill=\"#ffdf61\"/>\n          <rect x=\"29\" y=\"100\" width=\"70\" height=\"17\" rx=\"5\" fill=\"#995623\"/>\n          <rect x=\"34\" y=\"100\" width=\"60\" height=\"12\" rx=\"3\" fill=\"url(#victoryGold)\"/>\n          <path fill=\"#ffef92\" d=\"m12 1 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm94 68 4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM20 75l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z\"/>\n        </svg>\n      </div>\n\n      <div class=\"winner-card\">\n        <div class=\"winner-label\" id=\"winnerLabel\">CHAMPION</div>\n        <div id=\"winnerName\" class=\"winner-name\">PLAYER 1</div>\n        <div id=\"winnerScore\" class=\"winner-score\">0 POINTS</div>\n      </div>\n\n      <div class=\"final-standings\">\n        <h2>FINAL STANDINGS</h2>\n        <div id=\"finalStandingsList\" class=\"final-standings-list\"></div>\n      </div>\n\n      <div class=\"celebration-actions\">\n        <button id=\"playAgainBtn\" class=\"primary-btn large-btn\" type=\"button\">PLAY AGAIN</button>\n        <button id=\"backToHomeBtn\" class=\"secondary-btn\" type=\"button\">BACK TO HOME</button>\n      </div>\n    </div>\n  </section>\n\n  <!-- CONFIRMATION MODAL -->\n  <div id=\"gameModal\" class=\"game-modal\" role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"modalTitle\" aria-describedby=\"modalMessage\">\n    <div class=\"modal-box\">\n      <div id=\"modalIcon\" class=\"modal-icon\">!</div>\n      <h2 id=\"modalTitle\">ARE YOU SURE?</h2>\n      <p id=\"modalMessage\">Do you want to continue?</p>\n      <div class=\"modal-actions\">\n        <button id=\"modalConfirmBtn\" class=\"primary-btn\" type=\"button\">CONFIRM</button>\n        <button id=\"modalCancelBtn\" class=\"secondary-btn\" type=\"button\">CANCEL</button>\n      </div>\n    </div>\n  </div>\n\n  <!-- ACCESSIBLE STATUS MESSAGE -->\n  <div id=\"toastMessage\" class=\"toast-message\" role=\"status\" aria-live=\"polite\" aria-atomic=\"true\"></div>\n\n</div>\n\n<!-- Keep sound.js before app.js so audio functions are available to the game. -->\n\n<script src=\"app.js\"></script>\n\n</body>\n</html>\n";
+const pictures={"scores":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CLASSIC   /   FIRST TO 20</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">20</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">17</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">12</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">10</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CLASSIC   /   FIRST TO 20</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">20</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">17</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">12</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">10</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"names":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">WHO’S PLAYING?</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"41\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">WHO’S PLAYING?</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"41\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"level":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE A DIFFICULTY</text><rect x=\"14\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"52\" y=\"70\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"13\">+2 PTS</text><text x=\"52\" y=\"112\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"52\" y=\"138\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">Easy</text><rect x=\"99\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"137\" y=\"70\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"13\">+3 PTS</text><text x=\"137\" y=\"112\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"137\" y=\"138\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">Medium</text><rect x=\"184\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#ff9eae\" stroke-width=\"2\"/><text x=\"222\" y=\"70\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"13\">+4 PTS</text><text x=\"222\" y=\"112\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"222\" y=\"138\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"14\">Hard</text><rect x=\"269\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"307\" y=\"70\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"13\">+5 PTS</text><text x=\"307\" y=\"112\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"307\" y=\"138\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"14\">Extreme</text><rect x=\"9\" y=\"42\" width=\"86\" height=\"115\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE A DIFFICULTY</text><rect x=\"14\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"52\" y=\"70\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"13\">+2 PTS</text><text x=\"52\" y=\"112\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"52\" y=\"138\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">Easy</text><rect x=\"99\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"137\" y=\"70\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"13\">+3 PTS</text><text x=\"137\" y=\"112\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"137\" y=\"138\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">Medium</text><rect x=\"184\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#ff9eae\" stroke-width=\"2\"/><text x=\"222\" y=\"70\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"13\">+4 PTS</text><text x=\"222\" y=\"112\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"222\" y=\"138\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"14\">Hard</text><rect x=\"269\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"307\" y=\"70\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"13\">+5 PTS</text><text x=\"307\" y=\"112\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"307\" y=\"138\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"14\">Extreme</text><rect x=\"9\" y=\"42\" width=\"86\" height=\"115\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"topic":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"16\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">How many can you name?</text><rect x=\"44\" y=\"58\" width=\"272\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"2\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">How many can you name?</text><rect x=\"44\" y=\"58\" width=\"272\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"bid":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TAP THE HIGHEST BIDDER</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"101\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TAP THE HIGHEST BIDDER</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"101\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"field":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">0</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"109\" y=\"39\" width=\"142\" height=\"55\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">0</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"109\" y=\"39\" width=\"142\" height=\"55\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"lock":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"45\" y=\"103\" width=\"270\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"45\" y=\"103\" width=\"270\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">0 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">0 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count1":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">1 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">1 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count2":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">2 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">2 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count3":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">3 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">3 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"won":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   TARGET HIT</text><text x=\"180\" y=\"64\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10 answers</text><text x=\"180\" y=\"100\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"27\">+2 points</text><rect x=\"59\" y=\"121\" width=\"242\" height=\"38\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"59\" y=\"118\" width=\"242\" height=\"38\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">NEXT ROUND →</text><rect x=\"85\" y=\"66\" width=\"190\" height=\"45\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   TARGET HIT</text><text x=\"180\" y=\"64\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10 answers</text><text x=\"180\" y=\"100\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"27\">+2 points</text><rect x=\"59\" y=\"121\" width=\"242\" height=\"38\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"59\" y=\"118\" width=\"242\" height=\"38\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">NEXT ROUND →</text><rect x=\"85\" y=\"66\" width=\"190\" height=\"45\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"target":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">PASS THE PHONE TO</text><text x=\"180\" y=\"69\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"32\">Jamie</text><text x=\"180\" y=\"98\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Sam counts aloud</text><rect x=\"54\" y=\"118\" width=\"252\" height=\"39\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"54\" y=\"115\" width=\"252\" height=\"39\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"140.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Name 6 in 30s</text><rect x=\"49\" y=\"110\" width=\"262\" height=\"49\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">PASS THE PHONE TO</text><text x=\"180\" y=\"69\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"32\">Jamie</text><text x=\"180\" y=\"98\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Sam counts aloud</text><rect x=\"54\" y=\"118\" width=\"252\" height=\"39\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"54\" y=\"115\" width=\"252\" height=\"39\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"140.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Name 6 in 30s</text><rect x=\"49\" y=\"110\" width=\"262\" height=\"49\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"pass":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">PASS THE PHONE TO</text><text x=\"180\" y=\"69\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"32\">Jamie</text><text x=\"180\" y=\"98\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Sam counts aloud</text><rect x=\"54\" y=\"118\" width=\"252\" height=\"39\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"54\" y=\"115\" width=\"252\" height=\"39\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"140.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Name 6 in 30s</text><rect x=\"103\" y=\"33\" width=\"154\" height=\"50\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">PASS THE PHONE TO</text><text x=\"180\" y=\"69\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"32\">Jamie</text><text x=\"180\" y=\"98\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Sam counts aloud</text><rect x=\"54\" y=\"118\" width=\"252\" height=\"39\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"54\" y=\"115\" width=\"252\" height=\"39\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"140.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Name 6 in 30s</text><rect x=\"103\" y=\"33\" width=\"154\" height=\"50\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"risk":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">JAMIE   /   CHOOSE YOUR BET</text><rect x=\"26\" y=\"47\" width=\"308\" height=\"43\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"26\" y=\"44\" width=\"308\" height=\"43\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"71.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Accept   ·   6     +2 / −1</text><rect x=\"26\" y=\"105\" width=\"308\" height=\"48\" rx=\"11\" fill=\"#a31943\" stroke=\"#ff7991\" stroke-width=\"2\"/><text x=\"180\" y=\"135\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Double down   ·   8     +4 / −2</text><rect x=\"21\" y=\"100\" width=\"318\" height=\"58\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">JAMIE   /   CHOOSE YOUR BET</text><rect x=\"26\" y=\"47\" width=\"308\" height=\"43\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"26\" y=\"44\" width=\"308\" height=\"43\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"71.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Accept   ·   6     +2 / −1</text><rect x=\"26\" y=\"105\" width=\"308\" height=\"48\" rx=\"2\" fill=\"#a31943\" stroke=\"#ff7991\" stroke-width=\"2\"/><text x=\"180\" y=\"135\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Double down   ·   8     +4 / −2</text><rect x=\"21\" y=\"100\" width=\"318\" height=\"58\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"beat":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">NAME 6   /   30 SEC</text><text x=\"180\" y=\"74\" fill=\"white\" text-anchor=\"middle\" font-size=\"25\">Fast food chains</text><rect x=\"20\" y=\"110\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"107\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#ff98a9\" stroke=\"#ff98a9\" stroke-width=\"2\"/><text x=\"95\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">← Failed</text><rect x=\"190\" y=\"110\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"190\" y=\"107\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"265\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Success →</text><rect x=\"185\" y=\"102\" width=\"160\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">NAME 6   /   30 SEC</text><text x=\"180\" y=\"74\" fill=\"white\" text-anchor=\"middle\" font-size=\"25\">Fast food chains</text><rect x=\"20\" y=\"110\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"107\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#ff98a9\" stroke=\"#ff98a9\" stroke-width=\"2\"/><text x=\"95\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">← Failed</text><rect x=\"190\" y=\"110\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"190\" y=\"107\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"265\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Success →</text><rect x=\"185\" y=\"102\" width=\"160\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"ranks":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">FINAL SCORES</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">8</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">6</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">4</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">2</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">FINAL SCORES</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">8</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">6</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">4</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">2</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"deck":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"16\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"44\" y=\"58\" width=\"272\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"2\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"44\" y=\"58\" width=\"272\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"swipe":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"16\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Things in a fridge</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"51\" y=\"105\" width=\"258\" height=\"42\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"2\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Things in a fridge</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"51\" y=\"105\" width=\"258\" height=\"42\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"clock":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TIMER   /   SECONDS</text><rect x=\"25\" y=\"46\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"25\" y=\"43\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"72\" y=\"67.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">30 sec</text><rect x=\"133\" y=\"46\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"133\" y=\"43\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">45 sec</text><rect x=\"241\" y=\"46\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"241\" y=\"43\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"288\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">60 sec</text><text x=\"180\" y=\"106\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">Customise times</text><rect x=\"61\" y=\"121\" width=\"238\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"61\" y=\"118\" width=\"238\" height=\"37\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start timer</text><rect x=\"56\" y=\"113\" width=\"248\" height=\"47\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TIMER   /   SECONDS</text><rect x=\"25\" y=\"46\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"25\" y=\"43\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"72\" y=\"67.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">30 sec</text><rect x=\"133\" y=\"46\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"133\" y=\"43\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">45 sec</text><rect x=\"241\" y=\"46\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"241\" y=\"43\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"288\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">60 sec</text><text x=\"180\" y=\"106\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">Customise times</text><rect x=\"61\" y=\"121\" width=\"238\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"61\" y=\"118\" width=\"238\" height=\"37\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start timer</text><rect x=\"56\" y=\"113\" width=\"248\" height=\"47\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"games":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE YOUR GAMES</text><rect x=\"18\" y=\"49\" width=\"154\" height=\"41\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"18\" y=\"46\" width=\"154\" height=\"41\" rx=\"11\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"95\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Sound Effects</text><rect x=\"186\" y=\"49\" width=\"155\" height=\"41\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"186\" y=\"46\" width=\"155\" height=\"41\" rx=\"11\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"263.5\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Tiny clues</text><rect x=\"49\" y=\"112\" width=\"262\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"49\" y=\"109\" width=\"262\" height=\"42\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start Improv</text><rect x=\"44\" y=\"104\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE YOUR GAMES</text><rect x=\"18\" y=\"49\" width=\"154\" height=\"41\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"18\" y=\"46\" width=\"154\" height=\"41\" rx=\"2\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"95\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Sound Effects</text><rect x=\"186\" y=\"49\" width=\"155\" height=\"41\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"186\" y=\"46\" width=\"155\" height=\"41\" rx=\"2\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"263.5\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Tiny clues</text><rect x=\"49\" y=\"112\" width=\"262\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"49\" y=\"109\" width=\"262\" height=\"42\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start Improv</text><rect x=\"44\" y=\"104\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"roles":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS</text><text x=\"96\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Actor</text><text x=\"264\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Makes noises</text><rect x=\"20\" y=\"107\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"104\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"96\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Alex</text><rect x=\"187\" y=\"107\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"187\" y=\"104\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"263\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Jamie</text><rect x=\"182\" y=\"99\" width=\"162\" height=\"58\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS</text><text x=\"96\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Actor</text><text x=\"264\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Makes noises</text><rect x=\"20\" y=\"107\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"104\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"96\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Alex</text><rect x=\"187\" y=\"107\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"187\" y=\"104\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"263\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Jamie</text><rect x=\"182\" y=\"99\" width=\"162\" height=\"58\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"scene":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS   /   YOUR PROMPT</text><text x=\"180\" y=\"91\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">A creaky door</text><text x=\"180\" y=\"128\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"16\">Alex acts. Jamie makes noises.</text><rect x=\"53\" y=\"53\" width=\"254\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS   /   YOUR PROMPT</text><text x=\"180\" y=\"91\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">A creaky door</text><text x=\"180\" y=\"128\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"16\">Alex acts. Jamie makes noises.</text><rect x=\"53\" y=\"53\" width=\"254\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"secret":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SECRET ANSWER</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">UMBRELLA</text><text x=\"180\" y=\"105\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"14\">DO NOT SAY</text><text x=\"180\" y=\"142\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"19\">rain    wet    storm    dry</text><rect x=\"46\" y=\"110\" width=\"268\" height=\"48\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SECRET ANSWER</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">UMBRELLA</text><text x=\"180\" y=\"105\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"14\">DO NOT SAY</text><text x=\"180\" y=\"142\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"19\">rain    wet    storm    dry</text><rect x=\"46\" y=\"110\" width=\"268\" height=\"48\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"swap":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">END YOUR TURN</text><rect x=\"26\" y=\"47\" width=\"308\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"26\" y=\"44\" width=\"308\" height=\"42\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"70.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Done  ·  Next is Jamie</text><rect x=\"16\" y=\"109\" width=\"174\" height=\"43\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"16\" y=\"106\" width=\"174\" height=\"43\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"103\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">New card for Alex</text><rect x=\"200\" y=\"109\" width=\"144\" height=\"43\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"200\" y=\"106\" width=\"144\" height=\"43\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"272\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Pass to Jamie</text><rect x=\"11\" y=\"101\" width=\"184\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">END YOUR TURN</text><rect x=\"26\" y=\"47\" width=\"308\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"26\" y=\"44\" width=\"308\" height=\"42\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"70.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Done  ·  Next is Jamie</text><rect x=\"16\" y=\"109\" width=\"174\" height=\"43\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"16\" y=\"106\" width=\"174\" height=\"43\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"103\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">New card for Alex</text><rect x=\"200\" y=\"109\" width=\"144\" height=\"43\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"200\" y=\"106\" width=\"144\" height=\"43\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"272\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Pass to Jamie</text><rect x=\"11\" y=\"101\" width=\"184\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"]};
 "use strict";
 const CATEGORIES = [{"name":"Around the World","icon":"🌍","colour":"#5ddac6","cards":{"Easy":["Countries","European cities","Languages","US states","Things in a suitcase","Places to stay overnight","Beach activities","Things at an airport","Famous landmarks","Cities in Britain","Countries with beaches","Holiday souvenirs","Modes of transport","Things on a campsite","Islands","Cities with famous landmarks","Things marked on a theme park map","Things in a hotel room","Places to buy food at an airport","Things you take on a plane"],"Medium":["African countries","Currencies","Countries with red on their flag","International airlines","Landmarks in London","Places to visit in Italy","Things you might see in Paris","Countries containing the letter U","Things you can order at a hotel reception","Things you see on a train platform","Things you see on a sightseeing bus","Things people wear in the snow","Things that travel on water","Things you can do in a national park","Things you see at a harbour","Islands people visit on holiday","Things you take to the beach","Cities in Asia","Things you can see from a beach","Spanish holiday destinations","Countries with mountains","Things a train passes on a journey","Things you buy at a campsite"],"Hard":["Cities you can spell without an A","Countries beginning with A","Things in a hotel that cost extra","Things you might cross on a bridge","British seaside towns","Countries with five letters or fewer","Famous buildings in films","Things that can delay a flight","Things you buy in a duty-free shop","Things you see in a desert","Holiday items starting with B, M or S","Things on a cruise ship","Things sold at a train station","Countries with blue on their flag","Things you hear at an airport","Cities with a beach","Things written on a passport","Cities in the USA"],"Extreme":["Holiday destinations ending in a vowel","Countries beginning with S","Countries ending in A","Holiday activities starting with S","Cities beginning with L","Countries without the letter E","Things at an airport with a four-letter name","Things in a suitcase with no A in the name"]}},{"name":"Screen Time","icon":"🎬","colour":"#ff92af","cards":{"Easy":["Disney films","Animated characters","TV comedies","Film stars","Superheroes","TV presenters","Things in a cinema","Film villains","Reality shows","Cartoons","Action films","Christmas films","Films with animals","Cooking shows","Fictional families","Things in a superhero costume","Film genres","TV game shows","TV police shows","Animals in Disney films"],"Medium":["Films set on a ship or boat","Animated sidekicks","Horror films","Film directors","Fictional schools","Films based on books","Sci-fi TV shows","Films with sequels","Movie robots","Actors who played superheroes","Fictional pubs or cafés","Musical films","Films set in space","Films featuring time travel","Films named after a character","Movie monsters","Talent shows","TV shows set in hospitals","Name films starring Tom Hanks","Name films starring Jim Carrey","Name films starring Will Smith","Name films starring Dwayne Johnson","Name films starring Adam Sandler","Name films starring Eddie Murphy","Name characters from The Simpsons","Name characters from Harry Potter","Name characters from Toy Story","Name characters from The Lion King","Name characters from Friends","Name characters from Shrek","British sitcoms"],"Hard":["Films with numbers in their titles","Actors who played real people","Films set in London","Animated films outside Disney","Film remakes","Films set on islands","Film characters who wear a mask","Films with a wedding scene","TV shows with a family in the title","Actors who have played a villain","Actors in action films","Films with a place in the title","Animated animals that talk","Name films starring Jennifer Aniston","Name films starring Leonardo DiCaprio","Name films starring Sandra Bullock","Name films starring Julia Roberts","Name films starring Jack Black","Name films starring Harrison Ford","Name films starring Cameron Diaz","Name films starring Tom Cruise","Name films starring Ryan Reynolds","Name films starring Emma Watson","Name films starring Keanu Reeves","Name films starring Will Ferrell","Name films directed by Steven Spielberg","Name films directed by Tim Burton","Name characters from The Office (US)","Name characters from The Avengers","Name characters from The Incredibles","Name characters from The Big Bang Theory","Name characters from Finding Nemo","Name characters from The Wizard of Oz"],"Extreme":["Films about winning a competition","Films based on children’s books","Name films directed by Christopher Nolan","Name films directed by Quentin Tarantino","Name films directed by Martin Scorsese","Name films directed by James Cameron","Name films directed by Alfred Hitchcock","Films with a colour in the title"]}},{"name":"On Repeat","icon":"🎧","colour":"#c79aff","cards":{"Easy":["Singers","Bands","Musical instruments","Music genres","Places to hear music","Songs about love","Things at a concert","Pop stars","Songs to dance to","Rappers","Songs with names in the title","Karaoke favourites","Songs from films","Instruments you blow into","Things at a festival","Things a singer uses on stage","British singers or bands","American singers or bands","Percussion instruments","Things sold at a band’s merchandise stand"],"Medium":["Artists with one-word names","Rock bands","Girl groups","Songs with colours in the title","String instruments","Christmas songs","Bands or solo acts with numbers in their names","DJs","Music festivals","Songs that mention a place in the lyrics","Bands fronted by women","Musical theatre shows","Songs with animals in their titles","Artists who also act","Instruments in a rock band","Instruments with keys","Singers from countries outside the UK and USA","Things in a drum kit","Name songs by Taylor Swift","Name songs by Queen","Name songs by ABBA","Name songs by The Beatles","Name songs by Ed Sheeran","Name songs by Rihanna","Songs recorded as duets"],"Hard":["Singers who left a group","Artists with stage names","Songs featuring a day of the week","Bands with an animal in their name","Name songs by Elton John","Songs with a place in the title","Film theme songs","Bands that play at festivals","Jobs in the music industry","Name songs by Eminem","Name songs by Adele","Name songs by Oasis","Name songs by Bruno Mars","Name songs by Lady Gaga","Name songs by Beyoncé","Name songs by Michael Jackson","Name songs by Coldplay","Name songs by Elvis Presley","Name songs by Katy Perry","Name songs by Justin Bieber","Name songs by Ariana Grande","Name songs by Britney Spears","Songs with a weather word in the title","Name songs by Spice Girls","Songs with a number in the title","Songs mentioning food in the title"],"Extreme":["Name songs by Dua Lipa","Name songs by Harry Styles","Name songs by Fleetwood Mac","Name songs by The Killers","Bands with a colour in their name","Name songs by One Direction","Name songs by George Michael","Songs with a question in the title","Name songs by David Bowie"]}},{"name":"Game On","icon":"🏆","colour":"#80df88","cards":{"Easy":["Sports","Football clubs","Olympic events","Sports equipment","Ball games","Famous athletes","Things at a stadium","Water sports","Team sports","Sportswear brands","Actions a referee or umpire takes","Sports played outdoors","Reasons to stop a match","Things in a gym","Sports or games with a net","Things fans shout","Sports played indoors","Types of places where people play sport","Things a goalkeeper wears","Exercises you can do at home"],"Medium":["Sports where the fastest time wins","Tennis players","Winter Olympic events","Combat sports","Football managers","Events in athletics","Sports that use wheels","Rugby teams","NBA teams","Football competitions","Boxers","Sports with judges","Sports that use a stick or bat","Sports involving cars or bikes","Sports you can play in a park","Sports that use gloves","English football stadiums","Sports played at the Summer Olympics","Things on a golf course","Sports played on sand"],"Hard":["Women's international footballers","Things used in tennis","Positions in a football team","Cities with football clubs","Equipment used by swimmers","Things you see at a racecourse","Countries that play in the football World Cup","Name footballers who have played for Real Madrid","Things used in cricket","Sports where players aim at a target","Name footballers who have played for Barcelona","Things worn by cyclists","Sports where people perform to music","Name footballers who have played for England","Name footballers who have played for Manchester United","Name footballers who have played for Liverpool","Name footballers who have played for Arsenal","Name footballers who have played for Chelsea","Name footballers who have played for Manchester City"],"Extreme":["Football clubs named after a city","Sports played without shoes","Name footballers who have played for Tottenham Hotspur","Name footballers who have played for France","Name footballers who have played for Brazil","Name footballers who have played for Spain"]}},{"name":"Food Fight","icon":"🍔","colour":"#ffac60","cards":{"Easy":["Fruit","Vegetables","Pizza toppings","Ice cream flavours","Sandwich fillings","Breakfast foods","Sweets","Takeaway dishes","Cakes","Soft drinks","Foods eaten with your hands","Things in a fridge","Crisp flavours","Cooking utensils","Things on toast","Biscuits","Foods served hot","Red foods","Things on a barbecue","Things you’d dip in chocolate"],"Medium":["Foods beginning with C","Types of cheese","Herbs and spices","Foods that grow underground","Italian dishes","Baked goods","Foods made with eggs","Indian dishes","Salad ingredients","Types of bread","Foods served on a stick","Foods made from potatoes","Japanese dishes","Foods with a filling","Soups","Seafood dishes","Cooking techniques","Types of beans","Things you can pickle","Name menu items sold at McDonald’s","Name menu items sold at KFC","Name menu items sold at Greggs","Name menu items sold at Subway","Meats used as pizza toppings"],"Hard":["French desserts","Cuts of meat","Edible seeds","Types of chilli","Middle Eastern dishes","Foods ending in E","Foods kept in jars","Foods with place names in their names","Fruits that grow on trees","Types of food on a vegetarian menu","Foods served in British pubs","Sauces you put on chips","Pasta shapes","Foods with double letters","Name menu items sold at Nando’s","Name menu items sold at Costa Coffee","Name menu items sold at Starbucks","Name menu items sold at Burger King","Name menu items sold at Domino’s","Foods sold in tins"],"Extreme":["Vegetables with exactly six letters","Takeaway dishes containing rice","Cheeses beginning with C or M","Pasta dishes starting with S or P","Vegetables with no letter A or E"]}},{"name":"How Things Work","icon":"🧠","colour":"#85baff","cards":{"Easy":["Things in space","School subjects","Body parts","Things that float","Shapes","Things powered by electricity","Things made of metal","Things that produce light","Weather words","Jobs in a hospital","Things that grow in a garden","Things that measure time","Things that melt","Objects with magnets","Things that spin","Things that make a bang","Things you use to fix a bike","Jobs that involve making things","Things with buttons","Things that make heat","Things in a wash bag","Things passengers do on a long flight"],"Medium":["Dinosaurs","Things that make bubbles","Things people used before electricity","Things measured in minutes","Things people used before cars","People who wear a uniform at work","Things tested at a hospital","Things found at a castle","Things worn by royalty","Materials used to make jewellery","Things with numbers on them","Things powered by sunlight","Body parts that bend","Things with switches","Things you can recharge","Things that stretch","Things that use water","Things you can freeze","Things you measure with a ruler","Body parts above the shoulders","Things that protect your body","Things seen through a magnifying glass","Things that fly without wings"],"Hard":["Objects made of copper or steel","Things you see in the night sky","Things shaped like a tin can","Things astronauts wear","Things kept behind glass in museums","Things that set off an alarm","Things built out of stone","Tools with handles","Things with a thermostat","Things you can control with a remote","Things that need oil to work","Machines used to lift things","Kitchen items with blades","Things that show a temperature","Things with an engine but no wheels","Things that switch on when you move","Parts of a smartphone","Things with a digital display"],"Extreme":["Household items with a motor and a plug","Machines with a screen and a keypad","Things with both a battery and a speaker","Battery-powered objects with a screen","Machines with a door and a motor","Electrical items with five-letter names","Electrical gadgets beginning with S"]}},{"name":"Absolutely Random","icon":"🤪","colour":"#ff8ac6","cards":{"Easy":["Things that smell bad","Things that wobble","Noisy things","Things that roll","Things that stick together","Things you can squeeze","Things that go pop","Things with holes","Things you can bounce","Things that get tangled","Things that come in pairs","Things that are slimy","Things that tickle","Things in a junk drawer","Things with wheels","Things you can juggle","Things that drip","Things you can wave","Things that squeak","Types of headwear"],"Medium":["Things on a bed","Things in a picnic basket","Objects with a face or dial","Things used in races","Places to keep spare keys","Waterproof clothing","Things carried by postal workers","Foods you can toast","Things in a hiking backpack","Things you wind up","Things with a zip","Things you can inflate","Things with stripes","Things you open with a key","Things that can rust","Things with a handle","Things that come on a roll","Things that come in a tube","Things you shake before using","Things that buzz","Things with a lid","Things made from rubber","Things you fold","Things with feathers","Things found in a laundry basket","Items removed from blocked drains"],"Hard":["Things that are both round and noisy","Things with laces","Things made from both wood and fabric","Things that have both numbers and letters","Things you can roll up","Objects with a built-in mirror","Things you can see through","Things with a warning label","Things with a padlock","Things with a rubber grip","Things that come in sheets","Things people wear in pairs","Things fastened with a buckle"],"Extreme":["Waterproof objects you can fold","Things with wheels beginning with C","Things with handles starting with S","Things with a zip and a strap","Five-letter names of things you can fold"]}},{"name":"Everyday Chaos","icon":"🏠","colour":"#ffd86b","cards":{"Easy":["Kitchen items","Bathroom items","Things you wear","Things in a supermarket","Garden tools","Things in your bag","Bedroom furniture","Things in a classroom","Chores","Things people lose","Things on a desk","Things in a car","Things you plug in","Things you buy every week","Things in a wardrobe","Things in a park","Things you clean","Things in a toolbox","Things in a street","Things a vacuum cleaner picks up","Things on the floor"],"Medium":["Things people forget to charge","Things with expiry dates","Reasons the doorbell rings","Things under a sofa","Reasons neighbours complain","Things you might borrow","Things with replaceable batteries","Things that need ironing","Things you run out of at the worst moment","Jobs around the house nobody wants","Things people leave on trains","Things you keep in the freezer","Things you can recycle","Things on a noticeboard","Things people do before breakfast","Things you hear when calling a business","Places to keep shoes","Items on a bathroom shelf","Things you replace every year","Things labelled with a name at school","Things sold with an instruction manual"],"Hard":["Household objects with springs","Things in a kitchen without handles","Jobs to do before moving house","Things with adjustable settings","Things a landlord might inspect","Things with hidden compartments","Reasons to return a parcel","Things people buy in refill packs","Things people own but never use","Objects with both glass and metal","Things that are shared in a block of flats","Items in a first aid kit","Things you can unlock with a code","Things people clean in a bathroom","Things with a plug in the kitchen","Things in a bedside table","Items with a wash label"],"Extreme":["Household objects with exactly two syllables","Things in a hallway beginning with S","Things with a lid and a printed date","Chores beginning with S","Things on a desk starting with P","Kitchen utensils with six letters"]}},{"name":"Chronically Online","icon":"📱","colour":"#6ccffc","cards":{"Easy":["Phone apps","Things people post photos of","Emojis","Websites","Things you can buy online","Things people unbox","Things people search for","Things on a phone screen","Reasons to send a message","Things you can stream","Things that go viral","Things you can do on a laptop","Things you can order for delivery","Things in a group chat","Types of online adverts","Things people review","Online games","Types of video on YouTube","Details on a social media profile","Things you can do on a phone without internet","Shopping apps","Ways to contact someone online"],"Medium":["Internet slang","Famous memes","Video creators","Online shopping sites","Social media platforms","Apps for editing photos or videos","Podcast titles","Ways to finish an email","Things in a morning routine video","Places with terrible Wi-Fi","Things you can change in a photo editor","Symbols you can type on a keyboard","Things people share in short videos","Products advertised by influencers","Online platforms for chatting with friends","Topics discussed in online forums","Things you can do in a video call","Parts of an email","Things in a phone settings menu","Things you can download","Places you can use public Wi-Fi","Kinds of online tutorial","Things you can do in a messaging app"],"Hard":["Things people put behind a paywall","Tools for creators","Things people include in a username","Common text abbreviations","Ways to communicate before smartphones","Things attached to emails","Things found on a search results page","Buttons on a web browser","Reasons a post gets reported","Words that appear on social media buttons","Types of emoji face","Reasons a video call cuts out","Apps that use a location","Sites for booking a holiday","Things a phone can scan","Symbols on a phone status bar","Types of post on a social network"],"Extreme":["Apps with a single word as their name","Apps with blue logos","Apps with a face in the logo","Apps with a green logo","Four-letter names of apps","Websites beginning with A"]}},{"name":"Throwback","icon":"📼","colour":"#ffada2","cards":{"Easy":["Playground games","Childhood toys","School dinner foods","Fairy tales","Things in a school bag","Party games","Things at a funfair","Children's books","Things at a sleepover","Things in a school stationery cupboard","Things in a sweet shop","Childhood fears","Birthday party themes","Things at a school disco","Things kids collect","Board games","Things you traded at school","Cartoons shown before 2010","Things found in a grandparent’s photo album","Things in a playground","Games played with a ball at school","Things carried by a teacher"],"Medium":["2000s pop stars","1990s films","TV shows watched after school","Toys with batteries","Things in a video rental shop","Things in a 1990s bedroom","Retro fashion trends","Things people used to send by post","Songs from school assemblies","Classic arcade games","Things at a seaside arcade","Characters from children’s books","Things you did on a family road trip","Things people used before smartphones","Consoles sold before 2010","Ways to listen to music before streaming","Names of fairy tale characters","Sweets sold in pick and mix","Things you did at break time","Things in a pencil case","School clubs","Things printed in a school yearbook"],"Hard":["1980s bands","Old mobile phone brands","Things replaced by phone apps","TV shows with puppets","Things you had to rewind","Songs from the 1990s","Clothes popular in the 2000s","British children’s TV programmes","Characters on cereal boxes","Shops on a traditional high street","Games played before computers","TV shows with a live audience","Things you could find in a school computer room","Characters on children’s TV","Things in an old record shop","Childhood toys made of wood","Things you find in a school hall","Handheld games"],"Extreme":["Toys with names starting with B or S","Children’s programmes with an animal in the title","Songs from animated films","Video games with a number in the title","Cartoon characters whose names begin with B","Films with a child’s name in the title"]}},{"name":"Wild Things","icon":"🦁","colour":"#a4dc76","cards":{"Easy":["Animals","Birds","Pets","Insects","Sea creatures","Animals with fur","Flowers","Animals on a farm","Animals with tails","Animals that swim","Things in a forest","Nocturnal animals","Things in a pond","Animals that fly","Animals you might see in a garden","Animals with spots","Animals with claws","Animals you can recognise by their sound","Animals smaller than a shoebox","Things found in the sea","Farm birds","Types of tree"],"Medium":["African animals","Reptiles","Animals that lay eggs","Birds of prey","Animals that live underground","Animals with stripes","Wild animals in Britain","Animals that eat fish","Animals that live in groups","Animals from Australia","Animals with shells","Poisonous or venomous animals","Creatures with more than six legs","Animals with horns or antlers","Animals that migrate","Types of shark","Dog breeds","Animals living in deserts","Animals with long necks","Animals with wings that are not birds"],"Hard":["Flightless birds","Extinct animals","Animals that climb trees to find food","Animals beginning with C","Freshwater fish","Animals with camouflage","British garden birds","Animals found in the Arctic","Animals that can travel on land and in water","Animals found in trees","Animals that sleep through winter","Sea animals with fins","Animals that change colour","Things birds eat","Animals with a colour in their name","Animals with a pouch","Animals with flippers","Animals seen on safari","Animals with a mane"],"Extreme":["Animals with exactly five letters","Animals with a double letter in their name","Animals with six letters and no A","Birds with four-letter names","Animals ending in Y","Animals with two-word names","Names for baby animals"]}},{"name":"Press Start","icon":"🎮","colour":"#a892ff","cards":{"Easy":["Video game titles","Video game characters","Game consoles","Things a player collects","Game villains","Things in a fantasy world","Things in a gaming setup","Ways to lose a life in a game","Games on phones","Things a player can ride","Things hidden in treasure chests","Game genres","Things that restore health in games","Things you can customise in a game","Enemies in a platform game","Places in an adventure game","Obstacles in racing games","Multiplayer video games","Sports you can play in video games","Things in a castle in a game","Game controllers","Things in a football game","Power-ups in video games"],"Medium":["PlayStation games","PC games","Fighting game characters","Games with crafting","Racing games","Pokémon species","Games with a survival mode","Games based on films","Games with open worlds","Games featuring robots","Games where you play as an animal","Puzzle games","Games featuring dragons","Games with split-screen play","Games with character creation","Companies that make video games","Things you can build in a game","Things you can unlock in a game","Games made by Nintendo","Building materials in video games","Games with a sequel"],"Hard":["Games set in space","Strategy games","Games with fishing","Games adapted for TV or film","Name characters from the Mario Kart games","Games where you can build a home","Name characters from the Super Mario games","Name characters from the Sonic games","Name characters from Pokémon","Name characters from the Zelda games","Name characters from the Grand Theft Auto games","Games where you fly","Games with a non-human hero","Games that feature a dog","Games with a story mode","Games you control with your body","Named locations in video games","Games played with a joystick","Things you spend coins on in games","Games where you can buy a vehicle"],"Extreme":["Name characters from the Street Fighter games","Name characters from the Mortal Kombat games","Name characters from the Animal Crossing games","Games with a colour in the title"]}},{"name":"Money Talks","icon":"💸","colour":"#73d8aa","cards":{"Easy":["High street shops","Clothing brands","Car brands","Expensive hobbies","Things on a shopping list","Fast food chains","Things people save up for","Jobs","Things on sale at Christmas","Things you rent","Things in a shopping centre","Things you buy second-hand","Phone brands","Things sold at markets","Places to spend pocket money","Things people buy on impulse","Things people insure","Items sold at a pound shop","Ways to earn money","Shops selling food","Bills paid monthly"],"Medium":["Designer labels","Supermarket chains","Banks","Chocolate brands","Companies with red logos","Coffee chains","Brands named after people","Things sold in vending machines","Things you pay for by the hour","Ways to raise money for charity","Subscription services","Brands with animals in their logos","Products advertised by celebrities","Things sold at auction","Ways to pay in a shop or online","Things kept in a wallet","Offers seen on supermarket shelves","Things sold in a petrol station","Things shops put behind a locked display case","Types of insurance","Things you can pay for in instalments","Things sold in a charity shop"],"Hard":["Brands with initials as names","Things you pay a deposit for","Companies that make both clothes and shoes","Products with famous mascots","Brands with green logos","Businesses with loyalty schemes","Brands with a place in their name","Things sold under a supermarket’s own brand","Watch brands","Things sold in packs of ten or more","Things printed on a shop receipt","Chocolate bars with nuts in them","Competing brands of fizzy drinks","Items sold at a car dealership","Things sold by weight","Things you pay to repair","Shoe brands","Car brands with a badge showing an animal","Brands of household appliances"],"Extreme":["Clothing brands with a person’s name in them","Shops with one-word names starting with S","Brands with a crown or a star in the logo","Car models starting with F or C","Shops with a colour in the name","Brands beginning with the letter R"]}},{"name":"Word Play","icon":"💬","colour":"#83d2ff","cards":{"Easy":["Words starting with S","Words ending in T","Words for colours","Words starting with B","Four-letter words","Words describing feelings","Words beginning with a vowel","Words ending in ING","Words for sounds","Words that rhyme with cat, dog or fish","Words with double letters","Words describing people","Words with three letters","Words you see on signs","Words ending in Y","Words that mean big","Things you can read","Words describing height","Words for actions","Two-syllable words"],"Medium":["Words starting with SH","Words ending in LY","Pairs of opposites","Compound words","Words with a silent letter","Words that rhyme with light","Words starting with TR","Words containing Q","Words beginning and ending with the same letter","Words ending in TION","Words with no E","Words beginning with UN","Words describing how food tastes","Words that rhyme with cake","Words containing PH","Words ending in ER","Words with a double L","Words that mean fast","Words with a double T","Three-syllable words","Word pairs that sound the same but have different spellings"],"Hard":["Words with a silent first letter","Words containing X","Words containing both Z and E","Words ending in OUS","Words ending in MENT","Six-letter words starting with C","Words with a double S","Words ending in two vowels","Words ending in a double L","Words with three different vowels","Words beginning with CH","Words you can spell using the letters in BREAKFAST","Words starting with KN","Five-letter words ending in T","Things you can spell with three letters","Words starting with two consonants","Words that rhyme with blue","Words with double O in the middle","Four-syllable words","Words that read the same backwards","Words that rhyme with air"],"Extreme":["Words with Y as their only vowel","Five-letter words beginning with a vowel","Words ending in ABLE","Six-letter words with no repeated letters","Words that start and end in S","Words starting with a silent W"]}},{"name":"Out & About","icon":"🎲","colour":"#ffbb62","cards":{"Easy":["Things to do on a rainy day","Reasons to celebrate","Places for a surprise party","Places to store a suitcase","Things on a tropical island","Types of live entertainment","Things kept in a museum","Outdoor activities for children","Things made from cardboard","Things you see at a birthday party","Places to go at the weekend","Things to do in a park","Places to take children","Things at a swimming pool","Places to buy lunch","Things at a zoo","Things you need for a walk","People who work outdoors","Things in a town centre","Things on a pavement","Things you queue for","Places you buy tickets for","Things in a public garden","Things at a bus stop","Places you can sit outside","Things you take on a day trip","Jobs in tourism"],"Medium":["Foods sold from an ice cream van","Rooms in a house","Places you use a towel","Things to do at the seaside on a rainy day","Animals in a pet shop","Places open on Sundays","Things in a leisure centre","Things at a bowling alley","Things you see on a parade float","Things in a public library","Types of public transport","Things you can do at a holiday park","Things you take to an outdoor cinema","Places you can walk a dog","Things in a skate park","Types of fairground ride","Things at a train station","Places with free entry","Things on a pier","Types of outdoor event"],"Hard":["Ways to cross a river","Things inside an aquarium","Places with a ticket machine","Things sold at a car boot sale","Things in a public square","Things on a walking trail","Things you see in a nature reserve","Places with a gift shop","Things in a hotel lobby","Things you need to go fishing","Things in a changing room","Things at a village fair","Places with a reception desk","Things you can rent by the hour","Things at a wedding venue","Free outdoor activities"],"Extreme":["Outdoor objects beginning with B","Things in a park with five letters","Places ending in the word station","Things at the seaside beginning with S","Activities that require a helmet"]}}];
 "use strict";
@@ -123,7 +123,7 @@ function beatPersonal(i){
 }
 function skipPersonalBeat(){
  if(activePlayMode!=="challenge"||pauseState||readyRun||challengeFinished||!beatTurn?.card.personal||challengeCardJudged)return;
- stopChallengeModeTimer();challengeCardJudged=true;
+ clearStep();stopChallengeModeTimer();challengeCardJudged=true;
  prepareBeatTurn(true);
 }
 function quickPack(){
@@ -142,7 +142,7 @@ function showJudge(card){
  announce(card.theme,card.subject,card.rule+(card.judge<0?" Everyone may bid.":" The judge sits out bidding."),"Let’s play");
  notice.dataset.kind="personal";
  if(card.judge<0||!motionOK()||!notice.open)return;
- const heading=getElement("noticeTitle");
+ const heading=getElement("noticeTitle");tint49(heading,players[card.judge]);
  let step=0;
  const interval=setInterval(()=>{
    if(!notice.open||notice.dataset.kind!=="personal"||currentCard!==card||++step>=5){
@@ -255,6 +255,11 @@ function actGuide(r,live){
 }
 function paintDirections(r,live){
  const d=actGuide(r,live),panel=getElement("actPanel");
+ const leadIndex=players.findIndex((p,i)=>seatName(i)===r.lead);
+ const sideIndex=players.findIndex((p,i)=>seatName(i)===d.second);
+ owner49("screenImprov",leadIndex,live?"is performing":"is in control",d.second?d.second+" · "+d.label:r.card.type);
+ tint49(getElement("actName"),players[leadIndex]);
+ getElement("actRoles").classList.remove("seat49");tint49(getElement("actRoles"),players[sideIndex]);
  getElement("actExample").hidden=live;
  panel.dataset.phase=live?"live":"ready";
  setText("actType",r.card.type);
@@ -345,7 +350,7 @@ function installImprov(){
     <button type="button" id="actExample">See an example</button><button class="primary-btn" id="actGo"></button>
     <div class="cp-row"><button id="actNew">New challenge</button><button id="actPass">Pass</button></div>
    </article>
-   <dialog id="actExit"><h2>Improv paused</h2><button class="primary-btn" id="actBack">Resume</button><button id="actRules">Quick rules</button><button id="actLeave">Quit to Home</button></dialog>`;
+   <dialog id="actExit"><h2>Improv paused</h2><button class="primary-btn" id="actBack">Resume</button><button id="actReplay">Guide this turn</button><button id="actRules">Quick rules</button><button id="actLeave">Quit to Home</button></dialog>`;
   (document.querySelector(".app-shell")||document.body).appendChild(scene);
   const style=document.createElement("style");style.textContent=stageCSS;document.head.appendChild(style);
   bindClick("familyActs",()=>{setupDraft.adult=false;setupDraft.acts.delete("After Dark");paintActs()});
@@ -367,7 +372,7 @@ function installImprov(){
     const r=performanceRun;
     if(!r||r.paused)return;
     if(r.phase==="ready"){
-      r.phase="count";getElement("actPanel").dataset.phase="count";window.scrollTo(0,0);r.start=Date.now()+3000;
+      clearStep();r.phase="count";getElement("actPanel").dataset.phase="count";window.scrollTo(0,0);r.start=Date.now()+3000;
       paintActClock();r.timer=setInterval(paintActClock,100);
     }else if(r.phase==="play"||r.phase==="done")nextAct(true);
   });
@@ -375,11 +380,12 @@ function installImprov(){
   bindClick("actHome",pauseAct);bindClick("actPause",pauseAct);
   bindClick("actLeave",()=>{getElement("actExit").close();endImprov();backToHome()});
   bindClick("actBack",resumeAct);
+  bindClick("actReplay",()=>{resumeAct();restartCoaching()});
   bindClick("actRules",()=>quickRules("improv"));bindClick("actExample",showActExample);
   getElement("actExit").oncancel=e=>{e.preventDefault();resumeAct()};
 }
 function startImprov(d){
-  resetFriends();stopAllTimers();setupRun=null;
+  resetFriends();stopAllTimers();resetTutorial("improv");setupRun=null;
   const pools=new Map([...d.acts].map(t=>[t,IMPROV_CARDS.filter(c=>c.type===t&&(!c.adult||d.adult))]));
   performanceRun={pools,bags:new Map(),lastScenes:new Map(),order:[],turn:0,paused:false};
   activePlayMode="improv";showScreen("screenImprov");nextAct(false);
@@ -431,6 +437,7 @@ function nextAct(advance){
   getElement("actBar").style.width="100%";
   paintDirections(r,false);
   setButtonDisabled("actGo",false);
+  startLesson(r.turn,i);teach("act","actPanel","Take the stage","Read your role. Ready starts a 3-second countdown. New card keeps your turn. Pass changes players.");
   refreshMusic();window.scrollTo(0,0);
 }
 function paintActClock(){
@@ -449,6 +456,8 @@ function paintActClock(){
     r.phase="play";r.last=null;
     paintDirections(r,true);setButtonDisabled("actGo",false);
     if(r.card.personal)cueSound("personal");else feedback("reveal","actTitle");refreshMusic();
+    teach("act","actPanel",r.lead+"’s turn",actGuide(r,true).rule+" Tap the yellow button to finish.");
+
   }
   if(n===r.last)return;
   r.last=n;getElement("actBar").style.width=Math.max(0,100*n/r.seconds)+"%";
@@ -641,10 +650,11 @@ const partyPrefsKey="betonit.party.v2";
 let rememberGroup=true;
 let restoredAudio=null;
 function savePartyPrefs(){
-  if(inSample)return;
+  
   try {
     localStorage.setItem(partyPrefsKey,JSON.stringify({
       musicEnabled,sfxEnabled,musicVolume,rememberGroup,hapticOn,motionOn,
+      looks:rememberGroup?players.map(p=>[p.tint,AVATARS.indexOf(p.avatar)]):[],
       names:rememberGroup?players.map(p=>p.name.trim().slice(0,20)):[]
     }));
   } catch { /* Private browsing can disable device storage. */ }
@@ -661,7 +671,8 @@ function restorePartyPrefs(){
     rememberGroup=saved.rememberGroup!==false;
     if(rememberGroup && Array.isArray(saved.names) && saved.names.length && saved.names.length<=12 &&
        saved.names.every(n=>typeof n==="string")){
-      players=saved.names.map((n,i)=>({...createPlayer(n.slice(0,20)||"Player "+(i+1)),avatar:AVATARS[i%AVATARS.length]}));
+      players=saved.names.map((n,i)=>({...createPlayer(n.slice(0,20)||"Player "+(i+1)),tint:saved.looks?.[i]?.[0],avatar:AVATARS[saved.looks?.[i]?.[1]]||AVATARS[i%AVATARS.length]}));
+      assignColours(players);
       setGameMode(players.length>1?"group":"solo");
     }
   } catch {}
@@ -747,7 +758,7 @@ function partyMarkup(){
     </button>`).join("")}
   </nav>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v4.8.0</div>
+  <div class="party-version">BET ON IT! · v4.9.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -844,7 +855,7 @@ function partyPanelOpen(which){
   panel.scrollTop=0;
 }
 function installPartyHome(){
-  if(!inSample)installWebApp();
+  installWebApp();
   const screen=getElement("screenWelcome");
   if(!screen || !screen.replaceChildren)return;
   const style=document.createElement("style");
@@ -862,7 +873,7 @@ function installPartyHome(){
     applyPartyAudio(true);
     savePartyPrefs();
   };
-  if(!inSample)restorePartyPrefs();
+  restorePartyPrefs();
   applyPartyAudio();
 }
 
@@ -954,7 +965,7 @@ function setupMarkup(){
       <button class="go-play" type="button" id="cpToNames">Next →</button>
     </section>
     <section class="setup-surface" id="cpNames" hidden>
-      <p id="cpNameHelp">Go left around the group. Player 1 hosts first. Tap an avatar to change it.</p>
+      <p id="cpNameHelp">Go left around the group. Player 1 hosts first. Tap an avatar for colours and faces.</p>
       <div id="cpRoster"></div>
       ${group("beatLength","Turns","Turns per player",["3","5","8","Endless"])}
       <button class="go-play" type="button" id="cpToChoice">Next · Choose game →</button>
@@ -1016,9 +1027,11 @@ function openSetupPage(page,initial=false){
     setText("cpSummary",n+(n===1?" category":" categories")+(adult?" · Includes 18+":"")+(beat?(rounds?" · "+rounds+" turns each":" · Endless") : (setupDraft.extreme?" · Includes Extreme":" · Easy to Hard")));
 
   }
+  if(page<3)tour=null;
   if(!initial){
     showScreen("screenClassicStart");
     getElement("cpTitle").focus?.({preventScroll:true});
+    if(tour)tourPage(page);
   }
 }
 function resetSetupDraft(mode,editCount){
@@ -1030,7 +1043,8 @@ function resetSetupDraft(mode,editCount){
   getElement("classicCustom").hidden=beat;
   getElement("cpHarder").hidden=false;
   setText("cpCountHelp",beat?"Pick Solo or count each person or team once.":"Count each person or team once.");
-  setText("cpNameHelp",mode==="improv"?"Enter names in turn order. The game picks partners automatically.":beat?"Tap a name to edit it or keep the numbers. Play in this order.":"Go left around the group. Player 1 hosts first. Tap an avatar to change it.");
+  setText("cpNameHelp",mode==="improv"?"Enter names in turn order. The game picks partners automatically.":beat?"Tap a name to edit it or keep the numbers. Play in this order.":"Go left around the group. Player 1 hosts first. Tap an avatar for colours and faces.");
+  if(mode!=="classic")setText("cpNameHelp",getElement("cpNameHelp").textContent+" Tap an avatar to change its colour.");
   setText("cpStandardName","Standard");
   setText("cpStandardInfo","All 15 regular categories and Extreme. No 18+ or Wild cards.");
   setText("cpCustomName","Customise game");
@@ -1140,7 +1154,7 @@ function installSetupButtons(){
   bindClick("cpToChoice",()=>openSetupPage(2));
   bindClick("cpStandard",()=>launchSetupGame(false,false));
   bindClick("cpWithWild",()=>launchSetupGame(false,true));
-  bindClick("cpCustom",()=>{openSetupPage(3);if(!readBefore(setupDraft.mode,"custom"))openBook(setupDraft.mode,"custom");});
+  bindClick("cpCustom",()=>{openSetupPage(3);beginTour();});
   bindClick("cpAdult",()=>{
     setupDraft.adult=!setupDraft.adult;
     if(!setupDraft.adult)ADULT.forEach(p=>setupDraft.packs.delete(p.name));
@@ -1261,7 +1275,7 @@ function initialiseQuickTimes(){
       try{localStorage.setItem(timerKey,JSON.stringify(quickTimes));}catch{}
       dialog.close();
       resetSwipeTimer();
-      
+      teachQuick();
     };
     dialog.showModal();
   });
@@ -1327,11 +1341,11 @@ function prepareCallout(index){
         <button type="button" id="bidUp" aria-label="Increase target">+</button>
       </div>
       <p id="bidProblem" role="alert"></p>
-      <button id="callBid" type="button">BET ON IT!</button>
+      <div id="bidSummary49" aria-live="polite"></div><button id="callBid" type="button">BET ON IT!</button>
       <small id="judgeTip"></small>
       ${editable?'<button type="button" id="editBidPlayer">← Change player</button>':""}
     </div>`;
-  setText("bidName",seatName(index));
+  setText("bidName",seatName(index));tint49(getElement("bidName"),players[index]);
   const judge=countingTip(index);
   setText("judgeTip",(automaticClassic()?judge:"")+"Tap Bet On It to start the countdown.");
   const hint=bidMatchHint(index);
@@ -1347,11 +1361,14 @@ function prepareCallout(index){
     const str=String(field.value).trim();
     return /^\d+$/.test(str)&&Number.isSafeInteger(Number(str))?Number(str):0;
   }
+  teach("bid","playerTurnPanel",fixed?"Check the winning bid":"Enter the bid","");
   function refresh(){
     minus.disabled=fixed||value()<=1;
     plus.disabled=fixed||value()>=Number.MAX_SAFE_INTEGER;
     panel.dataset.bidReady=String(value()>0);
-    
+    const topic=classicSpecial?.id==="blind"?currentCard.theme:currentCard.category;
+    setText("bidSummary49",value()?seatName(index)+" · "+value()+" answers in "+roundSeconds(duration,classicSpecial)+"s\n"+topic+"\n"+judge:"");
+    teachBid(index,value()>0);
     field.setAttribute("aria-invalid","false");
     setText("bidProblem","");
   }
@@ -1383,7 +1400,7 @@ function prepareCallout(index){
     }
     launchCallout(index,n);
   });
-  panel.scrollIntoView?.({block:"nearest"});
+  if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
 }
 
 function cancelCallout(){
@@ -1400,7 +1417,7 @@ function launchCallout(index,target){
   const run={card:currentCard,timeout:null};
   classicCallout=run;
   refreshMusic();
-  setText("stageName",seatName(index));
+  setText("stageName",seatName(index));tint49(getElement("stageName"),players[index]);
   setText("stageCategory",classicSpecial?.id==="blind"?"Topic revealed at zero":currentCard.category);
   setText("stageTerms",bidTerms(target));
   setText("stageExtra",[classicSpecial?.name,specialNote].filter(Boolean).join(" · "));
@@ -1597,7 +1614,7 @@ function settleRound(panel){
       ${r.id==="ban"?'<button type="button" id="correctWord"></button>':""}
     </details></div>`;
   offerRating("turnRating",currentCard);
-  setText("resultName",playerLabel(r.player));
+  setText("resultName",playerLabel(r.player));tint49(getElement("resultName"),r.player);
   function apply(delta=0,toggle=false){
     if(liveRound!==r||!r.closed)return;
     r.count=Math.max(0,r.count+delta);
@@ -1653,7 +1670,7 @@ function settleRound(panel){
       const other=(selectedPlayerIndex+1)%players.length;
       contest={first:r};
       specialNote=r.id==="duel"?"Beat "+r.count+" answers":"Steal the points · no penalty";
-      
+      clearStep();
       panel.style.display="none";
       const hand=getElement("playerTurnPanel");
       hand.style.display="";
@@ -1674,7 +1691,8 @@ function settleRound(panel){
   if(matchEnded||tieRun)return;
   glowCue("resultPoints",result.hit?"#67efbd":"#ff718c");
   pulseDevice(result.hit?12:45);
-  panel.scrollIntoView?.({block:"nearest"});
+  if(r.follow)teach("result","roundScorePanel","Next challenger","Confirm the count and tap the named player to pass the phone.");else teachNext();
+  if(!lesson?.on)panel.scrollIntoView?.({block:"nearest"});
 }
 const scoringCSS=`
 #screenOptions #classicScoring {width:100%;border-radius:12px;background:#142143;color:white;font:bold 16px Arial;padding:12px;margin-bottom:8px;border:1px solid #6176aa}
@@ -1854,6 +1872,7 @@ function celebrateMatch(winners,reason,review=false){
   const shared=winners.length>1;
   setText("winnerHeading",shared?"Shared victory!":players.length===1?"Final score":"We have a winner!");
   setText("winnerLabel",shared?"Joint champions":players.length===1?"Solo":"Champion");
+  getElement("winnerName").classList.remove("seat49");if(winners.length===1)tint49(getElement("winnerName"),winners[0]);
   setText("winnerName",winners.map(p=>seatName(players.indexOf(p))).join(" & "));
   setText("winnerScore",winners[0].score+(Math.abs(winners[0].score)===1?" POINT":" POINTS"));
   const recap=review && liveRound
@@ -1872,7 +1891,7 @@ function celebrateMatch(winners,reason,review=false){
       if(i && (p.score!==sorted[i-1].score||winners.includes(p)!==winners.includes(sorted[i-1])))rank=i+1;
       const row=document.createElement("div");
       row.textContent=rank+". "+playerLabel(p)+" — "+p.score+" POINTS"+(winners.includes(p)?" ★":"");
-      list.appendChild(row);
+      tint49(row,p);list.appendChild(row);
     });
   }
   renderRecap("classicHighlights");
@@ -1899,6 +1918,7 @@ function readyTie(){
   if(!t.remaining.length)t.remaining=shuffleArray(getFilteredCategories().filter(c=>c.difficulty==="Easy"));
   t.card=t.remaining.pop();
   setText("tieSeries","TIEBREAK "+t.series+" · TURN "+(t.index+1)+" OF "+t.finalists.length);
+  owner49("screenTiebreak",players.indexOf(t.finalists[t.index]),"is playing","Sudden death");tint49(getElement("tieWho"),t.finalists[t.index]);
   setText("tieWho",playerLabel(t.finalists[t.index]));
   setText("tieTask","Pass the phone to the judge");
   setText("tieClock","15");
@@ -2494,7 +2514,7 @@ function wantsLock(){
     (musicScreen==="screenChallengeCards" && !challengeFinished));
 }
 async function syncWake(){
-  if(inSample||!window.navigator?.wakeLock)return;
+  if(!window.navigator?.wakeLock)return;
   if(!wantsLock()){
     const old=screenLock;
     screenLock=null;
@@ -2531,7 +2551,7 @@ function leavePause(action){
   if(swipeTimerRunning)swipeTimerDeadline+=elapsed;
   if(challengeModeRunning)challengeModeDeadline+=elapsed;
   if(tieRun?.phase==="playing")tieRun.deadline+=elapsed;
-  state.advance?.();
+  state.advance?.();focusLesson();resumeReveal();
   syncWake();
   refreshMusic();
 }
@@ -2548,10 +2568,11 @@ function pausePage(action){
     `<small>${challenge?(wildClassic?"Wild challenge":"Beat the Bet"):swipe?"Quickfire":"Classic"}</small><h2 id="pauseTitle">Game paused</h2>
      <button class="resume" data-choice="resume">Resume game</button>
      ${swipe||tieRun?"":'<button class="finish" data-choice="end">End game</button>'}
-     <button data-choice="rules">Quick rules</button><button data-choice="settings">Settings</button><button class="danger" data-choice="quit">Quit to home</button>`;
+     ${tieRun?"":'<button data-choice="replay">Guide this turn</button>'}<button data-choice="rules">Quick rules</button><button data-choice="settings">Settings</button><button class="danger" data-choice="quit">Quit to home</button>`;
   panel.onclick=e=>{
     const choice=e.target.dataset.choice;
     if(!choice)return;
+    if(choice==="replay"){leavePause("resume");restartCoaching();return;}
     if(choice==="rules")return quickRules(wildClassic?"classic":activePlayMode);
     if(choice==="settings")return partyPanelOpen("settings");
     if(choice==="back")return pausePage();
@@ -2732,6 +2753,10 @@ function updateMemoryTask(){
   const study=challengeModeTimeLeft>challengeModeDuration-6;
   if(getElement("ccCheck").hidden!==study){
     getElement("ccCheck").hidden=study;
+    if(!study && lesson?.step?.stage==="attempt"){
+      lesson.step.heading.textContent="Recite the list";
+      lesson.step.copy.textContent="Tap Check List to stop the clock and compare your answer.";
+    }
     setText("ccTask",study?challengeCurrentCard.task:"Recite the list from memory. Checking ends the timer.");
   }
 }
@@ -2788,6 +2813,8 @@ function offerTurn(){
   setText("passName",seatName(t.i));
   getElement("passAvatar").src=p.avatar;
   const nextIndex=(t.i+1)%players.length;
+  owner49("screenChallengeCards",t.i,"is in control",wildClassic?"Wild challenge":"Choose your bet",wildClassic?"Bid":null);
+  tint49(getElement("passName"),p);tint49(getElement("handover"),p);
   const group=players.length>1;
   const behind=Math.max(...players.map(x=>x.score))-p.score;
   const position=!group||!challengeCardIndex?"":behind?" · "+behind+" behind":players.some(x=>x!==p&&x.score===p.score)?" · Joint lead":" · Leading";
@@ -2812,6 +2839,10 @@ function offerTurn(){
   if(!pauseState)playSound("select");
   window.scrollTo(0,0);
   getElement("passReady").focus({preventScroll:true});
+  startLesson(wildClassic?roundNum:challengeCardIndex,t.i);
+  teach("offer","passReady",wildClassic?"Take the challenge?":"Choose your bet",
+    wildClassic?"Tap Take it to play after 3 seconds. Pass to pick a regular card instead.":
+    "Tap Accept or Double down. Your card appears after 3 seconds.");
   if(t.card.personal)cueSound("personal");
   if(t.wild)announce("Wild challenge",t.card.type,(secret?"Only the player should see the screen. ":"")+t.card.instruction+(wildClassic?" Take it or pass.":" Double down for half the time."));
   else if(t.modifier)announce("Special card",t.modifier,rules[t.modifier]);
@@ -2824,13 +2855,16 @@ function commitBet(double){
   t.target=double?t.raised:t.base;
   if(double && t.wild)challengeModeDuration=Math.ceil(beatSeconds/2);
   setText("passTarget",t.wild?"Wild challenge · "+challengeModeDuration+"s":"Name "+t.target+" in "+challengeModeDuration+"s");
-  
+  clearStep();
   startReady();
 }
 function showChallengeCard(){
   const t=beatTurn, c=t.card, player=players[t.i];
   challengeCurrentCard=c;
   challengeCardJudged=false;
+  const task=t.wild?"Follow the task":c.judge===-1?"Everyone judges":c.judge>=0?seatName(c.judge)+" judges":players.length===1?"Count aloud":t.modifier==="Tag Team"?"Alternate answers":seatName((t.i+1)%players.length)+" counts";
+  owner49("screenChallengeCards",t.i,"is playing",task,wildClassic?"Play":null);
+  tint49(getElement("ccPlayer"),player);
   setText("ccPlayer",seatName(t.i));
   getElement("ccAvatar").src=player.avatar;
   setText("ccScore",player.score+" PTS");
@@ -2852,14 +2886,14 @@ function showChallengeCard(){
   void card.offsetWidth;
   card.classList.add("cc-enter");
   resetChallengeModeTimer();
-  
+  teachChallenge();
 }
 function startChallengeCardsMode(){
   resetFriends();
   if(!players.length)return;
   stopAllTimers();
   activePlayMode="challenge";
-  
+  resetTutorial("challenge");
   challengeFinished=wildClassic=false;
   challengeCardIndex=challengeModeScore=0;
   recapTurns.clear();
@@ -2893,7 +2927,7 @@ function returnToClassic(played){
 }
 function judgeChallengeCard(success){
   if(pauseState||activePlayMode!=="challenge"||challengeFinished||!challengeCurrentCard||challengeCardJudged)return;
-  
+  clearStep();
   challengeCardJudged=true;
   stopChallengeModeTimer();
   const t=beatTurn,player=players[t.i];
@@ -2963,17 +2997,18 @@ function bindResultSwipe(){
 let notice, handedRound=0;
 function installGuide(){
   const css=document.createElement("style");
-  css.textContent=guideCSS+personalCSS;
+  css.textContent=guideCSS+personalCSS+coachCSS+identityCSS;
   document.head.appendChild(css);
   notice=document.createElement("dialog");
   notice.id="turnNotice";
   notice.setAttribute("aria-labelledby","noticeTitle");
   notice.setAttribute("aria-describedby","noticeBody");
   notice.innerHTML=`<small id="noticeLabel"></small><h2 id="noticeTitle"></h2>
-    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button>`;
+    <p id="noticeBody"></p><button type="button" id="noticeOK" autofocus></button><button type="button" id="skipHostGuide" hidden>Skip Guided Playthrough</button>`;
   document.body.appendChild(notice);
   notice.oncancel=e=>e.preventDefault();
-  bindClick("noticeOK",()=>{notice.close();});
+  bindClick("skipHostGuide",()=>{skipCoaching();notice.close();resumeReveal()});
+  bindClick("noticeOK",()=>{notice.close();focusLesson();resumeReveal();});
 }
 function announce(label,title,detail,button="Got it"){
   if(!notice?.showModal || notice.open)return;
@@ -2982,6 +3017,13 @@ function announce(label,title,detail,button="Got it"){
   setText("noticeTitle",title);
   setText("noticeBody",detail);
   setText("noticeOK",button);
+  const pass=notice.dataset.kind==="pass"||label.startsWith("Hot Seat");
+  getElement("skipHostGuide").hidden=!(pass&&lesson?.on);
+  getElement("noticeTitle").classList.remove("seat49");
+  if(pass){
+    const person=players.find((p,i)=>seatName(i)===title);
+    tint49(notice,person);tint49(getElement("noticeTitle"),person);
+  }
   notice.showModal();
   notice.scrollTop=0;
 }
@@ -2989,7 +3031,8 @@ function classicHost(){
   return players[(roundNum-1)%players.length];
 }
 function passClassic(){
-  
+  startLesson(roundNum,(roundNum-1)%players.length);
+  host49("Choose a difficulty");
   const hostName=seatName((roundNum-1)%players.length);
   setText("cardHint",hostName+" · Pick one difficulty");
   const hint=getElement("cardHint");
@@ -3101,15 +3144,8 @@ body.party-still #turnNotice[open]{animation:none}
 `;
 
 "use strict";
-const bookMemory=new Set();
 let bookBox,bookState=null;
 const bookName=mode=>partyModes.find(row=>row[0]===mode)?.[1];
-function bookKey(mode,kind){return "betonit.book.v1."+mode+"."+kind;}
-function readBefore(mode,kind="guide"){
- const key=bookKey(mode,kind);
- try{if(localStorage.getItem(key)==="1")return true;}catch{}
- return bookMemory.has(key);
-}
 function enterSetup(mode,editCount=0){
  if(mode==="swipe"){deckSettings.swipe={adult:false,extreme:true};return startSwipeMode();}
  setupRun={mode};
@@ -3145,14 +3181,6 @@ const walks={
  ["secret","Keep the answer hidden","For Forbidden Words, only the clue giver looks. Get the group to guess without saying any part of the answer or the red words. Slip up? Tap Pass.","Clue giver only"],
  ["swap","Finish, swap or pass","Done moves to the next player. New card gives you another challenge. Pass hands over your turn. Try See an example before you start.","Choose what happens next","Customise your mix by choosing games during setup."]
  ]};
-function customWalk(mode){
- const classic=mode==="classic";
- return [
- ["packs","Pick your categories","Tap at least one tile or Add all. Tap again to remove a topic. Next takes you to game settings.","Choose your favourites"],
- ["options","Set your limits","Extreme adds tougher cards. Show 18+ reveals adult packs for adult groups. Select a pack to include it. You can switch personalised cards off on the next screen.","Check before adding all"],
- ["twist","Choose your surprises","Modifiers change a normal turn. Wild challenges replace one. Choose Off for none, or a percentage for how often they appear.","Pick a frequency"],
- ["start","Ready to play?",classic?"Choose the timer and score goal. Endless runs until you end the game. Tap Start Classic when ready.":"Choose the timer. Turns per player are set on the names page. Check your choices and tap Start Beat the Bet.","Check your settings"]];
-}
 const shortRules={
  classic:["The host picks a difficulty. Bid aloud. Tap the highest bidder, enter the bid and tap Bet On It!","The named counter taps once per different valid answer. Check the count before continuing.","Easy, Medium, Hard and Extreme earn 2, 3, 4 and 5. Misses cost 1, 1, 2 and 2. Follow any special card.","Pass left. Reach the goal or lead at the round limit. End an endless game from Pause."],
  challenge:["Pass to the named player. Choose before the reveal.","Accept earns 2 or loses 1. Double down earns 4 or loses 2 with a harder target. Wild cards halve the time on Double Down.","Count different answers aloud. Mark Success or Failed. Take equal turns. Highest score wins."],
@@ -3210,8 +3238,8 @@ function installBook(){
    const action=e.target.closest?.("[data-book]")?.dataset.book;
    if(!action||!bookState)return;
    const {mode}=bookState;
-   if(action==="more")return openBook(mode,"guide",bookState.entry);
-   if(action==="play"){const adult=mode==="swipe"&&!!getElement("boxAdult")?.checked;closeBook(false);if(mode==="swipe"){deckSettings.swipe={adult,extreme:true};startSwipeMode();}else enterSetup(mode);return;}
+   if(action==="more")return openBook(mode);
+   if(action==="zoom")return enlarge();
    if(action==="skip")return closeBook(true);
    if(action==="close")return closeBook(false);
    if(action==="next")return turnPage(1);
@@ -3234,13 +3262,7 @@ function cardDialog(mode,label,title,body,actions){
 }
 function chooseMode(mode){
  if(!bookName(mode)||bookState)return;
- if(!readBefore(mode))return openBook(mode,"guide",true);
- modeCard(mode);
-}
-function modeCard(mode){
- const [,name,count,about]=partyModes.find(row=>row[0]===mode);
- cardDialog(mode,count,name,'<p>'+about+'</p>'+(mode==="swipe"?'<label class="box-adult"><input type="checkbox" id="boxAdult"> Include 18+ cards · Adults only</label>':""),bookButton("play","Play game","gold")+bookButton("more","How to play")+bookButton("close","Back to menu","plain"));
- bookState.entry=true;
+ openBook(mode,"guide",true);
 }
 function quickRules(mode){
  cardDialog(mode,bookName(mode),"Quick rules",shortRules[mode].map(line=>'<p>'+line+'</p>').join(""),bookButton("close","Back to pause","gold")+bookButton("more","How to play"));
@@ -3256,21 +3278,34 @@ function ruleMenu(content){
 }
 function openBook(mode,kind="guide",launch=false){
 
- bookState={mode,kind,launch,index:0,pages:kind==="custom"?customWalk(mode):walks[mode],tries:0};
+ bookState={mode,launch,index:0,pages:walks[mode],tries:0,adult:false};
  paintBook();
 }
-function closeBook(remember){
+function closeBook(proceed){
  const s=bookState;
- if(!s)return;
- if(remember&&s.pages){
-  const key=bookKey(s.mode,s.kind);bookMemory.add(key);
-  try{localStorage.setItem(key,"1")}catch{}
- }
- s.detach?.();
  bookState=null;
  bookBox.close();
  bookBox.innerHTML="";
- if(s.launch){if(!remember||s.mode==="swipe")modeCard(s.mode);else enterSetup(s.mode);}
+ if(!s?.launch||!proceed)return;
+ if(s.mode==="swipe"){
+  deckSettings.swipe={adult:s.adult,extreme:true};return startSwipeMode();
+ }
+ enterSetup(s.mode);
+}
+function drawShot(s,id){
+ const key=id==="bid"?["bid","field","lock"][s.tries]:id==="count"&&s.tries?"count"+s.tries:id;
+ const pic=pictures[key][activeSkin==="pixel"?1:0];
+ const box=getElement("bkShot");
+ const trying=(id==="bid"||id==="count"&&s.tries<3);
+ box.innerHTML='<button class="shot-action" data-book="'+(trying?"try":"zoom")+'" aria-label="'+(trying?getElement("bkHint").textContent:"Enlarge "+s.pages[s.index][1])+'"><img id="bookPicture" alt="'+s.pages[s.index][1]+'" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(pic)+'"></button>';
+}
+function enlarge(){
+ const viewer=document.createElement("dialog");viewer.id="bigPicture";
+ viewer.innerHTML='<img alt="Enlarged guide"><button>Close image</button>';
+ document.body.appendChild(viewer);
+ viewer.querySelector("img").src=getElement("bookPicture").src;
+ viewer.onclick=()=>viewer.close();viewer.onclose=()=>viewer.remove();
+ viewer.showModal();
 }
 function turnPage(delta){
  const s=bookState;
@@ -3279,19 +3314,21 @@ function turnPage(delta){
  s.index+=delta;s.tries=0;paintBook();
 }
 function paintBook(){
- bookState.detach?.();
+
  const s=bookState,[id,title,copy,hint,extra]=s.pages[s.index],last=s.index===s.pages.length-1;
- const next=last?(s.launch?s.mode==="swipe"?"Continue":"Let’s play":s.kind==="custom"?"Choose settings":"Done"):"Next →";
+ const next=last?(s.launch?"Let’s play":"Done"):"Next →";
+ const adult=s.launch&&s.mode==="swipe"?'<label class="box-adult"><input type="checkbox" id="boxAdult" '+(s.adult?"checked":"")+'> Include 18+ cards · Adults only</label>':"";
  const dots=s.pages.map((_,i)=>'<i class="'+(i===s.index?"here":"")+'"></i>').join("");
  const speech=id==="topic"?'<div class="bids"><b>Alex · 5</b><b>Jamie · 8</b><b>Sam · 10!</b></div>':"";
- displayBook('<div class="bk-top"><small>'+bookName(s.mode)+' · '+(s.index+1)+' / '+s.pages.length+'</small>'+bookButton("skip","Skip tutorial","skip")+'</div>'+
+ displayBook('<div class="bk-top"><small>'+bookName(s.mode)+' · '+(s.index+1)+' / '+s.pages.length+'</small>'+bookButton("zoom","Enlarge","zoom")+'</div>'+
  '<h2 id="bookTitle" tabindex="-1">'+title+'</h2><div id="bkShot"></div>'+
  '<div id="bkHint" aria-live="polite">'+hint+'</div>'+speech+'<p>'+copy+'</p>'+(extra?'<p class="bk-extra">'+extra+'</p>':"")+
- '<div class="bk-pages" aria-hidden="true">'+dots+'</div><div class="bk-nav">'+bookButton(s.index?"back":"close",s.index?"← Back":"Close")+bookButton("next",next,"gold")+'</div>');
+ adult+'<div class="bk-pages" aria-hidden="true">'+dots+'</div><footer><div class="bk-nav">'+bookButton(s.index?"back":"close",s.index?"← Back":"Close")+bookButton("next",next,"gold")+'</div>'+bookButton("skip","Skip Tutorial","skip")+'</footer>');
+ if(adult)getElement("boxAdult").onchange=e=>s.adult=e.target.checked;
  drawShot(s,id);
 }
 function practice(){
- bookState.detach?.();
+
  const s=bookState,id=s?.pages?.[s.index]?.[0];
  if(id!=="bid"&&id!=="count")return;
  s.tries=Math.min(3,s.tries+1);
@@ -3302,7 +3339,7 @@ function practice(){
 }
 const bookCSS=`
 #playbook .box-adult{display:flex;align-items:center;gap:10px;min-height:50px;font-weight:700}
-#bkShot[aria-busy=true]:before{content:"Loading example…";display:grid;place-items:center;height:100%;color:#bdcce8}
+
 #playbook .bk-nav{padding-bottom:4px}
 .pixel-party.pixel-art-ready #partyHome [data-game-mode=classic]::before{content:"Recommended";display:block;position:absolute;right:4%;top:3%;z-index:3;background:#ffda60;color:#101e45;padding:4px 7px;font:bold 11px Arial;border:2px solid #11183f}
 
@@ -3324,208 +3361,416 @@ const bookCSS=`
 #playbook .bk-pages{justify-content:center;margin:16px 0 6px}
 #playbook i{display:block;border-radius:6px;width:8px;height:8px;background:#6679a3}
 #playbook i.here{width:23px;background:#ffda60}
-#bkShot{overflow:hidden;position:relative;background:#0a1027;border:1px solid #536991;border-radius:15px;height:clamp(146px,30svh,248px)}
-#bkShot iframe,#bkShot img{position:absolute;top:0;left:0;pointer-events:none;display:block;max-width:none;max-height:none;border:0;transform-origin:0 0;margin:0;padding:0}
 #bkHint{text-align:center;margin:9px 0}
-#playbook #bkShot .bk-focus{position:absolute;box-sizing:border-box;border:3px solid #ffdc5f;background:transparent;box-shadow:0 0 0 600px #02082055;border-radius:12px;margin:0;padding:0;min-height:0;pointer-events:none}
-#playbook #bkShot button.bk-focus{pointer-events:auto;cursor:pointer}
-#playbook #bkShot button.bk-focus:focus-visible{outline:3px solid white}
-#playbook #bkShot .bk-focus:before{content:"▼";position:absolute;left:50%;top:-18px;color:#ffdc5f;text-shadow:0 2px #111;font:900 18px Arial}
 .pixel-party #playbook{background:#1b3780;border:4px solid #080e31;border-radius:3px;box-shadow:inset 0 0 0 3px #65bdfc,0 6px #080e31}
 .pixel-party #playbook h2{font-family:var(--pp-font);font-weight:400;letter-spacing:0;text-shadow:2px 3px #091434}
 .pixel-party #playbook button,.pixel-party #bkShot{border-radius:2px}
-@media(max-height:600px){#playbook .bk-nav{position:sticky;bottom:0;background:#121d3e;padding:3px 0 7px}}
+@media(max-height:600px){#playbook .bk-nav{background:#121d3e;padding:3px 0 7px}}
+
+#playbook footer{z-index:2;position:sticky;bottom:-1px;background:#121d3e;padding:3px 0 7px}
+#playbook button.skip{width:100%;margin-top:9px;font-size:17px;min-height:48px}
+#playbook button.zoom{margin:0;width:auto;font-size:14px;padding:6px 12px}
+#playbook #bkShot .shot-action{margin:0;padding:0;border:0;overflow:hidden}
+#playbook #bkShot img{display:block;width:100%;height:auto;aspect-ratio:360/176}
+#bigPicture{margin:auto;max-width:98vw;max-height:96dvh;background:#0e1834;padding:8px;border:1px solid #7c9ed6;border-radius:12px;overflow:auto}
+#bigPicture img{display:block;width:max(600px,85vw);max-width:none}
+#bigPicture button{position:sticky;left:0;padding:14px;width:80vw;background:#ffdb64;color:#101930;border-radius:10px}
 `;
 
-// Only the isolated example document deals these hands. It has no sound,
-// persistence, running clock or control over the real players.
-const inSample=document.documentElement?.dataset?.sample==="yes";
-function prepareSample(mode,id,n,skin){
- const g=getElement;
- applySkin(skin);
- motionOn=musicEnabled=sfxEnabled=hapticOn=false;applyMotion();
- players=["Alex","Jamie","Sam","Charlie"].map((name,i)=>({...createPlayer(name),avatar:AVATARS[i]}));
- gameMode="group";activePlayMode=mode;
- const topic=name=>Object.values(ALL_CATEGORIES).flat().find(c=>c.category===name);
- const card=topic("Pizza toppings");
- if(["names","games","packs","options","twist","start"].includes(id)){
-  enterSetup(mode);
-  setupDraft.packs.add(CATEGORIES[0].name);
-  openSetupPage(({names:1,games:2,packs:3,options:3,twist:4,start:4})[id]);
-  return ({names:["#cpRoster"],games:["#actOptions"],packs:["#cpRegular","#cpPack0"],options:["#cpTools","#cpAdult"],twist:mode==="classic"?["#cpChance,#cpWildRate","#cpWildRate"]:["#cpModifiers,#cpTasks","#cpTasks"],start:[(mode==="classic"?"#cpWildRate":"#cpTasks")+",#cpStart","#cpStart"]})[id];
- }
- if(mode==="classic"){
-  classicChance=frequency.classic=0;
-  deckSettings.classic={personal:false,extreme:true,adult:false};
-  selectedThemes=CATEGORIES.map(c=>c.name);
-  standardPace=true;customGoal=20;duration=30;
-  beginGame();
-  if(notice.open)notice.close();
-  if(id==="scores"){
-   players.forEach((p,i)=>p.score=[12,17,20,10][i]);toggleScoreboard();
-   return ["#gamePlayerGrid",".score-player"];
-  }
-  if(id==="level")return ["#classicCardPicker",".classic-choice-card"];
-  revealClassic(g("classicCardPicker"),card,null,false);
-  if(id==="topic")return ["#activeCard","#categoryDisplay"];
-  if(id==="bid"){
-   if(!n)return ["#playerTurnChoices",".player-turn-btn:nth-child(3)"];
-   prepareCallout(2);
-   if(n===2){g("bidTarget").value="10";g("bidTarget").dispatchEvent(new Event("input"));}
-   return ["#bidTarget,#callBid",n===1?"#bidTarget":"#callBid"];
-  }
-  promisedAnswers=10;startChallenge(2);timerRunning=true;
-  liveRound.count=id==="won"?10:n;paintJudge();
-  if(id==="count")return ["#answerJudge","#addAnswer"];
-  timerRunning=false;showRoundScoreEntry();
-  return ["#resultName,#resultOutcome,#resultAnswers,#resultPoints,#resultTotal","#resultPoints"];
- }
- if(mode==="swipe"){
-  showScreen("screenSwipe");applyQuickTimes([30,45,60]);
-  swipeDeck=[id==="deck"?card:topic("Things in a fridge")];swipeDealNextCard();
-  return id==="clock"?[".q-times,.q-controls","#swipeStartTimerBtn"]:["#swipeActiveCard","#swipeCardContent"];
- }
- if(mode==="challenge"){
-  showScreen("screenChallengeCards");
-  challengeCardIndex=1;
-  beatTurn={i:1,card:topic("Fast food chains"),wild:false,modifier:"",base:6,raised:8,target:6,double:false};
-  offerTurn();
-  if(id==="ranks"){
-   players.forEach((p,i)=>p.score=[4,8,6,2][i]);challengeCardIndex=20;
-   finishChallengeCardsMode();return ["#ccRanks"];
-  }
-  if(id==="beat"){
-   g("handover").hidden=true;g("ccGame").hidden=false;
-   showChallengeCard();return ["#ccPrompt,#ccDecision","#ccDecision"];
-  }
-  return id==="risk"?["#passReady,#raiseBet","#raiseBet"]:["#passLabel,#passName,#passTarget",id==="pass"?"#passName":"#passTarget"];
- }
- showScreen("screenImprov");
- const type=id==="secret"?"Forbidden Words":"Sound Effects";
- const c=IMPROV_CARDS.find(v=>v.type===type&&!v.adult);
- paintDirections({lead:"Alex",partner:"Jamie",next:"Jamie",card:c},id==="scene"||id==="secret");
- setText("actTime",c.secret?"30s":"60s");
- return ({roles:[".act-people","#actSecond"],scene:["#actPrompt","#actTitle"],secret:["#actTitle,#actBans","#actBans"],swap:["#actGo,#actNew","#actNew"]})[id];
+"use strict";
+let lesson=null,tour=null;
+function resetTutorial(mode){
+ clearStep();tour=null;
+ lesson={mode,seen:new Set(),turn:null,on:false,step:null};
 }
-function drawShot(s,id){
- const box=getElement("bkShot");
- if(!box?.replaceChildren||typeof window.requestAnimationFrame!=="function")return;
- box.replaceChildren();
- const frame=document.createElement("iframe");
- frame.title="Game example";
- frame.inert=true;
- frame.tabIndex=-1;
- frame.style.cssText="width:380px;height:840px;opacity:0";
- const n=s.tries;
- box.setAttribute("aria-busy","true");
- const valid=()=>box.isConnected&&frame.isConnected&&s===bookState&&s.tries===n;
- frame.onload=async()=>{
-  if(!valid())return;
-  try{
-   const w=frame.contentWindow,d=frame.contentDocument;
-   const [region,focus]=w.prepareSample(s.mode,id,n,activeSkin);
-   await Promise.all(Array.from(d.querySelectorAll(".screen.active img[src]"),img=>img.decode?.().catch(()=>{})));
-   if(d.fonts)await d.fonts.ready;
-   if(!valid())return;
-   const nodes=[...d.querySelectorAll(region)].filter(el=>el.getBoundingClientRect().height);
-   if(!nodes.length)throw Error("Empty "+region);
-   const ring=document.createElement((id==="bid"||id==="count"&&n<3)?"button":"div");
-   ring.className="bk-focus";
-   if(ring.tagName==="BUTTON"){
-    ring.dataset.book="try";ring.type="button";ring.setAttribute("aria-label",getElement("bkHint").textContent);
-   }
-   box.appendChild(ring);
-   const bottom=Math.max(...nodes.map(el=>el.getBoundingClientRect().bottom));
-   if(bottom>816)w.scrollBy(0,bottom-804);
-   const layout=()=>{
-    const rects=nodes.map(el=>el.getBoundingClientRect());
-    const l=Math.min(...rects.map(r=>r.left)),t=Math.min(...rects.map(r=>r.top)),r=Math.max(...rects.map(r=>r.right)),b=Math.max(...rects.map(r=>r.bottom));
-    const highlight=d.querySelector(focus||region).getBoundingClientRect();
-    const height=Math.min(b-t,270);
-    const top=Math.max(t,Math.min(b-height,highlight.top+(highlight.height-height)/2));
-    const k=Math.min((box.clientWidth-24)/(r-l),(box.clientHeight-31)/height,1.2);
-    const left=(box.clientWidth-(r+l)*k)/2,up=(box.clientHeight-height*k)/2+5-top*k;
-    frame.style.transform="translate("+left+"px,"+up+"px) scale("+k+")";
-    const photo=box.querySelector("img");
-    if(photo)photo.style.transform=frame.style.transform;
-    else frame.style.opacity="1";
-    const y=Math.max(16,up+highlight.top*k);
-    Object.assign(ring.style,{left:(left+highlight.left*k-3)+"px",top:(y-3)+"px",width:(highlight.width*k+6)+"px",height:(Math.min(box.clientHeight-4,up+highlight.bottom*k)-y+6)+"px"});
-   };
-   layout();box.removeAttribute("aria-busy");
-   captureShot(w,nodes,box,ring,valid).catch(()=>{ /* Keep the rendered frame. */ });
-   if(typeof ResizeObserver!=="undefined"){
-    const observer=new ResizeObserver(()=>{if(valid())layout();else observer.disconnect()});
-    observer.observe(box);nodes.forEach(node=>observer.observe(node));
-    s.detach=()=>observer.disconnect();
-   }
-  }catch(error){
-   if(valid()){
-    box.removeAttribute("aria-busy");
-    box.innerHTML="";
-    const hint=getElement("bkHint").textContent;
-    if(id==="bid"||id==="count"&&n<3)box.innerHTML=bookButton("try",hint,"gold");
-    else box.textContent=hint;
-    console.warn("Example unavailable",id,error);
-   }
+function startLesson(turn,seat){
+ if(!lesson||lesson.turn===turn)return;
+ clearStep();lesson.turn=turn;lesson.seat=seat;
+ lesson.on=!lesson.seen.has(seat);
+ lesson.seen.add(seat);
+}
+function clearStep(){
+ const prev=lesson?.step;
+ if(!prev)return;
+ prev.dispose?.();
+ prev.layer.remove?.();
+ document.body.classList.remove("learning49");
+ lesson.step=null;
+}
+function skipCoaching(){
+ if(!lesson)return;
+ const keep=tour?null:lesson.step;
+ lesson.on=false;tour=null;
+ clearStep();
+ if(keep){keep.align=null;lesson.step=keep;}
+ if(revealState?.pending)compactCard();
+}
+function restartCoaching(){
+ if(!lesson)return;
+ lesson.on=true;
+ const step=lesson.step;
+ if(step){if(revealState?.pending)step.reading=true;showCoach(step);return;}
+ if(musicScreen==="screenSwipe")teachQuick();
+ else if(musicScreen==="screenImprov")teach("act","actPanel","Check your role","Ready starts the countdown. Pass changes player.");
+ else if(musicScreen==="screenChallengeCards")teachChallenge(challengeCardJudged);
+ else if(musicScreen==="screenPlay")teach("pick","classicCardPicker","Pick a card","Choose a difficulty and read the topic aloud.");
+}
+function teach(stage,anchor,title,tip){
+ if(!lesson)return;
+ clearStep();
+ const target=getElement(anchor);
+ if(!target)return;
+ const el=(tag,css)=>{const n=document.createElement(tag);n.className=css;return n};
+ const layer=el("div","coach49"),mask=el("div","mist49"),ring=el("div","ring49"),panel=el("aside","tip49");
+ const heading=el("strong",""),copy=el("span",""),read=el("button","advance49"),skip=el("button","leave49");
+ skip.type=read.type="button";
+ panel.setAttribute("aria-live","polite");
+ skip.textContent=stage==="setup"?"Skip Setup Tutorial":"Skip Guided Playthrough";
+ skip.onclick=skipCoaching;
+ read.onclick=()=>{if(stage==="setup")nextTour();else compactCard()};
+ panel.append(heading,copy,read,skip);layer.append(mask,ring,panel);
+ const step=lesson.step={stage,target,title,tip,heading,copy,layer,read,ring,mask,panel};
+ if(lesson.on)showCoach(step);
+}
+function showCoach(step){
+ if(step.dispose||!lesson.on)return;
+ document.body.appendChild(step.layer);
+ document.body.classList.add("learning49");
+ paintSpot(step);
+ if(!window.requestAnimationFrame)return;
+ let frame,until=0,scroll=false;
+ const layout=()=>{
+  frame=0;
+  if(lesson?.step!==step)return;
+  const el=step.reading?getElement("activeCard"):step.stage==="live"&&liveRound?getElement("addAnswer"):step.stage==="bid"?(getElement(step.ready?"callBid":"bidTarget")):step.target;
+  const v=window.visualViewport,top=v?.offsetTop||0,h=v?.height||window.innerHeight;
+  const modal=!!(notice?.open||pauseState||performanceRun?.paused||classicCallout||bookBox?.open||document.querySelector("dialog[open],#gameModal.show")||getElement("scoreboardPanel")?.style.display==="block");
+  step.layer.hidden=modal;
+  if(modal)return;
+  step.panel.style.bottom=Math.max(0,window.innerHeight-h-top)+"px";
+  const height=step.panel.offsetHeight;
+  document.body.style.setProperty("--coach-space",(height+30)+"px");
+  const rect=el.getBoundingClientRect();
+  const margin=document.querySelector(".screen.active .owner49")?.offsetHeight||0;
+  const bottom=top+h-height-12;
+  if(scroll&&rect.height){
+   scroll=false;
+   const start=top+margin+10;
+   const diff=rect.top<start||rect.height>bottom-start?rect.top-start:Math.max(0,rect.bottom-bottom);
+   if(Math.abs(diff)>2){window.scrollBy({top:diff,behavior:"instant"});schedule();return;}
   }
+  const x=Math.max(3,rect.left-4),y=Math.max(top+3,rect.top-4),r=Math.min(window.innerWidth-3,rect.right+4),b=Math.min(bottom+5,rect.bottom+4);
+  const live=["live","attempt","quick","act","judge"].includes(step.stage)&&!step.reading;
+  step.mask.hidden=live||b<=y||r<=x;
+  step.ring.hidden=b<=y||r<=x;
+  Object.assign(step.ring.style,{left:x+"px",top:y+"px",width:r-x+"px",height:b-y+"px"});
+  step.mask.style.clipPath="polygon(0 "+margin+"px,100% "+margin+"px,100% 100%,0 100%,0 "+margin+"px,"+x+"px "+y+"px,"+x+"px "+b+"px,"+r+"px "+b+"px,"+r+"px "+y+"px,"+x+"px "+y+"px,0 "+margin+"px)";
+  if(performance.now()<until)schedule();
  };
- frame.srcdoc=sampleShell.replace('src="app.js"','src="app.js?book=4.8.0"').replace('href="style.css"','href="style.css?book=4.8.0"');
- box.appendChild(frame);
-}
-// Capture a self-contained SVG screenshot of the selected controls from the
-// rendered example. The cropped document underneath is also the fallback for
-// browsers which block embedded HTML in SVG images.
-async function captureShot(w,nodes,box,ring,valid){
- const d=w.document;
- const photos=nodes.flatMap(el=>Array.from(el.querySelectorAll("img")));
- await Promise.all(photos.map(img=>img.decode()));
- if(!valid())return;
- const out=document.createElement("div");
- out.style.cssText="position:relative;width:380px;height:840px";
- const style=document.createElement("style");
- style.textContent=pixelCSS.match(/@font-face[^}]+}/)?.[0]||"";
- out.appendChild(style);
- const props=("display box-sizing margin padding border border-radius border-spacing box-shadow background color text-shadow font-family font-weight font-size font-style line-height letter-spacing text-align text-transform word-spacing white-space overflow-wrap text-overflow vertical-align overflow opacity visibility position top right bottom left width height flex flex-flow justify-content align-items align-content align-self gap grid-template-columns grid-template-rows grid-column grid-row justify-items object-fit transform transform-origin z-index appearance").split(" ");
- for(const node of nodes){
-  const rect=node.getBoundingClientRect(),copy=node.cloneNode(true);
-  if(rect.bottom>840||rect.top<0||node.scrollHeight>320||node.querySelector("strong[data-stars]"))throw Error("Use cropped frame");
-  const originals=[node,...node.querySelectorAll("*")];
-  [copy,...copy.querySelectorAll("*")].forEach((el,i)=>{
-   const src=originals[i],cs=w.getComputedStyle(src);
-   if(cs.backgroundImage.includes("url("))throw Error("Use live artwork");
-   if(el.tagName==="INPUT")el.setAttribute("value",src.value);
-   if(el.tagName==="IMG"){
-    const canvas=document.createElement("canvas");
-    canvas.width=canvas.height=112;
-    canvas.getContext("2d").drawImage(src,0,0,112,112);
-    el.src=canvas.toDataURL();
-   }
-   el.removeAttribute("style");
-   for(const key of props)el.style.setProperty(key,cs.getPropertyValue(key));
-   // A scrollbar in the source viewport must not shrink a static image.
-   if(cs.display==="none")el.style.display="none";
-  });
-  Object.assign(copy.style,{position:"absolute",top:rect.top+"px",left:rect.left+"px",margin:"0",right:"auto",bottom:"auto",transform:"none"});
-  out.appendChild(copy);
+ function schedule(){if(!frame)frame=window.requestAnimationFrame(layout)}
+ step.align=()=>{until=performance.now()+450;scroll=true;schedule()};
+ const clean=[];
+ for(const host of [window,window.visualViewport].filter(Boolean))for(const event of ["resize","scroll"]){
+  host.addEventListener(event,schedule,{passive:true,capture:true});
+  clean.push(()=>host.removeEventListener(event,schedule,true));
  }
- const svg='<svg xmlns="http://www.w3.org/2000/svg" width="380" height="840"><foreignObject width="380" height="840">'+new XMLSerializer().serializeToString(out)+'</foreignObject></svg>';
- const shot=new Image();
- shot.alt="";
- shot.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
- await shot.decode();
- if(!valid())return;
- // Some mobile image decoders report success but draw an empty SVG.
- const check=document.createElement("canvas");
- check.width=76;check.height=168;
- const ctx=check.getContext("2d");
- ctx.drawImage(shot,0,0,76,168);
- if(!ctx.getImageData(0,0,76,168).data.some((v,i)=>i%4===3&&v>80))return;
- shot.style.transform=box.querySelector("iframe").style.transform;
- shot.style.width="380px";shot.style.height="840px";
- box.insertBefore(shot,ring);
- box.querySelector("iframe").style.opacity="0";
+ const observer=new MutationObserver(schedule);
+ observer.observe(document.body,{attributes:true,subtree:true,attributeFilter:["open"]});
+ step.dispose=()=>{observer.disconnect();for(const f of clean)f();window.cancelAnimationFrame(frame);step.dispose=null};
+ step.align();
 }
+function focusLesson(){lesson?.step?.align?.()}
+function paintSpot(s){
+ let n=({pick:1,choose:3,special:3,bid:s.ready?5:4,live:6,score:7,result:7,offer:1,attempt:2,judge:3,act:performanceRun?.phase==="ready"?1:2,quick:1})[s.stage];
+ let total=lesson.mode==="classic"?7:lesson.mode==="challenge"?3:lesson.mode==="improv"?2:1;
+ if(s.reading)n=2;
+ if(s.stage==="setup"&&tour){n=tour.index+1;total=tour.items.length}
+ if(wildClassic&&s.stage!=="setup")total=3;
+ s.heading.textContent=n+" / "+total+" · "+(s.reading?"Read the card aloud":s.title);
+ s.copy.textContent=s.reading?"Ask everyone how many different answers they can name. Bid out loud.":s.tip;
+ s.read.hidden=!(s.reading||s.stage==="setup"&&tour.index<total-1);
+ s.read.textContent=s.reading?"Show bidding →":"Next tip →";
+ s.align?.();
+}
+function spotlightReading(){
+ const step=lesson?.step;
+ if(!step||!lesson.on)return;
+ step.reading=true;paintSpot(step);
+}
+function beginTour(){
+ resetTutorial("setup");lesson.on=true;
+ const beat=setupDraft.mode==="challenge";
+ tour={index:0,items:[
+ [3,"cpRegular","Choose categories","Tap a tile to include it. Tap again to remove it."],
+ [3,"cpAll","Add all","This selects every visible category. Clear lets you start again."],
+ [3,"cpAdult","Adults only","Show extra packs only for an adult group. Select the packs you want."],
+ [3,"cpHarder","Extreme","Include tougher cards."+(beat?"":" A hit earns 5 points.")],
+ [3,"cpContinue","Continue","Select at least one pack, then tap Next."],
+ ...(setupDraft.count>1?[[4,"cpPersonal","Personal cards","Include prompts about your group. The named friend judges."]]:[]),
+ [4,beat?"cpClock":"cpTime","Set the timer","Choose how long each normal turn lasts."],
+ ...(!beat?[[4,"cpGoal","Choose a goal","Pick a winning score or play until someone ends the game."]]:[]),
+ [4,beat?"cpModifiers":"cpChance","Modifiers","Choose how often a twist changes a normal bet. Off removes twists."],
+ [4,beat?"cpTasks":"cpWildRate","Wild challenges","Choose how often a task replaces a normal bet."],
+ [4,"cpStart","Ready to go","Tap Start when everyone’s ready. Your settings are saved for this game."]
+ ]};
+ tourPage(setupDraft.page);
+}
+function tourPage(page){
+ if(!tour)return;
+ tour.index=tour.items.findIndex(x=>x[0]===page);
+ teach("setup",...tour.items[tour.index].slice(1));
+}
+function nextTour(){
+ if(!tour)return;
+ const row=tour.items[tour.index+1];
+ if(!row)return;
+ if(row[0]!==setupDraft.page){
+  if(!setupDraft.packs.size){lesson.step.copy.textContent="Choose a category or tap Add all first.";getElement("cpRegular").scrollIntoView?.({block:"center"});return;}
+  return openSetupPage(4);
+ }
+ tour.index++;teach("setup",...row.slice(1));
+}
+function teachBid(index,ready){
+  const step=lesson?.step;
+  if(step?.stage!=="bid"||step.ready===ready)return;
+  step.ready=ready;
+  const solo=players.length===1;
+  step.title=ready?"Start the countdown":solo?"Choose a target":"Enter "+seatName(index)+"’s bid";
+  const count=automaticClassic()?countingTip(index):"Keep count aloud. ";
+  step.tip=ready?count+"Tap Bet On It.": "Type how many answers "+(solo?"you promise.":"they promised.");
+  if(!step.reading)paintSpot(step);
+}
+function teachChallenge(done=false){
+  const t=beatTurn;
+  if(!t)return;
+  const title=done?"How did it go?":t.wild?"Do the challenge":"Name "+t.target+" before time runs out";
+  const tip=t.card.personal?"Use the judge’s decision or skip this card without penalty.":done?"Tap Success if you did it or Failed if you missed.":t.card.memory?
+    "Study the list for 6 seconds. Recite it, then tap Check List.":t.card.secret?
+    "Hide the screen. When the group guesses, tap Success.":"Tap Success or Failed when done.";
+  teach(done?"judge":"attempt",done?"ccDecision":"ccCard",title,tip);
+}
+function teachQuick(){
+  teach("quick","swipeActiveCard",swipeTurnComplete?"Next card":swipeTimerRunning?"Timer running":"Your card, your rules",
+    swipeTurnComplete?"Swipe left or right to keep playing.":swipeTimerRunning?
+    "Tap End Timer to stop early or swipe for a new card.":"Swipe either way. For a clock, pick a time below and tap Start Timer.");
+}
+function teachNext(){
+  if(lastClassicRound())return teach("result","roundScorePanel","Final round","Check the count, then tap Show Results. Tied leaders play a tiebreaker.");
+  teach("result","roundScorePanel","Check the score",players.length===1?"Tap Next Round to keep playing.":"Tap Next Round, then pass the phone left to "+seatName(roundNum%players.length)+".");
+}
+const coachCSS=`
+
+body.learning49 #screenClassicStart #cpContinue{position:relative;bottom:0}
+body.learning49 .tip49 .leave49{position:sticky;bottom:0;z-index:1}
+body.learning49{padding-bottom:var(--coach-space,225px)!important}
+.coach49{position:fixed;inset:0;z-index:5000;pointer-events:none}
+.coach49[hidden],.coach49 [hidden]{display:none!important}
+.mist49{position:absolute;inset:0;background:#02071d63;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.ring49{position:absolute;border:3px solid #ffe364;border-radius:15px;box-sizing:border-box;box-shadow:0 0 18px #ffd44266}
+.tip49{position:absolute;left:50%;transform:translateX(-50%);width:min(100%,510px);padding:12px 15px max(12px,env(safe-area-inset-bottom));box-sizing:border-box;border:1px solid #667aa9;border-radius:20px 20px 0 0;background:#121f40;color:white;pointer-events:auto;text-align:left;box-shadow:0 -8px 30px #04091b80;max-height:48dvh;overflow:auto}
+.tip49 strong,.tip49 span{display:block;font:700 16px/1.25 Arial;letter-spacing:0;text-transform:none}
+.tip49 strong{color:#ffdc72;margin-bottom:4px}
+.tip49 span{font-weight:500}
+body .tip49 button,body #turnNotice #skipHostGuide{position:static;display:block;min-height:44px;width:100%;margin:8px auto 0;padding:9px;background:#ad1c3f!important;border:1px solid #ff97ac;color:white!important;font:800 16px Arial;text-transform:none;border-radius:12px;letter-spacing:0}
+body .tip49 button.advance49{background:#ffda62!important;color:#111b31!important;border-color:#fff0a7}
+body #turnNotice #skipHostGuide[hidden]{display:none!important}
+.pixel-party .tip49,.pixel-party .tip49 button{border-radius:3px;border:3px solid #071431}
+@media(max-height:500px){.tip49{padding:5px 10px}.tip49 span,.tip49 strong{font-size:14px}.tip49 button{margin-top:3px!important}}
+`;
+
+"use strict";
+const palette49=["#70f3c7","#83caff","#d3a7ff","#ffb271","#ff9dd4","#ffdf68","#ff9097","#70eeff","#c0ec74","#b4b7ff","#ffd1b7","#91dca0"];
+const shadeNames=["Mint","Sky blue","Purple","Orange","Pink","Gold","Coral","Cyan","Lime","Periwinkle","Peach","Sage"];
+function assignColours(roster){
+ const used=new Set();
+ for(const p of roster){
+  if(!palette49.includes(p.tint)||used.has(p.tint))p.tint=palette49.find(c=>!used.has(c));
+  used.add(p.tint);
+ }
+}
+function tint49(node,p){
+ if(!node||!p)return;
+ node.style.setProperty("--seat",p.tint||palette49[Math.max(0,players.indexOf(p))%12]);
+ node.classList.add("seat49");
+}
+function setColour(roster,index,colour){
+ const player=roster[index],other=roster.find(p=>p.tint===colour);
+ if(!player||!palette49.includes(colour))return;
+ if(other)other.tint=player.tint;
+ player.tint=colour;
+}
+function editSeat(roster,index){
+ const player=roster[index];
+ const box=document.createElement("dialog");
+ box.id="seatEditor";box.setAttribute("aria-label","Choose avatar and colour");
+ box.innerHTML='<h2>Choose your look</h2><div class="faces49"></div><p>Choose a colour. Taken colours swap.</p><div class="tints49"></div><button class="done49">Done</button>';
+ document.body.appendChild(box);
+ const paint=()=>{
+  box.querySelectorAll(".faces49 button").forEach((b,i)=>b.setAttribute("aria-pressed",String(player.avatar===AVATARS[i])));
+  box.querySelectorAll(".tints49 button").forEach((b,i)=>{
+   const owner=roster.findIndex(p=>p.tint===palette49[i]);
+   b.setAttribute("aria-pressed",String(index===owner));
+   b.textContent=owner===index?"✓":owner<0?"":String(owner+1);
+  });
+ };
+ for(const [i,src] of AVATARS.entries()){
+  const b=document.createElement("button"),img=document.createElement("img");img.src=src;img.alt="Avatar "+(i+1);b.appendChild(img);
+  b.onclick=()=>{player.avatar=src;paint()};box.querySelector(".faces49").appendChild(b);
+ }
+ palette49.forEach((c,i)=>{
+  const b=document.createElement("button");b.style.background=c;b.setAttribute("aria-label",shadeNames[i]);
+  b.onclick=()=>{setColour(roster,index,c);paint()};box.querySelector(".tints49").appendChild(b);
+ });
+ box.querySelector(".done49").onclick=()=>box.close();
+ box.onclose=()=>{box.remove();renderPlayerSetup("cpRoster",roster);getElement("cpRoster").querySelectorAll(".cycle-avatar")[index]?.focus?.({preventScroll:true})};
+ paint();box.showModal();
+}
+function owner49(screen,i,role,detail,stage){
+ const root=getElement(screen),p=players[i];
+ if(!p||!root)return;
+ let panel=root.querySelector?.(".owner49");
+ if(!panel){
+  panel=document.createElement("div");panel.className="owner49";panel.setAttribute("aria-live","polite");
+  const nav=root.querySelector?.(".bo-nav");
+  if(nav?.after)nav.after(panel);else root.prepend?.(panel);
+ }
+ panel.hidden=false;tint49(panel,p);
+ panel.innerHTML='<div><img alt=""><div><strong></strong><small></small></div></div><span></span>';
+ const name=panel.querySelector?.("strong");
+ if(!name)return;
+ name.textContent=seatName(i);
+ panel.querySelector("img").src=p.avatar;
+ panel.querySelector("small").textContent=role;
+ panel.querySelector("span").textContent=detail;
+ if(stage){
+  const progress=document.createElement("div");progress.className="stages49";
+  for(const word of ["Choose","Bid","Play","Score"]){
+    const tag=document.createElement("b");tag.textContent=word;
+    if(word===stage)tag.setAttribute("aria-current","step");
+    progress.appendChild(tag);
+  }
+  panel.appendChild(progress);
+ }
+}
+function host49(label,stage="Choose",index=(roundNum-1)%players.length){
+ owner49("screenPlay",index,"is in control",label,stage);
+}
+let revealState=null;
+function cancelReveal(){
+ if(revealState)clearTimeout(revealState.timer);
+ revealState=null;
+ const screen=getElement("screenPlay");
+ screen?.classList.remove("reading49","compact49");
+ const card=getElement("activeCard");
+ if(card){card.tabIndex=-1;card.removeAttribute?.("role");card.removeAttribute?.("aria-expanded");card.removeAttribute?.("aria-label")}
+}
+function openReveal(){
+ cancelReveal();
+ revealState={pending:true,card:currentCard};
+ getElement("screenPlay").classList.add("reading49");
+ const points=difficultyPoints(currentCard.difficulty);
+ const bonus=classicSpecial?.id==="double"||classicSpecial?.id==="risk";
+ setText("terms49",roundSeconds(duration,classicSpecial)+" sec · +"+(bonus?2:1)*points+" pts"+(classicSpecial?" · "+classicSpecial.name:""));
+ const card=getElement("activeCard");
+ card.tabIndex=0;card.setAttribute("role","button");card.setAttribute("aria-expanded","true");card.setAttribute("aria-label","Show bidding");
+ host49("Read the card aloud","Bid");
+ spotlightReading();resumeReveal();
+}
+function resumeReveal(){
+ const state=revealState;
+ if(!state?.pending||state.expanded||notice?.open||pauseState||lesson?.on&&lesson.step?.reading)return;
+ clearTimeout(state.timer);
+ state.timer=setTimeout(()=>{if(revealState===state&&!pauseState&&!notice?.open&&!(lesson?.on&&lesson.step?.reading))compactCard()},3500);
+}
+function compactCard(){
+ const state=revealState;
+ if(!state||state.card!==currentCard||!state.pending)return;
+ clearTimeout(state.timer);state.pending=false;
+ const screen=getElement("screenPlay"),stack=getElement("cardStackContainer");
+ const before=stack?.offsetHeight;
+ screen.classList.remove("reading49");screen.classList.add("compact49");
+ if(before&&stack.animate&&motionOK()){
+  const after=stack.offsetHeight;
+  if(before>after)stack.animate([{transform:"translateY(0)",paddingBottom:(before-after)+"px"},{transform:"translateY(0)",paddingBottom:"5px"}],{duration:290,easing:"ease-out"});
+ }
+ const card=getElement("activeCard");
+ card.setAttribute("aria-expanded","false");card.setAttribute("aria-label","Expand category");
+ host49("Take bids aloud","Bid");
+ if(lesson?.step?.reading){lesson.step.reading=false;paintSpot(lesson.step)}
+ if(!lesson?.on)getElement("playerTurnPanel")?.scrollIntoView?.({block:"nearest",behavior:motionOK()?"smooth":"instant"});
+}
+function toggleCard49(){
+ const s=revealState;
+ if(!s||challengeActive||classicCallout||pauseState)return;
+ if(s.pending)return compactCard();
+ s.pending=true;s.expanded=true;
+ const screen=getElement("screenPlay");
+ screen.classList.remove("compact49");screen.classList.add("reading49");
+ getElement("activeCard").setAttribute("aria-expanded","true");getElement("activeCard").setAttribute("aria-label","Return to bidding");
+ spotlightReading();getElement("activeCard").scrollIntoView?.({block:"center"});
+}
+function install49(){
+ const card=getElement("activeCard");
+ const terms=document.createElement("div");terms.id="terms49";card.appendChild(terms);
+ card.addEventListener("click",toggleCard49);
+ card.addEventListener("keydown",e=>{if(["Enter"," "].includes(e.key)&&revealState){e.preventDefault();toggleCard49()}});
+ setText("skipCardBtn","↻  Change category");
+}
+const identityCSS=`
+body.pixel-party{overflow-x:clip}
+body .screen .owner49>div:first-child>div{min-width:0}
+body .screen .owner49{position:sticky;top:0;z-index:30;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);align-items:center;gap:7px;padding:9px 12px;margin:6px auto 14px;width:100%;max-width:540px;background:linear-gradient(120deg,color-mix(in srgb,var(--seat) 19%,#101b38),#101b38 80%);background-color:#101b38;color:white;border:2px solid var(--seat);border-radius:17px;box-shadow:0 4px #070f27;text-align:left;box-sizing:border-box;grid-column:1/-1}
+body .screen .owner49[hidden]{display:none}
+.owner49>div:first-child{display:flex;align-items:center;gap:9px;min-width:0}
+.owner49 img{width:38px;height:38px;object-fit:cover;border-radius:50%;border:2px solid var(--seat)}
+body .screen .owner49 strong{display:block;color:var(--seat);font:900 clamp(20px,6vw,30px)/1.05 Arial;overflow-wrap:anywhere;text-transform:none;letter-spacing:-.3px}
+body .screen .owner49 small,.owner49>span{display:block;font:700 14px/1.2 Arial;color:white;letter-spacing:0;text-transform:none;overflow-wrap:anywhere}
+.owner49>span{text-align:right}
+.stages49{display:flex;grid-column:1/-1;gap:3px}
+.stages49 b{flex:1;text-align:center;border-radius:6px;padding:4px 0;background:#060d244f;color:#b8c6e1;font:800 12px Arial;text-transform:uppercase}
+.stages49 [aria-current]{background:var(--seat);color:#10172b}
+#seatEditor{width:min(94vw,410px);margin:auto;padding:16px;background:#131f42;color:white;border:2px solid #697cab;border-radius:20px;text-align:center}
+#seatEditor::backdrop{background:#05081cd9}
+#seatEditor>div{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:12px 0}
+#seatEditor button{border-radius:12px;min-height:44px;color:#061338;font:bold 18px Arial;background:#273b69;padding:3px;border:2px solid transparent}
+#seatEditor button[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 2px #ffcc50}
+#seatEditor img{width:100%;max-width:56px}
+#seatEditor .done49{background:#ffd762;width:100%}
+@media(max-width:370px){#seatEditor>div{grid-template-columns:repeat(3,1fr)}}
+body #cpRoster .seat49,body #screenPlay .score-player.seat49,body #finalStandingsList .seat49,body #ccRanks .seat49{border-left:5px solid var(--seat)!important}
+body #cpRoster .seat49 input,body #screenPlay .seat49 .score-name,body #ccRanks .seat49,body #winnerName.seat49,body #actName.seat49,body #actRoles.seat49,body #passName.seat49,body #ccPlayer.seat49,body #bidName.seat49,body #stageName.seat49,body #noticeTitle.seat49,body #tieWho.seat49{color:var(--seat)!important}
+body #screenPlay :is(#playerTurnChoices,#specialChoices) .player-turn-btn.seat49{display:flex!important;justify-content:center;align-items:center;gap:7px;min-height:64px;padding:9px!important;overflow-wrap:anywhere;min-width:0;text-transform:none;font:900 clamp(16px,4.6vw,21px)/1.15 Arial!important;letter-spacing:0;background:#192744!important;background:linear-gradient(120deg,color-mix(in srgb,var(--seat) 24%,#14203c),#14203c)!important;color:var(--seat)!important;border:2px solid var(--seat)!important;border-radius:16px;box-shadow:0 4px color-mix(in srgb,var(--seat) 56%,#070d24)!important}
+body #screenPlay .seat49 img.pick49{width:33px;height:33px;border:2px solid var(--seat);border-radius:50%;object-fit:cover}
+body #screenPlay .seat49:active{transform:translateY(3px)}
+#terms49{display:none}
+#screenPlay:is(.reading49,.compact49) #terms49{display:block;font:800 14px/1.3 Arial;color:#ffe68b;padding:6px 2px 0}
+body #screenPlay #skipCardBtn{text-decoration:none}
+body #screenPlay .card-controls{justify-content:center}
+body #screenPlay #classicCardPicker:not(:empty){margin-top:clamp(12px,7svh,65px)}
+body .screen .owner49>div:first-child>div{min-width:0}
+body #screenChallengeCards #handover.seat49{border-color:var(--seat)}
+body .pixel-podium strong.seat49,body #resultName.seat49,body #finalStandingsList .seat49,body #ccRanks .seat49 strong{color:var(--seat)!important}
+body #screenPlay #cardHint{display:none!important}
+body #screenPlay #skipCardBtn{width:fit-content!important;min-height:44px;margin:6px auto!important;padding:9px 19px!important;border:1px solid #85accd!important;border-radius:24px;background:#1b3051!important;color:#d2f5ff!important;font:800 15px Arial!important;text-transform:none!important;letter-spacing:0;box-shadow:0 3px #090f28}
+body #screenPlay.reading49 #playerTurnPanel{display:none!important}
+body #screenPlay:is(.reading49,.compact49) #activeCard{cursor:pointer;transition:min-height .32s ease,padding .32s ease}
+body #screenPlay:is(.reading49,.compact49) #activeCard::after{content:"Tap for bidding  ↓";display:block;color:#ffdd78;text-align:center;font:700 14px Arial;margin:7px auto}
+body #screenPlay.compact49 #activeCard::after{content:"↗  View full card";font-size:12px}
+body #screenPlay.compact49 :is(#cardStackContainer,#activeCard,.card-area,.card-content){min-height:0!important;height:auto!important;aspect-ratio:auto!important;padding-block:5px!important;margin-block:0!important}
+body #screenPlay.compact49 #activeCard{display:block!important;border-radius:17px}
+body #screenPlay.compact49 #categoryDisplay{font-size:clamp(20px,5.4vw,26px)!important;margin:3px auto!important;line-height:1.12!important}
+body #screenPlay.compact49 :is(.card-shadow,.card-topline,.card-bottomline,#cardInstruction){display:none!important}
+body #screenPlay.compact49 #categoryBadge{margin:0 auto 4px!important;font-size:13px!important}
+body #screenPlay #bidSummary49{background:#0d1837;color:#ffde79;font:700 17px/1.3 Arial;border-radius:12px;padding:11px;text-transform:none;overflow-wrap:anywhere;white-space:pre-line}
+#bidSummary49:empty{display:none}
+body #turnNotice[data-kind=pass]{border:2px solid var(--seat,#ffda60)}
+@keyframes pass49{from{transform:translateY(12px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:no-preference){body:not(.party-still) :is(#turnNotice[open],.owner49,#screenPlay.compact49 #playerTurnPanel){animation:pass49 .28s ease-out}}
+body.party-still #activeCard{transition:none!important}
+@media(prefers-reduced-motion:reduce){body #activeCard{transition:none!important}}
+body.pixel-party .screen .owner49,body.pixel-party #screenPlay #playerTurnChoices button.seat49,body.pixel-party #screenPlay #skipCardBtn,body.pixel-party #seatEditor{border-radius:3px!important;box-shadow:0 5px #060c26!important}
+body.pixel-party .screen .owner49 strong{font-family:var(--pp-font);font-weight:400}
+`;
 
 const briefCSS=`
 #boxAdult{width:22px;height:22px}
@@ -3553,7 +3798,7 @@ function installSetup(){
   }
   screen.classList.add("screen","mode-setup");
   screen.innerHTML=setupMarkup();
-  bindClick("classicGuide",()=>openBook(setupRun.mode,setupDraft.page>=3?"custom":"guide"));
+  bindClick("classicGuide",()=>setupDraft.page>=3?beginTour():openBook(setupRun.mode));
   installSetupButtons();
   installImprov();
 }
@@ -3641,7 +3886,7 @@ function connectVault(){
   });
 }
 function vaultMarkup(){
-  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.8.0. Activate five times for themes">BET ON IT! · v4.8.0</button>
+  return `<button id="vaultKey" type="button" aria-controls="themeVault" aria-expanded="false" aria-label="Bet On It version 4.9.0. Activate five times for themes">BET ON IT! · v4.9.0</button>
     <section id="themeVault" hidden aria-labelledby="vaultHeading">
       <h3 id="vaultHeading">Theme Vault</h3>
       <div class="vault-grid"><button type="button" data-skin="original"><i aria-hidden="true">★</i>Original</button>
@@ -3731,7 +3976,7 @@ function pixelPodium(anchor,leaders,ordered){
     pet.className="pet-"+index;
     const place=document.createElement("b"),player=document.createElement("strong"),score=document.createElement("span");
     place.textContent=String(rank);
-    player.textContent=playerLabel(p);
+    player.textContent=playerLabel(p);tint49(player,p);
     score.textContent=p.score+" PTS";
     column.append(pet,place,player,score);
     root.appendChild(column);
@@ -3906,7 +4151,9 @@ function bindClick(id, handler) {
 }
 
 function showScreen(screenId) {
-  
+  if(screenId!=="screenPlay")cancelReveal();
+  if(screenId===setupScreen&&setupDraft?.page<3)tour=null;
+  clearStep();
   document.querySelectorAll(".screen").forEach(screen => {
     screen.classList.remove("active");
   });
@@ -4086,9 +4333,10 @@ function renderPlayerSetup(id="playerSetupList",roster=players) {
 
   list.innerHTML = "";
 
+  assignColours(roster);
   roster.forEach((player, index) => {
     const row = document.createElement("div");
-    row.className = "player-setup-item";
+    row.className = "player-setup-item";tint49(row,player);
      player.avatar = player.avatar || AVATARS[index % AVATARS.length];
 
 const avatar = document.createElement("img");
@@ -4098,9 +4346,10 @@ avatar.alt = "";
 const cycle=document.createElement("button");
 cycle.type="button";
 cycle.className="cycle-avatar";
-cycle.setAttribute("aria-label","Change avatar for player "+(index+1));
+cycle.setAttribute("aria-label", "Change avatar and colour for player "+(index+1));
 cycle.appendChild(avatar);
 cycle.addEventListener("click",()=>{
+  if(id==="cpRoster")return editSeat(roster,index);
   player.avatar=AVATARS[(AVATARS.indexOf(player.avatar)+1)%AVATARS.length];
   avatar.src=player.avatar;
   playSound("select");
@@ -4199,12 +4448,14 @@ function specialSetup(panel) {
   function pick(prompt, exclude, done) {
     panel.innerHTML = specialBanner(s)+'<h2 id="specialQuestion"></h2><div class="player-turn-choices" id="specialChoices"></div>';
     setText("specialQuestion",prompt);
+    teach("special","playerTurnPanel",prompt,exclude<0?"Ask for bids, then tap the highest bidder.":"Tap one name.");
     players.forEach((p,i)=>{
       if (i===exclude) return;
       const b=document.createElement("button");
       b.type="button";
       b.className="primary-btn player-turn-btn";
-      b.textContent=seatName(i);
+      b.textContent=seatName(i);tint49(b,p);
+      if(b.prepend){const face=document.createElement("img");face.className="pick49";face.alt="";face.src=p.avatar;b.prepend(face)}
       b.addEventListener("click",()=>done(i));
       getElement("specialChoices").appendChild(b);
     });
@@ -4215,6 +4466,7 @@ function specialSetup(panel) {
       <input id="specialValue" autocomplete="off" ${word?'type="text" maxlength="30"':'type="number" inputmode="numeric" min="1" step="1"'}>
       <button type="button" class="primary-btn" id="specialSubmit">LOCK IN</button>`;
     setText("specialQuestion",prompt);
+    teach("special","playerTurnPanel",prompt,word?"Type the word they must avoid, then tap Lock In.":"Enter one number, then tap Lock In.");
     const input=getElement("specialValue");
     const button=getElement("specialSubmit");
     button.addEventListener("click",()=>{
@@ -4347,7 +4599,8 @@ function beginGame() {
   });
 
   wildClassic=false;wildPool=[];
-  
+  resetTutorial("classic");
+
   resetMatch();
   roundNum = 1;
   handedRound=0;
@@ -4355,7 +4608,7 @@ function beginGame() {
   currentCard = null;
   cardRevealed = false;
 
-  resetRoundState();
+  cancelReveal();resetRoundState();
 buildDeck();
 
 hideElement("classicCardPicker");
@@ -4433,7 +4686,7 @@ function dealCard() {
     return;
   }
 
-  resetRoundState();
+  cancelReveal();resetRoundState();
   currentCard = null;
   cardRevealed = false;
 
@@ -4488,15 +4741,18 @@ function dealCard() {
   picker.classList.toggle("hot-seat",!!hot);
   if(hot){
     handedRound=roundNum;
-    
+    startLesson(roundNum,(roundNum-1)%players.length);
+    host49("Pick a topic to judge","Choose",event.judge);
     const name=seatName(event.judge);
     getElement("cardHint").dataset.host=name+" · Hot Seat";
     setText("cardHint","♛ "+name+" · Choose a topic to judge");
     announce("Hot Seat · Pass the phone to",name,"Choose one of three topics. Everyone else bids. You decide what counts.");
     notice.dataset.kind="personal";
     cueSound("personal");
+    teach("pick","classicCardPicker","Choose a topic","You are the judge. Pass the phone back after choosing.");
   }else{
   passClassic();
+  teach("pick","classicCardPicker","Tap one difficulty",players.length===1?"Choose a level, then set your own target.":automaticClassic()?"A harder card earns more points.":"The card you pick sets the topic for this round.");
 
   }
   (hot?choices.slice(0,3):choices).forEach(original => {
@@ -4570,7 +4826,7 @@ function revealClassic(picker,card,event,hot){
 
   hideElement("biddingPanel");
   startPlayerSelection();
-  
+  openReveal();
   if(event&&!hot)showJudge(card);else showSpecial(classicSpecial);
   updateClassicDiscardButton();
   if(event)cueSound("personal");else feedback(classicSpecial?"special":"reveal","categoryDisplay");
@@ -4636,6 +4892,7 @@ function startPlayerSelection() {
   `;
 
   if(players.length===1) return prepareCallout(0);
+  teach("choose","playerTurnPanel","Who bid highest?", "Tap the name of the person who offered the most.");
   const choices = getElement("playerTurnChoices");
 
   if(currentCard?.personal){
@@ -4648,6 +4905,8 @@ function startPlayerSelection() {
     button.type = "button";
     button.className = "primary-btn player-turn-btn";
     button.textContent = seatName(index);
+    tint49(button,player);
+    if(button.prepend){const photo=document.createElement("img");photo.alt="";photo.src=player.avatar;photo.className="pick49";button.prepend(photo)}
 
     button.addEventListener("click", () => {
       if (selectedPlayerIndex !== -1 || challengeActive) return;
@@ -4683,7 +4942,9 @@ function startChallenge(playerIndex) {
   }
 
   setText("challengePlayerName",seatName(playerIndex));
+  cancelReveal();
   const counter=countingSeat(playerIndex);
+  owner49("screenPlay",playerIndex,"is playing",currentCard?.judge===-1?"Everyone judges":seatName(counter)+" counts","Play");
   const guide=getElement("challengePanel").querySelector?.(".challenge-heading .eyebrow");
   if(guide)guide.textContent=players.length===1?"Your turn":(currentCard?.judge===-1?"Everyone judges · ":"")+(currentCard?.judge>=0?"Judge and counter · ":"Counting · ")+seatName(counter);
   
@@ -4736,6 +4997,7 @@ function showRoundScoreEntry() {
     return;
   }
 
+  owner49("screenPlay",selectedPlayerIndex,"played this turn","Check the count","Score");
   challengeActive = false;
    getElement("screenPlay")
   ?.querySelector(".game-content")
@@ -4797,6 +5059,7 @@ function showRoundScoreEntry() {
   panel.style.display = "";
 
   setText("scoreNote",[promisedAnswers?"Target · "+promisedAnswers:"",specialNote].filter(Boolean).join(" · "));
+  teach("score","roundScorePanel",specialTarget?"Enter the number of valid answers":"Enter the points earned","Type the score, then tap Save Score.");
   const scoreInput = getElement("roundScoreInput");
 
 panel.querySelectorAll(".quick-score-btn").forEach(button => {
@@ -4846,7 +5109,7 @@ panel.innerHTML = `
   </button>
 `;
 
-    
+    teachNext();
     offerRating("manualRating",currentCard);
     setText("earnedPoints",playerLabel(player)+" · "+(score>0?"+":"")+score+" points this round");
     getElement("continueNextRoundBtn").addEventListener("click", () => {
@@ -4886,6 +5149,7 @@ function startTimer() {
     timeLeft <= 0
   ) return;
 
+  teach("live","challengePanel",liveRound?"Count each answer":"Keep count aloud",liveRound?"Tap the counter once per valid answer.":"Count different answers. Enter the score when time runs out.");
   timerRunning = true;
   timerDeadline = Date.now() + timeLeft * 1000;
     refreshMusic();
@@ -4953,6 +5217,7 @@ function pauseTimer() {
   updateTimerDisplay();
   if(timeLeft<=0)return showRoundScoreEntry();
   paintJudge();
+  teach("live","challengePanel","Timer paused","Tap Resume when everyone is ready.");
   setText("timerMessage", "TIMER PAUSED");
 
   setButtonDisabled("startTimerBtn", timeLeft <= 0);
@@ -4981,7 +5246,7 @@ function nextRound() {
   currentCard = null;
   cardRevealed = false;
 
-  resetRoundState();
+  cancelReveal();resetRoundState();
   setText("roundDisplay",roundTitle());
   if(!tryClassicWild())dealCard();
 }
@@ -5045,7 +5310,7 @@ if (player.originalIndex === selectedPlayerIndex) {
     score.className = "score-value";
     score.textContent = player.score;
 
-    item.append(rank, name, score);
+    tint49(item,players[player.originalIndex]);item.append(rank, name, score);
     grid.appendChild(item);
   });
 }
@@ -5058,6 +5323,7 @@ function toggleScoreboard() {
   panel.style.display = isOpen ? "none" : "block";
 
   if (!isOpen) renderScoreboard();
+  lesson?.step?.align?.();
 }
 
 function closeScoreboard() {
@@ -5083,7 +5349,7 @@ function backToHome() {
   challengeActive = false;
   activePlayMode = "classic";
 
-  resetRoundState();
+  cancelReveal();resetRoundState();
 
   hideElement("biddingPanel");
   hideElement("challengePanel");
@@ -5224,7 +5490,7 @@ function startSwipeMode(){
   previousSwipe=swipeCurrentCard=null;
   swipeDeck=[];
   try {hintSeen ||= localStorage.getItem(hintKey)==="1";} catch {}
-  
+  resetTutorial("swipe");
   showScreen("screenSwipe");
   swipeDealNextCard();
 }
@@ -5250,7 +5516,7 @@ function swipeDealNextCard(undo=false) {
 
     swipeCurrentCard=swipeDeck.pop();
   }
-  
+  startLesson(swipeCurrentCard,"quick");
   setButtonDisabled("undoCard",!previousSwipe);
   window.scrollTo(0,0);
   getElement("swipeHint").hidden=hintSeen;
@@ -5277,7 +5543,7 @@ function swipeDealNextCard(undo=false) {
   resetSwipeTimer();
   if(swipeCurrentCard.personal)cueSound("personal");else feedback("reveal","swipeCardContent");
 
-  
+  teachQuick();
   card?.focus({ preventScroll: true });
 
 }
@@ -5293,7 +5559,7 @@ function endSwipeTurn() {
 
   setButtonDisabled("swipeEndTurnBtn", true);
   setText("swipeTimerMessage", "Swipe for the next card");
-  
+  teachQuick();
 
   playSound("select");
 }
@@ -5386,7 +5652,7 @@ function selectSwipeDuration(seconds) {
   });
 
   resetSwipeTimer();
-  
+  teachQuick();
   playSound("select");
 }
 
@@ -5417,7 +5683,7 @@ function startSwipeTimer() {
   setButtonDisabled("swipeStartTimerBtn",true);
   swipeTimerRunning = true;
   setButtonDisabled("editTimes",true);
-  
+  teachQuick();
   document.querySelectorAll("#screenSwipe .swipe-duration-btn").forEach(b=>b.disabled=true);
   setButtonDisabled("swipeEndTurnBtn", false);
   swipeTimerDeadline = Date.now() + swipeTimeLeft * 1000;
@@ -5461,7 +5727,7 @@ function startSwipeTimer() {
   updateSwipeTimerDisplay();
 
   setText("swipeTimerMessage", "Time’s up!");
-  
+  teachQuick();
 
   setButtonDisabled("swipeEndTurnBtn", true);
 
@@ -5686,7 +5952,7 @@ function createChallengeCardsScreen() {
     syncChallengeControls();
     getElement("ccCheck").hidden=true;
     setText("ccTask",challengeCurrentCard.task);
-    
+    teachChallenge(true);
   });
   bindResultSwipe();
   bindClick("ccYes",()=>judgeChallengeCard(true));
@@ -5754,7 +6020,7 @@ function startChallengeModeTimer() {
     if (!challengeModeTimeLeft) {
       stopChallengeModeTimer();
       paintChallengeClock("TIME'S UP!");
-      
+      teachChallenge(true);
       syncChallengeControls();
       playSound("timeUp");
     } else if (before!==Math.ceil(challengeModeTimeLeft) && challengeModeTimeLeft<=10) finalTick(Math.ceil(challengeModeTimeLeft),"ccTime");
@@ -5778,7 +6044,7 @@ function finishChallengeCardsMode() {
     clearTimeout(challengeAdvance);
     return finishGame();
   }
-  
+  clearStep();
   challengeFinished=true;
   setText("ccRound","Results");
   clearTimeout(challengeAdvance);
@@ -5788,6 +6054,7 @@ function finishChallengeCardsMode() {
   getElement("ccGame").hidden=true;
   syncWake();
   getElement("ccResults").hidden=false;
+  const banner=getElement("screenChallengeCards").querySelector?.(".owner49");if(banner)banner.hidden=true;
   const sorted=[...players].sort((a,b)=>b.score-a.score);
   const leaders=sorted.filter(p=>p.score===sorted[0].score);
   const solo=players.length===1;
@@ -5810,7 +6077,7 @@ function finishChallengeCardsMode() {
     points.textContent=player.score+" PTS";
     const rank=document.createElement("span");
     rank.textContent="#"+(1+sorted.findIndex(p=>p.score===player.score));
-    row.append(rank,avatar,name,points);
+    tint49(row,player);row.append(rank,avatar,name,points);
     list.appendChild(row);
   });
   renderRecap("challengeHighlights",true);
@@ -5948,7 +6215,7 @@ function initialiseGame() {
 
   installPartyHome();
   installEffects();
-  if(!inSample)installMusic();
+  installMusic();
   installCallout();
   installScoring();
   installMatch();
@@ -5968,7 +6235,7 @@ function initialiseGame() {
 
   bindModeSelection();
   installPolish();
-  installGuide();
+  installGuide();install49();
   for(const id of ["playersBackBtn","optionsBackBtn","confirmBackBtn"]){
     setText(id,"← BACK");
   }

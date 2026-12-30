@@ -1,18 +1,20 @@
-# Bet On It! · v4.8.0
+# Bet On It! · v4.9.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
 A pass-the-phone party game for a group or a solo challenge. Choose Original or Pixel Party and play with optional tutorials, music and effects.
 
-## First game
+## Learning the game
 
-Choose any game to see its illustrated guide. Swipe or tap Next and Back. Skip tutorial and the last page both remember that mode on this device. Closing the guide early leaves it available automatically next time. If storage is blocked, this lasts for the current tab.
+Every mode opens its illustrated tutorial each time you select it from Home. Swipe or use Back and Next. Enlarge a picture for a closer look. The full-width Skip Tutorial button goes straight to setup or to the Quickfire deck. Quickfire’s optional 18+ checkbox is off by default.
 
-In Classic you can practise tapping Sam, entering the example bid and counting pizza toppings. The game renders example screens in an isolated document using the selected theme and captures the relevant controls. The rendered view remains available when image capture is unsupported. Practice has no effect on real scores.
+The two sets of guide illustrations are built into app.js. They show example controls with the highlights drawn inside each image. Practice bids and counts use fictional players and never affect a real match.
 
-## Help during play
+Each host gets guided play on their first turn in a new game. Skip Guided Playthrough applies to that player. Use Guide this turn from the pause menu to bring it back. Quickfire guides the first card. Choose Customise Game in Classic or Beat the Bet for a separate guided setup. Skip Setup Tutorial leaves all choices intact.
 
-Open How to play from the menu to replay a guide. Use Quick rules from the pause menu during a game. In Improv, tap See an example before Ready. Classic and Beat the Bet offer separate illustrated setup guides the first time you choose Customise game. Quickfire offers an optional adults-only checkbox on its Play screen.
+## Passing the phone
+
+Tap an avatar on the names page to change it or choose a player colour. Choosing a colour already in use swaps the two colours. The banner identifies who is in control and who counts. Classic hands over to the next host each round. A revealed topic stays open while guided reading is active. Otherwise it folds into the bidding view after 3.5 seconds. Tap it to change views without losing the bid.
 
 ## Choose a game
 
