@@ -1,4 +1,4 @@
-# Bet On It! · v4.9.0
+# Bet On It! · v4.9.1
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
@@ -14,7 +14,7 @@ Each host gets guided play on their first turn in a new game. Skip Guided Playth
 
 ## Passing the phone
 
-Tap an avatar on the names page to change it or choose a player colour. Choosing a colour already in use swaps the two colours. The banner identifies who is in control and who counts. Classic hands over to the next host each round. A revealed topic stays open while guided reading is active. Otherwise it folds into the bidding view after 3.5 seconds. Tap it to change views without losing the bid.
+Tap an avatar on the names page to change it or choose a player colour. Choosing a colour already in use swaps the two colours. The banner identifies who is in control and who counts. Classic hands over to the next host each round. A revealed topic stays open while guided reading is active. Otherwise it folds into the bidding view after 3.5 seconds. Use the centred button below the card to change views without losing the bid.
 
 ## Choose a game
 
@@ -38,7 +38,9 @@ Standard Classic ends when someone reaches 20 or the last scheduled round finish
 
 These are normal bids. Follow the card for special scoring. The bonus is worth one point even when the base reward doubles.
 
-Beat the Bet suggests five turns each for one to four players and three for larger groups. Change this below the names. On regular multiplayer turns, the next player counts aloud. Follow the on-screen roles for personal cards and Tag Team. Accept scores +2 or −1. Double Down scores +4 or −2.
+Beat the Bet suggests five turns each for one to four players and three for larger groups. Change this below the names. The player answers aloud. The judge holds the phone, taps the player’s choice, counts valid answers and marks the result. Only the player scores. Accept earns 2 points on success or loses 1 on a miss. Double Down earns 4 points or loses 2. Follow the named roles for personal cards and Tag Team.
+
+Special cards change a rule for one turn. Optional Wild cards replace bidding or a target with a task. In Classic, use the button under the topic to switch between bidding and the full card.
 
 ## Install and play offline
 
