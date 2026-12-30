@@ -14,11 +14,39 @@
   <link rel="icon" href="bet-192.png">
   <link rel="apple-touch-icon" href="bet-180.png">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="play-chooser.css?v=1">
 </head>
 
 <body>
 
-<div class="app-shell">
+<section id="boiPlayChooser" class="boi-chooser" data-edition="single" aria-labelledby="boiChooseTitle" role="main" hidden>
+  <div class="boi-choice-wrap">
+    <img class="boi-choice-logo" src="assets/logo.png" alt="Bet On It!">
+    <h1 id="boiChooseTitle" tabindex="-1">How are we playing?</h1>
+    <div class="boi-choice-options">
+      <a class="boi-choice boi-single" data-play="single" tabindex="0" href="?play=single">
+        <span class="boi-devices" aria-hidden="true"><i></i></span>
+        <span class="boi-choice-copy">
+          <strong>Use one phone</strong>
+          <span>Play together in person. Pass the phone around.</span>
+          <small>No room code needed</small>
+        </span>
+        <span class="boi-choice-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="boi-choice boi-multi" data-play="multiplayer" tabindex="0" href="https://bet-on-it-multiplayer.onrender.com/?play=multiplayer">
+        <span class="boi-devices" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="boi-choice-copy">
+          <strong>Multiplayer</strong>
+          <span>Create or join a room. Everyone uses their own phone.</span>
+          <small>Internet connection required</small>
+        </span>
+        <span class="boi-choice-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="app-shell" id="boiApp">
   <section class="screen" id="kids"></section>
   <section class="screen" id="tv"><div id="tvStage"></div><button id="tvClose">Exit TV</button></section>
   <button id="roomLink" hidden>Disconnect</button>
@@ -162,6 +190,8 @@
 
 </div>
 
+<!-- The chooser reads invitations before the existing game loader can consume them. -->
+<script src="play-chooser.js?v=1"></script>
 <!-- Keep sound.js before app.js so audio functions are available to the game. -->
 <script src="sound.js"></script>
 <script src="studio-schema.js"></script>
