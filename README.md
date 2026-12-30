@@ -1,4 +1,4 @@
-# Bet On It! · v4.9.1
+# Bet On It! · v5.0.0
 
 [Play Bet On It!](https://princesszeldor.github.io/Bet-On-It/)
 
@@ -38,7 +38,7 @@ Standard Classic ends when someone reaches 20 or the last scheduled round finish
 
 These are normal bids. Follow the card for special scoring. The bonus is worth one point even when the base reward doubles.
 
-Beat the Bet suggests five turns each for one to four players and three for larger groups. Change this below the names. The player answers aloud. The judge holds the phone, taps the player’s choice, counts valid answers and marks the result. Only the player scores. Accept earns 2 points on success or loses 1 on a miss. Double Down earns 4 points or loses 2. Follow the named roles for personal cards and Tag Team.
+Beat the Bet suggests five turns each for one to four players and three for larger groups. Change this below the names. The player answers aloud. The judge takes the phone, taps I’m ready and selects the player’s spoken choice. When the countdown ends, read the topic aloud. Tap the card to count different answers or count aloud. Undo corrects a tap. Tap Yes or No to decide the result or swipe right for Yes and left for No. Scores pauses the clock. The result shows the next handover. Only the player scores. Accept earns 2 points on success or loses 1 on a miss. Double Down earns 4 points or loses 2. Follow the named roles for personal cards and Tag Team.
 
 Special cards change a rule for one turn. Optional Wild cards replace bidding or a target with a task. In Classic, use the button under the topic to switch between bidding and the full card.
 
