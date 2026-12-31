@@ -1,7 +1,7 @@
 {
   "name":"Bet On It!",
   "short_name":"Bet On It!",
-  "description":"Play Classic, Beat the Bet, Quickfire or Improv with one phone.",
+  "description":"Play Classic, Beat the Bet, Quickfire, Improv or Just for Kids with one phone.",
   "id":"./",
   "start_url":"./",
   "scope":"./",

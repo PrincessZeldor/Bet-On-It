@@ -268,7 +268,7 @@
       if (!this.ctx) return;
 
       this.sfxGain.gain.setTargetAtTime(
-        this.sfxEnabled ? (globalThis.BOI_CONFIG?.settings.audio.effectVolume??65)/100 : 0,
+        this.sfxEnabled ? (this.effectVolume??globalThis.BOI_CONFIG?.settings.audio.effectVolume??65)/100 : 0,
         this.ctx.currentTime,
         0.03
       );
