@@ -7,7 +7,7 @@
 }
 #boiPlayChooser *,#boiPlayChooser *::before,#boiPlayChooser *::after,.boi-home-switch *{box-sizing:border-box}
 #boiPlayChooser .boi-choice-wrap{width:min(100%,680px);min-width:0}
-#boiPlayChooser .boi-choice-logo{display:block;width:min(78%,330px);height:auto;margin:0 auto clamp(32px,6svh,55px);object-fit:contain}
+#boiPlayChooser .boi-choice-logo{display:block;width:clamp(90px,20svh,180px);height:auto;border-radius:18%;margin:0 auto clamp(12px,3svh,24px);object-fit:contain}
 #boiPlayChooser h1{color:#fff;font:950 clamp(29px,7vw,48px)/1.1 system-ui,Arial,sans-serif;letter-spacing:-.045em;margin:0 0 clamp(20px,4svh,30px);text-transform:none;text-wrap:balance}
 #boiPlayChooser .boi-choice-options{display:grid;gap:16px}
 #boiPlayChooser .boi-choice{
@@ -77,3 +77,5 @@ body.pixel-party .boi-home-switch .boi-switch-link{border:2px solid #0b183c;back
   min-height:100svh;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
   padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));
 }
+
+#screenWelcome .launch img{width:min(50vw,180px);height:auto;border-radius:18%}
