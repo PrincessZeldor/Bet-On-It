@@ -4,7 +4,7 @@ const pixelCSS="/* sprite(sheet,x,y,width,height) is compiled to responsive back
 const pictures={"scores":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CLASSIC   /   FIRST TO 20</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">20</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">17</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">12</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">10</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CLASSIC   /   FIRST TO 20</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">20</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">17</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">12</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">10</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"names":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">WHO’S PLAYING?</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"41\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">WHO’S PLAYING?</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"41\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"level":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE A DIFFICULTY</text><rect x=\"14\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"52\" y=\"70\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"13\">+2 PTS</text><text x=\"52\" y=\"112\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"52\" y=\"138\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">Easy</text><rect x=\"99\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"137\" y=\"70\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"13\">+3 PTS</text><text x=\"137\" y=\"112\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"137\" y=\"138\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">Medium</text><rect x=\"184\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#ff9eae\" stroke-width=\"2\"/><text x=\"222\" y=\"70\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"13\">+4 PTS</text><text x=\"222\" y=\"112\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"222\" y=\"138\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"14\">Hard</text><rect x=\"269\" y=\"47\" width=\"76\" height=\"105\" rx=\"11\" fill=\"#1b3156\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"307\" y=\"70\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"13\">+5 PTS</text><text x=\"307\" y=\"112\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"307\" y=\"138\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"14\">Extreme</text><rect x=\"9\" y=\"42\" width=\"86\" height=\"115\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE A DIFFICULTY</text><rect x=\"14\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"52\" y=\"70\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"13\">+2 PTS</text><text x=\"52\" y=\"112\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"52\" y=\"138\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">Easy</text><rect x=\"99\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"137\" y=\"70\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"13\">+3 PTS</text><text x=\"137\" y=\"112\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"137\" y=\"138\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">Medium</text><rect x=\"184\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#ff9eae\" stroke-width=\"2\"/><text x=\"222\" y=\"70\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"13\">+4 PTS</text><text x=\"222\" y=\"112\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"222\" y=\"138\" fill=\"#ff9eae\" text-anchor=\"middle\" font-size=\"14\">Hard</text><rect x=\"269\" y=\"47\" width=\"76\" height=\"105\" rx=\"2\" fill=\"#1b3156\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"307\" y=\"70\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"13\">+5 PTS</text><text x=\"307\" y=\"112\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"32\">★</text><text x=\"307\" y=\"138\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"14\">Extreme</text><rect x=\"9\" y=\"42\" width=\"86\" height=\"115\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"topic":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><rect x=\"22\" y=\"16\" width=\"316\" height=\"83\" rx=\"16\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"42\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"79\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><rect x=\"53\" y=\"116\" width=\"254\" height=\"40\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"113\" width=\"254\" height=\"40\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"138.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Tap for bidding</text><rect x=\"48\" y=\"108\" width=\"264\" height=\"50\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><rect x=\"22\" y=\"16\" width=\"316\" height=\"83\" rx=\"2\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"42\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"79\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><rect x=\"53\" y=\"116\" width=\"254\" height=\"40\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"113\" width=\"254\" height=\"40\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"138.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Tap for bidding</text><rect x=\"48\" y=\"108\" width=\"264\" height=\"50\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"bid":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TAP THE HIGHEST BIDDER</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"11\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"101\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TAP THE HIGHEST BIDDER</text><rect x=\"19\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#76f4cc\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"69\" r=\"14\" fill=\"#76f4cc\"/><text x=\"45\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">1</text><text x=\"112\" y=\"75\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"18\">Alex</text><rect x=\"185\" y=\"46\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#87c8ff\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"69\" r=\"14\" fill=\"#87c8ff\"/><text x=\"211\" y=\"75\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">2</text><text x=\"278\" y=\"75\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"18\">Jamie</text><rect x=\"19\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#e0aaff\" stroke-width=\"2\"/><circle cx=\"45\" cy=\"129\" r=\"14\" fill=\"#e0aaff\"/><text x=\"45\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">3</text><text x=\"112\" y=\"135\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"18\">Sam</text><rect x=\"185\" y=\"106\" width=\"155\" height=\"46\" rx=\"2\" fill=\"#202f55\" stroke=\"#ffb379\" stroke-width=\"2\"/><circle cx=\"211\" cy=\"129\" r=\"14\" fill=\"#ffb379\"/><text x=\"211\" y=\"135\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">4</text><text x=\"278\" y=\"135\" fill=\"#ffb379\" text-anchor=\"middle\" font-size=\"18\">Charlie</text><rect x=\"14\" y=\"101\" width=\"165\" height=\"56\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"field":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">0</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"109\" y=\"39\" width=\"142\" height=\"55\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">0</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"109\" y=\"39\" width=\"142\" height=\"55\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"lock":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"45\" y=\"103\" width=\"270\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   WINNING BID</text><rect x=\"50\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"75.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">−</text><rect x=\"259\" y=\"47\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"259\" y=\"44\" width=\"51\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"284.5\" y=\"72.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">+</text><rect x=\"114\" y=\"47\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"114\" y=\"44\" width=\"132\" height=\"45\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"74.32\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10</text><rect x=\"50\" y=\"111\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"50\" y=\"108\" width=\"260\" height=\"44\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">BET ON IT!</text><rect x=\"45\" y=\"103\" width=\"270\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">0 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">0 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count1":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">1 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">1 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count2":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">2 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">2 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"count3":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">3 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM PLAYS    /    ALEX COUNTS</text><rect x=\"53\" y=\"51\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"53\" y=\"48\" width=\"254\" height=\"69\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"88.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\"></text><text x=\"180\" y=\"82\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"29\">3 / 10</text><text x=\"180\" y=\"105\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"15\">Tap once per valid answer</text><text x=\"180\" y=\"153\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">↶  Undo</text><rect x=\"48\" y=\"43\" width=\"264\" height=\"79\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"won":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   TARGET HIT</text><text x=\"180\" y=\"64\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10 answers</text><text x=\"180\" y=\"100\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"27\">+2 points</text><rect x=\"59\" y=\"121\" width=\"242\" height=\"38\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"59\" y=\"118\" width=\"242\" height=\"38\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">NEXT ROUND →</text><rect x=\"85\" y=\"66\" width=\"190\" height=\"45\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SAM   /   TARGET HIT</text><text x=\"180\" y=\"64\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">10 answers</text><text x=\"180\" y=\"100\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"27\">+2 points</text><rect x=\"59\" y=\"121\" width=\"242\" height=\"38\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"59\" y=\"118\" width=\"242\" height=\"38\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">NEXT ROUND →</text><rect x=\"85\" y=\"66\" width=\"190\" height=\"45\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"half":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SPECIAL CARD · THIS TURN ONLY</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"25\">Half Time</text><rect x=\"49\" y=\"88\" width=\"262\" height=\"42\" rx=\"11\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"116\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"17\">30 seconds → 15 seconds</text><text x=\"180\" y=\"155\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"15\">Bid as usual</text><rect x=\"44\" y=\"83\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SPECIAL CARD · THIS TURN ONLY</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"25\">Half Time</text><rect x=\"49\" y=\"88\" width=\"262\" height=\"42\" rx=\"2\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"116\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"17\">30 seconds → 15 seconds</text><text x=\"180\" y=\"155\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"15\">Bid as usual</text><rect x=\"44\" y=\"83\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"lightning":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SPECIAL CARD · THIS TURN ONLY</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"25\">Lightning</text><rect x=\"49\" y=\"88\" width=\"262\" height=\"42\" rx=\"11\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"116\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"17\">30 seconds → 15 seconds</text><text x=\"180\" y=\"155\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"15\">Lower target</text><rect x=\"44\" y=\"83\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SPECIAL CARD · THIS TURN ONLY</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"25\">Lightning</text><rect x=\"49\" y=\"88\" width=\"262\" height=\"42\" rx=\"2\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"116\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"17\">30 seconds → 15 seconds</text><text x=\"180\" y=\"155\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"15\">Lower target</text><rect x=\"44\" y=\"83\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"wild":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">WILD CARD · MEMORY</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">Market Bag</text><rect x=\"19\" y=\"88\" width=\"322\" height=\"42\" rx=\"11\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"115\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"19\">Pear, bread, milk, beans</text><text x=\"180\" y=\"155\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Memorise in 6 seconds</text><rect x=\"14\" y=\"83\" width=\"332\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">WILD CARD · MEMORY</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"23\">Market Bag</text><rect x=\"19\" y=\"88\" width=\"322\" height=\"42\" rx=\"2\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"115\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"19\">Pear, bread, milk, beans</text><text x=\"180\" y=\"155\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Memorise in 6 seconds</text><rect x=\"14\" y=\"83\" width=\"332\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"target":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">JAMIE’S TURN</text><text x=\"180\" y=\"50\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"15\">Judge · Sam</text><text x=\"180\" y=\"81\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Can Jamie name</text><text x=\"180\" y=\"126\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"39\">6</text><text x=\"180\" y=\"156\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">in 30 seconds?</text><rect x=\"140\" y=\"86\" width=\"80\" height=\"50\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">JAMIE’S TURN</text><text x=\"180\" y=\"50\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"15\">Judge · Sam</text><text x=\"180\" y=\"81\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Can Jamie name</text><text x=\"180\" y=\"126\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"39\">6</text><text x=\"180\" y=\"156\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">in 30 seconds?</text><rect x=\"140\" y=\"86\" width=\"80\" height=\"50\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"pass":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">PASS THE PHONE TO</text><text x=\"180\" y=\"68\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"30\">Sam</text><text x=\"180\" y=\"99\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Jamie plays. You judge.</text><rect x=\"55\" y=\"119\" width=\"250\" height=\"38\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"55\" y=\"116\" width=\"250\" height=\"38\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"140.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">I’m ready</text><rect x=\"113\" y=\"33\" width=\"134\" height=\"48\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">PASS THE PHONE TO</text><text x=\"180\" y=\"68\" fill=\"#e0aaff\" text-anchor=\"middle\" font-size=\"30\">Sam</text><text x=\"180\" y=\"99\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">Jamie plays. You judge.</text><rect x=\"55\" y=\"119\" width=\"250\" height=\"38\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"55\" y=\"116\" width=\"250\" height=\"38\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"140.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">I’m ready</text><rect x=\"113\" y=\"33\" width=\"134\" height=\"48\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"risk":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">POINTS FOR JAMIE</text><rect x=\"16\" y=\"39\" width=\"328\" height=\"50\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"59\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"16\">Accept · Name 6</text><text x=\"180\" y=\"79\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"14\">Win 2 points · Lose 1 point</text><rect x=\"16\" y=\"104\" width=\"328\" height=\"52\" rx=\"11\" fill=\"#a31943\" stroke=\"#ff7991\" stroke-width=\"2\"/><text x=\"180\" y=\"125\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Double Down · Name 8</text><text x=\"180\" y=\"145\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">Win 4 points · Lose 2 points</text><rect x=\"11\" y=\"99\" width=\"338\" height=\"62\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">POINTS FOR JAMIE</text><rect x=\"16\" y=\"39\" width=\"328\" height=\"50\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"59\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"16\">Accept · Name 6</text><text x=\"180\" y=\"79\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"14\">Win 2 points · Lose 1 point</text><rect x=\"16\" y=\"104\" width=\"328\" height=\"52\" rx=\"2\" fill=\"#a31943\" stroke=\"#ff7991\" stroke-width=\"2\"/><text x=\"180\" y=\"125\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Double Down · Name 8</text><text x=\"180\" y=\"145\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">Win 4 points · Lose 2 points</text><rect x=\"11\" y=\"99\" width=\"338\" height=\"62\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"beat":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">NAME 6   /   30 SEC</text><rect x=\"20\" y=\"42\" width=\"320\" height=\"54\" rx=\"11\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"77\" fill=\"white\" text-anchor=\"middle\" font-size=\"24\">Fast food chains</text><rect x=\"20\" y=\"118\" width=\"223\" height=\"39\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"115\" width=\"223\" height=\"39\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"131.5\" y=\"139.94\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">3 / 6 · Tap to count</text><rect x=\"254\" y=\"118\" width=\"86\" height=\"39\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"254\" y=\"115\" width=\"86\" height=\"39\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"297\" y=\"139.94\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Undo</text><rect x=\"15\" y=\"110\" width=\"233\" height=\"49\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">NAME 6   /   30 SEC</text><rect x=\"20\" y=\"42\" width=\"320\" height=\"54\" rx=\"2\" fill=\"#253966\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"77\" fill=\"white\" text-anchor=\"middle\" font-size=\"24\">Fast food chains</text><rect x=\"20\" y=\"118\" width=\"223\" height=\"39\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"115\" width=\"223\" height=\"39\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"131.5\" y=\"139.94\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">3 / 6 · Tap to count</text><rect x=\"254\" y=\"118\" width=\"86\" height=\"39\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"254\" y=\"115\" width=\"86\" height=\"39\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"297\" y=\"139.94\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Undo</text><rect x=\"15\" y=\"110\" width=\"233\" height=\"49\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"verdict":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">JAMIE’S TURN</text><text x=\"180\" y=\"78\" fill=\"white\" text-anchor=\"middle\" font-size=\"21\">Sam, did Jamie name 6?</text><rect x=\"20\" y=\"110\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"107\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#ff98a9\" stroke=\"#ff98a9\" stroke-width=\"2\"/><text x=\"95\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">← No</text><rect x=\"190\" y=\"110\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"190\" y=\"107\" width=\"150\" height=\"42\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"265\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Yes →</text><rect x=\"185\" y=\"102\" width=\"160\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">JAMIE’S TURN</text><text x=\"180\" y=\"78\" fill=\"white\" text-anchor=\"middle\" font-size=\"21\">Sam, did Jamie name 6?</text><rect x=\"20\" y=\"110\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"107\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#ff98a9\" stroke=\"#ff98a9\" stroke-width=\"2\"/><text x=\"95\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">← No</text><rect x=\"190\" y=\"110\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"190\" y=\"107\" width=\"150\" height=\"42\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"265\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Yes →</text><rect x=\"185\" y=\"102\" width=\"160\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"payoff":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">BET BEATEN!</text><text x=\"180\" y=\"60\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"25\">Jamie</text><text x=\"180\" y=\"88\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"20\">+2 points</text><text x=\"180\" y=\"110\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Sam plays · Alex judges</text><rect x=\"41\" y=\"127\" width=\"278\" height=\"35\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"41\" y=\"124\" width=\"278\" height=\"35\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"147.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Next turn</text><rect x=\"36\" y=\"119\" width=\"288\" height=\"45\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">BET BEATEN!</text><text x=\"180\" y=\"60\" fill=\"#87c8ff\" text-anchor=\"middle\" font-size=\"25\">Jamie</text><text x=\"180\" y=\"88\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"20\">+2 points</text><text x=\"180\" y=\"110\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Sam plays · Alex judges</text><rect x=\"41\" y=\"127\" width=\"278\" height=\"35\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"41\" y=\"124\" width=\"278\" height=\"35\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"147.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Next turn</text><rect x=\"36\" y=\"119\" width=\"288\" height=\"45\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"ranks":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">FINAL SCORES</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">8</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">6</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">4</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"6\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">2</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">FINAL SCORES</text><rect x=\"30\" y=\"39\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#4a371a\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"56\" y=\"58\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#1</text><text x=\"91\" y=\"58\" fill=\"#87c8ff\" text-anchor=\"start\" font-size=\"17\">Jamie</text><text x=\"304\" y=\"58\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">8</text><rect x=\"30\" y=\"70\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"89\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#2</text><text x=\"91\" y=\"89\" fill=\"#e0aaff\" text-anchor=\"start\" font-size=\"17\">Sam</text><text x=\"304\" y=\"89\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">6</text><rect x=\"30\" y=\"101\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"120\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#3</text><text x=\"91\" y=\"120\" fill=\"#76f4cc\" text-anchor=\"start\" font-size=\"17\">Alex</text><text x=\"304\" y=\"120\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">4</text><rect x=\"30\" y=\"132\" width=\"300\" height=\"26\" rx=\"2\" fill=\"#203661\" stroke=\"#334c78\" stroke-width=\"2\"/><text x=\"56\" y=\"151\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">#4</text><text x=\"91\" y=\"151\" fill=\"#ffb379\" text-anchor=\"start\" font-size=\"17\">Charlie</text><text x=\"304\" y=\"151\" fill=\"white\" text-anchor=\"end\" font-size=\"17\">2</text><rect x=\"25\" y=\"34\" width=\"310\" height=\"36\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"deck":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"16\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"44\" y=\"58\" width=\"272\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"2\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Pizza toppings</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"44\" y=\"58\" width=\"272\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"swipe":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"16\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Things in a fridge</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"51\" y=\"105\" width=\"258\" height=\"42\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><rect x=\"22\" y=\"21\" width=\"316\" height=\"136\" rx=\"2\" fill=\"#183d50\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"180\" y=\"49\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"14\">FOOD &amp; DRINK   /   EASY</text><text x=\"180\" y=\"96\" fill=\"white\" text-anchor=\"middle\" font-size=\"26\">Things in a fridge</text><text x=\"180\" y=\"133\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"16\">←   Swipe either way   →</text><rect x=\"51\" y=\"105\" width=\"258\" height=\"42\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"clock":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TIMER   /   SECONDS</text><rect x=\"25\" y=\"46\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"25\" y=\"43\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"72\" y=\"67.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">30 sec</text><rect x=\"133\" y=\"46\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"133\" y=\"43\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">45 sec</text><rect x=\"241\" y=\"46\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"241\" y=\"43\" width=\"94\" height=\"37\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"288\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">60 sec</text><text x=\"180\" y=\"106\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">Customise times</text><rect x=\"61\" y=\"121\" width=\"238\" height=\"37\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"61\" y=\"118\" width=\"238\" height=\"37\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start timer</text><rect x=\"56\" y=\"113\" width=\"248\" height=\"47\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">TIMER   /   SECONDS</text><rect x=\"25\" y=\"46\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"25\" y=\"43\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"72\" y=\"67.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">30 sec</text><rect x=\"133\" y=\"46\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"133\" y=\"43\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"180\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">45 sec</text><rect x=\"241\" y=\"46\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"241\" y=\"43\" width=\"94\" height=\"37\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"288\" y=\"67.28\" fill=\"white\" text-anchor=\"middle\" font-size=\"17\">60 sec</text><text x=\"180\" y=\"106\" fill=\"white\" text-anchor=\"middle\" font-size=\"14\">Customise times</text><rect x=\"61\" y=\"121\" width=\"238\" height=\"37\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"61\" y=\"118\" width=\"238\" height=\"37\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"142.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start timer</text><rect x=\"56\" y=\"113\" width=\"248\" height=\"47\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"games":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE YOUR GAMES</text><rect x=\"18\" y=\"49\" width=\"154\" height=\"41\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"18\" y=\"46\" width=\"154\" height=\"41\" rx=\"11\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"95\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Sound Effects</text><rect x=\"186\" y=\"49\" width=\"155\" height=\"41\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"186\" y=\"46\" width=\"155\" height=\"41\" rx=\"11\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"263.5\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Tiny clues</text><rect x=\"49\" y=\"112\" width=\"262\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"49\" y=\"109\" width=\"262\" height=\"42\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start Improv</text><rect x=\"44\" y=\"104\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">CHOOSE YOUR GAMES</text><rect x=\"18\" y=\"49\" width=\"154\" height=\"41\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"18\" y=\"46\" width=\"154\" height=\"41\" rx=\"2\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"95\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Sound Effects</text><rect x=\"186\" y=\"49\" width=\"155\" height=\"41\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"186\" y=\"46\" width=\"155\" height=\"41\" rx=\"2\" fill=\"#e0aaff\" stroke=\"#e0aaff\" stroke-width=\"2\"/><text x=\"263.5\" y=\"72.28\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Tiny clues</text><rect x=\"49\" y=\"112\" width=\"262\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"49\" y=\"109\" width=\"262\" height=\"42\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"135.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Start Improv</text><rect x=\"44\" y=\"104\" width=\"272\" height=\"52\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"roles":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS</text><text x=\"96\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Actor</text><text x=\"264\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Makes noises</text><rect x=\"20\" y=\"107\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"104\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"96\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Alex</text><rect x=\"187\" y=\"107\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"187\" y=\"104\" width=\"152\" height=\"48\" rx=\"11\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"263\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Jamie</text><rect x=\"182\" y=\"99\" width=\"162\" height=\"58\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS</text><text x=\"96\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Actor</text><text x=\"264\" y=\"75\" fill=\"white\" text-anchor=\"middle\" font-size=\"16\">Makes noises</text><rect x=\"20\" y=\"107\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"20\" y=\"104\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#76f4cc\" stroke=\"#76f4cc\" stroke-width=\"2\"/><text x=\"96\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Alex</text><rect x=\"187\" y=\"107\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"187\" y=\"104\" width=\"152\" height=\"48\" rx=\"2\" fill=\"#87c8ff\" stroke=\"#87c8ff\" stroke-width=\"2\"/><text x=\"263\" y=\"133.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Jamie</text><rect x=\"182\" y=\"99\" width=\"162\" height=\"58\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"scene":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS   /   YOUR PROMPT</text><text x=\"180\" y=\"91\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">A creaky door</text><text x=\"180\" y=\"128\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"16\">Alex acts. Jamie makes noises.</text><rect x=\"53\" y=\"53\" width=\"254\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SOUND EFFECTS   /   YOUR PROMPT</text><text x=\"180\" y=\"91\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">A creaky door</text><text x=\"180\" y=\"128\" fill=\"#76f4cc\" text-anchor=\"middle\" font-size=\"16\">Alex acts. Jamie makes noises.</text><rect x=\"53\" y=\"53\" width=\"254\" height=\"54\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"secret":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SECRET ANSWER</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">UMBRELLA</text><text x=\"180\" y=\"105\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"14\">DO NOT SAY</text><text x=\"180\" y=\"142\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"19\">rain    wet    storm    dry</text><rect x=\"46\" y=\"110\" width=\"268\" height=\"48\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">SECRET ANSWER</text><text x=\"180\" y=\"69\" fill=\"white\" text-anchor=\"middle\" font-size=\"27\">UMBRELLA</text><text x=\"180\" y=\"105\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"14\">DO NOT SAY</text><text x=\"180\" y=\"142\" fill=\"#ff98a9\" text-anchor=\"middle\" font-size=\"19\">rain    wet    storm    dry</text><rect x=\"46\" y=\"110\" width=\"268\" height=\"48\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"],"swap":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"Arial, sans-serif\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#101b39\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">END YOUR TURN</text><rect x=\"26\" y=\"47\" width=\"308\" height=\"42\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"26\" y=\"44\" width=\"308\" height=\"42\" rx=\"11\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"70.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Done  ·  Next is Jamie</text><rect x=\"16\" y=\"109\" width=\"174\" height=\"43\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"16\" y=\"106\" width=\"174\" height=\"43\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"103\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">New card for Alex</text><rect x=\"200\" y=\"109\" width=\"144\" height=\"43\" rx=\"11\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"200\" y=\"106\" width=\"144\" height=\"43\" rx=\"11\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"272\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Pass to Jamie</text><rect x=\"11\" y=\"101\" width=\"184\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"12\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 176\" width=\"720\" height=\"352\" font-family=\"monospace\" font-weight=\"bold\"><rect width=\"360\" height=\"176\" fill=\"#143688\"/><text x=\"180\" y=\"27\" fill=\"#ffda61\" text-anchor=\"middle\" font-size=\"14\">END YOUR TURN</text><rect x=\"26\" y=\"47\" width=\"308\" height=\"42\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"26\" y=\"44\" width=\"308\" height=\"42\" rx=\"2\" fill=\"#ffda61\" stroke=\"#ffda61\" stroke-width=\"2\"/><text x=\"180\" y=\"70.78\" fill=\"#101931\" text-anchor=\"middle\" font-size=\"17\">Done  ·  Next is Jamie</text><rect x=\"16\" y=\"109\" width=\"174\" height=\"43\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"16\" y=\"106\" width=\"174\" height=\"43\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"103\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">New card for Alex</text><rect x=\"200\" y=\"109\" width=\"144\" height=\"43\" rx=\"2\" fill=\"#080f23\" stroke=\"#080f23\" stroke-width=\"2\"/><rect x=\"200\" y=\"106\" width=\"144\" height=\"43\" rx=\"2\" fill=\"#273d6c\" stroke=\"#5977ab\" stroke-width=\"2\"/><text x=\"272\" y=\"132.6\" fill=\"white\" text-anchor=\"middle\" font-size=\"15\">Pass to Jamie</text><rect x=\"11\" y=\"101\" width=\"184\" height=\"53\" fill=\"none\" stroke=\"#ffdd52\" stroke-width=\"3\" rx=\"2\"/></svg>"]};
 "use strict";
 const STUDIO=globalThis.BOI_CONFIG?.edition==="offline"?globalThis.BOI_CONFIG:null;
-const releaseVersion="7.1.1";
+const releaseVersion="7.2.0";
 const DEV=STUDIO?.settings||{"classic":{"enabled":true,"goal":20,"roundBudget":12,"seconds":30,"specials":25,"wilds":10,"personal":true,"personalChance":15,"extreme":true,"wildWin":3,"wildLoss":1,"bonus":1,"bonusGaps":[5,5,4,3],"win":[2,3,4,5],"loss":[1,1,2,2],"modifiers":["double","risk","fast","extra","team","lock","ban","sudden","blind","steal","duel"],"countdown":3,"bonusSeconds":10},"beat":{"enabled":true,"rounds":5,"largeRounds":3,"seconds":30,"specials":15,"wilds":10,"personal":true,"personalChance":15,"extreme":true,"acceptWin":2,"acceptLoss":1,"doubleWin":4,"doubleLoss":2,"raisePercent":33,"bonusSeconds":10,"countdown":3,"modifiers":["Lightning","Time Bonus","Sudden Death","Tag Team"],"negative":true},"quickfire":{"enabled":true,"times":[30,45,60],"swipeThreshold":100,"personalInterval":6,"autoTimer":false,"swipeAnimation":350},"improv":{"enabled":true,"soloSeconds":30,"pairSeconds":60,"countdown":3,"cueInterval":10},"kids":{"enabled":true,"rounds":5,"timer":false,"seconds":30,"targets":[2,3,4],"surprises":true,"grown":true,"raceStars":3},"appearance":{"easy":"#63edbd","medium":"#ffba67","hard":"#ff8799","extreme":"#cd94ff","custom":false,"background":"#0c1024","surface":"#202e54","button":"#ffda60","radius":16,"textScale":100,"skin":"original"},"audio":{"music":true,"effects":true,"volume":35,"effectVolume":65,"motion":true,"menuTrack":"menu","classicTrack":"classic","quickTrack":"swipe","beatTrack":"challenge","roundTrack":"round"},"tutorials":{"automatic":true,"guided":true,"customTour":true,"tip_pick":"","tip_choose":"","tip_bid":"","tip_live":"","tip_score":"","tip_special":"","tip_act":"","tip_judge":"","tip_offer":"","tip_quick":"","tip_result":"","tip_setup":""}};
 function studioRows(name){return STUDIO?.cards[name]?.filter(c=>c.enabled!==false);}
 function studioSet(target,name){const rows=studioRows(name);if(rows)target.splice(0,target.length,...rows);}
@@ -362,7 +362,7 @@ function paintActs(){
 function installImprov(){
   const scene=document.createElement("section");
   scene.id="screenImprov";scene.classList.add("screen");
-  scene.innerHTML=`<header class="bo-nav"><button id="actHome">Home</button><strong>Improv</strong><button id="actPause">Pause</button></header>
+  scene.innerHTML=`<header class="bo-nav"><button id="actHome">Home</button><strong>Improv</strong><button id="actPause">Pause</button><button type="button" class="help72" aria-label="Help with this turn">?</button></header>
    <article id="actPanel" class="setup-surface">
     <header class="act-top"><h2 id="actType"></h2><strong id="actTime" role="timer"></strong></header>
     <div class="act-track"><i id="actBar"></i></div>
@@ -463,7 +463,7 @@ function nextAct(advance){
   getElement("actBar").style.width="100%";
   paintDirections(r,false);
   setButtonDisabled("actGo",false);
-  startLesson(r.turn,i);teach("act","actPanel","Take the stage","Read your role. Ready starts a countdown. New card keeps your turn. Pass changes players.");
+  startLesson(r.turn,i);teach("act","actPanel","Read your role","Tap Ready to start. Pass gives the next person a turn.");
   refreshMusic();window.scrollTo(0,0);
 }
 function paintActClock(){
@@ -482,7 +482,7 @@ function paintActClock(){
     r.phase="play";r.last=null;
     paintDirections(r,true);setButtonDisabled("actGo",false);
     if(r.card.personal)cueSound("personal");else feedback("reveal","actTitle");refreshMusic();
-    teach("act","actPanel",r.lead+"’s turn",actGuide(r,true).rule+" Tap the yellow button to finish.");
+    teach("act","actPanel",r.lead+"’s turn","Follow your role. Tap the yellow button when you finish.");
 
   }
   if(n===r.last)return;
@@ -673,7 +673,7 @@ const partyPrefsKey="betonit.party.v2";
 let rememberGroup=true;
 let restoredAudio=null;
 const mix7={game:DEV.audio.volume,clock:DEV.audio.volume,effects:DEV.audio.effectVolume};
-const mixLabels={game:"Gameplay music",clock:"Countdown music",effects:"Sound effects"};
+const mixLabels={game:"Game music",clock:"Countdown",effects:"Sound effects"};
 function volume7(plan){
  if(plan.deadline)return (plan.key==="rush"?mix7.clock:mix7.game)/100;
  return (["screenPlay","screenImprov","screenSwipe","screenChallengeCards","screenTiebreak"].includes(musicScreen)?mix7.game:musicVolume)/100;
@@ -699,7 +699,7 @@ let menuChoice="main", mainBuffer=null, mainLoading=false, mainUnavailable=false
 function paintMenuChoice(){
   getElement("menuMain")?.setAttribute("aria-pressed",String(menuChoice==="main"));
   getElement("menuOriginal")?.setAttribute("aria-pressed",String(menuChoice==="original"));
-  setText("menuStatus",menuChoice==="main"&&mainUnavailable?"Main theme unavailable. Using the original. Tap Main theme to retry.":!musicEnabled?"Music is off. Your selection is saved.":"Only the menu music changes.");
+  setText("menuStatus",menuChoice==="main"&&mainUnavailable?"Main theme unavailable. Using the original. Tap Main theme to retry.":!musicEnabled?"Music is off. Your choice is saved.":"");
 }
 function chooseMenuSong(choice){
   menuChoice=choice;
@@ -844,6 +844,7 @@ function partyMarkup(){
   <div id="morePlay"><button id="openKids">🌈 Just for Kids</button><button id="connectTV">▣ Play on TV</button></div>
   <div id="connectPanel" hidden><button id="startTV">Use this screen as the TV</button><input inputmode="numeric" id="roomNumber" maxlength="6" placeholder="6-digit room code" aria-label="Room code"><button id="joinTV">Join as host</button><p id="roomStatus" role="status">Open the connected edition on both devices.</p></div>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
+  <button id="installBet" type="button" hidden>Install Bet On It!</button>
   <div class="party-version">BET ON IT! · v${releaseVersion}</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
@@ -903,30 +904,43 @@ function partyLibrary(){
   more.onclick=page;
   populate();
 }
+function askForget72(box){
+ box.checked=true;
+ const dlg=document.createElement("dialog");
+ dlg.id="forget72";dlg.setAttribute("aria-labelledby","forgetTitle");
+ dlg.innerHTML='<h2 id="forgetTitle">Forget saved players?</h2><p>Names and avatars will be removed from this device. Your current game stays the same.</p><button type="button" autofocus>Keep names</button><button type="button">Forget names</button>';
+ document.body.appendChild(dlg);
+ dlg.onclose=()=>{dlg.remove();box.focus()};
+ const [keep,forget]=dlg.querySelectorAll("button");
+ keep.onclick=()=>dlg.close();
+ forget.onclick=()=>{rememberGroup=false;box.checked=false;savePartyPrefs();dlg.close()};
+ dlg.showModal();
+}
 function partyPanelOpen(which){
   const panel=getElement("partyPanel"),content=getElement("partyContent");
   setText("partyHeading",{guide:"How to play",settings:"Settings",library:"Card library"}[which]);
+  panel.dataset.page=which;
   if(which==="library")partyLibrary();
   if(which==="guide")ruleMenu(content);
   if(which==="settings"){
-    content.innerHTML=`<label>Music <input type="checkbox" id="partyMusic"></label>
-      <label>Menu music <output id="volumeText"></output><input id="musicVolume" type="range" min="0" max="100" style="width:40%;accent-color:#ffdc56"></label>
-      <section id="menuSongs" aria-label="Menu music">
-        <strong>Menu music</strong>
-        <button type="button" id="menuMain">1 · Main theme <small>8-bit</small></button>
-        <button type="button" id="menuOriginal">2 · Original theme</button>
+    content.innerHTML=`<div class="preferences72">
+      <div class="toggles72">
+       ${[["partyMusic","Music"],["partyEffects","Sound effects"],["partyMotion","Animations"],["partyHaptics","Vibration"]].map(([id,text])=>'<label>'+text+'<input role="switch" type="checkbox" id="'+id+'"></label>').join("")}
+      </div>
+      <section id="menuSongs" aria-label="Menu soundtrack">
+        <strong>Menu soundtrack</strong>
+        <button type="button" id="menuMain">Main theme</button>
+        <button type="button" id="menuOriginal">Original theme</button>
         <p id="menuStatus" role="status"></p>
       </section>
-      <label>Sound effects <input type="checkbox" id="partyEffects"></label>
-      <details class="mix7"><summary>More volume controls</summary>${mixMarkup()}<p>Countdown music plays in the final 10 seconds. Beeps use Sound effects.</p></details>
-      <label>Motion effects <input type="checkbox" id="partyMotion"></label>
-      <label>Vibration <input type="checkbox" id="partyHaptics"></label>
-      <p id="deviceNote"></p>
-      <button id="testCue" type="button">Test feedback</button>
-      <label>Remember players on this device <input type="checkbox" id="partyNames"></label>
-      <p>Names are saved locally when you start a game with names. Switch this off to erase the saved names and keep the current group for this session.</p>
-      <p>Use Customise game to turn Extreme on or off. Only include 18+ categories if everyone is an adult.</p><button type="button" class="primary-btn" id="installBet" hidden>Install Bet On It!</button><p id="installTip"></p>${vaultMarkup()}`;
-    paintInstall();
+      <div class="mix7">
+       <label for="musicVolume">Menu music<output id="volumeText"></output><input id="musicVolume" type="range" min="0" max="100"></label>
+       ${mixMarkup()}
+      </div>
+      <label class="remember72">Remember players<input role="switch" type="checkbox" id="partyNames"></label>
+      <button id="save72" type="button">Save &amp; close</button>
+      ${vaultMarkup()}</div>`;
+    getElement("save72").onclick=()=>{savePartyPrefs();panel.close()};
     connectVault();
     syncPartyAudio();
     getElement("menuMain").onclick=()=>chooseMenuSong("main");
@@ -941,11 +955,15 @@ function partyPanelOpen(which){
     const motion=getElement("partyMotion"),vibration=getElement("partyHaptics");
     motion.disabled=!!motionPreference?.matches;
     vibration.disabled=!canPulse();
-    setText("deviceNote",[motion.disabled?"Reduced motion is enabled on your device.":"",vibration.disabled?"This browser does not offer vibration.":"Vibration depends on device settings."].join(" "));
+    for(const [input,note] of [[motion,"Reduced motion is on"],[vibration,"Unavailable on this device"]]){
+      if(input.disabled&&input.parentElement)input.parentElement.insertAdjacentHTML("beforeend","<small>"+note+"</small>");
+    }
     motion.onchange=()=>{motionOn=motion.checked;applyMotion();savePartyPrefs();};
     vibration.onchange=()=>{hapticOn=vibration.checked;if(hapticOn)pulseDevice(35);savePartyPrefs();};
-    getElement("testCue").onclick=()=>{primeCues();feedback("special","testCue");};
-    getElement("partyNames").onchange=e=>{rememberGroup=e.target.checked;savePartyPrefs();};
+    getElement("partyNames").onchange=e=>{
+      if(!e.target.checked)return askForget72(e.target);
+      rememberGroup=true;savePartyPrefs();
+    };
   }
   panel.showModal();
   panel.scrollTop=0;
@@ -957,7 +975,7 @@ function installPartyHome(){
   const style=document.createElement("style");
   style.textContent=partyCSS+finishCSS;
   document.head.appendChild(style);
-  screen.innerHTML=partyMarkup();
+  screen.innerHTML=partyMarkup();paintInstall();
   screen.querySelectorAll("[data-party-panel]").forEach(b=>b.onclick=()=>partyPanelOpen(b.dataset.partyPanel));
   getElement("partyClose").onclick=()=>getElement("partyPanel").close();
   getElement("partyPanel").onclose=()=>{getElement("partyContent").replaceChildren();focusLesson()};
@@ -1045,7 +1063,7 @@ const partyCSS=`
 "use strict";
 let setupDraft;
 const setupPanels=["Count","Names","Choice","Deck","Wild"];
-const setupTitles=["How many players?","Who’s playing?","Choose your game","Pick categories","Wild challenges?"];
+const setupTitles=["How many players?","Who’s playing?","Choose how to play","Pick categories","Wild challenges?"];
 const beatFields={
   Goal:[10,20,35,0], Clock:[15,30,45,60,90], Chance:[0,10,25,50,100], Tasks:[0,10,20], Turns:[...new Set([3,5,8,DEV.beat.rounds,DEV.beat.largeRounds,0])].sort((a,b)=>(a||99)-(b||99)), Seconds:[30,45,60], Specials:[0,15,30], Wilds:[0,10,20]
 };
@@ -1061,7 +1079,7 @@ function setupMarkup(){
       <button class="go-play" type="button" id="cpToNames">Next →</button>
     </section>
     <section class="setup-surface" id="cpNames" hidden>
-      <p id="cpNameHelp">Go left around the group. Player 1 is in control first. Tap an avatar for colours and faces.</p>
+      <p id="cpNameHelp">Enter names in seating order, going left. The first person runs round one.</p>
       <div id="cpRoster"></div>
       ${group("beatLength","Turns","Turns per player",beatFields.Turns.map(n=>n?String(n):"Endless"))}
       <button class="go-play" type="button" id="cpToChoice">Next · Choose game →</button>
@@ -1070,9 +1088,9 @@ function setupMarkup(){
       <p id="cpFacts" class="cp-facts">Party · 30 seconds<br>Automatic scoring · Easy to Extreme</p>
       ${stageSetup()}
       <div id="cpPresets">
-      ${preset("cpStandard","★","Standard","All 15 regular categories, including Extreme. Personalised group rounds. No 18+ or Wild cards.")}
-      ${preset("cpWithWild","⚡","Standard with Wild cards","All 15 categories and Extreme, plus surprise challenges. No 18+.")}
-      ${preset("cpCustom","✦","Customise game","Pick categories, Extreme, 18+, time, points and surprises.")}
+      ${preset("cpStandard","★","Standard Game","All regular categories, including Extreme. Personalised group rounds. No 18+ or Wild cards.")}
+      ${preset("cpWithWild","⚡","Standard Game + Wild Cards","All regular categories and Extreme, plus surprise challenges. No 18+.")}
+      ${preset("cpCustom","✦","Create a Custom Game","Choose topics, time, winning score and extra rules.")}
       </div>
     </section>
     <section class="setup-surface" id="cpDeck" hidden>
@@ -1094,7 +1112,7 @@ function setupMarkup(){
       </div>
       <div id="classicCustom">
         ${group("cpTime","Clock","Round timer · seconds",["15","30","45","60","90"])}
-        ${group("cpGoal","Goal","First to · points",["Quick 10","Party 20","Championship 35","Endless"])}
+        ${group("cpGoal","Goal","Points needed to win",["10","20","35","Endless"])}
         ${group("cpChance","Chance","Special cards · change one rule this round",["Off","10%","25%","50%","100%"])}
         ${group("cpWildRate","Tasks","Wild cards · replace the bid after round one",["Off","10%","20%"])}
       </div>
@@ -1115,7 +1133,7 @@ function openSetupPage(page,initial=false){
   setText("classicMenu",page>0?"← Back":"← Home");
   setText("cpStep",title+" · "+["Players","Names","Play","Custom 1 of 2","Custom 2 of 2"][page]);
   setText("cpTitle",improv&&page===2?"Choose your games":page===4?"Game settings":setupTitles[page]);
-  if(page===2)setText("cpFacts",beat?(rounds?rounds+" turns each · "+rounds*setupDraft.count+" turns total":"Endless")+" · "+DEV.beat.seconds+" seconds":"First to "+DEV.classic.goal+(partyLength(setupDraft.count)?" or highest after "+partyLength(setupDraft.count)+" rounds":"")+" · "+DEV.classic.seconds+" seconds");
+  if(page===2)setText("cpFacts",beat?(rounds?rounds+" turns each · "+rounds*setupDraft.count+" turns total":"Endless")+" · "+DEV.beat.seconds+" seconds":"First to "+DEV.classic.goal+" points wins"+(partyLength(setupDraft.count)?", or highest score after "+partyLength(setupDraft.count)+" rounds":"")+". "+DEV.classic.seconds+" seconds per turn.");
   if(page===1)renderPlayerSetup("cpRoster",setupDraft.people.slice(0,setupDraft.count));
   if(page===3)paintPacks();
   if(page===4){
@@ -1138,13 +1156,13 @@ function resetSetupDraft(mode,editCount){
   for(const id of ["cpN1","beatLength","beatCustom"])getElement(id).hidden=!beat;
   getElement("classicCustom").hidden=beat;
   getElement("cpHarder").hidden=false;
-  setText("cpCountHelp",beat?"Pick Solo or count each person or team once.":"Count each person or team once.");
-  setText("cpNameHelp",mode==="improv"?"Enter names in turn order. The game picks partners automatically.":beat?"Tap a name to edit it or keep the numbers. Play in this order.":"Go left around the group. Player 1 is in control first. Tap an avatar for colours and faces.");
+  setText("cpCountHelp",beat?"Choose Solo to play alone, or count your players or teams.":"Count each person or team once.");
+  setText("cpNameHelp",mode==="improv"?"Enter names in turn order. The game picks partners automatically.":beat?"Tap a name to edit it or keep the numbers. Play in this order.":"Enter names in seating order, going left. The first person runs round one.");
   if(mode!=="classic")setText("cpNameHelp",getElement("cpNameHelp").textContent+" Tap an avatar to change its colour.");
-  setText("cpStandardName","Standard");
-  setText("cpStandardInfo","All 15 regular categories and Extreme. No 18+ or Wild cards.");
-  setText("cpCustomName","Customise game");
-  setText("cpCustomInfo",beat?"Pick categories, 18+, Extreme, timer and surprises.":"Pick categories, Extreme, 18+, time, points and surprises.");
+  setText("cpStandardName","Standard Game");
+  setText("cpStandardInfo","All regular categories and Extreme. No 18+ or Wild cards.");
+  setText("cpCustomName","Create a Custom Game");
+  setText("cpCustomInfo",beat?"Choose topics, time and extra rules.":"Choose topics, time, winning score and extra rules.");
   setText("cpToWild","Next →");
   setText("cpStart",beat?"Start Beat the Bet":"Start Classic");
   if(editCount){setupDraft.rounds=beatRounds;setupDraft.turnsPicked=true;}
@@ -1167,8 +1185,11 @@ function pickCount(n){
   getElement("cpPersonal").hidden=n===1;
   setupDraft.count=n;
   if(setupDraft.mode==="challenge"&&!setupDraft.turnsPicked)setupDraft.rounds=n>=5?DEV.beat.largeRounds:DEV.beat.rounds;
-  setText("cpStandardInfo","All regular categories. "+((setupDraft.mode==="classic"?DEV.classic:DEV.beat).extreme?"Includes Extreme. ":"")+"No 18+ or Wild cards.");
-  setText("cpWithWildInfo","All regular categories, with Wild cards when enabled. No 18+.");
+  const defaults=setupDraft.mode==="classic"?DEV.classic:DEV.beat;
+  setText("cpStandardInfo","All regular topics. "+(defaults.extreme?"Includes Extreme. ":"")+"No 18+ or Wild cards.");
+  const wildRate=defaults.wilds;
+  getElement("cpWithWild").hidden=!wildRate;
+  setText("cpWithWildInfo","Same game, plus surprise tasks. No 18+ cards.");
   while(setupDraft.people.length<n){
     const i=setupDraft.people.length;
     setupDraft.people.push({...createPlayer("Player "+(i+1)),avatar:AVATARS[i%AVATARS.length]});
@@ -1999,6 +2020,7 @@ function celebrateMatch(winners,reason,review=false){
       tint49(row,p);list.appendChild(row);
     });
   }
+  const ranks72=getElement("finalStandingsList")?.closest?.("details");if(ranks72)ranks72.open=false;
   renderRecap("classicHighlights");
   showScreen("screenCelebration");
   if(!resultVoice)resultSound(true);
@@ -2147,8 +2169,8 @@ function installEffects(){
     body.party-still #screenPlay .classic-choice-card,body.party-still #screenPlay .score-player,body.party-still #finalStandingsList>*{opacity:1!important;transform:none!important}
     .party-sparks{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:7000;contain:strict}
     .party-sparks i{position:absolute;top:0;left:0;width:7px;height:13px;border-radius:2px}
-    #partyContent #deviceNote{font-size:13px;line-height:1.35}
-    #partyContent #testCue{color:#ffda52;border-color:#a38b4b}
+
+
   `;
   document.head.appendChild(style);
   motionPreference?.addEventListener?.("change",applyMotion);
@@ -2561,6 +2583,8 @@ function gameAwards(turns,challenge){
 function renderRecap(id,challenge=false){
   const root=getElement(id);
   if(!root?.replaceChildren)return;
+  const outer=root.closest?.(".recap72");
+  if(outer){outer.open=false;outer.hidden=!recapTurns.size}
   root.replaceChildren();
   const turns=[...recapTurns.values()];
   if(!turns.length)return;
@@ -2602,7 +2626,11 @@ function installRecap(){
   const recap=document.createElement("div");
   recap.className="match-highlights";
   recap.id="classicHighlights";
-  getElement("finalStandingsList")?.after?.(recap);
+  const summary=document.createElement("details");
+  summary.className="recap72";
+  summary.innerHTML="<summary>Highlights &amp; player stats</summary>";
+  summary.appendChild(recap);
+  getElement("finalStandingsList")?.after?.(summary);
   const style=document.createElement("style");
   style.textContent=`
   .match-highlights {margin:18px 0;text-align:left;overflow-wrap:anywhere}
@@ -2642,6 +2670,36 @@ async function syncWake(){
 }
 
 function askHome(){openPause("quit")}
+function helpNow72(){
+ if(pauseState||notice?.open||bookState||classicCallout)return;
+ openPause();
+ pausePage("help");
+}
+function currentHelp72(){
+ if(tieRun)return "Each finalist has 15 seconds. Count each different correct answer once. The highest count wins.";
+ if(musicScreen==="kids")return ({ready:"Read the name aloud and tap Let’s go.",choose:"Ask how many answers the child wants to try for.",card:"Read the card aloud. Tap for each correct answer or completed task.",reward:"Check the stars and tap to continue.",dance:"Dance while the music plays. Freeze when it stops.",freeze:"Tap Start dancing, then dance until the music stops."})[kids.phase]||"A grown-up holds the phone and reads the card aloud.";
+ if(musicScreen==="screenSwipe")return "Swipe either way to change cards. Undo brings back the last card. "+(swipeTimerRunning?"End Timer stops the clock.":"Pick a time and tap Start Timer to play against the clock.");
+ if(musicScreen==="screenImprov")return performanceRun?.phase==="ready"?"Read the roles aloud. Hide any secret answer, then tap Ready.":"Follow the task on the card. Done or Pass changes player. New card keeps the same player.";
+ if(musicScreen==="screenChallengeCards"&&beatTurn){
+  const t=beatTurn,r=roles(t);
+  if(t.phase==="pass")return "Give the phone to "+r.judge+". "+r.player+" answers aloud.";
+  if(t.phase==="locked")return "The countdown reveals the card. Read it aloud when it appears.";
+  if(t.phase==="result")return t.next?"Check the points and tap Next turn.":"Check the points and open the final scores.";
+  if(t.phase==="bet")return (t.twist?t.twist+" ":"")+(wildClassic?"Take the task or pass to bid on a topic.":(r.solo?"Choose":r.player+" chooses aloud and "+r.judge+" taps")+" before the reveal. "+(t.wild?"Double Down halves the time.":"Accept means "+t.base+" answers. Double Down means "+t.raised+"."));
+  return t.wild?"Follow the task on the card. Tap Yes if it was completed in time, otherwise No.":"Count each different correct answer once. Tap Yes if "+r.player+" reached "+t.target+" in time, otherwise No.";
+ }
+ if(revealState?.pending)return "Read the topic aloud. Ask how many different answers everyone can name. Tap for bidding to enter the highest offer.";
+ if(lesson?.step)return [lesson.step.title,lesson.step.tip].filter(Boolean).join(" · ");
+ if(challengeActive)return "Count each different answer once. Undo fixes a mistake.";
+ return "Pick a difficulty. Read the topic aloud and ask everyone how many answers they can name.";
+}
+function pauseTools72(swipe,button){
+ const scores=musicScreen==="screenPlay"||(musicScreen==="screenChallengeCards"&&!wildClassic&&!challengeFinished);
+ return '<div class="pauseTools72">'+(tieRun?"":button("replay","Guide me"))+button("rules","How to play")+
+ (scores?button("scores","Scores"):"")+button("settings","Settings")+
+ (swipe?button("deck",deckSettings.swipe.adult?"Use family cards":"Include 18+ cards"):"")+'</div>';
+}
+
 function openPause(first){
   if(pauseState)return;
   pauseState={at:Date.now(),screen:musicScreen};
@@ -2691,13 +2749,30 @@ function pausePage(action){
  let prompt=challenge&&!wildClassic?"Show scores for completed turns. Unjudged turns won’t count.":
    (liveRound&&challengeActive?"Score this attempt and finish. ":"Finish with the current scores. ")+"Tied leaders play a tiebreaker.";
  if(quit||kidsMenu)prompt=swipe?"Leave this deck?":act?"End this Improv session?":child?"Leave this game? The stars from this game will be lost.":"Leave without results? This game’s scores will be lost.";
- const title=quit?"Return home":kidsMenu?"Return to Kids menu":"End game";
+ const title=quit?"Leave game":kidsMenu?"Return to Kids menu":"Finish game";
+ if(action==="help"||action==="scores"||action==="deck"){
+   const rows=action==="scores"?players.map((p,i)=>({name:seatName(i),points:p.score})).sort((a,b)=>b.points-a.points):[];
+   const content=action==="help"?'<p>'+kidSafe(currentHelp72())+'</p>':action==="scores"?'<ol class="scores72">'+rows.map(p=>'<li><span>'+kidSafe(p.name)+'</span><b>'+p.points+' pts</b></li>').join("")+'</ol>':
+   '<p>'+(deckSettings.swipe.adult?"Remove adult cards?":"Only include adult cards if everyone is 18 or older.")+' The deck and timer will restart.</p>';
+   panel.innerHTML='<h2 id="pauseTitle">'+(action==="help"?"What do I do?":action==="scores"?"Scores":"Change cards?")+'</h2>'+content+
+     (action==="deck"?button("back","Cancel")+button("swap","Change cards","finish"):button("resume","Resume game","resume")+button("back","Pause menu"));
+   panel.onclick=e=>{
+     const c=e.target.dataset.choice;
+     if(c==="swap"&&swipe&&action==="deck"){
+       deckSettings.swipe.adult=!deckSettings.swipe.adult;
+       leavePause("resume");startSwipeMode();return;
+     }
+     if(c==="back")pausePage();
+     if(c==="resume")leavePause("resume");
+   };
+   panel.querySelector("button")?.focus?.();return;
+ }
  const summary=swipe?"Cards drawn · "+quickDraws:act?"Turns finished or passed · "+performanceRun.turn:"";
  panel.innerHTML='<small>'+kidSafe(mode)+'</small><h2 id="pauseTitle">'+(action?title+"?":"Game paused")+'</h2>'+
  (action?'<p>'+prompt+'</p>'+button("back","Go back")+button(action,title,quit||kidsMenu?"danger":"finish"):
  (summary?'<p class="session7">'+summary+'</p>':"")+button("resume","Resume game","resume")+
- (tieRun?"":button("replay","Guide me"))+button("rules","Quick rules")+button("settings","Settings")+
- (child?button("kidsMenu","Kids menu"):casual||tieRun?"":button("end","End game","finish"))+button("quit","Return home","danger"));
+ pauseTools72(swipe,button)+
+ '<div class="exit72">'+(child?button("kidsMenu","Kids menu"):casual||tieRun?"":button("end","Finish game","finish"))+button("quit","Leave game","danger")+'</div>');
  panel.onclick=e=>{
    const c=e.target.dataset.choice;
    if(!c)return;
@@ -2725,14 +2800,17 @@ function installPolish(){
   if(play){
     const nav=document.createElement("header");
     nav.className="bo-nav";
-    nav.innerHTML='<button type="button" id="classicHome">Home</button><div><strong>Classic</strong><small id="roundDisplay"></small></div><button type="button" id="classicPause">Pause</button><button type="button" class="aux7" id="showScoreboardBtn">Scores</button>';
+    nav.innerHTML='<button type="button" id="classicHome">Home</button><div><strong>Classic</strong><small id="roundDisplay"></small></div><button type="button" id="classicPause">Pause</button><button type="button" class="help72" aria-label="Help with this turn">?</button><button type="button" class="aux7" id="showScoreboardBtn">Scores</button>';
     nav.querySelector("div").append(getElement("matchProgress"));
     play.prepend(nav);
     bindClick("classicHome",askHome);bindClick("classicPause",openPause);
   }
-  getElement("screenTiebreak").insertAdjacentHTML("afterbegin",'<header class="bo-nav"><button id="tieHome" type="button">Home</button><strong>Classic</strong><button id="tiePause" type="button">Pause</button></header>');
+  getElement("screenTiebreak").insertAdjacentHTML("afterbegin",'<header class="bo-nav"><button id="tieHome" type="button">Home</button><strong>Classic</strong><button id="tiePause" type="button">Pause</button><button type="button" class="help72" aria-label="Help with this turn">?</button></header>');
   bindClick("tieHome",askHome);bindClick("tiePause",openPause);
   setText("backToHomeBtn","Home");
+  document.addEventListener("click",event=>{
+    if(event.target.closest?.(".help72"))helpNow72();
+  });
   const panel=document.createElement("dialog");
   panel.id="boPause";
   panel.setAttribute("aria-labelledby","pauseTitle");
@@ -3000,7 +3078,7 @@ function offerTurn(){
  if(pass.hidden)return beginOffer();
  setText("recipient",judge);tint49(getElement("recipient"),players[j]);
  setText("beatDuty",player+" plays. "+(group?"You record the group vote.":"You judge."));
- setText("beatHelp",seenJudges.has(j)?"":"Tap "+player+"’s choice. Read the card aloud, then mark the result. Count each different answer once.");
+ setText("beatHelp",seenJudges.has(j)?"":"Tap "+player+"’s choice, then read the topic aloud.");
  window.scrollTo(0,0);getElement("beatReady").focus({preventScroll:true});
 }
 function beginOffer(){
@@ -3015,7 +3093,7 @@ function beginOffer(){
  tint49(getElement("playingSeat"),players[t.i]);tint49(getElement("holdingSeat"),players[j]);
  getElement("beatPlayerFace").src=players[t.i].avatar;
  getElement("beatJudgeFace").src=players[j].avatar;
- setText("playingRole",t.wild?"Playing · Does task":"Playing · Answers aloud");setText("ccPlayer",player);
+ setText("playingRole",t.wild?"Does the task":"Answers aloud");setText("ccPlayer",player);
  setText("passLabel",group?"Records group vote":"Judge · Holds phone");setText("passName",judge);
  const rules={Lightning:"Half the time. The target is already lower.",
  "Time Bonus":"You have "+DEV.beat.bonusSeconds+" extra seconds.","Sudden Death":"One wrong or repeated answer ends the turn.",
@@ -3038,7 +3116,7 @@ function beginOffer(){
  setText("passBeat","");
  window.scrollTo(0,0);getElement("passReady").focus({preventScroll:true});
  startLesson(wildClassic?roundNum:challengeCardIndex,t.i);
- teach("offer","betOptions",wildClassic?"Try a Wild card?":"Choose the stakes",wildClassic?"Pass returns to normal bidding.":(solo?"Choose":player+" chooses aloud")+" before the reveal. "+(t.wild?"Double Down halves the time.":"Double Down raises the target."));
+ teach("offer","betOptions",wildClassic?"Try a Wild card?":"Choose a bet",wildClassic?"Pass returns to normal bidding.":(solo?"Choose":player+" chooses aloud")+" before the reveal. "+(t.wild?"Double Down halves the time.":"Double Down raises the target."));
  if(t.card.personal)cueSound("personal");
  if(t.wild)announce("Wild card",t.card.type,(t.card.memory?"Memorise the list in six seconds and say it back in order.":"The task appears after the countdown.")+" "+(solo?"Check your own result.":judge+(t.card.memory?" shows the list to "+player+", then checks the order.":" reads it aloud and checks that "+player+" finishes in time."))+(wildClassic?" Pass to bid normally.":" Double Down halves the time."),"Got it");
  else if(t.modifier)announce("Special card · This turn only",t.modifier,t.twist+" "+challengeModeDuration+" seconds.","Let's go");
@@ -3071,7 +3149,7 @@ function showChallengeCard(){
   paintCount();
   setText("ccFeedback",t.modifier==="Tag Team"?t.twist:"");
   getElement("ccCounter").dataset.kind=t.wild?"wild":t.modifier?"special":"plain";
-  setText("ccCounter",t.wild?"WILD CARD":[c.personal?"Personal":t.modifier?"Special":"Standard",t.modifier,c.icon,c.theme].filter(Boolean).join(" · "));
+  setText("ccCounter",t.wild?"WILD CARD":[c.personal?"Personal card":t.modifier?"Special card":"Topic card",t.modifier,c.icon,c.theme].filter(Boolean).join(" · "));
   setText("ccLevel",c.difficulty.toUpperCase());
   getElement("ccLevel").style.color=LEVEL_COLOURS[c.difficulty];
   setText("ccType",(t.double?"DOUBLE DOWN · ":"")+(t.wild?c.type:"NAME "+t.target));
@@ -3258,7 +3336,7 @@ function passClassic(){
 }
 function specialText(s){
 
-  if(s.id==="double"&&automaticClassic())return "Double the points for a hit. The bonus stays at +1.";
+  if(s.id==="double"&&automaticClassic())return "Reach your bid to earn double points."+(DEV.classic.bonus?" The bonus stays at +"+DEV.classic.bonus+".":"");
   if(s.id==="lock"&&players.length===1)return "Set one target. You can’t change it once it’s locked.";
   return s.rule;
 }
@@ -3357,7 +3435,7 @@ body.party-still #turnNotice[open]{animation:none}
 
 "use strict";
 let bookBox,bookState=null;
-const bookName=mode=>partyModes.find(row=>row[0]===mode)?.[1];
+const bookName=mode=>mode==="kids"?"Just for Kids":partyModes.find(row=>row[0]===mode)?.[1];
 function enterSetup(mode,editCount=0){
  if(mode==="swipe"){deckSettings.swipe={adult:false,extreme:true};return startSwipeMode();}
  setupRun={mode};
@@ -3406,8 +3484,8 @@ const shortRules={
  improv:["Pass to the named player. Read the roles and keep secret prompts private.","Ready starts a 3-second countdown. Follow the card. No scoring.","New card keeps your turn. Pass or Done moves to the next person."]};
 // Keep individually edited Studio fields. Replace only the original published defaults.
 const lessonCopy={
- scores:["How to win","Take turns naming things that fit a topic.\nReach "+DEV.classic.goal+" points first in Standard.\nIf rounds run out, the highest score wins. Tied leaders play an extra round.","Sam wins this example"],
- names:["Who holds the phone?","Choose the number of people or teams.\nEnter names in seating order. Tap Next, then Standard.\nAlex goes first. The person holding the phone runs the round.","Start with Alex"],
+ scores:["How to win","Take turns naming things that fit a topic.\nReach "+DEV.classic.goal+" points first in Standard Game mode.\nIf rounds run out, the highest score wins. Tied leaders play an extra round.","Sam wins this example"],
+ names:["Who holds the phone?","Choose the number of people or teams.\nEnter names in seating order. Tap Next, then Standard Game.\nAlex goes first. The person holding the phone runs the round.","Start with Alex"],
  level:["Pick a difficulty","Tap a level and read the topic aloud.\nA bid is how many different answers you promise. That number is your target.","Higher levels are worth more"],
  topic:["Make a bid out loud","The topic is pizza toppings. How many can you name in "+DEV.classic.seconds+" seconds?\nTake turns offering a higher number. The highest offer gets to play.\nTap for bidding opens the name buttons.","Sam offers the most"],
  bid:["Record the winning bid","Sam promised 10 toppings.\nChoose Sam, enter 10 and confirm. The countdown starts in the real game.\nGive the phone to Alex, who will count.","Tap Sam in the example"],
@@ -3433,8 +3511,8 @@ const lessonCopy={
  swap:["Which button do I tap?","Done finishes your turn.\nNew card lets you try again.\nPass gives the next player a turn.","Need an idea? Tap See an example before starting.","Customise the mix by choosing games during setup."]
 };
 const typeRows={
- classic:[["Standard","Read a topic. Bid aloud. The highest bidder tries to name that many things."],["Special","One rule changes. Half Time gives you a shorter clock."],["Wild","Choose a surprise task instead of bidding, or pass and bid normally."],["Personal","A player’s name appears on the card. Follow the judging instructions about that person."]],
- challenge:[["Standard","Choose a target before the topic appears. Give that many different answers."],["Special","Check what changed before you bet. In Tag Team two people alternate answers while a third judges."],["Wild","Complete a task instead of naming things. Double Down halves your time."],["Personal","Answer about someone in the group. The judge or group checks what is true."]],
+ classic:[["Topic card","Read a topic. Bid aloud. The highest bidder tries to name that many things."],["Special","One rule changes. Half Time gives you a shorter clock."],["Wild","Choose a surprise task instead of bidding, or pass and bid normally."],["Personal","A player’s name appears on the card. Follow the judging instructions about that person."]],
+ challenge:[["Topic card","Choose a target before the topic appears. Give that many different answers."],["Special","Check what changed before you bet. In Tag Team two people alternate answers while a third judges."],["Wild","Complete a task instead of naming things. Double Down halves your time."],["Personal","Answer about someone in the group. The judge or group checks what is true."]],
  swipe:[["Topic","Read the large words. They tell you what to name."],["Category","The label groups similar topics, like Food & Drink."],["Difficulty","Easy through Extreme tells you how tricky a topic might be. There are no automatic points."],["Adults only","Tick 18+ only if everyone is an adult. Quickfire has no Wild or Special rules."]],
  improv:[["Solo","One person performs. In Breaking News, report a made-up story."],["Partner","Two people share a scene. Read both jobs aloud."],["Secret","Hide the answer from the guessers. Give clues or act it out."],["Personal","A name becomes part of the scene. Keep it friendly or pass."]]
 };
@@ -3453,14 +3531,58 @@ for(const [mode,rows] of Object.entries(walks)){
  walks[mode]=built;
  customRules[mode]=(STUDIO?.shortRules?.[mode]||[]).filter((r,i)=>r!==shortRules[mode][i]);
 }
+// Keep the extended Studio lessons available from How to play.
+const raisedExample72=6+Math.max(1,Math.ceil(6*DEV.beat.raisePercent/100));
+const short72={
+ classic:[
+  ["level","How do you win?","In Standard Game mode, reach "+DEV.classic.goal+" points first. If the rounds run out, the highest score wins.","Choose a difficulty. Read the topic aloud."],
+  ["bid","Who can name the most?","How many pizza toppings can you name? Jamie says 8. Sam says 10 in "+DEV.classic.seconds+" seconds. Sam wins the bid. Tap Sam, enter 10 and tap Bet On It!","Tap Sam"],
+  ["count","Count the answers","Alex is the judge. Sam says ham, cheese and olives. Tap once for each new topping. Ignore repeats. Tap Undo to fix a mistake.","Tap to count ham"],
+  ["won","Score and pass left","Sam named all 10 in time and earned "+DEV.classic.win[0]+" points on Easy. Fewer than 10 costs "+DEV.classic.loss[0]+(DEV.classic.loss[0]===1?" point.":" points.")+" Tap Next Round and pass the phone left.","Custom games let you change the rules."]
+ ],
+ challenge:[
+  ["pass","Who holds the phone?","Jamie gives the answers. Sam holds the phone, taps Jamie’s choice and judges the answers. Playing alone? Do both jobs.","Pass the phone to Sam."],
+  ["risk","How many can you name?","Jamie chooses before seeing the topic. Accept means naming 6 things in "+DEV.beat.seconds+" seconds. Double Down raises the goal to "+raisedExample72+" and risks more points.","Sam taps Jamie’s choice."],
+  ["beat","Did Jamie name six?","Sam reads the topic and taps for each different answer. Tap Yes if Jamie reaches six in time, or No if not. Highest score wins after equal turns.","Custom games let you change the timer and cards."]
+ ],
+ swipe:[["swipe","You make the rules","Read the card and play your way. Swipe either way for another card. Tap Undo to go back.",DEV.quickfire.autoTimer?"Each card starts a timer. Tap End Timer to stop it.":"Want a timer? Choose a time and tap Start Timer."]],
+ improv:[
+  ["roles","Read your roles","Pass the phone to the named player. In Sound Effects, Alex acts and Jamie makes noises. Tap Ready to start. Keep secret answers hidden from guessers.","Act, tell stories or give clues. No scores."],
+  ["swap","Who goes next?","Done ends your turn. New card gives you another challenge. Pass gives the next player a turn.","Choose which games to include during setup."]
+ ],
+ kids:[
+  ["farm72","Grown-ups hold the phone","Read the card aloud. Ask for farm animals, for example. Tap Correct answer once for each different animal. Hints and swaps are free.","Help children take turns."],
+  ["stars72","Collect stars","In Play Together, collect stars as a team to reach the Moon. In Friendly Competition, the child with the most stars wins.","Grown-Up Settings lets you change the game."]
+ ]
+};
+function basics72(mode){
+ return short72[mode].map(row=>{
+   const custom=STUDIO?.lessons?.[mode]?.find(x=>x[0]===row[0]);
+   const full=walks[mode]?.find(x=>x[0]===row[0]);
+   const defaults=lessonCopy[row[0]];
+   const result=row.slice();
+   if(custom&&full&&defaults)for(let i=1;i<full.length;i++){
+     if(full[i]!==defaults[i-1])result[i]=full[i];
+   }
+   return result;
+ });
+}
+const seen72=new Set();
+function learned72(mode){
+ try{return seen72.has(mode)||localStorage.getItem("betonit.learned72."+mode)==="1"}catch{return seen72.has(mode)}
+}
+function remember72(mode){
+ seen72.add(mode);
+ try{localStorage.setItem("betonit.learned72."+mode,"1")}catch{}
+}
 const guideLines=text=>String(text||"").split(/\n|(?<=[.!?]) +(?=[A-Z])/).filter(Boolean).map(t=>'<p>'+kidSafe(t)+'</p>').join("");
 function cardRows(mode){
  return '<dl class="learnTypes">'+typeRows[mode].map(([title,copy])=>'<div><dt>'+kidSafe(title)+'</dt><dd>'+kidSafe(copy)+'</dd></div>').join("")+'</dl>';
 }
 function guidePoints(mode){
  const a=DEV.classic,b=DEV.beat;
- const rows=mode==="classic"?["Easy","Medium","Hard","Extreme"].map((t,i)=>[t,a.win[i],a.loss[i]]):[["Accept",b.acceptWin,b.acceptLoss],["Double Down",b.doubleWin,b.doubleLoss]];
- return '<table class="lessonScores"><caption>Points for the player</caption><thead><tr><th>'+(mode==="classic"?"Level":"Bet")+'</th><th>Reach target</th><th>Fall short</th></tr></thead><tbody>'+rows.map(([t,w,l])=>'<tr><th scope="row">'+t+'</th><td>Gain '+w+'</td><td>Lose '+l+'</td></tr>').join("")+'</tbody></table>';
+ const rows=mode==="classic"?["Easy","Medium","Hard","Extreme"].slice(0,a.extreme?4:3).map((t,i)=>[t,a.win[i],a.loss[i]]):[["Accept",b.acceptWin,b.acceptLoss],["Double Down",b.doubleWin,b.doubleLoss]];
+ return '<table class="lessonScores"><caption>Points for the player</caption><thead><tr><th>'+(mode==="classic"?"Level":"Bet")+'</th><th>Success</th><th>Miss</th></tr></thead><tbody>'+rows.map(([t,w,l])=>'<tr><th scope="row">'+t+'</th><td>Gain '+w+'</td><td>Lose '+l+'</td></tr>').join("")+'</tbody></table>';
 }
 function quickGuide(mode){
  const concise={
@@ -3548,7 +3670,8 @@ function cardDialog(mode,label,title,body,actions){
 }
 function chooseMode(mode){
  if(!bookName(mode)||bookState)return;
- if(DEV.tutorials.automatic)return openBook(mode,"guide",true);
+ if(DEV.tutorials.automatic&&!learned72(mode))return openBook(mode,"guide",true);
+ if(mode==="kids")return openToys();
  enterSetup(mode);
 }
 function kidsGuide(paused,tip=false){
@@ -3556,7 +3679,7 @@ function kidsGuide(paused,tip=false){
  cardDialog("kids","Just for Kids",tip?"Guide me":"How to play",tip?guideLines(instructions[kids.phase]||instructions.ready):kidsRules(),bookButton("close",paused?"Back to pause":"Done","gold"));
 }
 function quickRules(mode){
- cardDialog(mode,bookName(mode),"Quick rules",quickGuide(mode),bookButton("close","Back to pause","gold")+bookButton("more","How to play"));
+ cardDialog(mode,bookName(mode),"How to play",quickGuide(mode),bookButton("close","Back to pause","gold")+bookButton("more","Show examples"));
 }
 function showActExample(){
  if(performanceRun?.phase!=="ready"||performanceRun.paused)return;
@@ -3567,13 +3690,19 @@ function ruleMenu(content){
  content.innerHTML=partyModes.map(([id,title])=>'<button class="rule-link" type="button" id="learn'+id+'">'+title+' →</button>').join("");
  if(DEV.kids.enabled){
    content.innerHTML+='<button class="rule-link" type="button" id="learnKids">Just for Kids →</button>';
-   getElement("learnKids").onclick=()=>kidsGuide(false);
+   getElement("learnKids").onclick=()=>openBook("kids");
  }
- for(const [id] of partyModes)getElement("learn"+id).onclick=()=>openBook(id);
+ for(const [id] of partyModes){
+   const btn=getElement("learn"+id);
+   btn.onclick=()=>openBook(id);
+   btn.insertAdjacentHTML?.("afterend",'<button type="button" class="details72" id="details'+id+'" aria-label="Full guide to '+kidSafe(bookName(id))+'">All rules &amp; card types</button>');
+   getElement("details"+id).onclick=()=>openBook(id,"full");
+ }
 }
 function openBook(mode,kind="guide",launch=false){
 
- bookState={mode,launch,index:0,pages:walks[mode],opening:true,tries:0,adult:false};
+ const full=kind==="full"&&mode!=="kids";
+ bookState={mode,launch,full,index:0,pages:full?walks[mode]:basics72(mode),opening:true,tries:0,adult:false};
  paintBook();
 }
 function closeBook(proceed){
@@ -3581,7 +3710,10 @@ function closeBook(proceed){
  bookState=null;
  bookBox.close();
  bookBox.innerHTML="";
- if(!s?.launch||!proceed)return;
+ if(!proceed||!s?.pages)return;
+ remember72(s.mode);
+ if(!s.launch)return;
+ if(s.mode==="kids")return openToys();
  if(s.mode==="swipe"){
   deckSettings.swipe={adult:s.adult,extreme:true};return startSwipeMode();
  }
@@ -3599,10 +3731,11 @@ function drawShot(s,id){
    const points=key==="payoff"?DEV.beat.acceptWin:DEV.classic.win[0];
    pic=pic.replace("+2 points","+"+points+(points===1?" point":" points")).replace("BET BEATEN!","SUCCESS").replace("TARGET HIT","SUCCESS");
  }
+ if(key==="level"&&!DEV.classic.extreme)pic=pic.replace("Extreme","Custom").replace("+5 PTS","Optional");
  if(key==="level")pic=pic.replace(/\+([2345]) PTS/g,(_,n)=>"+"+DEV.classic.win[Number(n)-2]+" PTS");
  if(key==="risk"){
    const opts=DEV.beat;
-   pic=pic.replace(/Win (2|4) points · Lose [12] points?/g,(_,n)=>{
+   pic=pic.replace("Double Down · Name 8","Double Down · Name "+raisedExample72).replace(/Win (2|4) points · Lose [12] points?/g,(_,n)=>{
      const prefix=n==="2"?"accept":"double";
      return "Win "+opts[prefix+"Win"]+" pts · Lose "+opts[prefix+"Loss"]+" pts";
    });
@@ -3611,6 +3744,11 @@ function drawShot(s,id){
   const sec=key==="half"?DEV.classic.seconds:DEV.beat.seconds;
   pic=pic.replace("30 seconds → 15 seconds",sec+" seconds → "+Math.ceil(sec/2)+" seconds").replace("in 30 seconds","in "+sec+" seconds").replace("30 SEC",sec+" SEC");
  }
+ if(key==="field"||key==="lock"){
+   pic=pic.replace(/<text x="180" y="([0-9.]+)"([^>]+)>BET ON IT!<\/text>/,(_,y,rest)=>
+     '<text x="180" y="'+y+'"'+rest.replace(/font-size="[0-9.]+"/,'font-size="15"')+'>BET ON IT! · Start countdown</text>');
+ }
+ if(key.startsWith("count"))pic=pic.replace("Tap once per valid answer","Tap once per new correct answer");
  const box=getElement("bkShot");
  const trying=(id==="bid"||id==="count")&&s.tries<3;
  const frame=getElement("guideFrame");
@@ -3636,24 +3774,24 @@ function paintBook(){
  const s=bookState,[id,title,originalCopy,originalHint,extra]=s.pages[s.index],last=s.index===s.pages.length-1;
  const hint=id==="clock"&&originalHint===lessonCopy.clock[2]?"Your timers · "+quickTimes.join(" / ")+" seconds":originalHint;
  const copy=id==="clock"&&DEV.quickfire.autoTimer&&originalCopy===lessonCopy.clock[1]?"The timer starts when each card appears. End it early or swipe for the next card.":originalCopy;
- const next=last?(s.launch?"Let’s play":"Done"):"Next →";
+ const next=last?(s.launch?(s.mode==="swipe"?"Start swiping":"Let’s play"):"Done"):"Next →";
  const adult=s.launch&&s.mode==="swipe"?'<label class="box-adult"><input type="checkbox" id="boxAdult" '+(s.adult?"checked":"")+'> Include 18+ cards · Adults only</label>':"";
  const dots=s.pages.map((_,i)=>'<i class="'+(i===s.index?"here":"")+'"></i>').join("");
- const types=id==="types",interactive=id==="count"||id==="bid";
+ const child=s.mode==="kids",types=id==="types",interactive=id==="count"||id==="bid";
  const animate=s.opening&&motionOK();s.opening=false;
  const speech=id==="topic"?'<div class="bids"><b>Alex · 5</b><b>Jamie · 8</b><b>Sam · 10!</b></div>':"";
  const border='<div class="guideTrack" aria-hidden="true">'+[0,1,2,3].map(i=>'<span style="--lag:-'+i*5+'s">TUTORIAL</span>').join("")+'</div>';
- const image=types?cardRows(s.mode):'<div id="guideFrame">'+border+'<div id="bkShot"></div></div>';
- const context=id==="risk"?"Your game allows "+DEV.beat.seconds+" seconds on a standard turn.":id==="level"&&!DEV.classic.extreme?"Extreme is off in Standard.":""; 
+ const image=child?(id==="farm72"?kPic(97,449,454,340,"farm","lessonPic72"):kPic(575,166,506,270,"moon","lessonPic72")):types?cardRows(s.mode):'<div id="guideFrame">'+border+'<div id="bkShot"></div></div>';
+ const context=!s.full?"":id==="risk"?"Your game allows "+DEV.beat.seconds+" seconds on a standard turn.":id==="level"&&!DEV.classic.extreme?"Standard Game mode leaves out Extreme cards.":""; 
  const action=interactive?'<section class="practiceBox"><small id="practiceLabel">YOUR TURN · PRACTICE ONLY</small>'+bookButton("try",id==="bid"?"Tap Sam":"Tap to count ham","practiceGo").replace("<button",'<button id="practiceAction"')+'</section>':"";
  displayBook('<div class="learnBook '+(animate?"learnEnter ":"")+(motionOK()?"learnMotion":"")+'"><div class="learnTitle">HOW TO PLAY</div><div class="learnBody">'+
- '<div class="bk-top"><small>'+bookName(s.mode)+' · '+(s.index+1)+' / '+s.pages.length+'</small>'+(types?"":bookButton("zoom","Enlarge example","zoom"))+'</div>'+
+ '<div class="bk-top"><small>'+bookName(s.mode)+' · '+(s.index+1)+' / '+s.pages.length+'</small>'+(types||child?"":bookButton("zoom","Enlarge example","zoom"))+'</div>'+
  '<h2 id="bookTitle" tabindex="-1">'+kidSafe(title)+'</h2>'+image+
  '<div id="bkHint" aria-live="polite" '+(interactive?'class="learnHidden"':'')+'>'+kidSafe(hint)+'</div>'+action+speech+
  '<div class="learnSteps">'+guideLines(copy)+'</div>'+(id==="level"||id==="risk"?guidePoints(s.mode):"")+(context?'<p class="bk-extra">'+context+'</p>':"")+
- (extra?'<p class="bk-extra">'+kidSafe(extra)+'</p>':"")+adult+'<div class="bk-pages" aria-hidden="true">'+dots+'</div><footer><div class="bk-nav">'+bookButton(s.index?"back":"close",s.index?"← Back":"Close")+bookButton("next",next,"gold")+'</div>'+bookButton("skip","Skip Tutorial","skip")+'</footer></div></div>');
+ (extra?'<p class="bk-extra">'+kidSafe(extra)+'</p>':"")+adult+'<div class="bk-pages" aria-hidden="true">'+dots+'</div><footer><div class="bk-nav">'+(s.index?bookButton("back","← Back"):s.launch?bookButton("close","Cancel"):"")+bookButton("next",next,"gold")+'</div>'+(s.launch?bookButton("skip","Skip Tutorial","skip"):last?"":bookButton("close","Close guide","plain"))+'</footer></div></div>');
  if(adult)getElement("boxAdult").onchange=e=>s.adult=e.target.checked;
- if(!types)drawShot(s,id);
+ if(!types&&!child)drawShot(s,id);
  if(animate){
   const t=bookBox.querySelector?.(".learnTitle");
   if(t?.getBoundingClientRect&&bookBox.getBoundingClientRect){
@@ -3868,16 +4006,12 @@ function showCoach(step){
 }
 function focusLesson(){lesson?.step?.align?.()}
 function paintSpot(s){
- let n=({pick:1,choose:3,special:3,bid:s.ready?5:4,live:6,score:7,result:7,offer:1,attempt:2,judge:3,act:performanceRun?.phase==="ready"?1:2,quick:1})[s.stage];
- let total=lesson.mode==="classic"?7:lesson.mode==="challenge"?3:lesson.mode==="improv"?2:1;
- if(s.reading)n=2;
- if(s.stage==="setup"&&tour){n=tour.index+1;total=tour.items.length}
- if(wildClassic&&s.stage!=="setup")total=3;
- s.heading.textContent="GUIDE · "+n+" / "+total+" · "+(s.reading?"Read the card aloud":s.title);
+ const n=tour?tour.index+1:0,total=tour?.items.length||0;
+ s.heading.textContent=(s.stage==="setup"?"SETUP · "+n+"/"+total+" · ":"GUIDE · ")+(s.reading?"Read the card aloud":s.title);
  s.copy.style.whiteSpace="pre-line";
- s.copy.textContent=s.reading?"Ask everyone how many different answers they can name. Then tap the bidding button below the card.":s.tip;
+ s.copy.textContent=s.reading?"Ask how many different answers everyone can name.":s.tip;
  s.copy.textContent=String(s.copy.textContent).replace(/([.!?]) +(?=[A-Z])/g,"$1\n");
- s.read.hidden=!(s.stage==="setup"&&tour.index<total-1);
+ s.read.hidden=!(s.stage==="setup"&&tour&&tour.index<total-1);
  s.read.textContent="Next tip →";
  s.align?.();
 }
@@ -3891,17 +4025,10 @@ function beginTour(){
  resetTutorial("setup");lesson.on=true;
  const beat=setupDraft.mode==="challenge";
  tour={index:0,items:[
- [3,"cpRegular","Choose categories","Tap a tile to include it. Tap again to remove it."],
- [3,"cpAll","Add all","This selects every visible category. Clear lets you start again."],
- [3,"cpAdult","Adults only","Show extra categories only for an adult group. Select the ones you want."],
- [3,"cpHarder","Extreme","Include tougher cards."+(beat?"":" Reaching the target earns "+DEV.classic.win[3]+" points.")],
- [3,"cpContinue","Continue","Select at least one category, then tap Next."],
- ...(setupDraft.count>1?[[4,"cpPersonal","Personal cards","Include prompts about your group. The named friend judges."]]:[]),
- [4,beat?"cpClock":"cpTime","Set the timer","Choose how long each normal turn lasts."],
- ...(!beat?[[4,"cpGoal","Choose a goal","Pick a winning score or play until someone ends the game."]]:[]),
- [4,beat?"cpModifiers":"cpChance","Special cards","Choose how often one rule changes for a turn, like playing with half the time. Off removes these cards."],
- [4,beat?"cpTasks":"cpWildRate","Wild cards","Choose how often a task replaces a normal bet."],
- [4,"cpStart","Ready to go","Tap Start when everyone’s ready. Your settings are saved for this game."]
+ [3,"cpRegular","Choose topics","Tap the categories you want, or tap Add all."],
+ [3,"cpContinue","Check the deck","Extreme and 18+ cards are optional. Tap Next when ready."],
+ [4,beat?"cpClock":"cpTime","Choose a time","Set the seconds per turn."+(beat?"":" Pick a winning score below.")],
+ [4,beat?"cpTasks":"cpWildRate","Choose surprises","Special cards change one rule. Wild cards give you a task instead. Choose Off to leave either out."]
  ]};
  tourPage(setupDraft.page);
 }
@@ -3936,13 +4063,13 @@ function teachChallenge(done=false){
   const title=done?"Mark the result":t.wild?"Check the task":seatName(t.i)+" needs "+t.target+" answers";
   const tip=done?"Tap Yes for success or No for a failed attempt.":t.card.personal?"Count agreed answers. You can skip this card without penalty.":t.card.memory?
     "Show the list for six seconds. Tap Check List after the attempt.":t.wild?
-    "Check the task, then tap Yes or No.":"Tap the card to count each new answer. Undo fixes a tap. You decide the result.";
+    "Check the task, then tap Yes or No.":"Tap once per new answer. Undo fixes a mistake.";
   teach(done?"judge":"attempt",done?"ccDecision":"ccCard",title,tip);
 }
 function teachQuick(){
   teach("quick","swipeActiveCard",swipeTurnComplete?"Next card":swipeTimerRunning?"Timer running":"Your card, your rules",
     swipeTurnComplete?"Swipe left or right to keep playing.":swipeTimerRunning?
-    "Tap End Timer to stop early or swipe for a new card.":"Swipe either way. For a clock, pick a time below and tap Start Timer.");
+    "Tap End Timer to stop early or swipe for a new card.":"Swipe for a new card. The timer is optional.");
 }
 function teachNext(){
   if(lastClassicRound())return teach("result","roundScorePanel","Final round","Check the count, then tap Show Results. Tied leaders play a tiebreaker.");
@@ -4754,7 +4881,8 @@ function kidAct(raw){
  if(a==="pause")return openPause();
  if(a==="home")return askHome();
  if(a==="menu"){clearInterval(kTimer);k.pause=k.frozen=k.timeUp=false;k.phase="menu";toyMusic()}
- if(["rules","options","size"].includes(a))k.phase=a;
+ if(a==="rules")return openBook("kids");
+ if(["options","size"].includes(a))k.phase=a;
  if(a==="game"){k.race=!!n;k.phase="size"}
  if(a==="num"){k.people=Array.from({length:n},(_,i)=>({name:"",age:0,face:i%6}));k.index=0;k.phase="name"}
  if(a==="face"||a==="age")k.people[k.index][a]=n;
@@ -4811,13 +4939,13 @@ function paintKids(){
  switch(stage){
  case "menu":
   back=B("exit","‹ Home","quiet");html=kPic(9,100,515,330,"box","logo")+'<h1 class="kidHidden">Just for Kids</h1>'+B("game-0","Play Together")+B("game-1","Friendly Competition")+B("rules","How to Play","quiet")+B("options","Grown-Up Settings","quiet")+kPic(8,819,520,142);break;
- case "rules":html=title("HOW TO PLAY")+kidsRules()+B("menu","Got it");break;
+
  case "options":html=title("Grown-Up Settings")+"<small>Music and sound switches apply to all games.</small>"+["special","grown","clock","music","sounds"].map((x,i)=>B("set-"+x,["Surprise cards","Grown-up challenges",DEV.kids.seconds+"-second timer","Music","Sound effects"][i]+" · "+(k[x]?"On":"Off"),k[x]?"":"quiet")).join("")+"<b>Turns each</b><div>"+[...new Set([3,5,8,DEV.kids.rounds])].sort((a,b)=>a-b).map(x=>B("length-"+x,x,k.rounds===x?"":"quiet")).join("")+"</div>"+B("menu","Done");break;
  case "size":html=title("How many children?")+'<div class="grid">'+Array.from({length:12},(_,i)=>B("num-"+(i+1),i+1)).join("")+'</div><p>Grown-ups hold the phone.</p>';break;
  case "name":{
   const child=k.people[k.index];back=B("prev","Back","quiet");
   html=title("Who’s playing?")+'<label>Player '+(k.index+1)+' of '+k.people.length+'<input id="kidName" maxlength="18" placeholder="First name or nickname" value="'+E(child.name)+'"></label><div class="grid">'+kidFaces.map((f,i)=>B("face-"+i,kFace(i)+'<span class="kidHidden">'+f+'</span>',child.face===i?"selected":"quiet")).join("")+'</div><b>Age group</b><div>'+kidAges.map((v,i)=>B("age-"+i,v,child.age===i?"":"quiet")).join("")+'</div>'+B("next","Next");break}
- case "brief":html=title(k.race?"Friendly Competition":"Play Together")+kPic(575,166,506,270,"moon")+"<p>"+(k.race?"Each turn earns up to "+DEV.kids.raceStars+" stars. Most stars wins!":"Collect stars together to land the rocket on the moon!")+"</p><p>Read the question aloud. Tap for each correct answer. Everyone can ask for help.</p>"+B("start","Let’s play!");back=B("prevEdit","Edit players","quiet");break;
+ case "brief":html=title(k.race?"Friendly Competition":"Play Together")+kPic(575,166,506,270,"moon")+"<p>"+(k.race?"Each turn earns up to "+DEV.kids.raceStars+" stars. Most stars wins!":"Collect stars together to land the rocket on the moon!")+"</p>"+B("start","Let’s play!");back=B("prevEdit","Edit players","quiet");break;
  case "ready":html=badge+"<p>Round "+round+" of "+k.rounds+"</p>"+B("deal","Let’s go!");break;
  case "choose":html=badge+title(s.title)+"<p>How many "+E(s.line)+" can you name?</p>"+[p.age+2,p.age+4].map(x=>B("pick-"+x,"I can name "+x+"!")).join("")+"<small>Every answer counts.</small>";break;
  case "dance":case "freeze":case "card":{
@@ -4835,9 +4963,9 @@ function paintKids(){
  case "reward":html=title(k.gain?"Well done, "+who+"!":"Good try, "+who+"!")+'<strong class="kStars">+'+k.gain+' ★</strong>'+(k.race?"<p>"+who+" · "+p.stars+" stars</p>":'<div class="journey" style="--pct:'+Math.min(100,k.stars/k.goal*100)+'%"><i>🚀</i></div>'+meter+"<b>"+k.stars+" / "+k.goal+" stars</b>")+B("advance",(!k.race&&k.stars>=k.goal)||k.turn+1>=k.rounds*k.people.length?"See awards":"Next player");break;
  case "end":{
   const high=Math.max(...k.people.map(x=>x.stars));
-  html=title(k.race?k.people.filter(x=>x.stars===high).map(x=>E(x.name)).join(" & ")+" win"+(k.people.filter(x=>x.stars===high).length===1?"s!":"!"):k.stars>=k.goal?"We made it!":"Our team · "+k.stars+" ★")+kPic(1138,147,515,255,"moon")+k.people.map(x=>'<div class="award">'+kFace(x.face)+'<b>'+E(x.name)+' · '+E(kidAward(x))+(k.race?" · "+x.stars+" ★":"")+'</b></div>').join("")+B("start","Play again")+B("menu","Change setup","quiet")+B("exit","Home","quiet");break}
+  html=title(k.race?k.people.filter(x=>x.stars===high).map(x=>E(x.name)).join(" & ")+" win"+(k.people.filter(x=>x.stars===high).length===1?"s!":"!"):k.stars>=k.goal?"We made it!":"Our team · "+k.stars+" ★")+kPic(1138,147,515,255,"moon")+k.people.map(x=>'<div class="award">'+kFace(x.face)+'<b>'+E(x.name)+' · '+E(kidAward(x))+(k.race?" · "+x.stars+" ★":"")+'</b></div>').join("")+B("start","Play again")+B("menu","Change game settings","quiet")+B("exit","Home","quiet");break}
  }
- if(["ready","choose","freeze","card","dance","reward"].includes(stage)&&!k.pause)back='<header class="bo-nav">'+B("home","Home","quiet")+'<strong>Just for Kids</strong>'+B("pause","Pause","quiet")+'</header>';
+ if(["ready","choose","freeze","card","dance","reward"].includes(stage)&&!k.pause)back='<header class="bo-nav">'+B("home","Home","quiet")+'<strong>Just for Kids</strong>'+B("pause","Pause","quiet")+'<button type="button" class="help72 quiet" aria-label="Help with this turn">?</button></header>';
  if(stage==="end")back="";
  root.dataset.stage=stage;
  const focusAction=document.activeElement?.dataset?.k;
@@ -4971,7 +5099,7 @@ function connectRoom(role,code){
 function installLivingRoom(){
  const G=getElement;
  G("kids").onclick=e=>{const b=e.target.closest("[data-k]");if(b)kidAct(b.dataset.k)};
- G("openKids").onclick=openToys;
+ G("openKids").onclick=()=>chooseMode("kids");
  G("connectTV").onclick=()=>{G("connectPanel").hidden=!G("connectPanel").hidden;if(!G("connectPanel").hidden)G("startTV").focus()};
  G("startTV").onclick=()=>{primeCues();connectRoom("tv")};
  G("tvClose").onclick=G("roomLink").onclick=disconnectRoom;
@@ -4984,7 +5112,7 @@ function installLivingRoom(){
   const d=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].indexOf(e.key);
   if(d<0||e.defaultPrevented||/INPUT|TEXTAREA/.test(e.target.tagName))return;
   e.preventDefault();
-  const region=document.querySelector("dialog[open]")||document;
+  const region=document.activeElement?.closest?.("dialog[open]")||document.querySelector("dialog[open]")||document;
   const list=[...region.querySelectorAll('button:not(:disabled),input,[tabindex="0"]')].filter(el=>el.getClientRects().length);
   const active=document.activeElement;
   if(!list.includes(active))return list[0]?.focus();
@@ -5820,7 +5948,7 @@ function revealClassic(picker,card,event,hot){
 
   setText(
     "categoryBadge",
-    (card.personal?"Personal":classicSpecial?"Special":"Standard")+" · "+card.icon+" "+card.theme.toUpperCase() + " · " +
+    (card.personal?"Personal card":classicSpecial?"Special card":"Topic card")+" · "+card.icon+" "+card.theme.toUpperCase() + " · " +
     card.difficulty.toUpperCase()
   );
   setText("categoryDisplay",classicSpecial?.id==="blind"?"Topic hidden":card.category);
@@ -5903,7 +6031,7 @@ function startPlayerSelection() {
   `;
 
   if(players.length===1) return prepareCallout(0);
-  teach("choose","playerTurnPanel","Who bid highest?", "Tap the name of the person who offered the most.");
+  teach("choose","playerTurnPanel","Who bid highest?", "Tap the person who promised the most answers.");
   const choices = getElement("playerTurnChoices");
 
   if(currentCard?.personal){
@@ -6451,7 +6579,7 @@ function createSwipeModeScreen() {
         #screenSwipe #swipeTimerMessage {text-align:center;margin:16px auto;color:#cad5f4;font:bold 11px Arial;letter-spacing:1px}
 
       </style>
-      <header class="bo-nav"><button id="swipeHomeBtn">Home</button><strong id="swipeTitle">Quickfire</strong><button id="quickPause">Pause</button><button id="undoCard" class="aux7" disabled>Undo</button></header>
+      <header class="bo-nav"><button id="swipeHomeBtn">Home</button><strong id="swipeTitle">Quickfire</strong><button id="quickPause">Pause</button><button type="button" class="help72" aria-label="Help with this turn">?</button><button id="undoCard" class="aux7" disabled>Undo</button></header>
       <div id="swipeActionButtons">
 
         <p class="box-tag">You make the rules, we bring the cards</p>
@@ -6917,7 +7045,7 @@ function createChallengeCardsScreen() {
     #screenChallengeCards .cc-enter {animation:ccEnter .24s ease-out}
     @keyframes ccEnter {from{transform:translateY(9px) scale(.98);opacity:0}}
     </style>
-    <header class="bo-nav"><button type="button" id="challengeHomeBtn">Home</button><div><strong id="ccMode">Beat the Bet</strong><small id="ccRound"></small></div><button type="button" id="beatPause">Pause</button><button class="aux7" id="beatScores" type="button">Scores</button></header>
+    <header class="bo-nav"><button type="button" id="challengeHomeBtn">Home</button><div><strong id="ccMode">Beat the Bet</strong><small id="ccRound"></small></div><button type="button" id="beatPause">Pause</button><button type="button" class="help72" aria-label="Help with this turn">?</button><button class="aux7" id="beatScores" type="button">Scores</button></header>
     <section id="beatPass" class="beatSheet" hidden>
       <small>Pass the phone to</small><h2 id="recipient"></h2>
       <strong id="beatDuty"></strong><p id="beatHelp"></p>
@@ -6965,9 +7093,9 @@ function createChallengeCardsScreen() {
     <div id="ccResults" hidden>
       <div class="cc-card"><span class="cc-label" id="ccResultLabel"></span><h2 id="ccWinner" tabindex="-1"></h2><p id="ccSummary"></p></div>
       <h3 class="cc-label">FINAL STANDINGS</h3>
-      <div id="ccRanks"></div><div class="match-highlights" id="challengeHighlights"></div>
+      <details class="standings72"><summary>Full scores</summary><div id="ccRanks"></div></details><details class="recap72"><summary>Highlights &amp; player stats</summary><div class="match-highlights" id="challengeHighlights"></div></details>
       <button type="button" class="primary-btn" id="ccAgain">PLAY AGAIN</button>
-      <button type="button" class="text-btn" id="ccChange">Change setup</button><button type="button" id="beatFinishHome">Home</button>
+      <button type="button" class="text-btn" id="ccChange">Change game settings</button><button type="button" id="beatFinishHome">Home</button>
     </div>`;
   bindClick("skipPersonalBeat",skipPersonalBeat);
   bindClick("ccCheck",()=>{
@@ -7112,6 +7240,7 @@ function finishChallengeCardsMode() {
     tint49(row,player);row.append(rank,avatar,name,points);
     list.appendChild(row);
   });
+  const ranks72=getElement("ccRanks")?.closest?.("details");if(ranks72)ranks72.open=false;
   renderRecap("challengeHighlights",true);
   getElement("ccWinner").focus();
   if (challengeCardIndex){
@@ -7271,7 +7400,7 @@ body .screen [data-family=special]{border-color:#c994ff!important}
 body .screen [data-family=wild]{border-color:#ffae60!important}
 body .screen [data-family=personal]{border-color:#ff93c9!important}
 body #partyContent .mix7{padding:12px 0}
-body #partyContent .mix7 summary{cursor:pointer;color:#ffdb72;padding:10px 0;font-weight:800}
+
 body #partyContent .mix7 label{flex-wrap:wrap;padding:9px 0}
 body #partyContent .mix7 input{width:100%;min-height:32px;accent-color:var(--go7)}
 body :is(button,a,summary,input):focus-visible{outline:3px solid #8fffe2!important;outline-offset:3px}
