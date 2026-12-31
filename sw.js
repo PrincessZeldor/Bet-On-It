@@ -1,7 +1,7 @@
 "use strict";
 const root=self.registration.scope;
 const prefix="bet-on-it-"+new URL(root).pathname+"-";
-const version=prefix+"6.3.0-studio-chooser-1";
+const version=prefix+"6.4.0-learning-1";
 const url=path=>new URL(path,root).href;
 const assets=["./","app.js","sound.js","play-chooser.js","studio-loader.js","studio-schema.js","studio-schema.json","studio-config.json","studio-link.json","assets/logo.png","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
 const media=["assets/box.png","assets/moon.png","assets/farm.png","assets/toys.mp3","assets/original-audio.js","assets/pixel-audio.js","assets/menu.webp","assets/choose.webp","assets/winners.webp"];
