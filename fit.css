@@ -175,3 +175,70 @@ body #boiPlayChooser{padding-block:0}
   #boiApp #kids article .bo-nav{grid-column:1/-1}
   #boiApp #kids article .kPic:not(.face):not(.logo){max-width:30dvh}
 }
+
+/* Classic bid confirmation. The input and launch button stay in place while typing. */
+#boiApp #screenPlay.compact49:has(.bid-review) .owner49{position:static;margin-block:5px;padding:6px 10px;gap:4px}
+#boiApp #screenPlay.compact49:has(.bid-review) #terms49{display:none}
+#boiApp #screenPlay #playerTurnPanel:has(.bid-review){
+  padding:12px!important;margin:8px auto 0!important;border:1px solid #526893;
+  background:linear-gradient(145deg,#202f53,#101932);border-radius:19px;
+  box-shadow:0 6px 16px #04081a42;max-width:560px;width:100%
+}
+#screenPlay #playerTurnPanel .bid-review{position:relative;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);text-align:left}
+#screenPlay .bid-review :is(.bidWho,.bidEntry){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#screenPlay .bid-review .bidWho>div{min-width:0}
+#screenPlay .bidWho .bid-label{display:block;font:800 12px/1.25 Arial;letter-spacing:.7px;color:#c6d6f7}
+#boiApp #screenPlay #bidName{text-align:left;margin:2px 0 0;font-size:clamp(21px,5.8vw,27px);letter-spacing:0;line-height:1.05}
+#boiApp #screenPlay #editBidPlayer{margin:0;flex:none;min-height:44px;padding:6px 10px;border:1px solid #647eac;border-radius:12px;background:#273b62;color:#eef5ff;font:700 14px Arial;text-transform:none;letter-spacing:0}
+#screenPlay .bid-review :is(#judgeTip,#bidRule,#bidMatch,#bidProblem){font:700 14px/1.25 Arial;margin:0;letter-spacing:0;text-transform:none}
+#screenPlay .bid-review #judgeTip{color:#d0e2ff}
+#screenPlay .bid-review #bidRule{color:#ffcde8}
+#screenPlay .bidStakes{display:flex;flex-wrap:wrap;align-items:stretch;gap:5px;font:700 13px/1.25 Arial;color:#d5e1fb}
+#screenPlay .bidStakes span{flex:1 1 auto;display:grid;align-content:center;gap:2px;padding:6px 4px;border-radius:10px;text-align:center;background:#0c2131}
+#screenPlay .bidStakes span:nth-child(2){background:#301b32}
+#screenPlay .bidStakes span:nth-child(3){background:#32293a}
+#screenPlay .bidStakes b{font-size:15px;color:#75f3cb}
+#screenPlay .bidStakes span:nth-child(2) b{color:#ff9aaa}
+#screenPlay .bidStakes span:nth-child(3) b{color:#ffdc71}
+#screenPlay .bidEntry label{margin:0;max-width:40%;font-size:16px}
+#screenPlay .bidEntry .bid-step{width:clamp(156px,53%,230px);grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;margin:0;min-width:0}
+#screenPlay .bidEntry .bid-step:has(input[readonly]){grid-template-columns:1fr;width:84px}
+#screenPlay .bid-step button[hidden]{display:none!important}
+#boiApp #screenPlay .bid-step :is(button,#bidTarget){height:46px;min-height:46px;font-size:24px;border-radius:11px;padding:2px}
+#boiApp #screenPlay .bid-step button{background:#28436c}
+#boiApp #screenPlay #bidTarget:focus-visible{outline:3px solid #73e4ff;outline-offset:1px}
+#boiApp #screenPlay #bidTarget[aria-invalid=true]{border-color:#ff8ca6}
+#boiApp #screenPlay #bidSummary49{position:absolute;width:1px;height:1px;padding:0!important;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#boiApp #screenPlay #callBid{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;row-gap:2px;margin:0 0 4px;padding:9px 5px;min-height:50px;font-size:21px;border-radius:13px}
+#boiApp #screenPlay #callBid span{font:700 13px Arial;letter-spacing:0;text-transform:none;border-left:1px solid #71560a88;padding-left:10px}
+body.pixel-party #boiApp #screenPlay #playerTurnPanel:has(.bid-review){background:#222665;border:3px solid #080d32;box-shadow:0 4px #0d1234}
+body.pixel-party #boiApp #screenPlay .bid-review :is(button,input,.bidStakes span),body.pixel-party #boiApp #screenPlay #playerTurnPanel:has(.bid-review){border-radius:4px}
+@media(max-width:599px), (orientation:portrait) and (min-height:901px){
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review):not(.challenge-live-layout){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review):not(.challenge-live-layout) .card-area{display:contents}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review)>*{grid-column:1/-1}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) #cardStackContainer{grid-column:1/-1;width:100%}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) .card-controls{grid-column:2;margin:0!important;padding:0}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) #viewToggle{grid-column:1}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) :is(#viewToggle,#skipCardBtn){width:100%!important;margin:0!important;min-height:44px;padding:6px 3px!important;font-size:14px!important;line-height:1.15;border-radius:12px}
+  #boiApp #screenPlay.compact49 #playerTurnPanel:has(.bid-review){margin-top:0!important}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) #classicCardPicker:empty{display:none}
+}
+@media(max-height:680px),(max-width:355px){
+  #boiApp #screenPlay #playerTurnPanel:has(.bid-review){padding:8px!important}
+  #screenPlay #playerTurnPanel .bid-review{gap:6px}
+  #boiApp #screenPlay #callBid{font-size:18px;gap:6px}
+  #boiApp #screenPlay #callBid span{padding-left:6px}
+}
+#boiApp #screenPlay.compact49:has(.bid-review) .owner49>span{display:none}
+#boiApp #screenPlay.compact49:has(.bid-review) .owner49>div:first-child{grid-column:1/-1}
+@media(min-width:330px) and (max-width:509px){
+  #boiApp #screenPlay.compact49:has(.bid-review) .bo-nav{grid-template-columns:1fr 1.65fr 1fr 1fr}
+  #boiApp #screenPlay.compact49:has(.bid-review) .bo-nav button{font-size:13px!important;padding-inline:2px!important}
+  #boiApp #screenPlay.compact49:has(.bid-review) #showScoreboardBtn.aux7{grid-column:auto;width:100%}
+}
+@media(max-height:640px){
+  #boiApp #screenPlay.compact49:has(.bid-review) .owner49 .stages49{display:none}
+  #boiApp #screenPlay.compact49:has(.bid-review) .owner49>div:first-child{grid-column:1}
+  #boiApp #screenPlay.compact49:has(.bid-review) .owner49::after{content:"BID";text-align:right;font-weight:900;color:var(--seat)}
+}
