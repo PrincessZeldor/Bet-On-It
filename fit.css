@@ -214,15 +214,15 @@ body #boiPlayChooser{padding-block:0}
 body.pixel-party #boiApp #screenPlay #playerTurnPanel:has(.bid-review){background:#222665;border:3px solid #080d32;box-shadow:0 4px #0d1234}
 body.pixel-party #boiApp #screenPlay .bid-review :is(button,input,.bidStakes span),body.pixel-party #boiApp #screenPlay #playerTurnPanel:has(.bid-review){border-radius:4px}
 @media(max-width:599px), (orientation:portrait) and (min-height:901px){
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review):not(.challenge-live-layout){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review):not(.challenge-live-layout) .card-area{display:contents}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review)>*{grid-column:1/-1}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) #cardStackContainer{grid-column:1/-1;width:100%}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) .card-controls{grid-column:2;margin:0!important;padding:0}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) #viewToggle{grid-column:1}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) :is(#viewToggle,#skipCardBtn){width:100%!important;margin:0!important;min-height:44px;padding:6px 3px!important;font-size:14px!important;line-height:1.15;border-radius:12px}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow):not(.challenge-live-layout){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow):not(.challenge-live-layout) .card-area{display:contents}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow)>*{grid-column:1/-1}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) #cardStackContainer{grid-column:1/-1;width:100%}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) .card-controls{grid-column:2;margin:0!important;padding:0}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) #viewToggle{grid-column:1}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) :is(#viewToggle,#skipCardBtn){width:100%!important;margin:0!important;min-height:44px;padding:6px 3px!important;font-size:14px!important;line-height:1.15;border-radius:12px}
   #boiApp #screenPlay.compact49 #playerTurnPanel:has(.bid-review){margin-top:0!important}
-  #boiApp #screenPlay.compact49 .game-content:has(.bid-review) #classicCardPicker:empty{display:none}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) #classicCardPicker:empty{display:none}
 }
 @media(max-height:680px),(max-width:355px){
   #boiApp #screenPlay #playerTurnPanel:has(.bid-review){padding:8px!important}
@@ -402,377 +402,67 @@ body .tip49 span:empty{display:none}
  #partyPanel #partyContent .preferences72 input[role=switch]{appearance:auto}
 }
 
-/* ==========================================================
-   DESKTOP, LAPTOP & LARGE SCREEN RESPONSIVE LAYOUT
-   ========================================================== */
-
-/* Desktop and laptop screens */
-@media (min-width:1024px) and (min-height:531px)
-       and (orientation:landscape){
-
-  html body{
-    --edge:clamp(14px,1.5vmin,32px);
-    box-sizing:border-box;
-    min-height:100dvh;
-  }
-
-  /* Main application container */
-  body #boiApp{
-    width:100%;
-    max-width:min(94vw,1440px);
-    margin-inline:auto;
-    box-sizing:border-box;
-  }
-
-  body #boiPlayChooser{
-    width:100%;
-    max-width:1100px;
-    margin-inline:auto;
-    box-sizing:border-box;
-  }
-
-  #boiApp>.screen.active{
-    width:100%;
-    margin-inline:auto;
-    box-sizing:border-box;
-  }
-
-  /* Main menu */
-  #boiApp #screenWelcome{
-    width:100%;
-    max-width:1240px!important;
-    margin-inline:auto;
-  }
-
-  #boiApp #screenWelcome #partyHome{
-    width:100%;
-    max-width:1200px!important;
-    margin-inline:auto;
-    box-sizing:border-box;
-  }
-
-  #boiApp #partyHome nav{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:clamp(12px,1.4vw,24px);
-  }
-
-  #boiApp #partyHome nav button.party-mode{
-    width:100%;
-    box-sizing:border-box;
-  }
-
-  #boiApp #partyHome .party-copy strong{
-    font-size:clamp(22px,1.8vw,32px)!important;
-  }
-
-  /* Game selection */
-  body #boiPlayChooser .boi-choice-options{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:clamp(16px,2vw,32px);
-  }
-
-  /* Gameplay screens */
-  #boiApp :is(
-    #screenImprov,
-    #screenSwipe,
-    #screenChallengeCards,
-    #screenPlay
-  ){
-    width:100%;
-    max-width:1360px!important;
-    margin-inline:auto;
-    box-sizing:border-box;
-  }
-
-  #boiApp :is(
-    .game-content,
-    .swipe-mode-shell,
-    #actPanel
-  ){
-    width:100%;
-    max-width:none!important;
-    box-sizing:border-box;
-  }
-
-  /* Space between gameplay and controls */
-#boiApp #swipeActionButtons,
-#boiApp #actPanel,
-#boiApp #screenPlay .game-content.challenge-live-layout,
-#boiApp #screenPlay.compact49 .game-content:has(#playerTurnPanel:not([hidden]):not([style*="display: none"])),
-#boiApp #screenChallengeCards #ccGame:not([hidden]):has(#beatCount:not([hidden])){
-  column-gap:clamp(20px,2.5vw,48px);
+/* Classic · oral bidding */
+#boiApp #screenPlay #playerTurnPanel:has(#bidWindow){
+  padding:0!important;margin:8px auto!important;border:0;background:none;box-shadow:none;
+  max-width:630px;width:100%;text-align:center
 }
-
-  /* Player setup */
-  #boiApp #screenClassicStart{
-    width:100%;
-    max-width:1100px!important;
-    margin-inline:auto;
-  }
-
-  #boiApp #cpRoster{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:14px;
-  }
-
-  /* Classic card selection */
-  #boiApp #screenPlay #classicCardPicker.four-levels{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-    gap:clamp(12px,1.5vw,24px);
-  }
-
-  /* Navigation */
-  #boiApp .screen :is(.bo-nav,.start-nav){
-    width:100%;
-    max-width:1200px;
-    margin-inline:auto;
-    box-sizing:border-box;
-  }
-
-  /* Kids mode */
-  #boiApp #kids article{
-    width:100%;
-    max-width:950px;
-    margin-inline:auto;
-  }
-
-  #boiApp #kids article .grid{
-    grid-template-columns:
-      repeat(auto-fit,minmax(160px,1fr));
-    gap:16px;
-  }
-
-  /* Instructions */
-  body #playbook:has(.learnBody #guideFrame){
-    width:min(90vw,1100px);
-    box-sizing:border-box;
-  }
-
-  /* Scoreboard and results */
-  #boiApp #screenCelebration{
-    width:100%;
-    max-width:960px;
-    margin-inline:auto;
-  }
-
-  /* Settings and pause menus */
-  body #partyPanel[data-page=settings]{
-    width:min(92vw,560px);
-    box-sizing:border-box;
-  }
-
-  body #boPause{
-    width:min(90vw,520px);
-    box-sizing:border-box;
-  }
+#boiApp #screenPlay #bidWindow{
+  --signal:#ffdf53;--ink:#111733;--lit:#ffc045;
+  background:linear-gradient(115deg,var(--signal),var(--lit));
+  color:var(--ink);border:2px solid #fff6ba;border-radius:20px;isolation:isolate;position:relative;
+  padding:10px 13px 11px;overflow:hidden;text-align:left;
+  box-shadow:0 4px 0 #a7671f,0 8px 24px #ffb73933
 }
-
-/* ==========================================================
-   DESKTOP SCREENS WITH EXCESS VERTICAL SPACE
-   ========================================================== */
-
-@media (min-width:1024px) and (min-height:800px)
-       and (orientation:landscape){
-
-  /* Only enlarge content when compact mode is inactive */
-
-  #boiApp .screen:not([data-fit]) #partyHome .party-brand img{
-    width:clamp(110px,15dvh,180px)!important;
-  }
-
-  #boiApp .screen:not([data-fit]) #partyHome .party-mode{
-    min-height:clamp(95px,12dvh,150px)!important;
-    padding:clamp(14px,1.5vw,26px)!important;
-  }
-
-  #boiApp .screen:not([data-fit]) #partyHome .party-copy span{
-    font-size:clamp(16px,1.15vw,21px);
-    line-height:1.35;
-  }
-
-  #boiApp .screen:not([data-fit]) #activeCard{
-    min-height:clamp(240px,35dvh,440px);
-  }
-
-  #boiApp .screen:not([data-fit]) #swipeActiveCard{
-    min-height:clamp(300px,48dvh,560px)!important;
-  }
-
-  #boiApp .screen:not([data-fit]) #timerDisplay{
-    font-size:clamp(64px,9dvh,120px)!important;
-  }
-
-  #boiApp .screen:not([data-fit]) :is(
-    #swipeCardContent,
-    #categoryDisplay,
-    #ccTitle,
-    #actTitle
-  ){
-    font-size:clamp(28px,2.4vw,46px)!important;
-    line-height:1.2;
-  }
-
-  #boiApp .screen:not([data-fit])
-  #classicCardPicker .classic-choice-card{
-    min-height:clamp(140px,20dvh,240px)!important;
-    padding:16px!important;
-  }
-
-  body #boiPlayChooser:not([data-fit]) .boi-choice{
-    min-height:clamp(160px,22dvh,260px);
-    padding:24px;
-  }
+#bidWindow::before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:repeating-linear-gradient(120deg,transparent 0 11px,#ffffff26 11px 19px);
+  mask-image:linear-gradient(90deg,transparent,#000)
 }
-
-/* ==========================================================
-   LARGE DESKTOP MONITORS
-   ========================================================== */
-
-@media (min-width:1600px) and (min-height:900px)
-       and (orientation:landscape){
-
-  body #boiApp{
-    max-width:min(90vw,1640px);
-  }
-
-  #boiApp :is(
-    #screenImprov,
-    #screenSwipe,
-    #screenChallengeCards,
-    #screenPlay
-  ){
-    max-width:1560px!important;
-  }
-
-  #boiApp #screenWelcome{
-    max-width:1440px!important;
-  }
-
-  #boiApp #screenWelcome #partyHome{
-    max-width:1380px!important;
-  }
-
-  #boiApp #partyHome nav{
-    gap:24px;
-  }
-
-  #boiApp #cpRoster{
-    grid-template-columns:repeat(4,minmax(0,1fr));
-  }
-
-  #boiApp #screenClassicStart{
-    max-width:1320px!important;
-  }
-
-  #boiApp #kids article{
-    max-width:1100px;
-  }
-
-  body #boiPlayChooser{
-    max-width:1280px;
-  }
+#boiApp #screenPlay #bidWindow[data-urgency=last]{
+  --signal:#ff7260;--lit:#ffac5e;border-color:#ffe4c0;box-shadow:0 4px #982947,0 6px 28px #ff4d5155
 }
-
-/* ==========================================================
-   LAPTOPS WITH LIMITED SCREEN HEIGHT
-   ========================================================== */
-
-@media (min-width:1024px) and (min-height:531px)
-       and (max-height:799px){
-
-  html body{
-    --edge:10px;
-  }
-
-  #boiApp #screenWelcome #partyHome{
-    display:grid;
-    grid-template-columns:minmax(220px,1fr) minmax(0,2fr);
-    align-items:center;
-    gap:10px 28px;
-  }
-
-  #boiApp #partyHome>:is(
-    .party-top,
-    .party-brand,
-    .boi-home-switch,
-    .party-version
-  ){
-    grid-column:1;
-    margin-block:4px;
-  }
-
-  #boiApp #partyHome nav{
-    grid-column:2;
-    grid-row:1/3;
-    gap:12px;
-    margin:0!important;
-  }
-
-  #boiApp #partyHome #morePlay{
-    grid-column:2;
-    grid-row:3;
-    margin:0!important;
-  }
-
-  #boiApp #partyHome footer{
-    grid-column:2;
-    grid-row:4;
-    margin:0!important;
-  }
-
-  #boiApp #partyHome :is(#connectPanel,#installBet){
-    grid-column:1/-1;
-  }
-
-  #boiApp #partyHome .party-brand img{
-    width:clamp(80px,19dvh,145px)!important;
-  }
-
-  #boiApp #partyHome .party-copy strong{
-    font-size:clamp(18px,1.7vw,24px)!important;
-  }
-
-  #boiApp #partyHome .party-mode{
-    padding-inline:12px!important;
-  }
+#boiApp #screenPlay #bidWindow[data-urgency=closed]{
+  --signal:#901437;--lit:#bf243b;--ink:white;border-color:#ff92ae;box-shadow:0 4px #650d30,0 8px 22px #ff285030
 }
-
-/* ==========================================================
-   MOUSE, TRACKPAD & KEYBOARD SUPPORT
-   ========================================================== */
-
-@media (hover:hover) and (pointer:fine){
-
-  :is(#boiApp,#boiPlayChooser,#partyPanel,#boPause)
-  button:not(:disabled){
-    cursor:pointer;
-  }
-
-  :is(#boiApp,#boiPlayChooser,#partyPanel,#boPause)
-  button:not(:disabled):hover{
-    filter:brightness(1.12);
-  }
-
-  :is(#boiApp,#boiPlayChooser,#partyPanel,#boPause)
-  button:not(:disabled):active{
-    filter:brightness(.95);
-  }
-
-  :is(#boiApp,#boiPlayChooser,#partyPanel,#boPause)
-  button:disabled{
-    cursor:not-allowed;
-  }
+#bidWindow .bidSignal{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#boiApp #screenPlay #bidPhase{display:block;color:var(--ink)!important;font:900 12px/1.3 Arial;letter-spacing:1.5px}
+#boiApp #screenPlay #bidHeading{
+  margin:2px 0!important;text-align:left!important;color:var(--ink)!important;
+  font:italic 1000 clamp(20px,6.4vw,34px)/1.02 Arial;letter-spacing:-.04em;
+  text-shadow:none!important;overflow-wrap:normal
 }
-
-/* Keyboard navigation */
-
-:is(#boiApp,#boiPlayChooser,#partyPanel,#boPause)
-:is(button,input,select,a):focus-visible{
-  outline:3px solid #73e4ff;
-  outline-offset:4px;
+#boiApp #screenPlay #bidSeconds{
+  flex:none;display:grid;place-items:center;min-width:2.3em;
+  background:#10152c;border-radius:13px;border:1px solid #ffffff66;
+  padding:6px;color:var(--signal)!important;font:1000 clamp(28px,8vw,43px)/1.05 Arial;
+  font-variant-numeric:tabular-nums;letter-spacing:-.045em;text-transform:none
 }
-
-
+#boiApp #screenPlay #bidWindow[data-urgency=closed] #bidSeconds{color:#fff!important}
+#bidWindow .bidRail{height:6px;border-radius:6px;background:#17173540;overflow:hidden;margin:8px 0 6px}
+#bidWindow .bidRail i{display:block;height:100%;background:var(--ink);transform-origin:left}
+#boiApp #screenPlay #bidPrompt{margin:0;color:var(--ink)!important;font:700 15px/1.2 Arial;letter-spacing:0;text-transform:none;text-shadow:none}
+#boiApp #screenPlay #playerTurnPanel:has(#bidWindow) :is(#playerTurnChoices,#specialChoices){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0;padding:0;gap:8px
+}
+#boiApp #screenPlay #playerTurnPanel:has(#bidWindow) .player-turn-btn.seat49{padding:5px!important;min-height:48px;gap:5px}
+#boiApp #screenPlay.compact49:has(#bidWindow) .owner49{position:static;margin-block:4px;gap:4px;padding:5px 9px}
+#boiApp #screenPlay.compact49:has(#bidWindow) .stages49{display:none}
+#boiApp #screenPlay.compact49:has(#bidWindow) #terms49{padding:0}
+body.pixel-party #boiApp #screenPlay :is(#bidWindow,#bidSeconds,.bidRail){border-radius:4px}
+body.pixel-party #boiApp #screenPlay #bidHeading{font-family:var(--pp-font,Arial);font-size:clamp(18px,5vw,25px);font-style:normal}
+@media(min-width:510px){
+ #boiApp #screenPlay #playerTurnPanel:has(#bidWindow) :is(#playerTurnChoices,#specialChoices):has(>:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:700px){
+ #boiApp #screenPlay #bidWindow{padding:7px 9px}
+ #boiApp #screenPlay #bidHeading{font-size:21px}
+ #boiApp #screenPlay #bidSeconds{font-size:28px}
+ #boiApp #screenPlay #bidPrompt{font-size:14px}
+ #boiApp #screenPlay #bidWindow .bidRail{margin:5px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.party-still) #screenPlay.compact49 #bidWindow{animation:bidArrive .26s ease-out}
+ body:not(.party-still) #bidWindow .bidRail i{transition:transform .25s linear}
+ @keyframes bidArrive{from{transform:translateY(8px) scale(.97);opacity:.6}}
+}
