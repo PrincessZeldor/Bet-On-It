@@ -1,10 +1,10 @@
 "use strict";
 const root=self.registration.scope;
 const prefix="bet-on-it-"+new URL(root).pathname+"-";
-const version=prefix+"6.4.0-learning-1";
+const version=prefix+"6.5.0-music-1";
 const url=path=>new URL(path,root).href;
 const assets=["./","app.js","sound.js","play-chooser.js","studio-loader.js","studio-schema.js","studio-schema.json","studio-config.json","studio-link.json","assets/logo.png","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
-const media=["assets/box.png","assets/moon.png","assets/farm.png","assets/toys.mp3","assets/original-audio.js","assets/pixel-audio.js","assets/menu.webp","assets/choose.webp","assets/winners.webp"];
+const media=["assets/main-theme.mp3","assets/box.png","assets/moon.png","assets/farm.png","assets/toys.mp3","assets/original-audio.js","assets/pixel-audio.js","assets/menu.webp","assets/choose.webp","assets/winners.webp"];
 const avatars=[1798242549536,1798242554060,1798242595102,1798242603893,1798242610268,1798242616107];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
   const cache=await caches.open(version);
@@ -35,7 +35,7 @@ self.addEventListener("fetch",event=>{
       const saved=await cache.match(key,{ignoreSearch:true});
       if(saved){
         const range=request.headers.get?.("range");
-        if(range&&path==="assets/toys.mp3"){
+        if(range&&path.endsWith(".mp3")){
           const m=/^bytes=(\d+)-(\d*)$/.exec(range);
           if(m){
             const bytes=await saved.arrayBuffer(),start=Number(m[1]),end=m[2]?Math.min(Number(m[2]),bytes.byteLength-1):bytes.byteLength-1;

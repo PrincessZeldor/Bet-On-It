@@ -680,11 +680,42 @@ body:not(.pixel-party) #screenCelebration #winnerScore{font:900 25px Arial;lette
 const partyPrefsKey="betonit.party.v2";
 let rememberGroup=true;
 let restoredAudio=null;
+let menuChoice="main", mainBuffer=null, mainLoading=false, mainUnavailable=false;
+function paintMenuChoice(){
+  getElement("menuMain")?.setAttribute("aria-pressed",String(menuChoice==="main"));
+  getElement("menuOriginal")?.setAttribute("aria-pressed",String(menuChoice==="original"));
+  setText("menuStatus",menuChoice==="main"&&mainUnavailable?"Main theme unavailable. Using the original. Tap Main theme to retry.":!musicEnabled?"Music is off. Your selection is saved.":"Only the menu music changes.");
+}
+function chooseMenuSong(choice){
+  menuChoice=choice;
+  if(choice==="main")mainUnavailable=false;
+  savePartyPrefs();
+  paintMenuChoice();
+  refreshMusic();
+}
+async function loadMainTheme(){
+  if(mainLoading||mainBuffer||mainUnavailable)return;
+  mainLoading=true;
+  try{
+    const response=await window.fetch("assets/main-theme.mp3");
+    if(!response.ok)throw Error("Menu track unavailable");
+    const bytes=await response.arrayBuffer();
+    const ctx=cueContext;
+    mainBuffer=await new Promise((resolve,reject)=>ctx.decodeAudioData(bytes,resolve,reject));
+  }catch{
+    mainUnavailable=true;
+    paintMenuChoice();
+  }finally{
+    mainLoading=false;
+    // Re-check the current screen in case play began during the download.
+    refreshMusic();
+  }
+}
 function savePartyPrefs(){
   
   try {
     localStorage.setItem(partyPrefsKey,JSON.stringify({
-      musicEnabled,sfxEnabled,musicVolume,rememberGroup,hapticOn,motionOn,
+      musicEnabled,sfxEnabled,musicVolume,menuChoice,rememberGroup,hapticOn,motionOn,
       looks:rememberGroup?players.map(p=>[p.tint,AVATARS.indexOf(p.avatar)]):[],
       names:rememberGroup?players.map(p=>p.name.trim().slice(0,20)):[]
     }));
@@ -694,6 +725,7 @@ function restorePartyPrefs(){
   try {
     const saved=JSON.parse(localStorage.getItem(partyPrefsKey));
     if(!saved) return;
+    menuChoice=saved.menuChoice==="original"?"original":"main";
     if(Number.isFinite(saved.musicVolume))musicVolume=Math.max(0,Math.min(100,saved.musicVolume));
     musicEnabled=saved.musicEnabled!==false;
     sfxEnabled=saved.sfxEnabled!==false;
@@ -730,6 +762,7 @@ function partyIcon(id){
   return '<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+paths[id]+'</svg>';
 }
 function syncPartyAudio(){
+  paintMenuChoice();
   const b=getElement("partySound");
   if(!b)return;
   const on=musicEnabled||sfxEnabled;
@@ -791,7 +824,7 @@ function partyMarkup(){
   <div id="morePlay"><button id="openKids">🌈 Just for Kids</button><button id="connectTV">▣ Play on TV</button></div>
   <div id="connectPanel" hidden><button id="startTV">Use this screen as the TV</button><input inputmode="numeric" id="roomNumber" maxlength="6" placeholder="6-digit room code" aria-label="Room code"><button id="joinTV">Join as host</button><p id="roomStatus" role="status">Open the connected edition on both devices.</p></div>
   <footer>${[["guide","How to play"],["library","Card library"],["settings","Settings"]].map(([id,title])=>'<button type="button" data-party-panel="'+id+'">'+partyIcon(id)+title+'</button>').join("")}</footer>
-  <div class="party-version">BET ON IT! · v6.4.0</div>
+  <div class="party-version">BET ON IT! · v6.5.0</div>
   <dialog id="partyPanel" aria-labelledby="partyHeading">
     <div class="party-bar"><h2 id="partyHeading"></h2><button type="button" id="partyClose" aria-label="Close">${partyIcon("close")}</button></div>
     <div id="partyContent"></div>
@@ -858,6 +891,12 @@ function partyPanelOpen(which){
   if(which==="settings"){
     content.innerHTML=`<label>Music <input type="checkbox" id="partyMusic"></label>
       <label>Music volume <output id="volumeText"></output><input id="musicVolume" type="range" min="0" max="100" style="width:40%;accent-color:#ffdc56"></label>
+      <section id="menuSongs" aria-label="Menu music">
+        <strong>Menu music</strong>
+        <button type="button" id="menuMain">1 · Main theme <small>8-bit</small></button>
+        <button type="button" id="menuOriginal">2 · Original theme</button>
+        <p id="menuStatus" role="status"></p>
+      </section>
       <label>Sound effects <input type="checkbox" id="partyEffects"></label>
       <label>Motion effects <input type="checkbox" id="partyMotion"></label>
       <label>Vibration <input type="checkbox" id="partyHaptics"></label>
@@ -869,6 +908,8 @@ function partyPanelOpen(which){
     paintInstall();
     connectVault();
     syncPartyAudio();
+    getElement("menuMain").onclick=()=>chooseMenuSong("main");
+    getElement("menuOriginal").onclick=()=>chooseMenuSong("original");
     getElement("partyMusic").onchange=e=>{musicEnabled=e.target.checked;restoredAudio=null;applyPartyAudio(true);savePartyPrefs();};
     getElement("partyEffects").onchange=e=>{sfxEnabled=e.target.checked;restoredAudio=null;applyPartyAudio(true);savePartyPrefs();playSound("select");};
     const volume=getElement("musicVolume");
@@ -951,6 +992,13 @@ const partyCSS=`
 #partyPanel .party-bar {position:sticky;top:0;padding:12px 16px;justify-content:space-between;background:#1b284a;z-index:2}
 #partyPanel h2,#partyPanel h3 {margin:0;color:#ffda55;font:italic 900 22px Arial}
 #partyPanel h3 {font-size:18px}
+#partyContent #menuSongs{padding:14px 0 8px;display:grid;gap:8px;border-bottom:1px solid #47557b}
+#partyContent #menuSongs button{display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;min-height:48px;margin:0;font-weight:800}
+#partyContent #menuSongs button:before{content:"○";font:900 20px Arial}
+#partyContent #menuSongs button[aria-pressed=true]{background:#ffdc65!important;color:#121b38!important;border-color:#fff0a0!important;text-shadow:none!important}
+#partyContent #menuSongs button[aria-pressed=true]:before{content:"✓"}
+#partyContent #menuSongs small{color:inherit;font-size:13px}
+#partyContent #menuStatus{font-size:14px;margin:0}
 #partyContent {padding:18px;line-height:1.48}
 #partyContent p {margin:6px 0 16px;color:#c2d1f2}
 #partyContent label {display:flex;gap:12px;align-items:center;justify-content:space-between;min-height:54px;border-bottom:1px solid #39456a;font-weight:bold}
@@ -2273,8 +2321,9 @@ function loadClip(key){
 }
 function loadSoundtrack(plan){
   if(document.hidden||(!musicEnabled&&!sfxEnabled))return;
+  if(plan?.key==="mainTheme")loadMainTheme();
   if(!soundBanks.has(activeSkin))return requestSoundBank(activeSkin);
-  if(plan)loadClip(plan.key);
+  if(plan&&plan.key!=="mainTheme")loadClip(plan.key);
   if(sfxEnabled){loadClip("success");loadClip("fail");}
   if(musicEnabled&&["screenPlay","screenSwipe","screenImprov","screenChallengeCards","screenTiebreak"].includes(musicScreen)){
     loadClip("round");
@@ -2336,6 +2385,8 @@ function musicPlan(){
       if(tieRun?.phase==="playing"){deadline=tieRun.deadline;base=15;}
       break;
     case "screenCelebration":return null;
+    default:
+      if(menuChoice==="main"&&!mainUnavailable&&typeof window.fetch==="function")bed="mainTheme";
   }
   if(!deadline)return {key:bed,bed:true};
   const left=(deadline-Date.now())/1000;
@@ -2368,7 +2419,7 @@ function refreshMusic(){
     trackVoice.volume.gain.setTargetAtTime(musicVolume/100*(resultVoice ? .18 : 1),ctx.currentTime,.04);
     return;
   }
-  const buffer=audioBank.get(plan.key);
+  const buffer=plan.key==="mainTheme"?mainBuffer:audioBank.get(plan.key);
   if(!buffer){fadeMusic();return;}
   fadeMusic();
   try{
