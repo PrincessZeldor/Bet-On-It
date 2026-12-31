@@ -1,0 +1,177 @@
+/* Adapt to the usable window, including split-screen and foldable displays. */
+html body {
+  --edge:clamp(7px,1.4vmin,16px);
+  min-width:0;min-height:100dvh;
+  padding:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+    max(10px,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left))!important;
+}
+body #boiApp,body #boiPlayChooser{min-height:var(--available,90svh)!important}
+body #boiApp{max-width:min(100%,720px)}
+#boiApp>.screen.active{flex:none;min-width:0;min-height:0;margin-block:auto;overflow-wrap:anywhere}
+#boiApp .screen :is(button,input,section,header,article,.card-area,.game-content){min-width:0}
+#boiApp .screen button{overflow-wrap:anywhere}
+#boiApp .screen input:not([type=range]){font-size:max(16px,1rem)}
+#boiApp .screen :is(.bo-nav,.start-nav){max-width:100%}
+body #boiPlayChooser{padding-block:0}
+#boiPlayChooser[data-fit] .boi-choice-logo{width:clamp(52px,13dvh,112px);margin-bottom:8px}
+#boiPlayChooser[data-fit] h1{margin-bottom:12px;font-size:clamp(22px,5vw,32px)}
+#boiPlayChooser[data-fit] .boi-choice{padding:10px;min-height:108px}
+#boiApp [data-fit].screen{padding-block:0!important}
+#boiApp [data-fit] .bo-nav{padding:4px;gap:4px;margin:0 auto 8px!important}
+#boiApp [data-fit] .bo-nav button{padding:4px;min-height:44px}
+#boiApp [data-fit] :is(.owner49,.start-nav,.setup-surface,.cp-row,.special-banner){margin-block:6px!important;padding-block:7px!important}
+#boiApp [data-fit] :is(#cpRoster,#classicCountBox,#cpPresets,.player-turn-choices){gap:7px}
+#boiApp [data-fit] #cpRoster .player-setup-item{padding:4px;gap:7px}
+#boiApp [data-fit] :is(#cpNames,#cpCount,#cpChoice) p{margin-block:6px}
+#boiApp [data-fit] #partyHome{--u:7px}
+#boiApp [data-fit] #partyHome .party-brand{padding:0 0 6px}
+#boiApp [data-fit] #partyHome .party-brand img{width:clamp(56px,10dvh,102px)!important}
+#boiApp [data-fit] #partyHome :is(.party-brand p,.party-copy b){display:none!important}
+#boiApp [data-fit] #partyHome :is(nav,footer,#morePlay){gap:8px;margin-block:8px}
+#boiApp [data-fit] #partyHome .party-mode{min-height:66px!important;padding:7px 12px!important}
+#boiApp [data-fit] #partyHome .party-copy{gap:2px!important}
+#boiApp [data-fit] #partyHome .party-copy strong{font-size:clamp(19px,5.6vw,25px)!important}
+#boiApp [data-fit] #partyHome .party-copy span{font-size:14px;line-height:1.15}
+#boiApp [data-fit] #partyHome .boi-home-switch{display:flex;flex-wrap:nowrap;padding:3px 5px;margin-bottom:6px;gap:4px}
+#boiApp [data-fit] #partyHome .boi-switch-link{min-height:42px;padding:4px}
+#boiApp [data-fit] #partyHome .party-version{margin:4px auto;padding:0}
+#boiApp [data-fit=tight] #partyHome .party-copy span{display:none}
+#boiApp [data-fit=tight] #partyHome .party-mode{min-height:56px!important;padding-block:5px!important}
+#boiApp [data-fit=tight] #partyHome footer button{padding-block:4px!important}
+#boiApp [data-fit] :is(#cardHint,#cardStackContainer,.card-controls,.bidding-panel,#challengePanel,.timer-controls,#actPrompt,.act-track,.box-tag,#swipeHint,#swipeTimerMessage,#ccCard,#judgeAction,#phoneInstruction,.beatSheet,#turnRoles,#bidSummary49){margin-block:7px!important}
+#boiApp [data-fit] :is(#activeCard,#challengePanel,.bidding-panel,#actPrompt,#handover,.beatSheet,#ccCard,#roundScorePanel,#roundResultPanel){padding:10px!important}
+#boiApp [data-fit] #classicCardPicker{gap:9px;margin-block:10px}
+#boiApp [data-fit] #classicCardPicker .classic-choice-card{min-height:clamp(90px,17dvh,150px)!important;padding:6px 3px!important;gap:4px}
+#boiApp [data-fit] #classicCardPicker .classic-choice-card strong{font-size:clamp(28px,6dvh,48px)!important}
+#boiApp [data-fit] #activeCard{min-height:clamp(125px,24dvh,220px)}
+#boiApp [data-fit] #timerDisplay{font-size:clamp(42px,9dvh,76px)!important;margin-block:7px;padding-block:5px}
+#boiApp [data-fit] :is(#swipeCardContent,#categoryDisplay,#ccTitle,#actTitle){font-size:clamp(21px,6.5vw,32px)!important;line-height:1.12}
+#boiApp [data-fit] #swipeActiveCard{min-height:clamp(168px,36dvh,360px)!important;padding:12px!important;margin:10px 0 19px!important}
+#boiApp [data-fit] #swipeCardContent{padding:12px 0}
+#boiApp [data-fit] #editTimes{margin:2px auto}
+#boiApp [data-fit] #ccPrompt{min-height:clamp(88px,16dvh,164px);gap:6px;padding:9px 0}
+#boiApp [data-fit] #betOptions{gap:9px;margin-top:9px}
+#boiApp [data-fit] #betOptions button{padding:7px;min-height:56px}
+#boiApp [data-fit] :is(#playingSeat,#holdingSeat){padding:6px!important}
+#boiApp [data-fit] #actPanel :is(p,button,#actPrivate){margin-block:5px}
+#boiApp [data-fit] #actPanel .act-people>div{padding:6px}
+#boiApp #kids[data-fit] article{gap:8px;padding-block:9px}
+#boiApp #kids[data-fit] article h2{font-size:clamp(23px,5.7vw,32px)!important;margin-block:1px}
+#boiApp #kids[data-fit] article .logo{max-width:min(65%,30dvh)}
+#boiApp #kids[data-fit] article .journey{height:clamp(78px,16dvh,130px)}
+#boiApp #kids[data-fit] article button{padding:7px;min-height:45px;font-size:18px!important}
+#boiApp [data-fit=tight] #turnRoles img{display:none}
+#boiApp [data-fit=tight] :is(#actPrompt,#handover,#ccCard,.bidding-panel,#challengePanel){padding:7px!important}
+#boiApp [data-fit=tight] #actPanel :is(p,#actPrivate){font-size:15px;line-height:1.23}
+#boiApp [data-fit=tight] #partyHome .party-art{max-width:22%}
+@media(min-width:510px){
+  #boiApp #screenWelcome #partyHome{max-width:760px}
+  #boiApp #partyHome nav,#boiApp #cpRoster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #boiApp #partyHome nav button.party-mode{padding-inline:12px}
+  #boiApp #partyHome .party-copy strong{font-size:clamp(19px,4vw,28px)!important}
+  #boiApp #screenChallengeCards #betOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #boiApp .screen .bo-nav:has(.aux7){grid-template-columns:1fr 2fr 1fr 1fr}
+  #boiApp .screen .bo-nav .aux7,#boiApp #screenPlay .bo-nav #showScoreboardBtn.aux7{grid-column:auto;width:100%;padding-inline:4px}
+  #boiApp #screenPlay #classicCardPicker.four-levels{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* The main task stays on the left. Adjacent controls keep their DOM order. */
+@media(min-width:600px) and (max-aspect-ratio:1/1) and (max-height:900px), (min-width:600px) and (orientation:landscape){
+  body #boiApp{max-width:1000px}
+  #boiApp :is(#screenImprov,#screenSwipe,#screenChallengeCards,#screenPlay) {max-width:960px!important;margin-inline:auto}
+  #boiApp .swipe-mode-shell,#boiApp #actPanel{width:100%;max-width:none!important}
+  #boiApp #swipeActionButtons{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:7px 20px;align-items:center}
+  #boiApp #swipeActionButtons>*{grid-column:2;min-width:0;margin-block:0}
+  #boiApp #swipeActionButtons #swipeActiveCard{grid-column:1;grid-row:1/7;align-self:stretch;min-height:clamp(200px,44dvh,430px)!important;margin:4px 0 18px!important}
+  #boiApp #swipeActionButtons .q-times button{padding-inline:2px}
+  #boiApp #swipeActionButtons :is(.q-controls,.q-times){gap:5px}
+  #boiApp #swipeActionButtons .q-controls button{padding:5px;font-size:14px}
+  #boiApp #screenPlay .game-content.challenge-live-layout,
+  #boiApp #screenPlay.compact49 .game-content:has(#playerTurnPanel:not([hidden]):not([style*="display: none"])){
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:center
+  }
+  #boiApp #screenPlay .game-content :is(.card-area,.card-controls){grid-column:1}
+  #boiApp #screenPlay .game-content :is(#challengePanel,#playerTurnPanel){grid-column:2;grid-row:1/3}
+  #boiApp #screenPlay .game-content :is(#roundScorePanel,#roundResultPanel){grid-column:1/-1}
+  #boiApp #screenChallengeCards #ccGame:not([hidden]):has(#beatCount:not([hidden])){display:grid;grid-template-columns:1.3fr 1fr;align-items:center;column-gap:16px}
+  #boiApp #ccGame #ccCard{grid-row:1/6;grid-column:1}
+  #boiApp #ccGame>:not(#ccCard){grid-column:2}
+  #boiApp #actPanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 15px;align-items:center}
+  #boiApp #actPanel>*{grid-column:1;min-width:0;margin-block:0}
+  #boiApp #actPanel #actPrompt{grid-column:2;grid-row:1/9;align-self:stretch;align-content:center}
+  #boiApp #kids article{max-width:690px}
+  #boiApp #kids article .logo{max-width:30dvh}
+  #boiApp #kids article .grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+  body #playbook:has(.learnBody #guideFrame){width:min(94vw,850px);padding:12px}
+  #playbook .learnBody:has(#guideFrame){display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;align-items:center}
+  #playbook .learnBody:has(#guideFrame)>*{grid-column:2;min-width:0;margin-block:0}
+  #playbook .learnBody #guideFrame{grid-column:1;grid-row:3/9;align-self:start}
+  #playbook .learnBody:has(#guideFrame) :is(.bk-top,#bookTitle,footer,.bk-pages){grid-column:1/-1}
+  #playbook .learnBody:has(#guideFrame) footer{display:flex;gap:8px;align-items:center}
+  #playbook .learnBody:has(#guideFrame) footer>*{flex:1;margin:0}
+}
+@media(min-width:560px) and (max-height:530px){
+  body #boiPlayChooser .boi-choice-options{grid-template-columns:1fr 1fr;gap:9px}
+  body #boiPlayChooser .boi-choice{grid-template-columns:1fr;padding:10px;min-height:104px}
+  body #boiPlayChooser :is(.boi-devices,.boi-choice-arrow){display:none}
+  body #boiPlayChooser .boi-choice-logo{width:15dvh;margin-bottom:5px}
+  body #boiPlayChooser h1{margin-bottom:10px;font-size:24px}
+  #boiApp #screenWelcome #partyHome{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.1fr);align-items:center;gap:6px 12px;max-width:950px}
+  #boiApp #partyHome>:is(.party-top,.party-brand,.boi-home-switch,.party-version){grid-column:1;margin:0}
+  #boiApp #partyHome .party-brand img{width:clamp(46px,20dvh,92px)!important}
+  #boiApp #partyHome nav{grid-column:2;grid-row:1/3;margin:0!important}
+  #boiApp #partyHome #morePlay{grid-column:2;grid-row:3;margin:0!important}
+  #boiApp #partyHome footer{grid-column:2;grid-row:4;margin:0!important}
+  #boiApp #partyHome #connectPanel{grid-column:1/-1}
+  #boiApp #partyHome .boi-home-switch{display:grid;grid-template-columns:1fr}
+  #boiApp #partyHome .party-copy strong{font-size:18px!important}
+  #boiApp #partyHome .party-mode{padding-inline:7px!important}
+  #boiApp #partyHome .party-top span{font-size:9px;letter-spacing:0}
+  #boiApp #screenChallengeCards #turnRoles img{display:none}
+  #boiApp #screenChallengeCards #handover:not([hidden]){display:grid;grid-template-columns:1fr 1.3fr;gap:4px 10px;align-items:center}
+  #boiApp #handover>*{grid-column:1;min-width:0;margin-block:0!important}
+  #boiApp #screenChallengeCards #handover #betOptions{grid-column:2;grid-row:1/5;grid-template-columns:1fr;gap:6px}
+  #boiApp #handover #phoneInstruction{grid-column:1/-1}
+  #boiApp #screenChallengeCards #handover #passTarget{font-size:clamp(22px,9dvh,44px)}
+  #boiApp #kids[data-stage=menu] article{display:grid;grid-template-columns:1fr 1fr}
+  #boiApp #kids[data-stage=menu] article .logo{grid-column:1;grid-row:1/5;max-width:48dvh}
+  #boiApp #kids[data-stage=menu] article>:not(.logo){grid-column:2}
+}
+@media(max-height:740px){
+  body #playbook{padding:10px;max-height:96dvh}
+  body #playbook #bookTitle{font-size:22px;margin-block:6px}
+  body #playbook .bk-pages{margin-block:5px}
+  body #playbook .learnSteps p{margin-block:5px;font-size:16px}
+  body #playbook footer button{min-height:42px}
+}
+@media(max-width:360px){
+  #boiApp .screen .bo-nav button{font-size:14px!important;padding-inline:3px!important}
+  #boiApp #partyHome .party-copy small{letter-spacing:.4px}
+  #boiApp #partyHome .boi-switch-link{font-size:13px}
+  #boiApp #partyHome footer button{font-size:12px}
+  #boiApp #screenPlay #classicCardPicker .classic-choice-card span{letter-spacing:0;font-size:12px}
+  #boiApp #cpRoster .player-setup-item{gap:6px}
+  #boiApp #screenSwipe .q-times button{padding-inline:3px}
+}
+#boiApp [data-measuring] #activeCard{transition:none!important}
+#boiApp #screenPlay[data-fit].live-judge #timerDisplay{font-size:40px!important}
+#boiApp #screenPlay[data-fit] #addAnswer{min-height:76px;padding:6px}
+#boiApp #screenPlay[data-fit] #answerCount{font-size:32px}
+#boiApp #screenPlay[data-fit] .player-turn-btn.seat49{min-height:50px;padding:6px!important}
+#boiApp #screenPlay[data-fit] #viewToggle{margin-block:6px;padding:8px;min-height:44px}
+#boiApp #screenPlay[data-fit] #playerTurnChoices{grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+#boiApp [data-fit] #cpNames .player-name-field{min-height:44px}
+#boiApp [data-fit] #partyHome .party-top{margin:0}
+#boiApp #kids[data-fit][data-stage=menu] .kPic:last-child{display:none}
+@media(min-width:600px) and (max-height:530px){
+  #boiApp #screenPlay.live-judge #challengePanel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
+  #boiApp #screenPlay.live-judge #challengePanel>*{grid-column:1/-1;margin-block:0}
+  #boiApp #screenPlay.live-judge #challengePanel .challenge-heading{grid-column:1}
+  #boiApp #screenPlay.live-judge #challengePanel #timerDisplay{grid-column:2;grid-row:1;min-width:64px}
+  #boiApp #screenPlay.live-judge .challenge-heading h2{font-size:18px}
+  #boiApp #screenPlay .owner49{padding:4px;margin-block:4px}
+  #boiApp #screenPlay #classicCardPicker .classic-choice-card{min-height:100px!important;padding-block:5px!important}
+  #boiApp #screenPlay #classicCardPicker .classic-choice-card strong{font-size:32px!important}
+  #boiApp #kids:is([data-stage=card],[data-stage=choose],[data-stage=reward]) article{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  #boiApp #kids article .bo-nav{grid-column:1/-1}
+  #boiApp #kids article .kPic:not(.face):not(.logo){max-width:30dvh}
+}

@@ -23,5 +23,5 @@
   }
   globalThis.BOI_CONFIG=cfg;
  }catch(e){console.warn("Bet On It: using safe built-in settings.",e.message)}
- const app=document.createElement("script");app.src="app.js?v=7.0.0";document.body.appendChild(app);
+ const app=document.createElement("script");app.src="app.js?v=7.1.0";document.body.appendChild(app);
 })();
