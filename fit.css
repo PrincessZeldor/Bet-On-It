@@ -505,7 +505,6 @@ body #boiApp #screenEight .num8 button{padding:3px;min-height:48px;font-size:21p
 #screenEight .tips8{counter-reset:rule;text-align:left}
 #boiApp #screenEight .tips8 p{position:relative;padding:8px 0 8px 37px;border-bottom:1px solid #ffffff20}
 #screenEight .tips8 p:before{counter-increment:rule;content:counter(rule);position:absolute;left:0;border-radius:100%;background:#79f0cd;color:#0c1430;text-align:center;width:26px;line-height:26px}
-.demo8 i{display:block;background:#74ffd1;color:#09132b;margin:10px auto 0;padding:8px;border-radius:12px;width:80px}
 #boiApp #screenEight :is(#seconds8,#cue8,.pts8){font:1000 clamp(44px,10dvh,82px)/1 Arial;color:#ffe063;letter-spacing:-.05em}
 #boiApp #screenEight[data-scene=bid] #seconds8,#boiApp #screenEight #cue8{font-size:min(34vw,28dvh,195px)}
 #boiApp #screenEight.urgent #seconds8{color:#ff8294}
@@ -541,7 +540,18 @@ body.pixel-party #boiApp #screenEight h1{font-family:BlockParty,Arial;font-size:
  #screenEight .num8,#screenEight .count8{grid-row:span 3}
 }
 @media(prefers-reduced-motion:no-preference){
- body:not(.party-still) #screenEight .demo8 i{animation:demo8 1.6s infinite}
- @keyframes demo8{0%,55%,100%{transform:none}35%{transform:scale(.88)}}
  body:not(.party-still) #screenEight .rail8 i{transition:transform .2s linear}
+}
+#boiApp #screenEight .tips8 p,#playbook .tips8 p,.pause8 .tips8 p{font:500 16px/1.26 system-ui;text-align:left;margin:0;padding-block:7px;text-transform:none;letter-spacing:normal}
+#playbook .tips8 p,.pause8 .tips8 p{border-bottom:1px solid #889abb42}
+.tips8 b,#screenEight .demo8 b{display:block;font-weight:850;color:#85f2d6;margin-bottom:3px}
+.tips8 em{display:block;font-weight:650;color:#ffdc84;margin-top:4px}
+#boiApp #screenEight[data-scene=ready] strong{display:block;color:#ffda65;margin-top:8px}
+#boiApp #screenEight[data-scene=sold] h1{font-size:clamp(55px,18vw,108px);color:#ffda65}
+#boiApp #screenEight[data-scene=bid] h1{min-height:2.1em;display:grid;align-content:center}
+@media(max-height:730px){
+ #boiApp #screenEight .tips8 p{padding-block:5px;font-size:15px}
+ body #boiApp #screenEight[data-scene=intro] article{grid-template-columns:1fr 1fr;gap:7px}
+ #screenEight[data-scene=intro] article>:is(h1,small,.tips8,.gold){grid-column:1/-1}
+ body #boiApp #screenEight[data-scene=intro] button.link8{grid-column:1/-1}
 }
