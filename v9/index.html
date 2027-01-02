@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#101831">
+  <meta name="description" content="Play Classic, Beat the Bet, Quickfire, Improv and Just for Kids with friends on one phone.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+  <title>Bet On It! · Preview</title>
+
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bet-192.png">
+  <link rel="apple-touch-icon" href="bet-180.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="play-chooser.css?v=2">
+  <link rel="stylesheet" href="fit.css?v=9.0.0-preview">
+  <script defer src="fit.js"></script>
+</head>
+
+<body>
+
+<section id="boiPlayChooser" class="boi-chooser" data-edition="single" aria-labelledby="boiChooseTitle" role="main" hidden>
+  <div class="boi-choice-wrap">
+    <img class="boi-choice-logo" src="bet-180.png" width="180" height="180" alt="Bet On It!">
+    <h1 id="boiChooseTitle" tabindex="-1">How are we playing?</h1>
+    <div class="boi-choice-options">
+      <a class="boi-choice boi-single" data-play="single" tabindex="0" href="?play=single">
+        <span class="boi-devices" aria-hidden="true"><i></i></span>
+        <span class="boi-choice-copy">
+          <strong>One phone</strong>
+          <span>Pass the phone around the group.</span>
+          <small>No room code needed</small>
+        </span>
+        <span class="boi-choice-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="boi-choice boi-host" data-play="host" href="?play=host">
+        <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#93d8ff" stroke-width="3" stroke-linecap="round"><rect x="3" y="6" width="42" height="29" rx="5"/><path d="M24 35v7M15 42h18M20 15l10 6-10 6Z"/></svg>
+        <span class="boi-choice-copy"><strong>Shared screen</strong><span>Share your screen on Discord or mirror it to a TV.</span><small>One host controls the game</small></span>
+        <span class="boi-choice-arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="boi-choice boi-multi" data-play="multiplayer" tabindex="0" href="https://bet-on-it-multiplayer.onrender.com/?play=multiplayer">
+        <span class="boi-devices" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="boi-choice-copy">
+          <strong>Everyone’s phone</strong>
+          <span>Create or join a room. Everyone uses their own phone.</span>
+          <small>Opens the live online game · Separate rules</small>
+        </span>
+        <span class="boi-choice-arrow" aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<div id="hostBar9" hidden>
+ <b id="hostMode9">Shared screen</b><button id="controls9">Host settings</button><button id="fullscreen9">⛶ Fullscreen</button>
+</div>
+<dialog id="settings9" aria-labelledby="hostTitle9">
+ <form method="dialog">
+  <h2 id="hostTitle9">Shared screen</h2>
+  <p>Share this window in Discord or mirror your device to a TV. Everyone plays aloud. Rotate your phone for a wider view.</p>
+  <label>Stream delay <select id="grace9"><option value="0">Local · No extra time</option><option value="1">Add 1 second</option><option value="2">Add 2 seconds</option></select></label>
+  <small>Extra time applies to timed responses. Bidding stays at 20 seconds.</small>
+  <label>Lower music for streaming <input id="quiet9" type="checkbox"></label>
+  <label>Spoken cues with sound effects <input id="voice9" type="checkbox"></label>
+  <p>Space counts answers or advances Quickfire. Backspace undoes. Enter continues. Use 1–4 for difficulty and type your bid. P pauses, F toggles fullscreen.</p>
+  <button>Done</button>
+ </form>
+</dialog>
+<aside id="board9" aria-label="Leaderboard" hidden></aside>
+<div class="app-shell" id="boiApp">
+  <section class="screen" id="kids"></section>
+  <section class="screen" id="tv"><div id="tvStage"></div><button id="tvClose">Exit TV</button></section>
+  <button id="roomLink" hidden>Disconnect</button>
+  <section id="screenWelcome" class="screen active" aria-label="Bet On It">
+    <div class="launch">
+      <img src="bet-180.png" width="180" height="180" alt="Bet On It!">
+      <noscript>Turn on JavaScript to play Bet On It!</noscript>
+    </div>
+  </section>
+
+  <!-- CLASSIC GAME -->
+  <section id="screenEight" class="screen"></section>
+  <section id="screenPlay" class="screen">
+    <div id="scoreboardPanel" class="scoreboard-panel">
+      <div class="scoreboard-title">
+        <h2>LEADERBOARD</h2>
+        <button id="closeScoreboardBtn" type="button" class="close-btn" aria-label="Close scoreboard">✕</button>
+      </div>
+      <div id="gamePlayerGrid" class="game-player-grid"></div>
+    </div>
+
+    <div class="game-content">
+      <div class="card-area">
+        <div class="card-stack-container" id="cardStackContainer">
+          <div class="card-shadow card-shadow-back"></div>
+          <div class="card-shadow card-shadow-middle"></div>
+
+          <article id="activeCard" class="game-card">
+            <div class="card-topline">
+              <span class="card-brand">BET ON IT!</span>
+              <span class="card-star">★</span>
+            </div>
+
+            <div class="card-content">
+              <div id="categoryBadge" class="category-badge">CATEGORY</div>
+              <h2 id="categoryDisplay">READY?</h2>
+              <p id="cardInstruction" class="card-instruction">GET READY TO BID!</p>
+            </div>
+
+            <div class="card-bottomline">
+              <span>THINK FAST</span><span>★</span><span>PLAY SMART</span>
+            </div>
+          </article>
+        </div>
+
+        <button type="button" id="viewToggle" hidden aria-controls="activeCard playerTurnPanel" aria-expanded="true">Tap for bidding</button>
+        <div id="cardHint" class="card-hint">REVEAL YOUR NEXT CATEGORY</div>
+      </div>
+
+      <div class="card-controls">
+        <button id="nextCardBtn" class="primary-btn" type="button">REVEAL CATEGORY</button>
+        <button id="skipCardBtn" class="secondary-btn" type="button">SKIP CATEGORY</button>
+      </div>
+
+      <section id="challengePanel" class="challenge-panel">
+        <div class="challenge-heading">
+          <span class="eyebrow">THE CHALLENGE IS ON</span>
+          <h2 id="challengePlayerName">PLAYER</h2>
+          <p id="challengeInstruction">NAME AT LEAST 1 ANSWER!</p>
+        </div>
+
+        <div id="timerDisplay" class="timer-display">30</div>
+        <div class="timer-label">SECONDS REMAINING</div>
+
+        <div class="timer-controls">
+          <button id="startTimerBtn" class="primary-btn" type="button">START TIMER</button>
+          <button id="pauseTimerBtn" class="secondary-btn" type="button">PAUSE</button>
+          <button id="finishRoundBtn" class="secondary-btn" type="button">FINISH ROUND</button>
+        </div>
+
+        <div id="timerMessage" class="timer-message">GET READY!</div>
+
+      </section>
+    </div>
+  </section>
+
+  <section id="screenSwipe" class="screen"></section>
+  <section id="screenChallengeCards" class="screen"></section>
+
+  <!-- CELEBRATION -->
+  <section id="screenCelebration" class="screen">
+    <div class="celebration-content">
+      <div class="celebration-stars">✦ ★ ✦</div>
+      <div class="eyebrow">GAME OVER</div>
+      <h1 id="winnerHeading">WE HAVE A WINNER!</h1>
+      <div class="winner-trophy" aria-hidden="true">
+        <svg width="94" height="94" viewBox="0 0 128 128" fill="none">
+          <defs>
+            <linearGradient id="victoryGold" x1="0" x2="1" y1="0" y2=".42">
+              <stop stop-color="#ffae28"/><stop offset=".36" stop-color="#fff5a2"/>
+              <stop offset=".64" stop-color="#ffdb43"/><stop offset="1" stop-color="#ed8b1d"/>
+            </linearGradient>
+          </defs>
+          <g stroke="#ffbd32" stroke-width="7" stroke-linejoin="round">
+            <path d="M35 29H12Q13 62 45 64M93 29h23Q115 62 83 64"/>
+          </g>
+          <path fill="#ef9621" d="M56 70h16v17l14 8H42l14-8z"/>
+          <path fill="url(#victoryGold)" d="M30 18h68q-1 62-34 62T30 18Z"/>
+          <path d="M38 26q1 29 14 40" stroke="#fff9c1" stroke-width="5" stroke-linecap="round"/>
+          <rect x="26" y="13" width="76" height="10" rx="5" fill="#ffe586"/>
+          <path d="m64 29 6 12 13 2-10 9 3 13-12-7-12 7 3-13-10-9 13-2Z" fill="#aa530e"/>
+          <rect x="38" y="92" width="52" height="8" rx="4" fill="#ffdf61"/>
+          <rect x="29" y="100" width="70" height="17" rx="5" fill="#995623"/>
+          <rect x="34" y="100" width="60" height="12" rx="3" fill="url(#victoryGold)"/>
+          <path fill="#ffef92" d="m12 1 3 8 8 3-8 3-3 8-3-8-8-3 8-3Zm94 68 4 10 10 4-10 4-4 10-4-10-10-4 10-4ZM20 75l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/>
+        </svg>
+      </div>
+
+      <div class="winner-card">
+        <div class="winner-label" id="winnerLabel">CHAMPION</div>
+        <div id="winnerName" class="winner-name">PLAYER 1</div>
+        <div id="winnerScore" class="winner-score">0 POINTS</div>
+      </div>
+
+      <details class="standings72">
+        <summary>Full scores</summary>
+        <div id="finalStandingsList" class="final-standings-list"></div>
+      </details>
+
+      <div class="celebration-actions">
+        <button id="playAgainBtn" class="primary-btn large-btn" type="button">PLAY AGAIN</button>
+        <button id="classicChange" class="secondary-btn" type="button">Change game settings</button>
+        <button id="backToHomeBtn" class="secondary-btn" type="button">BACK TO HOME</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONFIRMATION MODAL -->
+  <div id="gameModal" class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalMessage">
+    <div class="modal-box">
+      <div id="modalIcon" class="modal-icon">!</div>
+      <h2 id="modalTitle">ARE YOU SURE?</h2>
+      <p id="modalMessage">Do you want to continue?</p>
+      <div class="modal-actions">
+        <button id="modalConfirmBtn" class="primary-btn" type="button">CONFIRM</button>
+        <button id="modalCancelBtn" class="secondary-btn" type="button">CANCEL</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACCESSIBLE STATUS MESSAGE -->
+  <div id="toastMessage" class="toast-message" role="status" aria-live="polite" aria-atomic="true"></div>
+
+</div>
+
+<!-- The chooser reads invitations before the existing game loader can consume them. -->
+<script src="play-chooser.js?v=9.0.0-preview"></script>
+<!-- Keep sound.js before app.js so audio functions are available to the game. -->
+<script src="sound.js"></script>
+<script src="studio-schema.js"></script>
+<script src="studio-loader.js?v=9.0.0-preview"></script>
+
+</body>
+</html>

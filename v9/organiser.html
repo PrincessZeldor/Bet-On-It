@@ -1,0 +1,101 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Developer Studio · Card organiser</title><style>
+*{box-sizing:border-box;touch-action:manipulation}body{background:#0d1326;color:#f2f6ff;font:16px/1.45 system-ui;margin:18px auto;padding:0 14px;max-width:950px}small,a{color:#78eac6}h1{font-size:32px;line-height:1.05;margin:8px 0}p{color:#cfdaef}section,dialog{background:#192447;border:1px solid #384c76;color:inherit;padding:15px;border-radius:16px;margin:12px 0}button,select,input{font:inherit;color:white;background:#25355a;border:1px solid #526790;border-radius:10px;padding:10px;min-height:44px;max-width:100%;min-width:0}button{cursor:pointer;font-weight:750}button:hover{border-color:#ffda63}.gold{background:#ffda63;color:#13182a}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:8px}label{display:grid;color:#cedbff;gap:3px}#list label{grid-template-columns:auto 1fr;align-items:center;padding:10px;gap:10px;border-top:1px solid #31416b;cursor:pointer;overflow-wrap:anywhere}#list label:has(:checked){background:#23365a}input[type=checkbox]{accent-color:#75edc9;width:22px}#list small{display:block}dialog{width:min(480px,94%);margin:auto}dialog::backdrop{background:#060818dc}#preview{text-align:center;font-size:24px;font-weight:bold;padding:22px;overflow-wrap:anywhere;background:#121a35;border:2px solid #64e7c1;border-radius:15px}#info{position:sticky;bottom:0;background:#10192e;padding:10px;color:#ffda64;font-weight:bold}summary{cursor:pointer;font-weight:bold}#edit{margin:10px 0}#edit input{width:100%}
+</style>
+<a href="./?play=single">← Bet On It!</a> · <small>Developer Studio / Single phone</small>
+<h1>Card organiser</h1>
+<p>Only approved cards appear in the game. Edits stay in this tab until you export. Upload <b>deck8.json</b> to the game folder to publish.</p>
+<div class="grid"><button id="load">Import JSON</button><input hidden id="file" type="file" accept=".json"><button id="newCard">New card</button><button id="save" class="gold">Export deck</button></div>
+<section><div class="grid" id="filters"><input id="search" type="search" placeholder="Find a card" aria-label="Search"></div>
+<p id="found"></p><div class="grid"><button id="all">Select filtered</button><button id="clear">Clear selection</button><button id="dupes">Find duplicates</button></div></section>
+<section><details open><summary>Move or update selected cards</summary>
+<p>Minimum is the lowest Accept target. Maximum caps Double Down. Set both to change targets. Use @ for the judge’s name on personal cards.</p>
+<div class="grid" id="changes"></div>
+<div id="edit"><label>Rewrite one selected prompt<input maxlength="150" id="title" placeholder="Leave empty to keep text"></label></div>
+<div class="grid"><button id="apply" class="gold">Apply changes</button><button id="show">Preview one</button><button id="undo">Undo last edit</button></div>
+</details></section>
+<div id="list"></div><div id="info" role="status">Loading deck…</div>
+<dialog id="viewer"><div id="preview"></div><p id="details"></p><button id="close">Close</button></dialog>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let data,backup,visible=[],duplicates=false,dirty=false;
+const selected=new Set(),fields={pack:[],kind:["Naming","Recognition","Entertainment","Restricted","Personal"],difficulty:["Easy","Medium","Hard","Extreme"],status:["Approved","Review","Rewrite","Archived"]};
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+function valid(c){
+ return c&&Object.keys(fields).every(k=>fields[k].includes(c[k]))&&typeof c.title==="string"&&c.title.trim()&&c.title.length<=150&&!/[<>]/.test(c.title)&&c.pack.startsWith("Personal")===c.title.includes("@")&&c.pack.startsWith("Personal")===(c.kind==="Personal")&&Number.isInteger(c.low)&&Number.isInteger(c.high)&&c.low>=1&&c.high<=99&&c.low<c.high
+}
+function setup(){
+ fields.pack=data.packs.map(p=>p.name);
+ for(const [k,options] of Object.entries(fields)){
+  for(const group of ["filters","changes"]){
+   const s=document.createElement("select");s.id=group+k;s.ariaLabel=k;
+   s.add(new Option((group==="filters"?"Any ":"Keep ")+k,""));
+   options.forEach(v=>s.add(new Option(v,v)));$(group).append(s)
+  }
+ }
+ for(const [k,label] of [["low","Minimum"],["high","Maximum"]]){
+  const box=document.createElement("label");box.textContent=label;
+  const i=document.createElement("input");i.id=k;i.type="number";i.min=1;i.max=99;box.append(i);$("changes").append(box)
+ }
+ $("filters").oninput=()=>{selected.clear();render()};render()
+}
+function count(){$("info").textContent=selected.size+" selected · "+data.cards.filter(c=>c.status==="Approved").length+" approved"+(dirty?" · Unsaved changes":"")}
+function render(){
+ selected.clear();$("list").replaceChildren();visible=[];
+ const seen=new Map();for(const c of data.cards)seen.set(norm(c.title),(seen.get(norm(c.title))||0)+1);
+ data.cards.forEach((c,i)=>{
+  if(duplicates&&seen.get(norm(c.title))<2||!norm(c.title).includes(norm($("search").value))||Object.keys(fields).some(k=>$("filters"+k).value&&$("filters"+k).value!==c[k]))return;
+  visible.push(i);
+  const l=document.createElement("label"),b=document.createElement("input"),t=document.createElement("span"),m=document.createElement("small");
+  b.type="checkbox";b.onchange=()=>{if(b.checked)selected.add(i);else selected.delete(i);count()};
+  t.textContent=c.title;m.textContent=[c.pack,c.difficulty,c.kind,c.status,c.low+"–"+c.high,seen.get(norm(c.title))>1?"Duplicate":""].filter(Boolean).join(" · ");
+  t.append(m);l.append(b,t);$("list").append(l)
+ });
+ $("found").textContent=visible.length+" cards shown";count()
+}
+function store(cards){
+ if(cards.length>6000||!cards.every(valid))return alert("Check categories, personal names and targets. Use a minimum of 1 or more and a larger maximum up to 99.");
+ backup=data.cards;data.cards=cards;dirty=true;render();$("title").value="";
+ for(const e of $("changes").querySelectorAll("input,select"))e.value=""
+}
+function patch(c){
+ const next={...c};
+ for(const k of Object.keys(fields))if($("changes"+k).value)next[k]=$("changes"+k).value;
+ for(const k of ["low","high"])if($(k).value)next[k]=Number($(k).value);
+ if($("title").value.trim())next.title=$("title").value.trim();
+ return next
+}
+$("all").onclick=()=>{visible.forEach(i=>selected.add(i));$("list").querySelectorAll("input").forEach(b=>b.checked=true);count()};
+$("clear").onclick=render;
+$("dupes").onclick=()=>{duplicates=!duplicates;$("dupes").textContent=duplicates?"Show all":"Find duplicates";render()};
+$("apply").onclick=()=>{
+ if(!selected.size||selected.size>1&&$("title").value.trim())return alert("Select cards first. Rewrite only one title at a time.");
+ if(confirm("Apply these edits to "+selected.size+" selected cards?"))store(data.cards.map((c,i)=>selected.has(i)?patch(c):c))
+};
+$("newCard").onclick=()=>{
+ const title=prompt("Enter a new prompt. Set the category and difficulty under Move or update before adding.")?.trim();
+ if(title)store([{...patch({pack:fields.pack[0],difficulty:"Easy",kind:"Naming",status:"Review",low:4,high:9}),title},...data.cards])
+};
+$("show").onclick=()=>{
+ if(selected.size!==1)return alert("Select one card to preview.");
+ const c=patch(data.cards[[...selected][0]]);$("preview").textContent=c.title.replaceAll("@","Troy");$("details").textContent=c.pack+" · "+c.difficulty+" · "+c.low+"–"+c.high+" answers";$("viewer").showModal()
+};
+$("close").onclick=()=>$("viewer").close();
+$("undo").onclick=()=>{if(backup){data.cards=backup;backup=null;dirty=true;render()}};
+$("save").onclick=()=>{
+ if(!data.cards.some(c=>c.status==="Approved"&&!c.pack.startsWith("Personal")&&c.pack!=="After Dark"&&c.difficulty!=="Extreme"))return alert("Keep a regular non-Extreme card approved.");
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}));a.download="deck8.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);dirty=false;count()
+};
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ try{
+  const d=JSON.parse(await e.target.files[0].text());
+  if(!Array.isArray(d.cards)||!d.cards.every(valid))throw Error();
+  if(confirm("Replace this tab’s working deck with the imported deck?"))store(d.cards)
+ }catch{alert("Choose a valid version 8 deck8.json file.")}finally{e.target.value=""}
+};
+addEventListener("beforeunload",e=>{if(dirty){e.preventDefault();e.returnValue=""}});
+document.querySelectorAll("button").forEach(b=>b.disabled=true);
+fetch("deck8.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{data=d;setup();document.querySelectorAll("button").forEach(b=>b.disabled=false)}).catch(()=>$("info").textContent="Open this page from the installed website alongside deck8.json.");
+</script></html>

@@ -1,0 +1,81 @@
+/* Shared Bet On It! entry screen, isolated from both game layouts. */
+#boiApp[hidden],#boiPlayChooser[hidden]{display:none!important}
+#boiPlayChooser{
+  box-sizing:border-box;width:100%;min-height:calc(100svh - 36px);
+  display:grid;place-items:center;margin:0 auto;padding:clamp(16px,5vw,36px) 0;
+  color:#f6f7ff;font:500 16px/1.42 system-ui,Arial,sans-serif;text-align:center;
+}
+#boiPlayChooser *,#boiPlayChooser *::before,#boiPlayChooser *::after,.boi-home-switch *{box-sizing:border-box}
+#boiPlayChooser .boi-choice-wrap{width:min(100%,680px);min-width:0}
+#boiPlayChooser .boi-choice-logo{display:block;width:clamp(90px,20svh,180px);height:auto;border-radius:18%;margin:0 auto clamp(12px,3svh,24px);object-fit:contain}
+#boiPlayChooser h1{color:#fff;font:950 clamp(29px,7vw,48px)/1.1 system-ui,Arial,sans-serif;letter-spacing:-.045em;margin:0 0 clamp(20px,4svh,30px);text-transform:none;text-wrap:balance}
+#boiPlayChooser .boi-choice-options{display:grid;gap:16px}
+#boiPlayChooser .boi-choice{
+  --choice:#ffda65;--rim:#966a28;--shade:#543c30;
+  display:grid;grid-template-columns:56px minmax(0,1fr) 22px;align-items:center;gap:15px;
+  min-height:138px;width:100%;padding:20px 16px;
+  background:radial-gradient(ellipse at 12% 36%,var(--shade),transparent 72%),#192341;
+  border:2px solid var(--choice);border-radius:22px;box-shadow:0 5px var(--rim),0 14px 30px #05091e65;
+  color:#fff;text-align:left;text-decoration:none;touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;transition:filter .15s,translate .15s;
+}
+#boiPlayChooser .boi-multi{--choice:#79f3d2;--rim:#246d6c;--shade:#154d59}
+#boiPlayChooser .boi-choice:hover,.boi-home-switch .boi-switch-link:hover{filter:brightness(1.12)}
+#boiPlayChooser .boi-choice:active,.boi-home-switch .boi-switch-link:active{translate:0 2px}
+#boiPlayChooser a:focus-visible,.boi-home-switch a:focus-visible{outline:3px solid #fff;outline-offset:4px}
+#boiPlayChooser .boi-choice-copy{display:grid;gap:6px;min-width:0}
+#boiPlayChooser .boi-choice-copy strong{font:900 clamp(20px,5.5vw,29px)/1.12 system-ui,Arial,sans-serif;letter-spacing:-.035em;color:var(--choice);overflow-wrap:anywhere}
+#boiPlayChooser .boi-choice-copy>span{color:#f3f5ff;font-size:clamp(13px,3.6vw,16px);line-height:1.35;overflow-wrap:anywhere}
+#boiPlayChooser .boi-choice-copy small{color:#c8d3ed;font:650 12px/1.35 system-ui,Arial,sans-serif;letter-spacing:0}
+#boiPlayChooser .boi-choice-arrow{color:var(--choice);font:700 25px/1 Arial,sans-serif;text-align:right}
+#boiPlayChooser .boi-devices{width:56px;height:64px;position:relative;display:block}
+#boiPlayChooser .boi-devices i{display:block;position:absolute;inset:0 auto 0 10px;width:36px;height:60px;background:linear-gradient(150deg,#4e6288,#1a2447 50%,#141c37);border:2px solid var(--choice);border-radius:9px;box-shadow:0 3px #060c20;transform:rotate(-9deg)}
+#boiPlayChooser .boi-devices i::before{content:"";position:absolute;inset:6px 4px 10px;border-radius:4px;background:linear-gradient(150deg,#ffffff25,#ffffff06);border:1px solid #ffffff24}
+#boiPlayChooser .boi-devices i::after{content:"";position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:10px;height:2px;border-radius:3px;background:var(--choice)}
+#boiPlayChooser .boi-multi .boi-devices i{width:26px;height:48px;top:5px;left:0;transform:rotate(-13deg)}
+#boiPlayChooser .boi-multi .boi-devices i:nth-child(2){top:11px;left:15px;transform:none;z-index:2}
+#boiPlayChooser .boi-multi .boi-devices i:nth-child(3){top:5px;left:30px;transform:rotate(13deg)}
+
+.boi-home-switch{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+  width:100%;padding:9px 10px;margin:0 0 16px;
+  border:1px solid #465d80;border-radius:14px;background:#18294b;color:#f7faff;
+  text-align:left;min-width:0;
+}
+.boi-current-edition{font:750 13px/1.25 system-ui,Arial,sans-serif;color:#c8d4ef;padding:4px 2px}
+.boi-home-switch .boi-switch-link{
+  display:inline-flex;justify-content:center;align-items:center;flex:1 1 auto;min-height:46px;
+  padding:9px 12px;background:#254b63;border:1px solid #71e8d0;border-radius:10px;
+  color:#a5ffe9;text-align:center;text-decoration:none;font:850 14px/1.2 system-ui,Arial,sans-serif;
+  overflow-wrap:anywhere;transition:filter .15s,translate .15s;touch-action:manipulation;
+}
+#home .boi-home-switch .boi-switch-link{background:#433a35;border-color:#ffd964;color:#ffdead}
+#home .boi-home-switch .boi-current-edition{color:#a5ffe9}
+#home .boi-home-switch{margin:0 0 22px}
+#partyHome .boi-home-switch{margin:0 0 14px}
+body.pixel-party #boiPlayChooser h1{font-family:var(--pp-font,Arial);font-weight:500;letter-spacing:0;text-shadow:2px 3px #10204e}
+body.pixel-party #boiPlayChooser .boi-choice{border-radius:7px;border:3px solid #091333;box-shadow:inset 0 2px #ffffff30,0 5px #091333;background:#203e88}
+body.pixel-party #boiPlayChooser .boi-multi{background:#134b78}
+body.pixel-party .boi-home-switch{border:3px solid #091333;border-radius:6px;box-shadow:0 3px #091333;background:#253b85;padding:8px}
+body.pixel-party .boi-home-switch .boi-switch-link{border:2px solid #0b183c;background:#064bba;color:#fff;border-radius:5px;box-shadow:inset 0 2px #ffffff30,0 2px #091333}
+@media(max-width:370px){
+  #boiPlayChooser .boi-choice{grid-template-columns:42px minmax(0,1fr) 17px;gap:9px;padding:16px 11px;min-height:132px}
+  #boiPlayChooser .boi-devices{scale:.75;transform-origin:left center}
+  #boiPlayChooser .boi-choice-arrow{font-size:20px}
+  .boi-home-switch{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+  .boi-current-edition{padding:0 2px}
+}
+@media(min-width:720px){
+  #boiPlayChooser .boi-choice-wrap{width:min(100%,760px)}
+  #boiPlayChooser .boi-choice-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:stretch}
+  #boiPlayChooser .boi-choice{grid-template-columns:56px minmax(0,1fr);gap:14px;padding:20px;min-height:160px}
+  #boiPlayChooser .boi-choice-arrow{grid-column:2;justify-self:end}
+}
+@media(prefers-reduced-motion:reduce){#boiPlayChooser .boi-choice,.boi-home-switch .boi-switch-link{transition:none}}
+/* Multiplayer has no outer body padding; keep touch controls clear of screen edges. */
+#boiPlayChooser[data-edition="multiplayer"]{
+  min-height:100svh;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right));
+  padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(28px,env(safe-area-inset-bottom));
+}
+
+#screenWelcome .launch img{width:min(50vw,180px);height:auto;border-radius:18%}

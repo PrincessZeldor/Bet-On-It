@@ -1,0 +1,687 @@
+/* Adapt to the usable window, including split-screen and foldable displays. */
+html body {
+  --edge:clamp(7px,1.4vmin,16px);
+  min-width:0;min-height:100dvh;
+  padding:max(var(--edge),env(safe-area-inset-top)) max(var(--edge),env(safe-area-inset-right))
+    max(10px,env(safe-area-inset-bottom)) max(var(--edge),env(safe-area-inset-left))!important;
+}
+body #boiApp,body #boiPlayChooser{min-height:var(--available,90svh)!important}
+body #boiApp{max-width:min(100%,720px)}
+#boiApp>.screen.active{flex:none;min-width:0;min-height:0;margin-block:auto;overflow-wrap:anywhere}
+#boiApp .screen :is(button,input,section,header,article,.card-area,.game-content){min-width:0}
+#boiApp .screen button{overflow-wrap:anywhere}
+#boiApp .screen input:not([type=range]){font-size:max(16px,1rem)}
+#boiApp .screen :is(.bo-nav,.start-nav){max-width:100%}
+body #boiPlayChooser{padding-block:0}
+#boiPlayChooser[data-fit] .boi-choice-logo{width:clamp(52px,13dvh,112px);margin-bottom:8px}
+#boiPlayChooser[data-fit] h1{margin-bottom:12px;font-size:clamp(22px,5vw,32px)}
+#boiPlayChooser[data-fit] .boi-choice{padding:10px;min-height:108px}
+#boiApp [data-fit].screen{padding-block:0!important}
+#boiApp [data-fit] .bo-nav{padding:4px;gap:4px;margin:0 auto 8px!important}
+#boiApp [data-fit] .bo-nav button{padding:4px;min-height:44px}
+#boiApp [data-fit] :is(.owner49,.start-nav,.setup-surface,.cp-row,.special-banner){margin-block:6px!important;padding-block:7px!important}
+#boiApp [data-fit] :is(#cpRoster,#classicCountBox,#cpPresets,.player-turn-choices){gap:7px}
+#boiApp [data-fit] #cpRoster .player-setup-item{padding:4px;gap:7px}
+#boiApp [data-fit] :is(#cpNames,#cpCount,#cpChoice) p{margin-block:6px}
+#boiApp [data-fit] #partyHome{--u:7px}
+#boiApp [data-fit] #partyHome .party-brand{padding:0 0 6px}
+#boiApp [data-fit] #partyHome .party-brand img{width:clamp(56px,10dvh,102px)!important}
+#boiApp [data-fit] #partyHome :is(.party-brand p,.party-copy b){display:none!important}
+#boiApp [data-fit] #partyHome :is(nav,footer,#morePlay){gap:8px;margin-block:8px}
+#boiApp [data-fit] #partyHome .party-mode{min-height:66px!important;padding:7px 12px!important}
+#boiApp [data-fit] #partyHome .party-copy{gap:2px!important}
+#boiApp [data-fit] #partyHome .party-copy strong{font-size:clamp(19px,5.6vw,25px)!important}
+#boiApp [data-fit] #partyHome .party-copy span{font-size:14px;line-height:1.15}
+#boiApp [data-fit] #partyHome .boi-home-switch{display:flex;flex-wrap:nowrap;padding:3px 5px;margin-bottom:6px;gap:4px}
+#boiApp [data-fit] #partyHome .boi-switch-link{min-height:42px;padding:4px}
+#boiApp [data-fit] #partyHome .party-version{margin:4px auto;padding:0}
+#boiApp [data-fit=tight] #partyHome .party-copy span{display:none}
+#boiApp [data-fit=tight] #partyHome .party-mode{min-height:56px!important;padding-block:5px!important}
+#boiApp [data-fit=tight] #partyHome footer button{padding-block:4px!important}
+#boiApp [data-fit] :is(#cardHint,#cardStackContainer,.card-controls,.bidding-panel,#challengePanel,.timer-controls,#actPrompt,.act-track,.box-tag,#swipeHint,#swipeTimerMessage,#ccCard,#judgeAction,#phoneInstruction,.beatSheet,#turnRoles,#bidSummary49){margin-block:7px!important}
+#boiApp [data-fit] :is(#activeCard,#challengePanel,.bidding-panel,#actPrompt,#handover,.beatSheet,#ccCard,#roundScorePanel,#roundResultPanel){padding:10px!important}
+#boiApp [data-fit] #classicCardPicker{gap:9px;margin-block:10px}
+#boiApp [data-fit] #classicCardPicker .classic-choice-card{min-height:clamp(90px,17dvh,150px)!important;padding:6px 3px!important;gap:4px}
+#boiApp [data-fit] #classicCardPicker .classic-choice-card strong{font-size:clamp(28px,6dvh,48px)!important}
+#boiApp [data-fit] #activeCard{min-height:clamp(125px,24dvh,220px)}
+#boiApp [data-fit] #timerDisplay{font-size:clamp(42px,9dvh,76px)!important;margin-block:7px;padding-block:5px}
+#boiApp [data-fit] :is(#swipeCardContent,#categoryDisplay,#ccTitle,#actTitle){font-size:clamp(21px,6.5vw,32px)!important;line-height:1.12}
+#boiApp [data-fit] #swipeActiveCard{min-height:clamp(168px,36dvh,360px)!important;padding:12px!important;margin:10px 0 19px!important}
+#boiApp [data-fit] #swipeCardContent{padding:12px 0}
+#boiApp [data-fit] #editTimes{margin:2px auto}
+#boiApp [data-fit] #ccPrompt{min-height:clamp(88px,16dvh,164px);gap:6px;padding:9px 0}
+#boiApp [data-fit] #betOptions{gap:9px;margin-top:9px}
+#boiApp [data-fit] #betOptions button{padding:7px;min-height:56px}
+#boiApp [data-fit] :is(#playingSeat,#holdingSeat){padding:6px!important}
+#boiApp [data-fit] #actPanel :is(p,button,#actPrivate){margin-block:5px}
+#boiApp [data-fit] #actPanel .act-people>div{padding:6px}
+#boiApp #kids[data-fit] article{gap:8px;padding-block:9px}
+#boiApp #kids[data-fit] article h2{font-size:clamp(23px,5.7vw,32px)!important;margin-block:1px}
+#boiApp #kids[data-fit] article .logo{max-width:min(65%,30dvh)}
+#boiApp #kids[data-fit] article .journey{height:clamp(78px,16dvh,130px)}
+#boiApp #kids[data-fit] article button{padding:7px;min-height:45px;font-size:18px!important}
+#boiApp [data-fit=tight] #turnRoles img{display:none}
+#boiApp [data-fit=tight] :is(#actPrompt,#handover,#ccCard,.bidding-panel,#challengePanel){padding:7px!important}
+#boiApp [data-fit=tight] #actPanel :is(p,#actPrivate){font-size:15px;line-height:1.23}
+#boiApp [data-fit=tight] #partyHome .party-art{max-width:22%}
+@media(min-width:510px){
+  #boiApp #screenWelcome #partyHome{max-width:760px}
+  #boiApp #partyHome nav,#boiApp #cpRoster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #boiApp #partyHome nav button.party-mode{padding-inline:12px}
+  #boiApp #partyHome .party-copy strong{font-size:clamp(19px,4vw,28px)!important}
+  #boiApp #screenChallengeCards #betOptions{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #boiApp .screen .bo-nav:has(.aux7){grid-template-columns:1fr 2fr 1fr 1fr}
+  #boiApp .screen .bo-nav .aux7,#boiApp #screenPlay .bo-nav #showScoreboardBtn.aux7{grid-column:auto;width:100%;padding-inline:4px}
+  #boiApp #screenPlay #classicCardPicker.four-levels{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+/* The main task stays on the left. Adjacent controls keep their DOM order. */
+@media(min-width:600px) and (max-aspect-ratio:1/1) and (max-height:900px), (min-width:600px) and (orientation:landscape){
+  body #boiApp{max-width:1000px}
+  #boiApp :is(#screenImprov,#screenSwipe,#screenChallengeCards,#screenPlay) {max-width:960px!important;margin-inline:auto}
+  #boiApp .swipe-mode-shell,#boiApp #actPanel{width:100%;max-width:none!important}
+  #boiApp #swipeActionButtons{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:7px 20px;align-items:center}
+  #boiApp #swipeActionButtons>*{grid-column:2;min-width:0;margin-block:0}
+  #boiApp #swipeActionButtons #swipeActiveCard{grid-column:1;grid-row:1/7;align-self:stretch;min-height:clamp(200px,44dvh,430px)!important;margin:4px 0 18px!important}
+  #boiApp #swipeActionButtons .q-times button{padding-inline:2px}
+  #boiApp #swipeActionButtons :is(.q-controls,.q-times){gap:5px}
+  #boiApp #swipeActionButtons .q-controls button{padding:5px;font-size:14px}
+  #boiApp #screenPlay .game-content.challenge-live-layout,
+  #boiApp #screenPlay.compact49 .game-content:has(#playerTurnPanel:not([hidden]):not([style*="display: none"])){
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;align-items:center
+  }
+  #boiApp #screenPlay .game-content :is(.card-area,.card-controls){grid-column:1}
+  #boiApp #screenPlay .game-content :is(#challengePanel,#playerTurnPanel){grid-column:2;grid-row:1/3}
+  #boiApp #screenPlay .game-content :is(#roundScorePanel,#roundResultPanel){grid-column:1/-1}
+  #boiApp #screenChallengeCards #ccGame:not([hidden]):has(#beatCount:not([hidden])){display:grid;grid-template-columns:1.3fr 1fr;align-items:center;column-gap:16px}
+  #boiApp #ccGame #ccCard{grid-row:1/6;grid-column:1}
+  #boiApp #ccGame>:not(#ccCard){grid-column:2}
+  #boiApp #actPanel{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px 15px;align-items:center}
+  #boiApp #actPanel>*{grid-column:1;min-width:0;margin-block:0}
+  #boiApp #actPanel #actPrompt{grid-column:2;grid-row:1/9;align-self:stretch;align-content:center}
+  #boiApp #kids article{max-width:690px}
+  #boiApp #kids article .logo{max-width:30dvh}
+  #boiApp #kids article .grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))}
+  body #playbook:has(.learnBody #guideFrame){width:min(94vw,850px);padding:12px}
+  #playbook .learnBody:has(#guideFrame){display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;align-items:center}
+  #playbook .learnBody:has(#guideFrame)>*{grid-column:2;min-width:0;margin-block:0}
+  #playbook .learnBody #guideFrame{grid-column:1;grid-row:3/9;align-self:start}
+  #playbook .learnBody:has(#guideFrame) :is(.bk-top,#bookTitle,footer,.bk-pages){grid-column:1/-1}
+  #playbook .learnBody:has(#guideFrame) footer{display:flex;gap:8px;align-items:center}
+  #playbook .learnBody:has(#guideFrame) footer>*{flex:1;margin:0}
+}
+@media(min-width:560px) and (max-height:530px){
+  body #boiPlayChooser .boi-choice-options{grid-template-columns:1fr 1fr;gap:9px}
+  body #boiPlayChooser .boi-choice{grid-template-columns:1fr;padding:10px;min-height:104px}
+  body #boiPlayChooser :is(.boi-devices,.boi-choice-arrow){display:none}
+  body #boiPlayChooser .boi-choice-logo{width:15dvh;margin-bottom:5px}
+  body #boiPlayChooser h1{margin-bottom:10px;font-size:24px}
+  #boiApp #screenWelcome #partyHome{display:grid;grid-template-columns:minmax(180px,1fr) minmax(0,2.1fr);align-items:center;gap:6px 12px;max-width:950px}
+  #boiApp #partyHome>:is(.party-top,.party-brand,.boi-home-switch,.party-version){grid-column:1;margin:0}
+  #boiApp #partyHome .party-brand img{width:clamp(46px,20dvh,92px)!important}
+  #boiApp #partyHome nav{grid-column:2;grid-row:1/3;margin:0!important}
+  #boiApp #partyHome #morePlay{grid-column:2;grid-row:3;margin:0!important}
+  #boiApp #partyHome footer{grid-column:2;grid-row:4;margin:0!important}
+  #boiApp #partyHome #connectPanel{grid-column:1/-1}
+  #boiApp #partyHome .boi-home-switch{display:grid;grid-template-columns:1fr}
+  #boiApp #partyHome .party-copy strong{font-size:18px!important}
+  #boiApp #partyHome .party-mode{padding-inline:7px!important}
+  #boiApp #partyHome .party-top span{font-size:9px;letter-spacing:0}
+  #boiApp #screenChallengeCards #turnRoles img{display:none}
+  #boiApp #screenChallengeCards #handover:not([hidden]){display:grid;grid-template-columns:1fr 1.3fr;gap:4px 10px;align-items:center}
+  #boiApp #handover>*{grid-column:1;min-width:0;margin-block:0!important}
+  #boiApp #screenChallengeCards #handover #betOptions{grid-column:2;grid-row:1/5;grid-template-columns:1fr;gap:6px}
+  #boiApp #handover #phoneInstruction{grid-column:1/-1}
+  #boiApp #screenChallengeCards #handover #passTarget{font-size:clamp(22px,9dvh,44px)}
+  #boiApp #kids[data-stage=menu] article{display:grid;grid-template-columns:1fr 1fr}
+  #boiApp #kids[data-stage=menu] article .logo{grid-column:1;grid-row:1/5;max-width:48dvh}
+  #boiApp #kids[data-stage=menu] article>:not(.logo){grid-column:2}
+}
+@media(max-height:740px){
+  body #playbook{padding:10px;max-height:96dvh}
+  body #playbook #bookTitle{font-size:22px;margin-block:6px}
+  body #playbook .bk-pages{margin-block:5px}
+  body #playbook .learnSteps p{margin-block:5px;font-size:16px}
+  body #playbook footer button{min-height:42px}
+}
+@media(max-width:360px){
+  #boiApp .screen .bo-nav button{font-size:14px!important;padding-inline:3px!important}
+  #boiApp #partyHome .party-copy small{letter-spacing:.4px}
+  #boiApp #partyHome .boi-switch-link{font-size:13px}
+  #boiApp #partyHome footer button{font-size:12px}
+  #boiApp #screenPlay #classicCardPicker .classic-choice-card span{letter-spacing:0;font-size:12px}
+  #boiApp #cpRoster .player-setup-item{gap:6px}
+  #boiApp #screenSwipe .q-times button{padding-inline:3px}
+}
+#boiApp [data-measuring] #activeCard{transition:none!important}
+#boiApp #screenPlay[data-fit].live-judge #timerDisplay{font-size:40px!important}
+#boiApp #screenPlay[data-fit] #addAnswer{min-height:76px;padding:6px}
+#boiApp #screenPlay[data-fit] #answerCount{font-size:32px}
+#boiApp #screenPlay[data-fit] .player-turn-btn.seat49{min-height:50px;padding:6px!important}
+#boiApp #screenPlay[data-fit] #viewToggle{margin-block:6px;padding:8px;min-height:44px}
+#boiApp #screenPlay[data-fit] #playerTurnChoices{grid-template-columns:repeat(auto-fit,minmax(min(135px,100%),1fr))}
+#boiApp [data-fit] #cpNames .player-name-field{min-height:44px}
+#boiApp [data-fit] #partyHome .party-top{margin:0}
+#boiApp #kids[data-fit][data-stage=menu] .kPic:last-child{display:none}
+@media(min-width:600px) and (max-height:530px){
+  #boiApp #screenPlay.live-judge #challengePanel{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px}
+  #boiApp #screenPlay.live-judge #challengePanel>*{grid-column:1/-1;margin-block:0}
+  #boiApp #screenPlay.live-judge #challengePanel .challenge-heading{grid-column:1}
+  #boiApp #screenPlay.live-judge #challengePanel #timerDisplay{grid-column:2;grid-row:1;min-width:64px}
+  #boiApp #screenPlay.live-judge .challenge-heading h2{font-size:18px}
+  #boiApp #screenPlay .owner49{padding:4px;margin-block:4px}
+  #boiApp #screenPlay #classicCardPicker .classic-choice-card{min-height:100px!important;padding-block:5px!important}
+  #boiApp #screenPlay #classicCardPicker .classic-choice-card strong{font-size:32px!important}
+  #boiApp #kids:is([data-stage=card],[data-stage=choose],[data-stage=reward]) article{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}
+  #boiApp #kids article .bo-nav{grid-column:1/-1}
+  #boiApp #kids article .kPic:not(.face):not(.logo){max-width:30dvh}
+}
+
+/* Classic bid confirmation. The input and launch button stay in place while typing. */
+#boiApp #screenPlay.compact49:has(.bid-review) .owner49{position:static;margin-block:5px;padding:6px 10px;gap:4px}
+#boiApp #screenPlay.compact49:has(.bid-review) #terms49{display:none}
+#boiApp #screenPlay #playerTurnPanel:has(.bid-review){
+  padding:12px!important;margin:8px auto 0!important;border:1px solid #526893;
+  background:linear-gradient(145deg,#202f53,#101932);border-radius:19px;
+  box-shadow:0 6px 16px #04081a42;max-width:560px;width:100%
+}
+#screenPlay #playerTurnPanel .bid-review{position:relative;display:grid;gap:8px;grid-template-columns:minmax(0,1fr);text-align:left}
+#screenPlay .bid-review :is(.bidWho,.bidEntry){display:flex;align-items:center;justify-content:space-between;gap:8px}
+#screenPlay .bid-review .bidWho>div{min-width:0}
+#screenPlay .bidWho .bid-label{display:block;font:800 12px/1.25 Arial;letter-spacing:.7px;color:#c6d6f7}
+#boiApp #screenPlay #bidName{text-align:left;margin:2px 0 0;font-size:clamp(21px,5.8vw,27px);letter-spacing:0;line-height:1.05}
+#boiApp #screenPlay #editBidPlayer{margin:0;flex:none;min-height:44px;padding:6px 10px;border:1px solid #647eac;border-radius:12px;background:#273b62;color:#eef5ff;font:700 14px Arial;text-transform:none;letter-spacing:0}
+#screenPlay .bid-review :is(#judgeTip,#bidRule,#bidMatch,#bidProblem){font:700 14px/1.25 Arial;margin:0;letter-spacing:0;text-transform:none}
+#screenPlay .bid-review #judgeTip{color:#d0e2ff}
+#screenPlay .bid-review #bidRule{color:#ffcde8}
+#screenPlay .bidStakes{display:flex;flex-wrap:wrap;align-items:stretch;gap:5px;font:700 13px/1.25 Arial;color:#d5e1fb}
+#screenPlay .bidStakes span{flex:1 1 auto;display:grid;align-content:center;gap:2px;padding:6px 4px;border-radius:10px;text-align:center;background:#0c2131}
+#screenPlay .bidStakes span:nth-child(2){background:#301b32}
+#screenPlay .bidStakes span:nth-child(3){background:#32293a}
+#screenPlay .bidStakes b{font-size:15px;color:#75f3cb}
+#screenPlay .bidStakes span:nth-child(2) b{color:#ff9aaa}
+#screenPlay .bidStakes span:nth-child(3) b{color:#ffdc71}
+#screenPlay .bidEntry label{margin:0;max-width:40%;font-size:16px}
+#screenPlay .bidEntry .bid-step{width:clamp(156px,53%,230px);grid-template-columns:44px minmax(0,1fr) 44px;gap:5px;margin:0;min-width:0}
+#screenPlay .bidEntry .bid-step:has(input[readonly]){grid-template-columns:1fr;width:84px}
+#screenPlay .bid-step button[hidden]{display:none!important}
+#boiApp #screenPlay .bid-step :is(button,#bidTarget){height:46px;min-height:46px;font-size:24px;border-radius:11px;padding:2px}
+#boiApp #screenPlay .bid-step button{background:#28436c}
+#boiApp #screenPlay #bidTarget:focus-visible{outline:3px solid #73e4ff;outline-offset:1px}
+#boiApp #screenPlay #bidTarget[aria-invalid=true]{border-color:#ff8ca6}
+#boiApp #screenPlay #bidSummary49{position:absolute;width:1px;height:1px;padding:0!important;margin:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#boiApp #screenPlay #callBid{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;row-gap:2px;margin:0 0 4px;padding:9px 5px;min-height:50px;font-size:21px;border-radius:13px}
+#boiApp #screenPlay #callBid span{font:700 13px Arial;letter-spacing:0;text-transform:none;border-left:1px solid #71560a88;padding-left:10px}
+body.pixel-party #boiApp #screenPlay #playerTurnPanel:has(.bid-review){background:#222665;border:3px solid #080d32;box-shadow:0 4px #0d1234}
+body.pixel-party #boiApp #screenPlay .bid-review :is(button,input,.bidStakes span),body.pixel-party #boiApp #screenPlay #playerTurnPanel:has(.bid-review){border-radius:4px}
+@media(max-width:599px), (orientation:portrait) and (min-height:901px){
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow):not(.challenge-live-layout){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow):not(.challenge-live-layout) .card-area{display:contents}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow)>*{grid-column:1/-1}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) #cardStackContainer{grid-column:1/-1;width:100%}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) .card-controls{grid-column:2;margin:0!important;padding:0}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) #viewToggle{grid-column:1}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) :is(#viewToggle,#skipCardBtn){width:100%!important;margin:0!important;min-height:44px;padding:6px 3px!important;font-size:14px!important;line-height:1.15;border-radius:12px}
+  #boiApp #screenPlay.compact49 #playerTurnPanel:has(.bid-review){margin-top:0!important}
+  #boiApp #screenPlay.compact49 .game-content:has(.bid-review,#bidWindow) #classicCardPicker:empty{display:none}
+}
+@media(max-height:680px),(max-width:355px){
+  #boiApp #screenPlay #playerTurnPanel:has(.bid-review){padding:8px!important}
+  #screenPlay #playerTurnPanel .bid-review{gap:6px}
+  #boiApp #screenPlay #callBid{font-size:18px;gap:6px}
+  #boiApp #screenPlay #callBid span{padding-left:6px}
+}
+#boiApp #screenPlay.compact49:has(.bid-review) .owner49>span{display:none}
+#boiApp #screenPlay.compact49:has(.bid-review) .owner49>div:first-child{grid-column:1/-1}
+@media(min-width:330px) and (max-width:509px){
+  #boiApp #screenPlay.compact49:has(.bid-review) .bo-nav{grid-template-columns:1fr 1.65fr 1fr 1fr}
+  #boiApp #screenPlay.compact49:has(.bid-review) .bo-nav button{font-size:13px!important;padding-inline:2px!important}
+  #boiApp #screenPlay.compact49:has(.bid-review) #showScoreboardBtn.aux7{grid-column:auto;width:100%}
+}
+@media(max-height:640px){
+  #boiApp #screenPlay.compact49:has(.bid-review) .owner49 .stages49{display:none}
+  #boiApp #screenPlay.compact49:has(.bid-review) .owner49>div:first-child{grid-column:1}
+  #boiApp #screenPlay.compact49:has(.bid-review) .owner49::after{content:"BID";text-align:right;font-weight:900;color:var(--seat)}
+}
+
+/* v7.2 — single-panel preferences. All track changes are live. */
+body #partyPanel[data-page=settings]{
+  --tile72:#213657;--line72:#476181;--active72:#7deed0;--corner72:13px;
+  width:min(96vw,460px);max-height:calc(100dvh - 18px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow:auto;
+}
+body.pixel-party #partyPanel[data-page=settings],body.pixel-party #forget72{--tile72:#292260;--line72:#827fd7;--corner72:4px}
+#partyPanel[data-page=settings] .party-bar{padding:4px 12px}
+#partyPanel[data-page=settings] #partyContent{padding:10px 12px}
+#partyPanel .preferences72{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;text-align:left;font:700 15px/1.22 Arial,sans-serif;color:#f4f7ff}
+.preferences72 .toggles72{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#partyPanel #partyContent .preferences72 label{min-width:0;margin:0;min-height:48px;gap:6px;font-size:15px;text-transform:none;letter-spacing:0}
+#partyPanel .preferences72 :is(.toggles72 label,.remember72){border:1px solid var(--line72);border-radius:var(--corner72);padding:8px;background:var(--tile72);cursor:pointer;flex-wrap:wrap}
+#partyPanel .preferences72 label:has(input[role=switch]:checked){border-color:var(--active72);background:linear-gradient(110deg,#15405b,#143653)}
+#partyPanel .preferences72 label:has(:disabled){cursor:default;color:#bbc6d9}
+#partyPanel .preferences72 label small{flex-basis:100%;font:500 12px/1.1 Arial}
+#partyPanel #partyContent .preferences72 input[role=switch]{margin:0;appearance:none;background:radial-gradient(circle at 11px 50%,#eef6ff 0 7px,transparent 8px),#455477;border:1px solid #8498b8;width:39px;height:23px;border-radius:18px;padding:0;cursor:pointer}
+#partyPanel #partyContent .preferences72 input[role=switch]:checked{background:radial-gradient(circle at calc(100% - 11px) 50%,#112a42 0 7px,transparent 8px),var(--active72);border-color:var(--active72)}
+#partyPanel #partyContent .preferences72 #menuSongs{grid-template-columns:1fr 1fr;gap:6px;padding:0;border:0}
+#partyPanel #menuSongs :is(strong,p){grid-column:1/-1}
+#partyPanel #menuStatus:empty{display:none}
+#partyPanel #partyContent #menuSongs button{justify-content:center;gap:5px;min-height:44px;font-size:14px;padding:5px;letter-spacing:0;border-radius:var(--corner72)}
+#partyPanel #partyContent .preferences72 .mix7{padding:0;margin:0}
+#partyPanel #partyContent .preferences72 .mix7 label{display:grid;grid-template-columns:minmax(92px,32%) 43px minmax(60px,1fr);padding:0;min-height:40px;border:0;font-size:14px}
+#partyPanel .mix7 output{font:700 13px Arial;color:#8decd9;text-align:right;font-variant-numeric:tabular-nums}
+#partyPanel #partyContent .mix7 input[type=range]{margin:0;padding:0;min-width:0;height:36px;accent-color:#ffda60;cursor:pointer;width:100%}
+#partyPanel #partyContent #save72{background:#ffda60!important;color:#121831!important;font:900 17px Arial;min-height:46px;border:none;border-radius:var(--corner72);margin:0;text-shadow:none}
+#partyPanel #partyContent #vaultKey{min-height:26px;height:auto;padding:3px;margin:0;background:transparent;color:#b5c8e8;font:700 12px Arial;border:0}
+#partyPanel .preferences72 #themeVault[hidden],#partyHome #installBet[hidden],#boiApp #cpPresets button[hidden]{display:none!important}
+#partyPanel .preferences72:has(#themeVault:not([hidden]))>:not(#vaultKey,#themeVault){display:none!important}
+#partyPanel .preferences72 #themeVault{grid-column:1/-1;text-align:center}
+#partyPanel .preferences72:has(#themeVault:not([hidden])) #vaultKey{grid-column:1/-1;grid-row:auto}
+#partyHome #installBet{grid-column:1/-1;margin:4px auto;padding:6px 14px;border:1px solid #70e9d3;background:#163851;color:#8ff3d4;border-radius:12px;width:100%}
+#forget72{width:min(92vw,370px);margin:auto;padding:20px;border:1px solid #7e9bca;background:#131e39;color:white;border-radius:18px;text-align:center}
+#forget72::backdrop{background:#060c22d9}
+#forget72 h2{font-size:22px;color:#ffde78}
+#forget72 button{width:100%;min-height:46px;border:none;border-radius:12px;margin-top:8px;background:#ffda60;color:#17203b;font-weight:800}
+#forget72 button:last-child{background:#982540;color:white}
+@media(max-height:660px),(max-width:360px){
+  #partyPanel[data-page=settings] #partyContent{padding:6px 8px}
+  #partyPanel .preferences72{gap:6px}
+  #partyPanel #partyContent .preferences72 label{font-size:14px;min-height:44px;padding:5px}
+  #partyPanel #partyContent .preferences72 .mix7 label{min-height:36px}
+}
+@media(min-width:555px) and (max-height:645px){
+  body #partyPanel[data-page=settings]{width:min(97vw,800px)}
+  #partyPanel .preferences72{grid-template-columns:1fr 1fr;align-items:center;gap:6px 12px}
+  .preferences72 .toggles72{grid-column:1;grid-row:1}
+  .preferences72 #menuSongs{grid-column:1;grid-row:2}
+  .preferences72 .mix7{grid-column:2;grid-row:1/3}
+  .preferences72 #vaultKey{grid-column:1/-1}
+  #partyPanel #partyContent .preferences72 .toggles72 label{font-size:13px;padding:5px;gap:3px}
+}
+/* Pause, help and navigation */
+body #boPause{width:min(94vw,460px);padding:16px;max-height:95dvh}
+body #boPause h2{font-size:clamp(23px,6vw,32px);margin:4px 0 10px}
+body #boPause button{min-height:46px;margin:0;padding:10px 6px;font-size:15px;letter-spacing:0;text-transform:none}
+body #boPause>button+button{margin-top:9px}
+#boPause .pauseTools72,#boPause .exit72{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+#boPause :is(.pauseTools72,.exit72) button:last-child:nth-child(odd){grid-column:1/-1}
+#boPause .exit72{border-top:1px solid #496089;padding-top:10px}
+#boPause .scores72{padding:0;max-height:48dvh;overflow:auto}
+.scores72 li{display:flex;justify-content:space-between;gap:8px;text-align:left;overflow-wrap:anywhere;border-bottom:1px solid #425675;padding:9px}
+.scores72 b{flex:none;color:#8df4d4}
+#boiApp .screen.active .bo-nav:has(.help72){grid-template-columns:minmax(54px,1fr) minmax(0,2fr) minmax(58px,1fr) 44px;gap:5px;padding:5px;margin-bottom:8px}
+#boiApp .screen.active .bo-nav .help72{width:44px;min-width:44px;min-height:44px;font:900 21px Arial!important;color:#a3f5e9;border-color:#4b998e;padding:0;justify-self:end}
+#boiApp #screenPlay.compact49:has(.bid-review) .bo-nav:has(.help72){grid-template-columns:1fr 1.6fr 1fr 44px}
+#boiApp #screenPlay.compact49:has(.bid-review) .bo-nav #showScoreboardBtn.aux7{grid-column:1/-1}
+@media(min-width:440px){
+  #boiApp .screen.active .bo-nav:has(.help72):has(.aux7:not([hidden])),#boiApp #screenPlay.compact49:has(.bid-review) .bo-nav:has(.help72){grid-template-columns:1fr 1.7fr 1fr 44px 1fr}
+  #boiApp #screenPlay.compact49:has(.bid-review) .bo-nav #showScoreboardBtn.aux7,#boiApp .screen.active .bo-nav .aux7,#boiApp #screenPlay.active .bo-nav #showScoreboardBtn.aux7{grid-column:auto;min-width:0;width:100%;padding-inline:3px}
+}
+@media(max-width:439px){
+  #boiApp .screen.active .bo-nav button:not(.help72){font-size:14px!important;padding-inline:2px!important}
+  #boiApp .screen.active .bo-nav strong{font-size:14px}
+  #boiApp .screen.active .bo-nav:has(.aux7:not([hidden])){grid-template-columns:minmax(46px,1fr) minmax(0,1.75fr) minmax(52px,1fr) 44px}
+}
+/* Short lessons and controls */
+body #playbook{padding:clamp(10px,2.8vw,16px);max-height:96dvh}
+body #playbook #bookTitle{font-size:clamp(21px,5.9vw,27px);margin:6px 0}
+body #playbook .learnSteps p,body #playbook p.bk-extra{margin:6px 0;font-size:16px;line-height:1.3;padding-block:5px}
+body #playbook #bkHint:empty{display:none}
+body #playbook .lessonPic72{max-width:min(68%,27dvh)}
+body #playbook .lessonScores{margin:6px 0;font-size:14px}
+body #playbook .lessonScores :is(td,th){padding-block:4px}
+body #playbook .bk-pages{margin:7px 0}
+body #playbook footer button{min-height:44px;margin-block:0}
+body #playbook footer button.skip{margin-top:6px;min-height:44px}
+body #partyContent .details72{color:#9cf5e8;font-size:14px;background:transparent;border:0;margin:0;min-height:40px}
+body .tip49{padding:9px 12px max(9px,env(safe-area-inset-bottom))}
+body .tip49 :is(strong,span){font-size:15px}
+body .tip49 span:empty{display:none}
+@media(max-height:680px) and (max-width:599px){
+  body #playbook #guideFrame{width:min(100%,48dvh);margin-inline:auto}
+  body #playbook footer{display:flex;gap:6px;align-items:center}
+  body #playbook footer .bk-nav{flex:1.7}
+  body #playbook footer button:is(.skip,.plain){flex:1.3;margin:0;padding-inline:3px;font-size:14px}
+}
+/* Setup, scoring and controls */
+#boiApp #screenClassicStart #cpPresets{gap:9px}
+#boiApp #screenClassicStart #cpPresets button{padding:11px 9px;gap:6px}
+#boiApp #screenClassicStart #cpPresets small{margin-top:3px;font-size:14px;line-height:1.23}
+#boiApp #cpRoster .player-setup-item{padding:5px 7px;gap:8px}
+#boiApp #cpRoster .player-setup-avatar{width:39px;height:39px}
+#boiApp #screenClassicStart .cp-grid{grid-template-columns:repeat(auto-fit,minmax(min(105px,100%),1fr));gap:8px}
+#boiApp #screenClassicStart .cp-grid button{min-height:76px;gap:5px;padding:6px 4px;overflow-wrap:anywhere}
+#boiApp #screenClassicStart .cp-grid i{width:32px;height:32px;font-size:20px}
+#boiApp #screenChallengeCards #handover{padding:12px}
+#boiApp #screenChallengeCards #betOptions{gap:9px;margin-top:10px}
+#boiApp #screenChallengeCards :is(#judgeAction,#phoneInstruction){margin-block:9px}
+#boiApp #screenSwipe #swipeTimerMessage:empty,#boiApp #screenSwipe #swipeHint[hidden]{display:none}
+#boiApp #screenSwipe #editTimes{margin-block:2px}
+#boiApp #screenImprov #actPrompt{padding:12px;margin-block:8px}
+#boiApp #screenImprov #actPanel p{margin-block:6px;line-height:1.28}
+#boiApp #screenCelebration .celebration-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#boiApp #screenCelebration .celebration-actions button{margin:0;min-height:46px;padding:10px 6px}
+#boiApp #screenCelebration #playAgainBtn{grid-column:1/-1}
+#boiApp :is(#ccRanks,#finalStandingsList,.game-player-grid){gap:6px}
+#boiApp :is(#ccRanks,#finalStandingsList,.game-player-grid)>*{padding-block:7px}
+#boiApp #kids article .hint{padding:8px;margin:0}
+#boiApp #kids article .quiet{line-height:1.2}
+@media(max-height:420px){
+  body #boPause{padding:10px}
+  body #boPause .pauseTools72,body #boPause .exit72{margin-top:7px;gap:6px}
+  body #boPause button{min-height:44px;padding:6px}
+}
+
+#boiApp .screen.active .bo-nav:has(#beatPause[hidden]) .help72{display:none}
+#boiApp .screen.active :is(.standings72,.recap72){margin:8px auto;background:#122343;color:#fff;border-radius:var(--edge7);border:1px solid #456490;padding:0 10px;width:100%}
+#boiApp .screen.active :is(.standings72,.recap72)>summary{padding:12px 4px;min-height:44px;cursor:pointer;text-align:left;color:#aee6ff;font:800 15px/1.3 Arial}
+#boiApp .screen.active .standings72 .match-highlights{margin-block:6px}
+#boiApp #screenCelebration .winner-card{padding-block:14px;margin-block:8px}
+#boiApp #screenCelebration #winnerHeading{margin-block:6px}
+#boiApp #screenCelebration .winner-trophy svg{height:clamp(54px,10dvh,96px)}
+#boiApp #screenPlay #judgeResult :is(#resultOutcome,#resultAnswers,#resultTotal,#resultPoints){margin-block:6px}
+#boiApp #screenPlay #judgeResult #resultPoints{font-size:clamp(26px,7vw,40px);line-height:1.1}
+#boiApp #screenPlay #judgeResult #continueNextRoundBtn{margin:9px auto;min-height:48px}
+#boiApp #screenPlay #judgeResult details summary{padding-block:11px;min-height:44px}
+#boiApp #screenPlay #judgeStatus{margin:6px 0}
+#boiApp #screenPlay.live-judge #addAnswer{padding:10px;min-height:clamp(76px,12dvh,104px)}
+#boiApp #screenPlay #classicCardPicker .classic-choice-card{gap:5px}
+#boiApp #screenSwipe #swipeHint{margin:6px auto}
+#boiApp [data-fit] #swipeActionButtons .box-tag{display:none}
+#boiApp #kids[data-stage=options] article{gap:8px}
+#boiApp #kids[data-stage=options] article button{padding-block:7px;min-height:45px}
+@media(max-width:350px){
+ #partyPanel #partyContent .preferences72 .toggles72 label{font-size:13px;gap:2px}
+ #partyPanel #partyContent #menuSongs button{font-size:13px}
+}
+@media(min-width:540px) and (max-height:370px){
+ #partyPanel[data-page=settings] .party-bar{padding-block:0}
+ #partyPanel[data-page=settings] #partyContent{padding-block:4px}
+ #partyPanel #partyContent .preferences72 .mix7 label{min-height:32px}
+ #partyPanel #partyContent .preferences72 label{min-height:40px}
+ #partyPanel .preferences72{row-gap:4px}
+}
+@media(forced-colors:active){
+ #partyPanel #partyContent .preferences72 input[role=switch]{appearance:auto}
+}
+
+/* Classic · oral bidding */
+#boiApp #screenPlay #playerTurnPanel:has(#bidWindow){
+  padding:0!important;margin:8px auto!important;border:0;background:none;box-shadow:none;
+  max-width:630px;width:100%;text-align:center
+}
+#boiApp #screenPlay #bidWindow{
+  --signal:#ffdf53;--ink:#111733;--lit:#ffc045;
+  background:linear-gradient(115deg,var(--signal),var(--lit));
+  color:var(--ink);border:2px solid #fff6ba;border-radius:20px;isolation:isolate;position:relative;
+  padding:10px 13px 11px;overflow:hidden;text-align:left;
+  box-shadow:0 4px 0 #a7671f,0 8px 24px #ffb73933
+}
+#bidWindow::before{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:repeating-linear-gradient(120deg,transparent 0 11px,#ffffff26 11px 19px);
+  mask-image:linear-gradient(90deg,transparent,#000)
+}
+#boiApp #screenPlay #bidWindow[data-urgency=last]{
+  --signal:#ff7260;--lit:#ffac5e;border-color:#ffe4c0;box-shadow:0 4px #982947,0 6px 28px #ff4d5155
+}
+#boiApp #screenPlay #bidWindow[data-urgency=closed]{
+  --signal:#901437;--lit:#bf243b;--ink:white;border-color:#ff92ae;box-shadow:0 4px #650d30,0 8px 22px #ff285030
+}
+#bidWindow .bidSignal{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#boiApp #screenPlay #bidPhase{display:block;color:var(--ink)!important;font:900 12px/1.3 Arial;letter-spacing:1.5px}
+#boiApp #screenPlay #bidHeading{
+  margin:2px 0!important;text-align:left!important;color:var(--ink)!important;
+  font:italic 1000 clamp(20px,6.4vw,34px)/1.02 Arial;letter-spacing:-.04em;
+  text-shadow:none!important;overflow-wrap:normal
+}
+#boiApp #screenPlay #bidSeconds{
+  flex:none;display:grid;place-items:center;min-width:2.3em;
+  background:#10152c;border-radius:13px;border:1px solid #ffffff66;
+  padding:6px;color:var(--signal)!important;font:1000 clamp(28px,8vw,43px)/1.05 Arial;
+  font-variant-numeric:tabular-nums;letter-spacing:-.045em;text-transform:none
+}
+#boiApp #screenPlay #bidWindow[data-urgency=closed] #bidSeconds{color:#fff!important}
+#bidWindow .bidRail{height:6px;border-radius:6px;background:#17173540;overflow:hidden;margin:8px 0 6px}
+#bidWindow .bidRail i{display:block;height:100%;background:var(--ink);transform-origin:left}
+#boiApp #screenPlay #bidPrompt{margin:0;color:var(--ink)!important;font:700 15px/1.2 Arial;letter-spacing:0;text-transform:none;text-shadow:none}
+#boiApp #screenPlay #playerTurnPanel:has(#bidWindow) :is(#playerTurnChoices,#specialChoices){
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:12px 0 0;padding:0;gap:8px
+}
+#boiApp #screenPlay #playerTurnPanel:has(#bidWindow) .player-turn-btn.seat49{padding:5px!important;min-height:48px;gap:5px}
+#boiApp #screenPlay.compact49:has(#bidWindow) .owner49{position:static;margin-block:4px;gap:4px;padding:5px 9px}
+#boiApp #screenPlay.compact49:has(#bidWindow) .stages49{display:none}
+#boiApp #screenPlay.compact49:has(#bidWindow) #terms49{padding:0}
+body.pixel-party #boiApp #screenPlay :is(#bidWindow,#bidSeconds,.bidRail){border-radius:4px}
+body.pixel-party #boiApp #screenPlay #bidHeading{font-family:var(--pp-font,Arial);font-size:clamp(18px,5vw,25px);font-style:normal}
+@media(min-width:510px){
+ #boiApp #screenPlay #playerTurnPanel:has(#bidWindow) :is(#playerTurnChoices,#specialChoices):has(>:nth-child(7)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-height:700px){
+ #boiApp #screenPlay #bidWindow{padding:7px 9px}
+ #boiApp #screenPlay #bidHeading{font-size:21px}
+ #boiApp #screenPlay #bidSeconds{font-size:28px}
+ #boiApp #screenPlay #bidPrompt{font-size:14px}
+ #boiApp #screenPlay #bidWindow .bidRail{margin:5px 0}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.party-still) #screenPlay.compact49 #bidWindow{animation:bidArrive .26s ease-out}
+ body:not(.party-still) #bidWindow .bidRail i{transition:transform .25s linear}
+ @keyframes bidArrive{from{transform:translateY(8px) scale(.97);opacity:.6}}
+}
+
+/* Keep pinch zoom available. Don't delay or zoom rapid tap sequences. */
+html,body,button,input,select,label,a,[role=button],dialog,.screen{touch-action:manipulation}
+button,[role=button],#screenEight article{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+body :is(input,textarea,select){font-size:max(16px,1rem)!important;user-select:text;-webkit-user-select:text}
+#boiApp #cpWildRate,#boiApp #cpTasks,.tip49,#boiApp .coachAgain{display:none!important}
+body #boiApp #screenEight.active{display:block;width:100%;max-width:590px;margin:auto;--hue:#71f3ca;--soft:#becde6;color:#fff;font:700 17px/1.3 system-ui,sans-serif;text-align:center}
+#boiApp #screenEight nav{display:flex;align-items:center;justify-content:space-between;color:#ced9ff;letter-spacing:1px;font-size:14px;text-transform:uppercase;min-height:44px;margin-bottom:10px}
+#boiApp #screenEight article,.pause8{display:grid;gap:clamp(8px,1.6dvh,16px);border-radius:26px;padding:clamp(12px,4vw,26px);background:radial-gradient(140% 90% at 10% 0%,#263b66,#131c37);border:1px solid #506896;box-shadow:0 7px 0 #090f25,0 22px 45px #0003;color:#fff}
+#boiApp #screenEight article{background:linear-gradient(135deg,color-mix(in srgb,var(--hue) 12%,#162344),#101933 80%);border-color:color-mix(in srgb,var(--hue) 50%,#24355f)}
+#boiApp #screenEight :is(h1,h2,p,strong,small),.pause8 :is(h2,p){margin:0;padding:0;line-height:1.16;overflow-wrap:anywhere;letter-spacing:normal;white-space:normal;text-shadow:none}
+#boiApp #screenEight h1{font:italic 1000 clamp(28px,7.8vw,48px)/1.05 Arial;text-transform:uppercase;outline:none;color:#fff;text-wrap:balance}
+#boiApp #screenEight h2,.pause8 h2{font:900 clamp(21px,5.5vw,32px)/1.14 system-ui;color:var(--hue);text-wrap:balance}
+#boiApp #screenEight p,.pause8 p{font:600 clamp(16px,3.8vw,19px)/1.35 system-ui;color:#e2eaff}
+#boiApp #screenEight small{display:block;font-size:14px;text-transform:uppercase;font-weight:900;letter-spacing:1px;color:inherit}
+#boiApp #screenEight article>small{color:#ffda68}
+body #boiApp #screenEight button,.pause8 button,#manual8{cursor:pointer;border-radius:15px;border:1px solid #516893;color:white;background:#233459;min-height:48px;font:800 17px/1.12 system-ui;padding:10px;text-transform:none;width:100%;box-sizing:border-box;letter-spacing:0;box-shadow:0 3px 0 #0a1028;white-space:normal;overflow-wrap:anywhere}
+body #boiApp #screenEight nav button{width:auto;min-height:44px;padding:8px 16px;font-size:15px}
+body #boiApp #screenEight :is(button.gold,button[aria-pressed=true]),.pause8 button.gold{color:#191832;background:linear-gradient(#ffe780,#ffc335);border-color:#ffe898;box-shadow:0 4px 0 #a86719;min-height:57px;font-weight:950;font-size:20px}
+body #boiApp #screenEight button.link8{background:transparent;border:0;box-shadow:none;color:#d6e2ff;min-height:44px;font-size:16px}
+#screenEight button:disabled{opacity:.48;cursor:default}
+#screenEight button:active{transform:translateY(2px)}
+#screenEight :is(.levels8,.face8,.num8){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+body #boiApp #screenEight button:is(.tile8,.face){background:linear-gradient(135deg,color-mix(in srgb,var(--t) 18%,#1b2748),#141c35);border:2px solid var(--t);color:var(--t)}
+body #boiApp #screenEight button.tile8{display:grid;align-content:center;gap:10px;min-height:clamp(104px,22dvh,185px);font-size:clamp(20px,5vw,30px)}
+body #boiApp #screenEight .tile8 small{color:#fff}
+body #boiApp #screenEight .face{display:flex;align-items:center;gap:6px;padding:6px;text-align:left}
+#screenEight .face img{width:32px;height:32px;border-radius:50%;background:#0a132b;image-rendering:pixelated}
+#screenEight .face span{min-width:0}
+#screenEight .num8{grid-template-columns:repeat(5,1fr);gap:7px}
+body #boiApp #screenEight .num8 button{padding:3px;min-height:48px;font-size:21px}
+#manual8{text-align:center;background:#0a132b;cursor:text}
+#manual8::placeholder{color:#b9c3e4}
+#screenEight section,.demo8{border:1px solid var(--hue);border-radius:18px;padding:clamp(12px,4vw,22px);background:#0d1530}
+#boiApp #screenEight section h2{margin-top:12px;font-size:clamp(25px,6.5vw,42px)}
+#screenEight .mod8{border-radius:12px;background:#ffd967;color:#2e173c;padding:10px;font-size:18px;text-transform:uppercase}
+#screenEight .tips8{counter-reset:rule;text-align:left}
+#boiApp #screenEight .tips8 p{position:relative;padding:8px 0 8px 37px;border-bottom:1px solid #ffffff20}
+#screenEight .tips8 p:before{counter-increment:rule;content:counter(rule);position:absolute;left:0;border-radius:100%;background:#79f0cd;color:#0c1430;text-align:center;width:26px;line-height:26px}
+#boiApp #screenEight :is(#seconds8,#cue8,.pts8){font:1000 clamp(44px,10dvh,82px)/1 Arial;color:#ffe063;letter-spacing:-.05em}
+#boiApp #screenEight[data-scene=bid] #seconds8,#boiApp #screenEight #cue8{font-size:min(34vw,28dvh,195px)}
+#boiApp #screenEight.urgent #seconds8{color:#ff8294}
+#screenEight .rail8{height:9px;border-radius:9px;background:#080d20;overflow:hidden}
+.rail8 i{display:block;height:100%;background:#70f7cb;transform-origin:left}
+.urgent .rail8 i{background:#ff647c}
+body #boiApp #screenEight button.count8{display:grid;align-content:center;gap:9px;background:linear-gradient(#92ffd2,#3ddda3);box-shadow:0 6px 0 #118460;color:#071e2b;border:2px solid #b4ffe7;min-height:clamp(130px,31dvh,310px);font-size:24px}
+#boiApp #screenEight #total8{font-size:clamp(38px,11vw,70px)}
+#boiApp #screenEight[data-scene=bid] article{border:3px solid #ffd956;background:linear-gradient(145deg,#85385b,#451355 52%,#18133d)}
+#boiApp #screenEight[data-scene=bid].urgent article{border-color:#ff8686;background:#67142f}
+#boiApp #screenEight[data-scene=answer] h1,#boiApp #screenEight[data-scene=contest] h1{color:#72f4c4}
+#screenEight ol{padding-left:28px;text-align:left;margin:0}
+#screenEight li{padding:5px 0;border-bottom:1px solid #ffffff26}
+#screenEight li b{float:right;color:#ffda67}
+dialog.pause8:not([open]){display:none}
+dialog.pause8{width:min(90vw,420px);max-height:85dvh;box-sizing:border-box;margin:auto;font:700 17px system-ui;--hue:#ffdb67}
+.pause8::backdrop{background:#080e22de}
+body.pixel-party #boiApp #screenEight :is(article,button,section,.demo8){border-radius:4px;box-shadow:0 4px 0 #141731,4px 4px 0 #141731}
+body.pixel-party #boiApp #screenEight h1{font-family:BlockParty,Arial;font-size:clamp(23px,6vw,36px);font-style:normal}
+@media(min-width:470px){#screenEight .face8:has(>:nth-child(9)){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-height:700px){
+ #boiApp #screenEight article{gap:7px;padding:10px}
+ #boiApp #screenEight nav{margin-bottom:4px}
+ #boiApp #screenEight h1{font-size:25px}
+ #boiApp #screenEight .face8{gap:5px}
+ body #boiApp #screenEight .face{min-height:44px;padding:4px;font-size:15px}
+ body #boiApp #screenEight button.count8{min-height:125px}
+}
+@media(orientation:landscape) and (max-height:510px){
+ #screenEight .levels8,#screenEight .face8{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #boiApp #screenEight article{grid-template-columns:1fr 1fr;align-items:center}
+ #screenEight article>:is(h1,.face8,.levels8,.tips8,.mod8,small,ol){grid-column:1/-1}
+ #screenEight .num8,#screenEight .count8{grid-row:span 3}
+}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.party-still) #screenEight .rail8 i{transition:transform .2s linear}
+}
+#boiApp #screenEight .tips8 p,#playbook .tips8 p,.pause8 .tips8 p{font:500 16px/1.26 system-ui;text-align:left;margin:0;padding-block:7px;text-transform:none;letter-spacing:normal}
+#playbook .tips8 p,.pause8 .tips8 p{border-bottom:1px solid #889abb42}
+.tips8 b,#screenEight .demo8 b{display:block;font-weight:850;color:#85f2d6;margin-bottom:3px}
+.tips8 em{display:block;font-weight:650;color:#ffdc84;margin-top:4px}
+#boiApp #screenEight[data-scene=ready] strong{display:block;color:#ffda65;margin-top:8px}
+#boiApp #screenEight[data-scene=sold] h1{font-size:clamp(55px,18vw,108px);color:#ffda65}
+#boiApp #screenEight[data-scene=bid] h1{min-height:2.1em;display:grid;align-content:center}
+@media(max-height:730px){
+ #boiApp #screenEight .tips8 p{padding-block:5px;font-size:15px}
+ body #boiApp #screenEight[data-scene=intro] article{grid-template-columns:1fr 1fr;gap:7px}
+ #screenEight[data-scene=intro] article>:is(h1,small,.tips8,.gold){grid-column:1/-1}
+ body #boiApp #screenEight[data-scene=intro] button.link8{grid-column:1/-1}
+}
+
+/* A single, recognisable card through reveal, auction and play. */
+body #boiApp #screenEight .prompt9{
+ position:relative;isolation:isolate;display:grid;gap:.42em;align-content:center;
+ margin:1px 3px 6px;padding:clamp(13px,2.6vh,26px) 14px;border:2px solid var(--hue);
+ border-radius:18px;box-shadow:0 5px 0 #354568,0 8px 0 -1px #10182e;
+ background:radial-gradient(ellipse at top,#354b79,#101a35 92%);
+ background:linear-gradient(120deg,color-mix(in srgb,var(--hue) 18%,#122042),#0b152e);
+}
+body #boiApp #screenEight .prompt9:before,body #boiApp #screenEight .prompt9:after{
+ content:"";position:absolute;top:9px;left:9px;width:7px;height:7px;background:var(--hue);border-radius:50%
+}
+body #boiApp #screenEight .prompt9:after{inset:auto 9px 9px auto}
+body #boiApp #screenEight .prompt9 small{font:900 clamp(12px,1.8vh,16px)/1.2 system-ui;color:var(--hue);letter-spacing:1.4px;padding:0 6px}
+body #boiApp #screenEight .prompt9 h2{margin:0;font:950 clamp(24px,6.9vw,42px)/1.1 system-ui;color:white;text-wrap:balance;letter-spacing:-.025em}
+body #boiApp #screenEight[data-scene=bid] h1{min-height:0}
+body #boiApp #screenEight[data-scene=bid] #seconds8{font-size:min(31vw,21dvh,155px)}
+body #boiApp #screenEight[data-scene=ready] .demo8{padding:4px 10px;border:0;background:none;color:#d5e3fb;font-size:16px}
+body #boiApp #screenEight[data-scene=ready] p{font-size:clamp(19px,4.7vw,28px);font-weight:850;color:#ffe17a}
+body.pixel-party #boiApp #screenEight .prompt9{border-radius:3px;border-width:3px;box-shadow:4px 5px 0 #090d21}
+@media(max-height:690px){
+ body #boiApp #screenEight .prompt9{padding:10px 13px;gap:5px}
+ body #boiApp #screenEight .prompt9 h2{font-size:22px}
+}
+#boiPlayChooser .boi-host{--choice:#93d8ff;--rim:#386198;--shade:#233a69}
+#boiPlayChooser .boi-choice-wrap{width:min(100%,1020px)}
+body #boiPlayChooser{max-width:1080px}
+@media(min-width:681px){#boiPlayChooser .boi-choice-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:560px) and (max-width:880px){
+ #boiPlayChooser .boi-choice-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+ #boiPlayChooser .boi-choice{display:flex;flex-direction:column;gap:7px;align-items:start;padding:12px}
+ #boiPlayChooser .boi-choice-copy strong{font-size:20px}
+ #boiPlayChooser .boi-choice-arrow{display:none}
+}
+body #boiApp .boi-home-switch{flex-wrap:wrap;justify-content:center;gap:6px}
+body #boiApp .boi-home-switch a{padding:9px;font-size:14px}
+#hostBar9[hidden],#board9[hidden],#hostSeat9:empty,body.host9 #connectTV,body.host9 #controls9[hidden]{display:none!important}
+html body.host9{--side9:clamp(184px,22vw,340px);padding-top:calc(54px + env(safe-area-inset-top))!important}
+#hostBar9{display:flex;align-items:center;gap:8px;height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 12px 0;position:fixed;top:0;left:0;right:0;z-index:1000;background:#0a142a;color:#82f1d8;border-bottom:1px solid #354566;font:800 15px system-ui}
+#hostBar9 b{margin-right:auto}
+#hostBar9 button,#settings9 button,#settings9 select,#hostSeat9 select{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid #4d6690;background:#1c2e53;color:#fff;font:750 16px system-ui;cursor:pointer}
+#settings9{max-height:88dvh;max-width:min(440px,94vw);border-radius:20px;background:#152343;border:1px solid #485e8c;margin:auto;padding:21px;color:white;font:550 16px/1.45 system-ui}
+#settings9::backdrop{background:#060b1ddd}
+#settings9 form,#hostSeat9{display:grid;gap:12px}
+#settings9 label{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#settings9 input{accent-color:#71f5c3;width:22px;height:22px}
+#settings9 button{background:#ffda65;color:#121930}
+#settings9 small{color:#b5ccf6}
+#hostSeat9{padding:12px;background:#0c1734;border-radius:14px;margin-bottom:10px;color:#a7f9e3;font-weight:800}
+#hostSeat9 select{min-width:0;width:100%}
+#board9{display:none}
+@media(min-width:760px) and (orientation:landscape){
+ html body.host9.ranking9{padding-left:calc(var(--side9) + 20px + env(safe-area-inset-left))!important}
+ body.host9 #boiApp{max-width:min(100%,1260px)}
+ body.host9 #boiApp #screenEight.active,body.host9 #boiApp :is(#screenChallengeCards,#screenImprov,#screenSwipe).active{max-width:min(100%,1080px)!important}
+ #board9{display:grid;position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(58px + env(safe-area-inset-top));width:var(--side9);bottom:14px;align-content:center;color:#f6fbff;gap:8px;font:750 clamp(14px,1.6vw,23px)/1.2 system-ui}
+ #board9 header,#board9 footer{padding:4px 10px;text-align:center;color:#ffdc6d;letter-spacing:.04em}
+ #board9 footer{font-size:.8em;color:#81e7d9;overflow-wrap:anywhere}
+ #board9 ol{margin:0;padding:0;display:grid;gap:4px}
+ #board9 li{display:grid;grid-template-columns:1.35em 1fr auto;align-items:center;gap:4px;background:#172748;border:1px solid #3c527e;border-radius:9px;padding:clamp(4px,1vh,10px) 8px}
+ #board9 li b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #board9 li span{opacity:.72;font-size:.78em}
+ #board9 li strong{color:#ffda65}
+ #board9 li.active9{background:#78f2cd;color:#122140}
+ #board9 .active9 strong{color:inherit}
+ #board9.dense9 li{padding-block:clamp(1px,.45vh,6px);font-size:min(2.8vh,1em)}
+ body.host9 #boiApp #screenEight article{padding:clamp(14px,3vh,38px);gap:clamp(8px,1.8vh,22px)}
+ body.host9 #boiApp #screenEight h1{font-size:clamp(28px,4vw,65px)}
+ body.host9 #boiApp #screenEight .prompt9 h2{font-size:clamp(28px,4vw,68px)}
+ body.host9 #boiApp #screenEight .prompt9 small{font-size:clamp(14px,1.5vw,23px)}
+ body.host9 #boiApp #screenEight :is(p,.demo8,button){font-size:clamp(17px,1.65vw,28px)}
+ body.host9 #boiApp #screenEight .face8:has(>:nth-child(9)){grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.host9 #boiApp #screenEight .face8 .face{min-height:clamp(54px,9vh,105px)}
+ body.host9 #boiApp #screenEight .face img{width:clamp(28px,3vw,48px);height:auto}
+ body.host9 #boiApp #screenEight:is([data-scene=bid],[data-scene=contest],[data-scene=answer],[data-scene=steal]) article{
+  grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:center
+ }
+ body.host9 #boiApp #screenEight article>:is(h1,small,.mod8){grid-column:1/-1}
+ body.host9 #boiApp #screenEight:is([data-scene=bid],[data-scene=contest],[data-scene=answer],[data-scene=steal]) .prompt9{grid-column:1;grid-row:span 3;align-self:stretch;min-height:28vh}
+ body.host9 #boiApp #screenEight:is([data-scene=bid],[data-scene=contest],[data-scene=answer],[data-scene=steal]) article>:is(.rail8,#seconds8,.count8,p){grid-column:2}
+ body.host9 #boiApp #screenEight .rail8{width:100%}
+ body.host9 #boiApp #screenEight button.count8{min-height:clamp(114px,23vh,285px)}
+ body.host9 #boiApp #screenEight #total8{font-size:clamp(38px,5vw,78px)}
+ body.host9 #boiApp #screenEight[data-scene=bid] #seconds8{font-size:min(12vw,21dvh)}
+ body.host9 #boiApp #screenEight[data-scene=bid] article>button{grid-column:1/-1}
+ body.host9 #boiApp #screenEight[data-scene=answer] article>.link8{grid-column:2}
+ body.host9 #boiApp #screenEight[data-scene=ready] article .demo8{font-size:clamp(17px,1.8vw,27px)}
+ body.host9 #boiApp #screenChallengeCards :is(#ccCard,#betOptions,#handover,#turnRoles),body.host9 #boiApp #swipeActiveCard{max-width:100%!important}
+ body.host9 #boiApp :is(#ccTitle,#actTitle,#swipeCardContent){font-size:clamp(30px,4vw,64px)!important}
+ body.host9 #boiApp :is(#actRule,#actTask,#ccRule,#beatAdd,#passReady,#raiseBet){font-size:clamp(17px,1.7vw,27px)!important}
+}
+.podium9{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.podium9>div{flex:1 1 125px;padding:12px;border:1px solid #627db3;border-radius:14px;background:#172749;color:white;font:900 20px system-ui;overflow-wrap:anywhere}
+.podium9 small{display:block;font-size:13px;text-transform:uppercase}
+.podium9>div:last-child{background:#ffda62;color:#102141;border-color:#fff7b7}
+@media(prefers-reduced-motion:no-preference){
+ body:not(.party-still) .podium9>div{animation:podium9 .35s calc(var(--reveal)*.55s) both}
+ @keyframes podium9{from{opacity:0;transform:translateY(12px)}}
+ #board9 .rise9{animation:rise9 .48s ease-out}
+ @keyframes rise9{from{transform:translateY(calc(var(--shift)*104%));background:#7b4cb6}}
+}
+@media(max-width:520px){
+ #hostBar9{font-size:12px;padding-inline:6px;gap:4px}
+ #hostBar9 button{font-size:13px;padding:4px 7px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #board9 header,#board9 footer{display:none}
+ #board9 li{font-size:clamp(11px,3.4vh,16px);padding:1px 4px}
+ #board9.dense9 li{font-size:clamp(10px,2.6vh,14px);padding:0 3px}
+ #board9 ol{gap:2px}
+ body.host9 #boiApp #screenEight article{padding:7px 12px;gap:6px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.host9 #boiApp #screenEight h1{font-size:24px}
+ body.host9 #boiApp #screenEight .prompt9 h2{font-size:23px}
+ body.host9 #boiApp #screenEight .prompt9{min-height:0;padding:9px}
+ body.host9 #boiApp #screenEight .face8{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.host9 #boiApp #screenEight .face8 .face{min-height:40px;font-size:14px;padding:3px}
+ body.host9 #boiApp #screenEight .face img{display:none}
+ body.host9 #boiApp #screenEight article>:is(h1,.levels8,.face8,.tips8,small,.mod8,ol){grid-column:1/-1}
+ body.host9 #boiApp #screenEight .levels8{grid-template-columns:repeat(4,minmax(0,1fr))}
+ body.host9 #boiApp #screenEight button.tile8{font-size:18px;min-height:92px}
+ body.host9 #boiApp #screenEight button.count8{min-height:78px;font-size:17px}
+ body.host9 #boiApp #screenEight #seconds8{font-size:36px}
+}
+
+/* Preview controls */
+body #morePlay #connectTV{display:none!important}
+body #morePlay{grid-template-columns:1fr!important}
+#partyContent .audio9 summary{padding:14px 8px;color:#ffe58a;cursor:pointer;font-weight:bold}
+#screenEight .demo8 .tap9{display:block;font-size:1.3em;color:#80ffe0}
+#screenEight button.tap9{outline:4px solid #ffdf71;outline-offset:3px}

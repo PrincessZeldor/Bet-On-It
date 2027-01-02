@@ -1,0 +1,15 @@
+{
+  "name":"Bet On It! Preview",
+  "short_name":"Bet On It! Preview",
+  "description":"Play Classic, Beat the Bet, Quickfire, Improv or Just for Kids with one phone.",
+  "id":"./",
+  "start_url":"./",
+  "scope":"./",
+  "display":"standalone",
+  "background_color":"#101831",
+  "theme_color":"#101831",
+  "icons":[
+    {"src":"bet-192.png","sizes":"192x192","type":"image/png"},
+    {"src":"bet-512.png","sizes":"512x512","type":"image/png"}
+  ]
+}
