@@ -1,9 +1,9 @@
 "use strict";
 const root=self.registration.scope;
 const prefix="bet-on-it-"+new URL(root).pathname+"-";
-const version=prefix+"7.3.0-unified";
+const version=prefix+"8.0.0-unified";
 const url=path=>new URL(path,root).href;
-const assets=["./","app.js","fit.js","sound.js","play-chooser.js","studio-loader.js","studio-schema.js","studio-schema.json","studio-config.json","studio-link.json","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
+const assets=["./","deck8.json","organiser.html","app.js","fit.js","sound.js","play-chooser.js","studio-loader.js","studio-schema.js","studio-schema.json","studio-config.json","studio-link.json","manifest.webmanifest","bet-180.png","bet-192.png","bet-512.png"];
 const media=["assets/main-theme.mp3","assets/box.png","assets/moon.png","assets/farm.png","assets/toys.mp3","assets/original-audio.js","assets/pixel-audio.js","assets/menu.webp","assets/choose.webp","assets/winners.webp"];
 const avatars=[1798242549536,1798242554060,1798242595102,1798242603893,1798242610268,1798242616107];
 self.addEventListener("install",event=>event.waitUntil((async()=>{
@@ -27,7 +27,7 @@ self.addEventListener("fetch",event=>{
   const request=event.request;
   if(request.method!=="GET"||!request.url.startsWith(root))return;
   const path=request.url.slice(root.length).split("?")[0];
-  if(!media.includes(path)&&!/^(?:index\.html|app\.js|fit\.js|sound\.js|play-chooser\.js|studio-(?:loader|schema)\.js|studio-(?:schema|config|link)\.json|manifest\.webmanifest|bet-\d+\.png|[^/]+\.css|assets\/[\w.-]+\.png)?$/.test(path))return;
+  if(!media.includes(path)&&!/^(?:index\.html|deck8\.json|organiser\.html|app\.js|fit\.js|sound\.js|play-chooser\.js|studio-(?:loader|schema)\.js|studio-(?:schema|config|link)\.json|manifest\.webmanifest|bet-\d+\.png|[^/]+\.css|assets\/[\w.-]+\.png)?$/.test(path))return;
   const key=path==="index.html"?root:request.url;
   event.respondWith((async()=>{
     const cache=await caches.open(version);

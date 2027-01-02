@@ -23,5 +23,6 @@
   }
   globalThis.BOI_CONFIG=cfg;
  }catch(e){console.warn("Bet On It: using safe built-in settings.",e.message)}
- const app=document.createElement("script");app.src="app.js?v=7.3.0";document.body.appendChild(app);
+ try{globalThis.BOI_DECK8=await load("deck8.json")}catch{}
+ const app=document.createElement("script");app.src="app.js?v=8.0.0";document.body.appendChild(app);
 })();
