@@ -22,7 +22,8 @@
       resuming = Boolean(JSON.parse(sessionStorage.getItem("bet.multiplayer.tab.1")));
     } catch {}
   }
-  const direct = new URLSearchParams(location.search).get("play") === edition;
+  const hosting = edition==="single" && new URLSearchParams(location.search).get("play")==="host";
+  const direct = hosting || new URLSearchParams(location.search).get("play") === edition;
 
   function displayChoice(show) {
     chooser.hidden = !show;
@@ -41,14 +42,19 @@
     panel.className = "boi-home-switch";
     const label = document.createElement("span");
     label.className = "boi-current-edition";
-    label.textContent = "Single-phone";
+    label.textContent = hosting?"Host Mode":"Pass the Phone";
     const link = document.createElement("a");
     link.id = "boiSwitchEdition";
     link.className = "boi-switch-link";
     link.tabIndex = 0;
     link.href = destinations.multiplayer;
     link.textContent = "Switch to multiplayer →";
-    panel.append(label, link);
+    const change=document.createElement("a");
+    change.className="boi-switch-link";
+    change.href=hosting?"?play=single":"?play=host";
+    change.textContent=hosting?"Pass the Phone":"Host Mode";
+    link.textContent="Online Multiplayer";
+    panel.append(label,change,link);
     brand.after(panel);
     const oldLabel = home.querySelector(".party-top > span");
     if (oldLabel) oldLabel.textContent = "CHOOSE A GAME";

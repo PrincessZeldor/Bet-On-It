@@ -15,7 +15,7 @@
   <link rel="apple-touch-icon" href="bet-180.png">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="play-chooser.css?v=2">
-  <link rel="stylesheet" href="fit.css?v=8.0.1">
+  <link rel="stylesheet" href="fit.css?v=8.1.0">
   <script defer src="fit.js"></script>
 </head>
 
@@ -29,16 +29,21 @@
       <a class="boi-choice boi-single" data-play="single" tabindex="0" href="?play=single">
         <span class="boi-devices" aria-hidden="true"><i></i></span>
         <span class="boi-choice-copy">
-          <strong>Use one phone</strong>
+          <strong>Pass the Phone</strong>
           <span>Play together in person. Pass the phone around.</span>
           <small>No room code needed</small>
         </span>
         <span class="boi-choice-arrow" aria-hidden="true">→</span>
       </a>
+      <a class="boi-choice boi-host" data-play="host" href="?play=host">
+        <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="#93d8ff" stroke-width="3" stroke-linecap="round"><rect x="3" y="6" width="42" height="29" rx="5"/><path d="M24 35v7M15 42h18M20 15l10 6-10 6Z"/></svg>
+        <span class="boi-choice-copy"><strong>Host Mode</strong><span>Share your screen on Discord or mirror it to a TV.</span><small>One host controls the game</small></span>
+        <span class="boi-choice-arrow" aria-hidden="true">→</span>
+      </a>
       <a class="boi-choice boi-multi" data-play="multiplayer" tabindex="0" href="https://bet-on-it-multiplayer.onrender.com/?play=multiplayer">
         <span class="boi-devices" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="boi-choice-copy">
-          <strong>Multiplayer</strong>
+          <strong>Online Multiplayer</strong>
           <span>Create or join a room. Everyone uses their own phone.</span>
           <small>Internet connection required</small>
         </span>
@@ -48,6 +53,22 @@
   </div>
 </section>
 
+<div id="hostBar9" hidden>
+ <b id="hostMode9">Host Mode</b><button id="controls9">Host settings</button><button id="fullscreen9">⛶ Fullscreen</button>
+</div>
+<dialog id="settings9" aria-labelledby="hostTitle9">
+ <form method="dialog">
+  <h2 id="hostTitle9">Host Mode</h2>
+  <p>Share this window in Discord or mirror your device to a TV. Everyone plays aloud. Rotate your phone for a wider view.</p>
+  <label>Stream delay <select id="grace9"><option value="0">Local · No extra time</option><option value="1">Add 1 second</option><option value="2">Add 2 seconds</option></select></label>
+  <small>Extra time applies to timed responses. Bidding stays at 20 seconds.</small>
+  <label>Lower music for streaming <input id="quiet9" type="checkbox"></label>
+  <label>Spoken cues with sound effects <input id="voice9" type="checkbox"></label>
+  <p>Space counts answers or advances Quickfire. Backspace undoes. Enter continues. Use 1–4 for difficulty and type your bid. P pauses, F toggles fullscreen.</p>
+  <button>Done</button>
+ </form>
+</dialog>
+<aside id="board9" aria-label="Leaderboard" hidden></aside>
 <div class="app-shell" id="boiApp">
   <section class="screen" id="kids"></section>
   <section class="screen" id="tv"><div id="tvStage"></div><button id="tvClose">Exit TV</button></section>
@@ -195,11 +216,11 @@
 </div>
 
 <!-- The chooser reads invitations before the existing game loader can consume them. -->
-<script src="play-chooser.js?v=1"></script>
+<script src="play-chooser.js?v=8.1.0"></script>
 <!-- Keep sound.js before app.js so audio functions are available to the game. -->
 <script src="sound.js"></script>
 <script src="studio-schema.js"></script>
-<script src="studio-loader.js?v=8.0.1"></script>
+<script src="studio-loader.js?v=8.1.0"></script>
 
 </body>
 </html>
